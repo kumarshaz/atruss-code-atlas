@@ -312,8 +312,8 @@ function testRefreshCadenceIdentifiersAndFilters() {
     'utf8'
   );
   assert.ok(
-    orgTableSrc.includes('daily_repo_count'),
-    'OrgComparisonTable.astro must surface daily_repo_count badge'
+    orgTableSrc.includes('primaryIsDaily') && orgTableSrc.includes('m3-org-daily-link'),
+    'OrgComparisonTable.astro must guard primary * Daily badge with primaryIsDaily and link non-primary daily repos directly'
   );
 
   const cssSrc = fs.readFileSync(

@@ -15,6 +15,7 @@ interface OrgMaturityScore {
     primary_ecosystem?: string;
     daily_repo_count?: number;
     primary_is_daily?: boolean;
+    daily_repos?: Array<{ name: string; href: string }>;
 }
 
 interface Props {
@@ -61,6 +62,17 @@ const getScoreBadgeClass = (score: number) => {
                     const hasSec = org.open_cves !== null && org.open_cves !== undefined;
                     const href = org.primary_repo_href || '';
                     const isClean = hasSec && (org.open_cves ?? 0) === 0 && (org.fitness_alerts ?? 0) === 0;
+                    const primaryNameLow = String(org.primary_repo_name || '').trim().toLowerCase();
+                    const dailyRepos = Array.isArray(org.daily_repos) ? org.daily_repos : [];
+                    const primaryIsDaily =
+                        Boolean(org.primary_is_daily) ||
+                        (Boolean(primaryNameLow) &&
+                            dailyRepos.some(
+                                (dr) => String(dr.name || '').trim().toLowerCase() === primaryNameLow
+                            ));
+                    const nonPrimaryDailyRepos = dailyRepos.filter(
+                        (dr) => String(dr.name || '').trim().toLowerCase() !== primaryNameLow
+                    );
 
                     return (
                         <tr
@@ -84,32 +96,47 @@ const getScoreBadgeClass = (score: number) => {
                             </td>
                             <td class="m3-org-cell">
                                 {href ? (
-                                    <a href={href} class="m3-org-link">
-                                        <span class="m3-org-name">
-                                            {org.org}
-                                            <span class="material-symbols-outlined m3-org-arrow" aria-hidden="true">
-                                                arrow_forward
+                                    <>
+                                        <a href={href} class="m3-org-link">
+                                            <span class="m3-org-name">
+                                                {org.org}
+                                                <span class="material-symbols-outlined m3-org-arrow" aria-hidden="true">
+                                                    arrow_forward
+                                                </span>
                                             </span>
-                                        </span>
-                                        {(org.primary_ecosystem || org.primary_repo_name || (org.daily_repo_count ?? 0) > 0) && (
-                                            <span class="m3-org-sub">
-                                                {org.primary_ecosystem && (
-                                                    <span class="m3-org-eco">{org.primary_ecosystem}</span>
-                                                )}
-                                                {org.primary_repo_name && (
-                                                    <span class="m3-org-repo">→ {org.primary_repo_name}</span>
-                                                )}
-                                                {(org.daily_repo_count ?? 0) > 0 && (
-                                                    <span
-                                                        class="m3-cadence-badge is-daily m3-cadence-compact"
-                                                        title={`${org.daily_repo_count} curated daily-refresh repositor${org.daily_repo_count === 1 ? 'y' : 'ies'}`}
+                                            {(org.primary_ecosystem || org.primary_repo_name || primaryIsDaily) && (
+                                                <span class="m3-org-sub">
+                                                    {org.primary_ecosystem && (
+                                                        <span class="m3-org-eco">{org.primary_ecosystem}</span>
+                                                    )}
+                                                    {org.primary_repo_name && (
+                                                        <span class="m3-org-repo">→ {org.primary_repo_name}</span>
+                                                    )}
+                                                    {primaryIsDaily && (
+                                                        <span
+                                                            class="m3-cadence-badge is-daily m3-cadence-compact"
+                                                            title={`${org.org}/${org.primary_repo_name} refreshes daily`}
+                                                        >
+                                                            * Daily
+                                                        </span>
+                                                    )}
+                                                </span>
+                                            )}
+                                        </a>
+                                        {nonPrimaryDailyRepos.length > 0 && (
+                                            <div class="m3-org-daily-links">
+                                                {nonPrimaryDailyRepos.map((dr) => (
+                                                    <a
+                                                        href={dr.href}
+                                                        class="m3-cadence-badge is-daily m3-cadence-compact m3-org-daily-link"
+                                                        title={`Curated daily refresh repository: ${org.org}/${dr.name}`}
                                                     >
-                                                        * Daily{org.daily_repo_count! > 1 ? ` (${org.daily_repo_count})` : ''}
-                                                    </span>
-                                                )}
-                                            </span>
+                                                        * Daily: {dr.name}
+                                                    </a>
+                                                ))}
+                                            </div>
                                         )}
-                                    </a>
+                                    </>
                                 ) : (
                                     <span>{org.org}</span>
                                 )}
@@ -236,6 +263,8 @@ const getScoreBadgeClass = (score: number) => {
 
             row.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
+                    const target = event.target as HTMLElement | null;
+                    if (target && target.closest('a, button')) return;
                     event.preventDefault();
                     const href = row.dataset.href;
                     if (href) window.location.href = href;
@@ -362,6 +391,23 @@ const getScoreBadgeClass = (score: number) => {
 
     .m3-org-repo {
         font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-org-daily-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: 0.3rem;
+    }
+
+    .m3-org-daily-link {
+        text-decoration: none;
+        font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-org-daily-link:hover,
+    .m3-org-daily-link:focus-visible {
+        text-decoration: underline;
     }
 
     .m3-numeric-cell {

@@ -175,11 +175,21 @@ def build_org_summary(
         )
         primary_ecosystem = lang_counts.most_common(1)[0][0] if lang_counts else ""
         avg_scorecard = round(scorecard_sum / scorecard_count) if scorecard_count > 0 else None
-        daily_repo_count = sum(
-            1
-            for r in org_repos
-            if f"{org}/{str(r.get('RepositoryName', '')).strip()}".lower() in daily_keys
+        daily_repos = sorted(
+            [
+                {
+                    "name": str(r.get("RepositoryName", "")),
+                    "slug": (
+                        f"/reports/{normalize_slug(org)}/"
+                        f"{normalize_slug(str(r.get('RepositoryName', '')))}/"
+                    ),
+                }
+                for r in org_repos
+                if f"{org}/{str(r.get('RepositoryName', '')).strip()}".lower() in daily_keys
+            ],
+            key=lambda d: d["name"].lower(),
         )
+        daily_repo_count = len(daily_repos)
         primary_is_daily = (
             bool(primary_repo_name)
             and f"{org}/{primary_repo_name}".strip().lower() in daily_keys
@@ -201,6 +211,7 @@ def build_org_summary(
             "primary_ecosystem": primary_ecosystem,
             "daily_repo_count": daily_repo_count,
             "primary_is_daily": primary_is_daily,
+            "daily_repos": daily_repos,
         })
 
     summaries.sort(key=lambda item: (-item["maturity_score"], item["org"]))

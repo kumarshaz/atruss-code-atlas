@@ -393,8 +393,12 @@ def test_build_org_summary_tracks_daily_refresh_counts(tmp_path: Path):
     by_org = {row["org"]: row for row in summary}
     assert by_org["org-a"]["daily_repo_count"] == 1
     assert by_org["org-a"]["primary_is_daily"] is True
+    assert by_org["org-a"]["daily_repos"] == [
+        {"name": "daily-app", "slug": "/reports/org-a/daily-app/"}
+    ]
     assert by_org["org-b"]["daily_repo_count"] == 0
     assert by_org["org-b"]["primary_is_daily"] is False
+    assert by_org["org-b"]["daily_repos"] == []
 
 
 @pytest.mark.asyncio
