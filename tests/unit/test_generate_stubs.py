@@ -105,6 +105,55 @@ def test_generate_stubs_empty_json(tmp_path: Path):
     assert len(mdx_files) == 0
 
 
+def test_generate_stubs_tags_daily_and_weekly_cadence(tmp_path: Path):
+    discovery_data = [
+        {
+            "Organization": "org-alpha",
+            "RepositoryName": "curated-repo",
+            "PrimaryLanguage": "Python",
+            "AnalyzedDate": "2026-11-28",
+        },
+        {
+            "Organization": "org-beta",
+            "RepositoryName": "catalog-repo",
+            "PrimaryLanguage": "Go",
+            "AnalyzedDate": "2026-11-15",
+        },
+    ]
+    discovery_file = tmp_path / "repositories.json"
+    discovery_file.write_text(json.dumps(discovery_data), encoding="utf-8")
+    manifest_file = tmp_path / "daily.json"
+    manifest_file.write_text(
+        json.dumps({"repositories": [{"full_name": "org-alpha/curated-repo"}]}),
+        encoding="utf-8",
+    )
+    output_dir = tmp_path / "reports"
+    script_path = Path(__file__).parent.parent.parent / "scripts" / "generate-report-stubs.py"
+    result = subprocess.run(
+        [
+            "python3",
+            str(script_path),
+            "--discovery",
+            str(discovery_file),
+            "--output",
+            str(output_dir),
+            "--daily-manifest",
+            str(manifest_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    curated_mdx = (output_dir / "org-alpha" / "curated-repo.mdx").read_text(encoding="utf-8")
+    catalog_mdx = (output_dir / "org-beta" / "catalog-repo.mdx").read_text(encoding="utf-8")
+    assert 'refresh_cadence: "daily"' in curated_mdx
+    assert 'analyzed_date: "2026-11-28"' in curated_mdx
+    assert 'refresh_cadence="daily"' in curated_mdx
+    assert 'refresh_cadence: "weekly"' in catalog_mdx
+    assert 'refresh_cadence="weekly"' in catalog_mdx
+
+
 def test_generate_stubs_timing(tmp_path: Path):
     repos = [
         {

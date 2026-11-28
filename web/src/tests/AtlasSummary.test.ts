@@ -263,9 +263,73 @@ function testMermaidWatermarkAndTitleContracts() {
   );
 }
 
+function testRefreshCadenceIdentifiersAndFilters() {
+  const cadenceLibSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/lib/refresh-cadence.ts'),
+    'utf8'
+  );
+  assert.ok(
+    cadenceLibSrc.includes('loadDailyRepoKeys') && cadenceLibSrc.includes('formatScanDate'),
+    'refresh-cadence.ts must export loadDailyRepoKeys and formatScanDate'
+  );
+
+  const dailyManifest = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), '../manifests/daily-repos.json'), 'utf8')
+  );
+  assert.equal(dailyManifest.repositories.length, 13, 'Expected 13 curated daily repos');
+
+  const cardSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RepoCard.astro'),
+    'utf8'
+  );
+  assert.ok(cardSrc.includes('is-daily-refresh'), 'RepoCard.astro must apply is-daily-refresh style');
+  assert.ok(cardSrc.includes('* Daily'), 'RepoCard.astro must render * Daily identifier');
+  assert.ok(cardSrc.includes('data-refresh={refreshCadence}'), 'RepoCard.astro must expose data-refresh');
+  assert.ok(cardSrc.includes('m3-daily-asterisk'), 'RepoCard.astro must render title asterisk marker');
+
+  const gridSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RepoGrid.astro'),
+    'utf8'
+  );
+  assert.ok(gridSrc.includes('daily_refresh'), 'RepoGrid.astro must expose Daily Refresh filter chip');
+  assert.ok(gridSrc.includes('weekly_refresh'), 'RepoGrid.astro must expose Weekly Catalog filter chip');
+  assert.ok(gridSrc.includes('m3-cadence-legend'), 'RepoGrid.astro must render cadence legend key');
+
+  const tabsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RepoTabs.astro'),
+    'utf8'
+  );
+  assert.ok(tabsSrc.includes('* Daily Refresh'), 'RepoTabs.astro must display * Daily Refresh badge');
+
+  const tableSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/DiscoveryTable.astro'),
+    'utf8'
+  );
+  assert.ok(tableSrc.includes('Refresh Schedule'), 'DiscoveryTable.astro must include Refresh Schedule row');
+
+  const orgTableSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/OrgComparisonTable.astro'),
+    'utf8'
+  );
+  assert.ok(
+    orgTableSrc.includes('daily_repo_count'),
+    'OrgComparisonTable.astro must surface daily_repo_count badge'
+  );
+
+  const cssSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/styles/material-theme.css'),
+    'utf8'
+  );
+  assert.ok(
+    cssSrc.includes('.m3-repo-card.is-daily-refresh') && cssSrc.includes('.m3-cadence-badge.is-daily'),
+    'material-theme.css must style daily refresh cards and badges'
+  );
+}
+
 testSlugAndBasePathFormatting();
 testM3ComponentsAndTokensPresent();
 testUiLayoutAndDiagramTraversalContracts();
 testHorizon2UiComponentsAndContracts();
 testMermaidWatermarkAndTitleContracts();
+testRefreshCadenceIdentifiersAndFilters();
 console.log('AtlasSummary & Horizon 2 UI layout/diagram traversal checks passed.');

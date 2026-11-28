@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import OrgComparisonTable from './OrgComparisonTable.astro';
 import CrossRepoTopology from './CrossRepoTopology.astro';
+import { loadDailyRepoKeys, normalizeRepoKey } from '../lib/refresh-cadence';
 
 interface Repo {
     Organization: string;
@@ -23,7 +24,11 @@ interface OrgMaturityScore {
     avg_grade?: string | null;
     open_cves?: number | null;
     fitness_alerts?: number | null;
+    daily_repo_count?: number;
+    primary_is_daily?: boolean;
 }
+
+const dailyKeys = loadDailyRepoKeys();
 
 const rootBaseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const prefixBase = (p: string) => `${rootBaseUrl}${p.startsWith('/') ? p : '/' + p}`;
@@ -239,6 +244,12 @@ const scores: OrgMaturityScore[] = precomputedOrgs ?? Object.entries(orgMap).map
         Array.from(langCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
 
     const avg_scorecard = scorecardCount > 0 ? Math.round(scorecardSum / scorecardCount) : null;
+    const daily_repo_count = orgRepos.filter((r) =>
+        dailyKeys.has(normalizeRepoKey(org, r.RepositoryName))
+    ).length;
+    const primary_is_daily = Boolean(
+        primary_repo_name && dailyKeys.has(normalizeRepoKey(org, primary_repo_name))
+    );
 
     return {
         org,
@@ -254,6 +265,8 @@ const scores: OrgMaturityScore[] = precomputedOrgs ?? Object.entries(orgMap).map
         primary_repo_name,
         primary_repo_href,
         primary_ecosystem,
+        daily_repo_count,
+        primary_is_daily,
     };
 });
 

@@ -31,7 +31,35 @@ def _load_json(path: Path) -> Any:
         return None
 
 
-def build_org_summary(exports_dir: Path) -> list[dict[str, Any]]:
+def load_daily_repo_keys(manifest_path: Path | None = None) -> set[str]:
+    """Return lowercased `<org>/<repo>` keys configured in manifests/daily-repos.json."""
+    target = (
+        manifest_path
+        or Path(__file__).resolve().parents[3] / "manifests" / "daily-repos.json"
+    )
+    if not target.exists():
+        return set()
+    data = _load_json(target)
+    if not isinstance(data, dict):
+        return set()
+    entries = data.get("repositories")
+    if not isinstance(entries, list):
+        return set()
+    keys: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        full_name = str(entry.get("full_name") or "").strip().lower()
+        if full_name:
+            keys.add(full_name)
+        elif entry.get("org") and entry.get("name"):
+            keys.add(f"{entry['org']}/{entry['name']}".strip().lower())
+    return keys
+
+
+def build_org_summary(
+    exports_dir: Path, daily_manifest: Path | None = None
+) -> list[dict[str, Any]]:
     """Aggregate organization maturity, 6-D health averages, CVEs, and fitness alerts."""
     repos_path = exports_dir / "repos" / "repositories.json"
     if not repos_path.exists():
@@ -40,6 +68,8 @@ def build_org_summary(exports_dir: Path) -> list[dict[str, Any]]:
     repos = raw_repos.get("items", raw_repos) if isinstance(raw_repos, dict) else raw_repos
     if not isinstance(repos, list):
         return []
+
+    daily_keys = load_daily_repo_keys(daily_manifest)
 
     org_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in repos:
@@ -145,6 +175,15 @@ def build_org_summary(exports_dir: Path) -> list[dict[str, Any]]:
         )
         primary_ecosystem = lang_counts.most_common(1)[0][0] if lang_counts else ""
         avg_scorecard = round(scorecard_sum / scorecard_count) if scorecard_count > 0 else None
+        daily_repo_count = sum(
+            1
+            for r in org_repos
+            if f"{org}/{str(r.get('RepositoryName', '')).strip()}".lower() in daily_keys
+        )
+        primary_is_daily = (
+            bool(primary_repo_name)
+            and f"{org}/{primary_repo_name}".strip().lower() in daily_keys
+        )
 
         summaries.append({
             "org": org,
@@ -160,6 +199,8 @@ def build_org_summary(exports_dir: Path) -> list[dict[str, Any]]:
             "primary_repo_name": primary_repo_name,
             "primary_repo_slug": primary_repo_slug,
             "primary_ecosystem": primary_ecosystem,
+            "daily_repo_count": daily_repo_count,
+            "primary_is_daily": primary_is_daily,
         })
 
     summaries.sort(key=lambda item: (-item["maturity_score"], item["org"]))

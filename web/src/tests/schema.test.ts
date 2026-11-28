@@ -52,6 +52,32 @@ function testExportsLatestContracts() {
     astroCfg.includes("Head: './src/components/BaseHead.astro'"),
     'astro.config.mjs must wire Starlight Head component to ./src/components/BaseHead.astro'
   );
+
+  const repoKeys = new Set(
+    items.map((r) => `${String(r.Organization || '').trim()}/${String(r.RepositoryName || '').trim()}`.toLowerCase())
+  );
+  const dailyManifest = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), '../manifests/daily-repos.json'), 'utf8')
+  );
+  assert.equal(dailyManifest.repositories.length, 13, 'daily-repos.json must track 13 curated repos');
+  for (const entry of dailyManifest.repositories) {
+    assert.ok(
+      repoKeys.has(String(entry.full_name || '').trim().toLowerCase()),
+      `Daily curated repo missing from exports/latest: ${entry.full_name}`
+    );
+  }
+
+  const weeklyManifest = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), '../manifests/weekly-repos.json'), 'utf8')
+  );
+  assert.equal(weeklyManifest.repositories.length, 320, 'weekly-repos.json must track 320 showcase repos');
+  for (const entry of weeklyManifest.repositories) {
+    assert.equal(entry.pinned_sha ?? null, null, `weekly-repos.json entry must omit pinned_sha: ${entry.full_name}`);
+    assert.ok(
+      repoKeys.has(String(entry.full_name || '').trim().toLowerCase()),
+      `Weekly catalog repo missing from exports/latest: ${entry.full_name}`
+    );
+  }
 }
 
 function testSocialCardMetadataContracts() {

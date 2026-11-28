@@ -210,7 +210,7 @@ atruss benchmark \
   --max-concurrent 5 \
   --resume
 
-# Or run a scheduled daily target list merging updates into exports/latest/ (used by .github/workflows/daily-export.yml)
+# Or run the daily curated target list (13 repos) or weekly 320-repo showcase merging updates into exports/latest/ (used by .github/workflows/daily-export.yml)
 atruss benchmark \
   --corpus-file manifests/daily-repos.json \
   --merge-latest \
@@ -220,6 +220,9 @@ atruss benchmark \
   --osv-cache-path .cache/osv_cache.json \
   --diff-previous \
   --timeout 180
+
+# Weekly 320-repo live-HEAD showcase refresh:
+atruss benchmark --corpus-file manifests/weekly-repos.json --merge-latest --isolated --no-resume --live-osv --osv-cache-path .cache/osv_cache.json --diff-previous --timeout 180
 
 # 3. (Optional) Replay only failed/timed-out repositories with a higher timeout
 atruss benchmark --replay exports/latest/anomalies.json --isolated --timeout 180
@@ -273,5 +276,5 @@ Atruss Code Atlas was engineered as a living case study in **Specification-Drive
    - **Feedback Sensors** catch drift automatically: the **5-Gate Agentic Workflow Validator** ([`scripts/validate_agent_workflow.py`](./scripts/validate_agent_workflow.py)), `ruff`, `pytest`, and Astro `npm test && npm run build`.
 3. **Multi-Repo & 10-Ecosystem Scope via Antigravity Subagents & GitHub Native Flows**:
    - The **372-repository production corpus** ([`tests/fixtures/popular_100_corpus.json`](./tests/fixtures/popular_100_corpus.json)) across **10 ecosystems** and **multi-repository project topologies** (split server/client/helm/operator repos) was implemented by orchestrating parallel Antigravity subagents (`invoke_subagent`) across specialized domain lanes (Polyglot AST & Fitness, Pipeline & Security, SBOM/OSV, Scorecard/Traceability/MCP, Astro M3 UI, and Harness Verification).
-   - Every branch push and PR runs natively in GitHub Actions: [`.github/workflows/tests.yml`](./.github/workflows/tests.yml) enforces lint, unit, Astro portal dual-builds, integration tests, and the 5-Gate validator, [`.github/workflows/daily-export.yml`](./.github/workflows/daily-export.yml) refreshes `exports/latest/` daily from [`manifests/daily-repos.json`](./manifests/daily-repos.json) with `--isolated`, `--live-osv`, and `--diff-previous`, and [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) publishes the static portal to GitHub Pages.
+   - Every branch push and PR runs natively in GitHub Actions: [`.github/workflows/tests.yml`](./.github/workflows/tests.yml) enforces lint, unit, Astro portal dual-builds, integration tests, and the 5-Gate validator, [`.github/workflows/daily-export.yml`](./.github/workflows/daily-export.yml) refreshes `exports/latest/` daily (`05:23 UTC`) from the 13 curated repositories in [`manifests/daily-repos.json`](./manifests/daily-repos.json) and weekly (`06:41 UTC` Sundays) across all 320 showcase repositories in [`manifests/weekly-repos.json`](./manifests/weekly-repos.json) using `--merge-latest`, `--isolated`, `--live-osv`, and `--diff-previous`, and [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) publishes the static portal to GitHub Pages.
 

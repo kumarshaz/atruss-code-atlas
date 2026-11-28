@@ -1,16 +1,22 @@
-name: Daily Target Repo Exports & Portal Refresh
+name: Scheduled Repo Exports & Portal Refresh (Daily + Weekly)
 
 on:
   schedule:
-    # Daily at 05:23 UTC (off-peak minute to avoid top-of-hour GitHub cron delays)
+    # Daily curated target repos (13 repos) at 05:23 UTC
     - cron: "23 5 * * *"
+    # Weekly full 320-repo showcase refresh every Sunday at 06:41 UTC
+    - cron: "41 6 * * 0"
   workflow_dispatch:
     inputs:
       corpus_file:
         description: "Corpus JSON defining target repositories (must track CorpusEntry schema)"
         required: false
-        type: string
+        type: choice
         default: "manifests/daily-repos.json"
+        options:
+          - "manifests/daily-repos.json"
+          - "manifests/weekly-repos.json"
+          - "tests/fixtures/popular_100_corpus.json"
       limit:
         description: "Optional max repository count override (blank runs full target file)"
         required: false
@@ -52,7 +58,7 @@ concurrency:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     permissions:
       contents: write
     outputs:
@@ -83,17 +89,37 @@ jobs:
         working-directory: web
         run: npm ci
 
-      - name: Run daily exports (discovery, pipelines, code AST, OSV, SBOM, SARIF, drift, org summary)
+      - name: Run scheduled exports (discovery, pipelines, code AST, OSV, SBOM, SARIF, drift, org summary)
         env:
           # Set repository secret ATRUSS_GH_PAT if any target repo in manifests/daily-repos.json is private.
           GH_TOKEN: ${{ secrets.ATRUSS_GH_PAT || secrets.GITHUB_TOKEN }}
-          CORPUS_FILE: ${{ inputs.corpus_file || 'manifests/daily-repos.json' }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_CORPUS_FILE: ${{ inputs.corpus_file || '' }}
           LIMIT_VAL: ${{ inputs.limit || '' }}
           TIMEOUT_VAL: ${{ inputs.timeout || '180' }}
           MAX_CONCURRENT_VAL: ${{ inputs.max_concurrent || '4' }}
           LIVE_OSV_VAL: ${{ github.event_name == 'schedule' && 'true' || inputs.live_osv }}
           DIFF_PREV_VAL: ${{ github.event_name == 'schedule' && 'true' || inputs.diff_previous }}
         run: |
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_CRON" = "41 6 * * 0" ]; then
+            CORPUS_FILE="manifests/weekly-repos.json"
+            MAX_CONCURRENT_VAL="6"
+          elif [ -n "$INPUT_CORPUS_FILE" ]; then
+            CORPUS_FILE="$INPUT_CORPUS_FILE"
+          else
+            CORPUS_FILE="manifests/daily-repos.json"
+          fi
+
+          if [ "$CORPUS_FILE" = "manifests/weekly-repos.json" ]; then
+            echo "EXPORT_COMMIT_MSG=chore(weekly-export): refresh 320-repo exports/latest snapshot" >> "$GITHUB_ENV"
+            if [ "$EVENT_NAME" != "schedule" ] && [ "$MAX_CONCURRENT_VAL" = "4" ]; then
+              MAX_CONCURRENT_VAL="6"
+            fi
+          else
+            echo "EXPORT_COMMIT_MSG=chore(daily-export): refresh exports/latest snapshot" >> "$GITHUB_ENV"
+          fi
+
           mkdir -p .cache
           args=(
             benchmark
@@ -140,7 +166,7 @@ jobs:
             echo "committed=false" >> "$GITHUB_OUTPUT"
             echo "No semantic changes in exports/latest/ to commit."
           else
-            git commit -m "chore(daily-export): refresh exports/latest snapshot"
+            git commit -m "${EXPORT_COMMIT_MSG:-chore(daily-export): refresh exports/latest snapshot}"
             pushed=false
             for attempt in 1 2 3; do
               git pull --rebase --autostash origin "${{ github.ref_name }}"

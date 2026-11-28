@@ -1,4 +1,6 @@
 ---
+import { formatScanDate } from '../lib/refresh-cadence';
+
 interface Repo {
     Organization: string;
     RepositoryName: string;
@@ -10,6 +12,9 @@ interface Repo {
     HasKubernetes?: boolean;
     HasAPI?: boolean;
     TechnologyStack?: string;
+    AnalyzedDate?: string;
+    IsDailyRefresh?: boolean;
+    RefreshCadence?: 'daily' | 'weekly';
     [key: string]: any;
 }
 
@@ -28,6 +33,10 @@ const priority = repo.DocumentationPriority || 'P3';
 const hasPipeline = Boolean(repo.HasPipeline);
 const hasDocker = Boolean(repo.HasDockerfile);
 const isHighRisk = (hasDocker && !hasPipeline) || priority === 'P1';
+const isDailyRefresh = Boolean(repo.IsDailyRefresh || repo.RefreshCadence === 'daily');
+const refreshCadence = isDailyRefresh ? 'daily' : 'weekly';
+const shortAnalyzed = formatScanDate(repo.AnalyzedDate, false);
+const fullAnalyzed = formatScanDate(repo.AnalyzedDate, true);
 
 // Align with Starlight docsLoader normalized slug rules
 const normalizeSlug = (segment: string) =>
@@ -51,17 +60,44 @@ const getPriorityChipClass = (p: string) => {
     href={href}
     class="m3-repo-card-link"
     data-repo-card="true"
-    data-name={`${repo.Organization}/${repo.RepositoryName} ${language} ${framework} ${repo.TechnologyStack || ''}`.toLowerCase()}
+    data-name={`${repo.Organization}/${repo.RepositoryName} ${language} ${framework} ${repo.TechnologyStack || ''} ${refreshCadence}`.toLowerCase()}
     data-lang={language.toLowerCase()}
     data-pipeline={String(hasPipeline)}
     data-docker={String(hasDocker)}
     data-risk={String(isHighRisk)}
     data-priority={priority}
+    data-refresh={refreshCadence}
 >
-    <article class="m3-card-elevated m3-repo-card">
+    <article class={`m3-card-elevated m3-repo-card ${isDailyRefresh ? 'is-daily-refresh' : 'is-weekly-refresh'}`}>
         <div class="m3-repo-top">
-            <span class="m3-repo-org">{repo.Organization}</span>
-            <h4 class="m3-repo-title">{repo.RepositoryName}</h4>
+            <div class="m3-repo-header-row">
+                <span class="m3-repo-org">{repo.Organization}</span>
+                {isDailyRefresh ? (
+                    <span
+                        class="m3-cadence-badge is-daily"
+                        title={`Curated Daily Refresh (*) · Last scanned ${fullAnalyzed || 'Latest'}`}
+                    >
+                        <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+                        <span>* Daily</span>
+                    </span>
+                ) : (
+                    <span
+                        class="m3-cadence-badge is-weekly"
+                        title={`Weekly Catalog Refresh · Last scanned ${fullAnalyzed || 'Scheduled weekly'}`}
+                    >
+                        <span class="material-symbols-outlined" aria-hidden="true">event_repeat</span>
+                        <span>Weekly</span>
+                    </span>
+                )}
+            </div>
+            <h4 class="m3-repo-title">
+                {repo.RepositoryName}
+                {isDailyRefresh && (
+                    <span class="m3-daily-asterisk" title="Refreshed daily" aria-label="Refreshed daily">
+                        *
+                    </span>
+                )}
+            </h4>
         </div>
 
         <div class="m3-repo-chips">
@@ -88,6 +124,11 @@ const getPriorityChipClass = (p: string) => {
                 <span class="material-symbols-outlined" aria-hidden="true">api</span>
                 API
             </span>
+            {shortAnalyzed && (
+                <span class="m3-signal-date" title={`Last Atlas scan: ${fullAnalyzed}`}>
+                    {shortAnalyzed}
+                </span>
+            )}
         </footer>
     </article>
 </a>
@@ -118,6 +159,14 @@ const getPriorityChipClass = (p: string) => {
         transform: translateY(-2px);
     }
 
+    .m3-repo-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+
     .m3-repo-org {
         display: block;
         font-size: 0.75rem;
@@ -125,7 +174,18 @@ const getPriorityChipClass = (p: string) => {
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: var(--md-sys-color-on-surface-variant);
-        margin-bottom: 0.25rem;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .m3-signal-date {
+        margin-left: auto;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.7rem;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
     }
 
     .m3-repo-title {

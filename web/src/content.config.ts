@@ -17,6 +17,8 @@ export const collections = {
 				has_api: z.boolean().optional(),
 				doc_priority: z.string().optional(),
 				last_updated: z.union([z.string(), z.date()]).optional(),
+				analyzed_date: z.string().optional(),
+				refresh_cadence: z.enum(['daily', 'weekly']).optional(),
 				github_url: z.string().optional(),
 			}),
 		}),

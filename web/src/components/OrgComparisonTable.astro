@@ -13,6 +13,8 @@ interface OrgMaturityScore {
     primary_repo_name?: string;
     primary_repo_href?: string;
     primary_ecosystem?: string;
+    daily_repo_count?: number;
+    primary_is_daily?: boolean;
 }
 
 interface Props {
@@ -89,13 +91,21 @@ const getScoreBadgeClass = (score: number) => {
                                                 arrow_forward
                                             </span>
                                         </span>
-                                        {(org.primary_ecosystem || org.primary_repo_name) && (
+                                        {(org.primary_ecosystem || org.primary_repo_name || (org.daily_repo_count ?? 0) > 0) && (
                                             <span class="m3-org-sub">
                                                 {org.primary_ecosystem && (
                                                     <span class="m3-org-eco">{org.primary_ecosystem}</span>
                                                 )}
                                                 {org.primary_repo_name && (
                                                     <span class="m3-org-repo">→ {org.primary_repo_name}</span>
+                                                )}
+                                                {(org.daily_repo_count ?? 0) > 0 && (
+                                                    <span
+                                                        class="m3-cadence-badge is-daily m3-cadence-compact"
+                                                        title={`${org.daily_repo_count} curated daily-refresh repositor${org.daily_repo_count === 1 ? 'y' : 'ies'}`}
+                                                    >
+                                                        * Daily{org.daily_repo_count! > 1 ? ` (${org.daily_repo_count})` : ''}
+                                                    </span>
                                                 )}
                                             </span>
                                         )}
