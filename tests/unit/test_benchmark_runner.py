@@ -340,6 +340,67 @@ def test_daily_repos_manifest_schema_and_live_head_tracking():
         assert e.clone_url.endswith(".git")
 
 
+def test_weekly_repos_manifest_covers_320_showcase_and_daily_subset():
+    """Verify manifests/weekly-repos.json validates all 320 live-HEAD showcase repos."""
+    weekly_path = Path("manifests/weekly-repos.json")
+    daily_path = Path("manifests/daily-repos.json")
+    assert weekly_path.exists()
+    data = json.loads(weekly_path.read_text(encoding="utf-8"))
+    entries = select_corpus_entries(weekly_path)
+    assert len(entries) == data["total"] == len(data["repositories"]) == 320
+    assert len({e.full_name.lower() for e in entries}) == 320
+    assert all(e.pinned_sha is None for e in entries)
+    weekly_keys = {e.full_name.lower() for e in entries}
+    daily_keys = {e.full_name.lower() for e in select_corpus_entries(daily_path)}
+    assert daily_keys.issubset(weekly_keys)
+
+
+def test_build_org_summary_tracks_daily_refresh_counts(tmp_path: Path):
+    """Verify org summary attributes curated daily-refresh counts per organization."""
+    from src.core.exporters.org_summary_exporter import build_org_summary
+
+    exports_dir = tmp_path / "exports" / "latest"
+    (exports_dir / "repos").mkdir(parents=True)
+    repos_payload = {
+        "count": 2,
+        "items": [
+            {
+                "Organization": "org-a",
+                "RepositoryName": "daily-app",
+                "PrimaryLanguage": "Python",
+                "HasPipeline": True,
+                "HasDockerfile": False,
+            },
+            {
+                "Organization": "org-b",
+                "RepositoryName": "weekly-app",
+                "PrimaryLanguage": "Go",
+                "HasPipeline": False,
+                "HasDockerfile": False,
+            },
+        ],
+    }
+    (exports_dir / "repos" / "repositories.json").write_text(
+        json.dumps(repos_payload), encoding="utf-8"
+    )
+    manifest_path = tmp_path / "daily-repos.json"
+    manifest_path.write_text(
+        json.dumps({"repositories": [{"full_name": "org-a/daily-app"}]}),
+        encoding="utf-8",
+    )
+
+    summary = build_org_summary(exports_dir, daily_manifest=manifest_path)
+    by_org = {row["org"]: row for row in summary}
+    assert by_org["org-a"]["daily_repo_count"] == 1
+    assert by_org["org-a"]["primary_is_daily"] is True
+    assert by_org["org-a"]["daily_repos"] == [
+        {"name": "daily-app", "slug": "/reports/org-a/daily-app/"}
+    ]
+    assert by_org["org-b"]["daily_repo_count"] == 0
+    assert by_org["org-b"]["primary_is_daily"] is False
+    assert by_org["org-b"]["daily_repos"] == []
+
+
 @pytest.mark.asyncio
 async def test_execute_benchmark_live_osv_org_summary_and_diff_previous(tmp_path: Path):
     """

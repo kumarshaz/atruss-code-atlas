@@ -6,9 +6,11 @@ import LanguageChart from './LanguageChart.astro';
 import RiskFlags from './RiskFlags.astro';
 import RepoGrid from './RepoGrid.astro';
 import atrussLogo from '../assets/atruss-logo.png';
+import { getRefreshCadence, loadDailyRepoKeys } from '../lib/refresh-cadence';
 
 const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const withBase = (p: string) => `${baseUrl}${p.startsWith('/') ? p : '/' + p}`;
+const dailyKeys = loadDailyRepoKeys();
 
 let repos = [];
 try {
@@ -19,7 +21,21 @@ try {
     for (const jsonPath of candidates) {
         if (fs.existsSync(jsonPath)) {
             const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-            repos = data.items || data;
+            const rawRepos = data.items || data;
+            repos = Array.isArray(rawRepos)
+                ? rawRepos.map((repo: any) => {
+                      const cadence = getRefreshCadence(
+                          repo.Organization,
+                          repo.RepositoryName,
+                          dailyKeys
+                      );
+                      return {
+                          ...repo,
+                          RefreshCadence: cadence,
+                          IsDailyRefresh: cadence === 'daily',
+                      };
+                  })
+                : [];
             break;
         }
     }

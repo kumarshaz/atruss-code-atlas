@@ -936,3 +936,62 @@ header.header {
 :root[data-theme='dark'] .m3-mermaid-host .node.atlasJob p {
   color: #dfe3eb !important;
 }
+
+/* Refresh Cadence Visual Identifiers (* Daily Curated vs Weekly Catalog) */
+.m3-daily-asterisk {
+  display: inline-block;
+  margin-left: 0.2rem;
+  color: var(--md-sys-color-success);
+  font-weight: 800;
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.m3-cadence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m3-cadence-badge .material-symbols-outlined {
+  font-size: 13px;
+}
+
+.m3-cadence-badge.is-daily {
+  background-color: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+  border: 1px solid var(--md-sys-color-success);
+}
+
+.m3-cadence-badge.is-weekly {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.m3-cadence-badge.m3-cadence-compact {
+  padding: 0.1rem 0.42rem;
+  font-size: 0.65rem;
+}
+
+.m3-repo-card.is-daily-refresh {
+  border-left: 4px solid var(--md-sys-color-success);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--md-sys-color-success-container) 32%, var(--md-sys-color-surface-container-low)) 0%,
+    var(--md-sys-color-surface-container-low) 65%
+  );
+}
+
+.m3-repo-card-link:hover .m3-repo-card.is-daily-refresh,
+.m3-repo-card-link:focus-visible .m3-repo-card.is-daily-refresh {
+  border-color: var(--md-sys-color-success);
+}

@@ -24,8 +24,15 @@ const sortedRepos = [...repos].sort((a, b) => {
     return nameA.localeCompare(nameB);
 });
 
+const dailyCount = sortedRepos.filter(
+    (r) => Boolean(r.IsDailyRefresh || r.RefreshCadence === 'daily')
+).length;
+const weeklyCount = sortedRepos.length - dailyCount;
+
 const filterChips = [
     { id: 'all', label: 'All', icon: 'apps', group: 'reset' },
+    { id: 'daily_refresh', label: `* Daily Refresh (${dailyCount})`, icon: 'autorenew', group: 'cadence' },
+    { id: 'weekly_refresh', label: `Weekly Catalog (${weeklyCount})`, icon: 'event_repeat', group: 'cadence' },
     { id: 'python', label: 'Python', icon: 'code', group: 'ecosystem' },
     { id: '.net', label: '.NET', icon: 'terminal', group: 'ecosystem' },
     { id: 'js_ts', label: 'JavaScript/TypeScript', icon: 'javascript', group: 'ecosystem' },
@@ -79,6 +86,17 @@ const filterChips = [
                 <span>{chip.label}</span>
             </button>
         ))}
+    </div>
+
+    <div class="m3-cadence-legend" aria-label="Refresh cadence key">
+        <span class="m3-cadence-legend-item">
+            <span class="m3-cadence-dot is-daily" aria-hidden="true"></span>
+            <strong>* Daily Refresh ({dailyCount})</strong> — Curated multi-ecosystem targets refreshed daily (05:23 UTC)
+        </span>
+        <span class="m3-cadence-legend-item">
+            <span class="m3-cadence-dot is-weekly" aria-hidden="true"></span>
+            <strong>Weekly Catalog ({weeklyCount})</strong> — Extended showcase refreshed weekly (Sundays 06:41 UTC)
+        </span>
     </div>
 
     {sortedRepos.length === 0 ? (
@@ -160,6 +178,12 @@ const filterChips = [
             return true;
         };
 
+        const matchesCadence = (card: HTMLElement, filter: string): boolean => {
+            if (filter === 'daily_refresh') return card.dataset.refresh === 'daily';
+            if (filter === 'weekly_refresh') return card.dataset.refresh === 'weekly';
+            return true;
+        };
+
         const syncChipUI = () => {
             const isAll = selectedFilters.size === 0;
             chips.forEach((c) => {
@@ -200,6 +224,13 @@ const filterChips = [
                         selectedFilters.has(c.dataset.filterChip || '')
                 )
                 .map((c) => c.dataset.filterChip || '');
+            const activeCadences = chips
+                .filter(
+                    (c) =>
+                        c.dataset.filterGroup === 'cadence' &&
+                        selectedFilters.has(c.dataset.filterChip || '')
+                )
+                .map((c) => c.dataset.filterChip || '');
             const activeSignals = chips
                 .filter(
                     (c) =>
@@ -211,13 +242,16 @@ const filterChips = [
             matchedCards = cards.filter((card) => {
                 const haystack = card.dataset.name || '';
                 const queryOk = !query || haystack.includes(query);
+                const cadenceOk =
+                    activeCadences.length === 0 ||
+                    activeCadences.some((cad) => matchesCadence(card, cad));
                 const ecoOk =
                     activeEcosystems.length === 0 ||
                     activeEcosystems.some((eco) => matchesEcosystem(card, eco));
                 const sigOk =
                     activeSignals.length === 0 ||
                     activeSignals.every((sig) => matchesSignal(card, sig));
-                return queryOk && ecoOk && sigOk;
+                return queryOk && cadenceOk && ecoOk && sigOk;
             });
 
             currentPage = 1;
@@ -367,6 +401,51 @@ const filterChips = [
 
     .m3-filter-chip .material-symbols-outlined {
         font-size: 16px;
+    }
+
+    .m3-filter-chip[data-filter-chip='daily_refresh'] {
+        border-color: var(--md-sys-color-success);
+        color: var(--md-sys-color-success);
+    }
+
+    .m3-filter-chip[data-filter-chip='daily_refresh'].is-selected {
+        background-color: var(--md-sys-color-success-container);
+        color: var(--md-sys-color-on-success-container);
+        border-color: var(--md-sys-color-success);
+    }
+
+    .m3-cadence-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin: -0.5rem 0 1.25rem;
+        padding: 0.55rem 0.9rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        background-color: var(--md-sys-color-surface-container-low);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-cadence-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .m3-cadence-dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        flex-shrink: 0;
+    }
+
+    .m3-cadence-dot.is-daily {
+        background-color: var(--md-sys-color-success);
+    }
+
+    .m3-cadence-dot.is-weekly {
+        background-color: var(--md-sys-color-outline);
     }
 
     .m3-repo-grid {

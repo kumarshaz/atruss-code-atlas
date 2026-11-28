@@ -4,12 +4,20 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from src.core.exporters.org_summary_exporter import load_daily_repo_keys  # noqa: E402
+
 
 def _yaml_quote(value: Any) -> str:
     return json.dumps(str(value))
 
 
-def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
+def generate_stubs(
+    discovery_path: Path, output_dir: Path, daily_manifest: Path | None = None
+) -> int:
     if not discovery_path.exists():
         print(f"Error: Discovery file {discovery_path} not found.", file=sys.stderr)
         return 1
@@ -25,6 +33,8 @@ def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
         print("Error: Expected a list of repositories.", file=sys.stderr)
         return 1
 
+    daily_keys = load_daily_repo_keys(daily_manifest)
+
     for repo in items:
         if not isinstance(repo, dict):
             continue
@@ -36,6 +46,9 @@ def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
         language = repo.get("PrimaryLanguage") or "Unknown"
         priority = repo.get("DocumentationPriority") or "P3"
         description = f"{org} / {language} / {priority}"
+        repo_key = f"{str(org).strip()}/{str(repo_name).strip()}".lower()
+        refresh_cadence = "daily" if repo_key in daily_keys else "weekly"
+        analyzed_date = repo.get("AnalyzedDate")
 
         org_dir = output_dir / str(org)
         org_dir.mkdir(parents=True, exist_ok=True)
@@ -70,6 +83,9 @@ def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
             frontmatter.append(f"doc_priority: {_yaml_quote(priority)}")
         if repo.get("LastUpdate"):
             frontmatter.append(f"last_updated: {_yaml_quote(repo.get('LastUpdate'))}")
+        if analyzed_date:
+            frontmatter.append(f"analyzed_date: {_yaml_quote(analyzed_date)}")
+        frontmatter.append(f"refresh_cadence: {_yaml_quote(refresh_cadence)}")
         if repo.get("WebUrl"):
             frontmatter.append(f"github_url: {_yaml_quote(repo.get('WebUrl'))}")
         frontmatter.append("---")
@@ -79,17 +95,21 @@ def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
             f"repo_name={json.dumps(str(repo_name))}",
             f"language={json.dumps(str(language))}",
             f"doc_priority={json.dumps(str(priority))}",
+            f"refresh_cadence={json.dumps(refresh_cadence)}",
         ]
         if repo.get("FrameworkType"):
             tabs_attrs.append(f"framework={json.dumps(str(repo.get('FrameworkType')))}")
         if repo.get("LastUpdate"):
             tabs_attrs.append(f"last_updated={json.dumps(str(repo.get('LastUpdate')))}")
+        if analyzed_date:
+            tabs_attrs.append(f"analyzed_date={json.dumps(str(analyzed_date))}")
         if repo.get("WebUrl"):
             tabs_attrs.append(f"github_url={json.dumps(str(repo.get('WebUrl')))}")
 
         disc_attrs = [
             f"language={json.dumps(str(language))}",
             f"doc_priority={json.dumps(str(priority))}",
+            f"refresh_cadence={json.dumps(refresh_cadence)}",
         ]
         for key, prop in (
             ("FrameworkType", "framework"),
@@ -98,6 +118,7 @@ def generate_stubs(discovery_path: Path, output_dir: Path) -> int:
             ("TechnologyStack", "tech_stack"),
             ("DefaultBranch", "default_branch"),
             ("LastUpdate", "last_updated"),
+            ("AnalyzedDate", "analyzed_date"),
             ("WebUrl", "github_url"),
         ):
             if repo.get(key):
@@ -160,8 +181,11 @@ def main() -> None:
     )
     parser.add_argument("--discovery", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--daily-manifest", type=Path, default=None)
     args = parser.parse_args()
-    raise SystemExit(generate_stubs(args.discovery, args.output))
+    raise SystemExit(
+        generate_stubs(args.discovery, args.output, daily_manifest=args.daily_manifest)
+    )
 
 
 if __name__ == "__main__":

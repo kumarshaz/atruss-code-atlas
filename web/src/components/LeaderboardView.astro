@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import OrgComparisonTable from './OrgComparisonTable.astro';
 import CrossRepoTopology from './CrossRepoTopology.astro';
+import { loadDailyRepoKeys, normalizeRepoKey } from '../lib/refresh-cadence';
 
 interface Repo {
     Organization: string;
@@ -23,7 +24,12 @@ interface OrgMaturityScore {
     avg_grade?: string | null;
     open_cves?: number | null;
     fitness_alerts?: number | null;
+    daily_repo_count?: number;
+    primary_is_daily?: boolean;
+    daily_repos?: Array<{ name: string; slug?: string; href?: string }>;
 }
+
+const dailyKeys = loadDailyRepoKeys();
 
 const rootBaseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const prefixBase = (p: string) => `${rootBaseUrl}${p.startsWith('/') ? p : '/' + p}`;
@@ -43,6 +49,12 @@ try {
                     primary_repo_href: item.primary_repo_slug
                         ? prefixBase(item.primary_repo_slug)
                         : '',
+                    daily_repos: Array.isArray(item.daily_repos)
+                        ? item.daily_repos.map((dr: any) => ({
+                              name: dr.name,
+                              href: dr.slug ? prefixBase(dr.slug) : '',
+                          }))
+                        : [],
                 }));
                 break;
             }
@@ -239,6 +251,17 @@ const scores: OrgMaturityScore[] = precomputedOrgs ?? Object.entries(orgMap).map
         Array.from(langCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
 
     const avg_scorecard = scorecardCount > 0 ? Math.round(scorecardSum / scorecardCount) : null;
+    const daily_repos = orgRepos
+        .filter((r) => dailyKeys.has(normalizeRepoKey(org, r.RepositoryName)))
+        .map((r) => ({
+            name: String(r.RepositoryName || ''),
+            href: withBase(`/reports/${normalizeSlug(org)}/${normalizeSlug(r.RepositoryName)}/`),
+        }))
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+    const daily_repo_count = daily_repos.length;
+    const primary_is_daily = Boolean(
+        primary_repo_name && dailyKeys.has(normalizeRepoKey(org, primary_repo_name))
+    );
 
     return {
         org,
@@ -254,6 +277,9 @@ const scores: OrgMaturityScore[] = precomputedOrgs ?? Object.entries(orgMap).map
         primary_repo_name,
         primary_repo_href,
         primary_ecosystem,
+        daily_repo_count,
+        primary_is_daily,
+        daily_repos,
     };
 });
 
