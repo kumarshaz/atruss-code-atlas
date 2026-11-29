@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-go
 # Repository Architecture Analysis: getsentry/sentry-go
 
 ## Metadata
-- **SHA**: `bd76d5242520430b83311fba3175f9e4e133e981`
+- **SHA**: `a09c1a6a8be29c7fd66ac60a8de966114339e2bf`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for getsentry/sentry-go
 - **fitness_violation_count**: 0
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 0 entry(ies)
-- **loc**: 49270
+- **loc**: 49286
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 40590
+- **sloc**: 40611
 - **test_file_count**: 92
 
 # Architecture: getsentry/sentry-go
 
 ## Context
 - **Repository**: `getsentry/sentry-go`
-- **SHA**: `bd76d5242520430b83311fba3175f9e4e133e981`
+- **SHA**: `a09c1a6a8be29c7fd66ac60a8de966114339e2bf`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-go
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/sentry-go
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -172,17 +173,17 @@ Showing top 60 representative components out of 235 across 24 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (88.45/100)
-- **Technical Debt Score**: 11.55
-- **Estimated Remediation Effort**: 6.89h
+- **Overall Grade**: `D` (68.58/100)
+- **Technical Debt Score**: 31.42
+- **Estimated Remediation Effort**: 32.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=353, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 82.87 | 0.15 | dependencies=328, outdated=0, vulnerable=14, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `D` | 68.00 | 0.15 | workflows=6, operational_antipatterns=5, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `C` | 71.00 | 0.15 | workflows=6, operational_antipatterns=4, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -209,7 +210,30 @@ Showing top 60 representative components out of 235 across 24 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 353 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 328 | **Vulnerabilities**: 21 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-5912`** `github.com/gofiber/fiber/v3` `3.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5912`** `github.com/gofiber/fiber/v3` `3.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/DataDog/go-sqllexer` `0.2.1` (golang, `sql/go.mod`)
@@ -242,12 +266,13 @@ Showing top 60 representative components out of 235 across 24 module group(s):
 - `github.com/getsentry/sentry-go/negroni` `1.0.0-alpha.1` (golang, `crosstest/go.mod`)
 - `github.com/getsentry/sentry-go/otel` `1.0.0-alpha.1` (golang, `crosstest/go.mod`)
 - `github.com/getsentry/sentry-go/slog` `1.0.0-alpha.1` (golang, `crosstest/go.mod`)
-- ... (+323 more dependencies)
+- ... (+298 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -268,6 +293,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/sentry-go
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -285,20 +311,20 @@ graph TD;
       wf_2_Lint --> job_2_golangci_lint
     end
     pipeline_root --> wf_2_Lint
-    subgraph sg_wf_4_Test["Test (1 jobs)"]
+    subgraph sg_wf_3_PR_classifiers["PR classifiers (1 jobs)"]
       direction TB
-      wf_4_Test(["Trigger: Test"]):::atlasWorkflow
-      job_4_test["test"]:::atlasJob
-      wf_4_Test --> job_4_test
+      wf_3_PR_classifiers(["Trigger: PR classifiers"]):::atlasWorkflow
+      job_3_classify["classify"]:::atlasJob
+      wf_3_PR_classifiers --> job_3_classify
     end
-    pipeline_root --> wf_4_Test
-    subgraph sg_wf_5_Validate_PR["Validate PR (1 jobs)"]
+    pipeline_root --> wf_3_PR_classifiers
+    subgraph sg_wf_5_Test["Test (1 jobs)"]
       direction TB
-      wf_5_Validate_PR(["Trigger: Validate PR"]):::atlasWorkflow
-      job_5_validate_pr["validate-pr"]:::atlasJob
-      wf_5_Validate_PR --> job_5_validate_pr
+      wf_5_Test(["Trigger: Test"]):::atlasWorkflow
+      job_5_test["test"]:::atlasJob
+      wf_5_Test --> job_5_test
     end
-    pipeline_root --> wf_5_Validate_PR
+    pipeline_root --> wf_5_Test
   end
   subgraph sg_grp_1_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
@@ -319,12 +345,12 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_3_Prepare_Release["Prepare Release (1 jobs)"]
+    subgraph sg_wf_4_Prepare_Release["Prepare Release (1 jobs)"]
       direction TB
-      wf_3_Prepare_Release(["Trigger: Prepare Release"]):::atlasWorkflow
-      job_3_release["release"]:::atlasJob
-      wf_3_Prepare_Release --> job_3_release
+      wf_4_Prepare_Release(["Trigger: Prepare Release"]):::atlasWorkflow
+      job_4_release["release"]:::atlasJob
+      wf_4_Prepare_Release --> job_4_release
     end
-    pipeline_root --> wf_3_Prepare_Release
+    pipeline_root --> wf_4_Prepare_Release
   end
 ```

@@ -1,7 +1,1028 @@
 {
   "org": "owncloud",
   "repository": "core",
-  "sha": "40cdd07f62ac962cbe07878c45d0f75c4c33d582",
-  "analyzed_at": "2026-11-15T05:22:51Z",
-  "workflows": []
+  "sha": "e9be7f457430ac136ab82c90b0bf46f1c6dbda39",
+  "analyzed_at": "2026-11-29T16:13:07Z",
+  "workflows": [
+    {
+      "id": "acceptance.yml",
+      "path": ".github/workflows/acceptance.yml",
+      "name": "acceptance.yml",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "acceptance",
+          "name": "Acceptance tests",
+          "runner": "ubuntu-24.04",
+          "steps_count": 49,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "acceptance": 0.0
+        },
+        "pagerank": {
+          "acceptance": 1.0
+        },
+        "downstream_impact": {
+          "acceptance": []
+        },
+        "critical_nodes": [
+          "acceptance"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'acceptance' step env 'DB_PASSWORD'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance.yml",
+          "start_line": 285,
+          "end_line": 285,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'acceptance' step env 'DB_PASSWORD'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance.yml",
+          "start_line": 348,
+          "end_line": 348,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'acceptance' step 41 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance.yml",
+          "start_line": 485,
+          "end_line": 485,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'acceptance' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance.yml",
+          "start_line": 79,
+          "end_line": 578,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "changelog.yml",
+      "path": ".github/workflows/changelog.yml",
+      "name": "Changelog",
+      "triggers": [
+        "push"
+      ],
+      "jobs": [
+        {
+          "id": "changelog",
+          "name": "changelog",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/changelog.yml",
+          "source_job": "changelog",
+          "target_workflow": "owncloud/reusable-workflows/.github/workflows/calens.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "changelog": 0.0
+        },
+        "pagerank": {
+          "changelog": 1.0
+        },
+        "downstream_impact": {
+          "changelog": []
+        },
+        "critical_nodes": [
+          "changelog"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "ci.yml",
+      "path": ".github/workflows/ci.yml",
+      "name": "CI",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "semantic-git-messages",
+          "name": "Commits",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "js-unit",
+          "name": "JavaScript Unit",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "php-unit",
+          "name": "PHP Unit",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "php-unit-oracle",
+          "name": "PHP Unit",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "calens",
+          "name": "Changelog lint",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "acceptance-api-smoke",
+          "name": "API Smoke Tests",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api-smoke-s3",
+          "name": "API Smoke Tests on S3",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api",
+          "name": "API Tests",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api-notifications",
+          "name": "API Tests Notifications",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api-previews",
+          "name": "API Tests Previews",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api-federation",
+          "name": "API Tests Federation",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-cli-smoke",
+          "name": "CLI Smoke Tests",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-cli",
+          "name": "CLI Tests",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-cli-email",
+          "name": "CLI Tests with Email",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "semantic-git-messages",
+            "php-unit",
+            "calens"
+          ]
+        },
+        {
+          "id": "acceptance-api-pass",
+          "name": "API Acceptance Tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "acceptance-api",
+            "acceptance-api-federation",
+            "acceptance-api-notifications",
+            "acceptance-api-previews",
+            "acceptance-api-smoke",
+            "acceptance-api-smoke-s3"
+          ]
+        },
+        {
+          "id": "acceptance-cli-pass",
+          "name": "CLI Acceptance Tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "acceptance-cli",
+            "acceptance-cli-email",
+            "acceptance-cli-smoke"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 16,
+        "edge_count": 36,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api-federation",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api-notifications",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api-previews",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api-smoke",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-api-smoke-s3",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-cli",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-cli-email",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "acceptance-cli-smoke",
+          "target_workflow": "$/.github/workflows/acceptance.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "js-unit",
+          "target_workflow": "$/.github/workflows/js-unit.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "php-unit",
+          "target_workflow": "$/.github/workflows/php-unit.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "php-unit-oracle",
+          "target_workflow": "$/.github/workflows/php-unit.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "semantic-git-messages",
+          "target_workflow": "owncloud/reusable-workflows/.github/workflows/semantic-git-message.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "acceptance-api": 0.002381,
+          "acceptance-api-federation": 0.002381,
+          "acceptance-api-notifications": 0.002381,
+          "acceptance-api-pass": 0.0,
+          "acceptance-api-previews": 0.002381,
+          "acceptance-api-smoke": 0.002381,
+          "acceptance-api-smoke-s3": 0.002381,
+          "acceptance-cli": 0.004762,
+          "acceptance-cli-email": 0.004762,
+          "acceptance-cli-pass": 0.0,
+          "acceptance-cli-smoke": 0.004762,
+          "calens": 0.0,
+          "js-unit": 0.0,
+          "php-unit": 0.0,
+          "php-unit-oracle": 0.0,
+          "semantic-git-messages": 0.0
+        },
+        "pagerank": {
+          "acceptance-api": 0.045239,
+          "acceptance-api-federation": 0.045239,
+          "acceptance-api-notifications": 0.045239,
+          "acceptance-api-pass": 0.265976,
+          "acceptance-api-previews": 0.045239,
+          "acceptance-api-smoke": 0.045239,
+          "acceptance-api-smoke-s3": 0.045239,
+          "acceptance-cli": 0.045239,
+          "acceptance-cli-email": 0.045239,
+          "acceptance-cli-pass": 0.150614,
+          "acceptance-cli-smoke": 0.045239,
+          "calens": 0.035251,
+          "js-unit": 0.035251,
+          "php-unit": 0.035251,
+          "php-unit-oracle": 0.035251,
+          "semantic-git-messages": 0.035251
+        },
+        "downstream_impact": {
+          "acceptance-api": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-api-federation": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-api-notifications": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-api-pass": [],
+          "acceptance-api-previews": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-api-smoke": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-api-smoke-s3": [
+            "acceptance-api-pass"
+          ],
+          "acceptance-cli": [
+            "acceptance-cli-pass"
+          ],
+          "acceptance-cli-email": [
+            "acceptance-cli-pass"
+          ],
+          "acceptance-cli-pass": [],
+          "acceptance-cli-smoke": [
+            "acceptance-cli-pass"
+          ],
+          "calens": [
+            "acceptance-api",
+            "acceptance-api-federation",
+            "acceptance-api-notifications",
+            "acceptance-api-pass",
+            "acceptance-api-previews",
+            "acceptance-api-smoke",
+            "acceptance-api-smoke-s3",
+            "acceptance-cli",
+            "acceptance-cli-email",
+            "acceptance-cli-pass",
+            "acceptance-cli-smoke"
+          ],
+          "js-unit": [],
+          "php-unit": [
+            "acceptance-api",
+            "acceptance-api-federation",
+            "acceptance-api-notifications",
+            "acceptance-api-pass",
+            "acceptance-api-previews",
+            "acceptance-api-smoke",
+            "acceptance-api-smoke-s3",
+            "acceptance-cli",
+            "acceptance-cli-email",
+            "acceptance-cli-pass",
+            "acceptance-cli-smoke"
+          ],
+          "php-unit-oracle": [],
+          "semantic-git-messages": [
+            "acceptance-api",
+            "acceptance-api-federation",
+            "acceptance-api-notifications",
+            "acceptance-api-pass",
+            "acceptance-api-previews",
+            "acceptance-api-smoke",
+            "acceptance-api-smoke-s3",
+            "acceptance-cli",
+            "acceptance-cli-email",
+            "acceptance-cli-pass",
+            "acceptance-cli-smoke"
+          ]
+        },
+        "critical_nodes": [
+          "acceptance-api-pass",
+          "acceptance-cli-pass",
+          "acceptance-cli",
+          "acceptance-cli-email",
+          "acceptance-cli-smoke",
+          "acceptance-api",
+          "acceptance-api-federation",
+          "acceptance-api-notifications",
+          "acceptance-api-previews",
+          "acceptance-api-smoke",
+          "acceptance-api-smoke-s3",
+          "calens",
+          "php-unit",
+          "semantic-git-messages",
+          "js-unit",
+          "php-unit-oracle"
+        ],
+        "max_blast_radius": 11
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'calens' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 44,
+          "end_line": 54,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'acceptance-api-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 193,
+          "end_line": 238,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'acceptance-cli-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 239,
+          "end_line": 268,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "js-unit.yml",
+      "path": ".github/workflows/js-unit.yml",
+      "name": "js-unit.yml",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "js-unit",
+          "name": "JavaScript Unit",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "js-unit": 0.0
+        },
+        "pagerank": {
+          "js-unit": 1.0
+        },
+        "downstream_impact": {
+          "js-unit": []
+        },
+        "critical_nodes": [
+          "js-unit"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'js-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/js-unit.yml",
+          "start_line": 8,
+          "end_line": 37,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "lint-and-codestyle.yml",
+      "path": ".github/workflows/lint-and-codestyle.yml",
+      "name": "Lint and Code Style",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "lint-php-codestyle",
+          "name": "PHP Code Style",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "lint-php-codestyle": 0.0
+        },
+        "pagerank": {
+          "lint-php-codestyle": 1.0
+        },
+        "downstream_impact": {
+          "lint-php-codestyle": []
+        },
+        "critical_nodes": [
+          "lint-php-codestyle"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'lint-php-codestyle' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-and-codestyle.yml",
+          "start_line": 21,
+          "end_line": 64,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "lint-pr-title.yml",
+      "path": ".github/workflows/lint-pr-title.yml",
+      "name": "Lint PR title",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "lint",
+          "name": "lint",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "lint": 0.0
+        },
+        "pagerank": {
+          "lint": 1.0
+        },
+        "downstream_impact": {
+          "lint": []
+        },
+        "critical_nodes": [
+          "lint"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-pr-title.yml",
+          "start_line": 13,
+          "end_line": 18,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "nightly.yml",
+      "path": ".github/workflows/nightly.yml",
+      "name": "Nightly",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "php-unit-oracle",
+          "name": "PHP Unit Oracle",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/nightly.yml",
+          "source_job": "php-unit-oracle",
+          "target_workflow": "$/.github/workflows/php-unit.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "php-unit-oracle": 0.0
+        },
+        "pagerank": {
+          "php-unit-oracle": 1.0
+        },
+        "downstream_impact": {
+          "php-unit-oracle": []
+        },
+        "critical_nodes": [
+          "php-unit-oracle"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "php-unit.yml",
+      "path": ".github/workflows/php-unit.yml",
+      "name": "php-unit.yml",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "php-unit",
+          "name": "PHP Unit",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "php-unit": 0.0
+        },
+        "pagerank": {
+          "php-unit": 1.0
+        },
+        "downstream_impact": {
+          "php-unit": []
+        },
+        "critical_nodes": [
+          "php-unit"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'php-unit' step env 'DB_PASSWORD'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/php-unit.yml",
+          "start_line": 108,
+          "end_line": 108,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'php-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/php-unit.yml",
+          "start_line": 18,
+          "end_line": 159,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "security-scan.yml",
+      "path": ".github/workflows/security-scan.yml",
+      "name": "Security Scan",
+      "triggers": [
+        "push",
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "trivy",
+          "name": "Trivy",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/security-scan.yml",
+          "source_job": "trivy",
+          "target_workflow": "owncloud/reusable-workflows/.github/workflows/trivy.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "trivy": 0.0
+        },
+        "pagerank": {
+          "trivy": 1.0
+        },
+        "downstream_impact": {
+          "trivy": []
+        },
+        "critical_nodes": [
+          "trivy"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "stale.yml",
+      "path": ".github/workflows/stale.yml",
+      "name": "Close stale issues",
+      "triggers": [
+        "schedule"
+      ],
+      "jobs": [
+        {
+          "id": "stale",
+          "name": "stale",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "stale": 0.0
+        },
+        "pagerank": {
+          "stale": 1.0
+        },
+        "downstream_impact": {
+          "stale": []
+        },
+        "critical_nodes": [
+          "stale"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/stale.yml",
+          "start_line": 13,
+          "end_line": 27,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "translation-sync.yml",
+      "path": ".github/workflows/translation-sync.yml",
+      "name": "Translation Sync",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "sync",
+          "name": "sync",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/translation-sync.yml",
+          "source_job": "sync",
+          "target_workflow": "owncloud/reusable-workflows/.github/workflows/translation-sync.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "sync": 0.0
+        },
+        "pagerank": {
+          "sync": 1.0
+        },
+        "downstream_impact": {
+          "sync": []
+        },
+        "critical_nodes": [
+          "sync"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "zizmor.yml",
+      "path": ".github/workflows/zizmor.yml",
+      "name": "Zizmor",
+      "triggers": [
+        "push",
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "zizmor",
+          "name": "Zizmor",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/zizmor.yml",
+          "source_job": "zizmor",
+          "target_workflow": "owncloud/reusable-workflows/.github/workflows/zizmor.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "zizmor": 0.0
+        },
+        "pagerank": {
+          "zizmor": 1.0
+        },
+        "downstream_impact": {
+          "zizmor": []
+        },
+        "critical_nodes": [
+          "zizmor"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    }
+  ]
 }

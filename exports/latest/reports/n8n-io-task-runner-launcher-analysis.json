@@ -1,6 +1,6 @@
 {
   "repository": "n8n-io/task-runner-launcher",
-  "sha": "a569a0d2ef40c936fbd36d628cfc2b17856a261d",
+  "sha": "09775ca06f25267a643ae86eee9dd8c309a377d1",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 30,
@@ -40,14 +40,14 @@
             {
               "uses": "actions/setup-go@v5.1.0",
               "with": {
-                "go-version": "1.26.10"
+                "go-version": "1.27.4"
               }
             },
             {
               "name": "Lint",
               "uses": "golangci/golangci-lint-action@4afd733a84b1f43292c63897423277bb7f4313a9",
               "with": {
-                "version": "v2.9.0"
+                "version": "v2.15.0"
               }
             },
             {
@@ -258,7 +258,7 @@
                 "github_token": "${{ secrets.GITHUB_TOKEN }}",
                 "goos": "${{ matrix.goos }}",
                 "goarch": "${{ matrix.goarch }}",
-                "goversion": "1.26.10",
+                "goversion": "1.27.4",
                 "binary_name": "task-runner-launcher",
                 "project_path": "./cmd/launcher",
                 "sha256sum": true,
@@ -525,10 +525,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 81.7,
-    "overall_grade": "B",
-    "technical_debt_score": 18.3,
-    "remediation_hours": 12.57,
+    "overall_score": 79.55,
+    "overall_grade": "C",
+    "technical_debt_score": 20.45,
+    "remediation_hours": 14.11,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -539,10 +539,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 57.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=1, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -560,10 +560,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 80.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=10, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=10, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -599,7 +599,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6278"
+      ]
     },
     {
       "name": "github.com/sethvargo/go-envconfig",
@@ -706,33 +708,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6278",
+      "package": "github.com/gorilla/websocket",
+      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
+      "installed_version": "1.5.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 7
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "73800295-fd34-4825-9dec-4f9faef974ea",
+      "source": "9c2df0f4-be1d-4aa6-a15e-e3a5a2e0965c",
       "source_type": "code_module",
       "target": "checks.yml#checks",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "73800295-fd34-4825-9dec-4f9faef974ea",
+      "source": "9c2df0f4-be1d-4aa6-a15e-e3a5a2e0965c",
       "source_type": "code_module",
       "target": "notify-pr-status.yml#notify",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "73800295-fd34-4825-9dec-4f9faef974ea",
+      "source": "9c2df0f4-be1d-4aa6-a15e-e3a5a2e0965c",
       "source_type": "code_module",
       "target": "release.yml#releases-matrix",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "73800295-fd34-4825-9dec-4f9faef974ea",
+      "source": "9c2df0f4-be1d-4aa6-a15e-e3a5a2e0965c",
       "source_type": "code_module",
       "target": "coverage.out",
       "target_type": "container",

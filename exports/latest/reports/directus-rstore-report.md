@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for directus/rstore
 # Repository Architecture Analysis: directus/rstore
 
 ## Metadata
-- **SHA**: `548e588cc99002633e07b48d45254ff4eb5949f4`
+- **SHA**: `672cec38c64164ecc665d3baa42c3f1bb2378053`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for directus/rstore
 - **component_count**: 34
 - **dead_code_count**: 10
 - **dead_code_symbols**: 10 entry(ies)
-- **duplication_pct**: 79.81
+- **duplication_pct**: 79.78
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 1023
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 101476
+- **loc**: 101583
 - **max_cognitive_complexity**: 143
 - **max_cyclomatic_complexity**: 46
-- **sloc**: 78885
+- **sloc**: 78967
 - **test_file_count**: 485
 
 # Architecture: directus/rstore
 
 ## Context
 - **Repository**: `directus/rstore`
-- **SHA**: `548e588cc99002633e07b48d45254ff4eb5949f4`
+- **SHA**: `672cec38c64164ecc665d3baa42c3f1bb2378053`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for directus/rstore
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — directus/rstore
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -104,22 +105,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.57/100)
-- **Technical Debt Score**: 51.43
-- **Estimated Remediation Effort**: 61.32h
+- **Overall Grade**: `F` (48.03/100)
+- **Technical Debt Score**: 51.97
+- **Estimated Remediation Effort**: 731.45h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.08 | 0.20 | avg_cc=3.23, max_cc=46, duplication=79.81%, dead_code=10 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1945, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 29.08 | 0.20 | avg_cc=3.23, max_cc=46, duplication=79.78%, dead_code=10 |
+| Dependency Health | `A` | 96.43 | 0.15 | dependencies=1945, outdated=0, vulnerable=139, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.55, max_cognitive=143, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=670, secrets=0, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.81) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.78) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (143.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (46.0) exceeds policy threshold (20.0).
 
@@ -148,7 +149,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1945 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1945 | **Vulnerabilities**: 670 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-279x-mwfv-vcqv`** `@nuxt/devtools` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `5.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `5.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-345p-7cg4-v4c7`** `@modelcontextprotocol/sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `5.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36p8-mvp6-cv38`** `wrangler` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48hr-524c-v5w3`** `nuxt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@akryum/sheep` `*` (npm, `package.json`)
@@ -187,6 +230,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -219,6 +263,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — directus/rstore
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

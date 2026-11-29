@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 # Repository Architecture Analysis: plausible/ecto_ch
 
 ## Metadata
-- **SHA**: `c25948eb2b917854c748bd316f038dcbd23d4a43`
+- **SHA**: `a2083c6c3832f170181e6a22ba4a92769cbd7944`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 
 ## Context
 - **Repository**: `plausible/ecto_ch`
-- **SHA**: `c25948eb2b917854c748bd316f038dcbd23d4a43`
+- **SHA**: `a2083c6c3832f170181e6a22ba4a92769cbd7944`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — plausible/ecto_ch
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -165,26 +166,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_087830c0_f4aa_4f77_a61f_6f9f0ac3d19b["087830c0-f4aa-4f77-a61f-6f9f0ac3d19b"]:::atlasCategory
+        mod_40ca7b5f_556b_4986_8f76_a908e4e53b67["40ca7b5f-556b-4986-8f76-a908e4e53b67"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_087830c0_f4aa_4f77_a61f_6f9f0ac3d19b -->|BUILT_BY| job_ci_yml_test
+    mod_40ca7b5f_556b_4986_8f76_a908e4e53b67 -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `087830c0-f4aa-4f77-a61f-6f9f0ac3d19b` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `40ca7b5f-556b-4986-8f76-a908e4e53b67` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — plausible/ecto_ch
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

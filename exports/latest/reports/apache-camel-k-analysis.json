@@ -1,11 +1,11 @@
 {
   "repository": "apache/camel-k",
-  "sha": "d37175cd7a0ffe02e1629eddb86ccc014b66fda5",
+  "sha": "a12c64f68f9ca4a791f4529770f02c1a706de36a",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 910,
-    "loc": 217235,
-    "sloc": 181549,
+    "files_analyzed": 923,
+    "loc": 219071,
+    "sloc": 183001,
     "component_count": 300,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 260,
+    "test_file_count": 270,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -2911,6 +2911,12 @@
       "line": 1
     },
     {
+      "name": "environment_test",
+      "type": "module",
+      "file": "e2e/common/traits/environment_test.go",
+      "line": 1
+    },
+    {
       "name": "gc_test",
       "type": "module",
       "file": "e2e/common/traits/gc_test.go",
@@ -2965,6 +2971,18 @@
       "line": 1
     },
     {
+      "name": "mount_test",
+      "type": "module",
+      "file": "e2e/common/traits/mount_test.go",
+      "line": 1
+    },
+    {
+      "name": "owner_test",
+      "type": "module",
+      "file": "e2e/common/traits/owner_test.go",
+      "line": 1
+    },
+    {
       "name": "pdb_test",
       "type": "module",
       "file": "e2e/common/traits/pdb_test.go",
@@ -2986,6 +3004,12 @@
       "name": "route_test",
       "type": "module",
       "file": "e2e/common/traits/route_test.go",
+      "line": 1
+    },
+    {
+      "name": "security_context_test",
+      "type": "module",
+      "file": "e2e/common/traits/security_context_test.go",
       "line": 1
     },
     {
@@ -3067,9 +3091,21 @@
       "line": 1
     },
     {
+      "name": "keda_ibmmq_test",
+      "type": "module",
+      "file": "e2e/keda/keda_ibmmq_test.go",
+      "line": 1
+    },
+    {
       "name": "keda_kafka_test",
       "type": "module",
       "file": "e2e/keda/keda_kafka_test.go",
+      "line": 1
+    },
+    {
+      "name": "keda_nats_test",
+      "type": "module",
+      "file": "e2e/keda/keda_nats_test.go",
       "line": 1
     },
     {
@@ -3082,6 +3118,12 @@
       "name": "keda_spring_rabbitmq_test",
       "type": "module",
       "file": "e2e/keda/keda_spring_rabbitmq_test.go",
+      "line": 1
+    },
+    {
+      "name": "knative_eventing_test",
+      "type": "module",
+      "file": "e2e/knative/knative_eventing_test.go",
       "line": 1
     },
     {
@@ -4033,48 +4075,6 @@
       "line": 1
     },
     {
-      "name": "git_test",
-      "type": "module",
-      "file": "pkg/builder/git_test.go",
-      "line": 1
-    },
-    {
-      "name": "image",
-      "type": "module",
-      "file": "pkg/builder/image.go",
-      "line": 1
-    },
-    {
-      "name": "image_test",
-      "type": "module",
-      "file": "pkg/builder/image_test.go",
-      "line": 1
-    },
-    {
-      "name": "jib",
-      "type": "module",
-      "file": "pkg/builder/jib.go",
-      "line": 1
-    },
-    {
-      "name": "jib_test",
-      "type": "module",
-      "file": "pkg/builder/jib_test.go",
-      "line": 1
-    },
-    {
-      "name": "project",
-      "type": "module",
-      "file": "pkg/builder/project.go",
-      "line": 1
-    },
-    {
-      "name": "project_test",
-      "type": "module",
-      "file": "pkg/builder/project_test.go",
-      "line": 1
-    },
-    {
       "name": "Chart",
       "type": "module",
       "file": "helm/camel-k/Chart.yaml",
@@ -4376,10 +4376,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 58.25,
+    "overall_score": 58.19,
     "overall_grade": "F",
-    "technical_debt_score": 41.75,
-    "remediation_hours": 63.94,
+    "technical_debt_score": 41.81,
+    "remediation_hours": 64.95,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4393,7 +4393,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=21"
+        "details": "vulnerabilities=1, secrets=1, pipeline_security_findings=21"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4411,10 +4411,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 84.6,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=126, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=126, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4571,9 +4571,9 @@
     },
     {
       "name": "github.com/magiconair/properties",
-      "version": "1.18.12",
+      "version": "1.18.13",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/magiconair/properties@1.18.12",
+      "purl": "pkg:golang/github.com/magiconair/properties@1.18.13",
       "manifest_file": "go.mod",
       "line": 17,
       "is_direct": true,
@@ -4584,9 +4584,9 @@
     },
     {
       "name": "github.com/mattn/go-shellwords",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattn/go-shellwords@1.0.16",
+      "purl": "pkg:golang/github.com/mattn/go-shellwords@1.0.17",
       "manifest_file": "go.mod",
       "line": 18,
       "is_direct": true,
@@ -4623,9 +4623,9 @@
     },
     {
       "name": "github.com/operator-framework/api",
-      "version": "0.46.0",
+      "version": "0.47.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/operator-framework/api@0.46.0",
+      "purl": "pkg:golang/github.com/operator-framework/api@0.47.1",
       "manifest_file": "go.mod",
       "line": 22,
       "is_direct": true,
@@ -4636,9 +4636,9 @@
     },
     {
       "name": "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring",
-      "version": "0.95.1",
+      "version": "0.95.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring@0.95.1",
+      "purl": "pkg:golang/github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring@0.95.2",
       "manifest_file": "go.mod",
       "line": 23,
       "is_direct": true,
@@ -4675,9 +4675,9 @@
     },
     {
       "name": "github.com/prometheus/common",
-      "version": "0.73.1",
+      "version": "0.74.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus/common@0.73.1",
+      "purl": "pkg:golang/github.com/prometheus/common@0.74.0",
       "manifest_file": "go.mod",
       "line": 26,
       "is_direct": true,
@@ -4753,9 +4753,9 @@
     },
     {
       "name": "github.com/stoewer/go-strcase",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/stoewer/go-strcase@1.3.1",
+      "purl": "pkg:golang/github.com/stoewer/go-strcase@1.4.0",
       "manifest_file": "go.mod",
       "line": 32,
       "is_direct": true,
@@ -5637,9 +5637,9 @@
     },
     {
       "name": "github.com/pandatix/go-abnf",
-      "version": "0.5.3",
+      "version": "0.5.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/pandatix/go-abnf@0.5.3",
+      "purl": "pkg:golang/github.com/pandatix/go-abnf@0.5.5",
       "manifest_file": "go.mod",
       "line": 103,
       "is_direct": false,
@@ -5819,9 +5819,9 @@
     },
     {
       "name": "go.yaml.in/yaml/v2",
-      "version": "2.4.4",
+      "version": "2.4.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
+      "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.5",
       "manifest_file": "go.mod",
       "line": 117,
       "is_direct": false,
@@ -5854,7 +5854,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5932"
+      ]
     },
     {
       "name": "golang.org/x/mod",
@@ -5871,9 +5873,9 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.61.0",
+      "version": "0.62.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "manifest_file": "go.mod",
       "line": 121,
       "is_direct": false,
@@ -6065,7 +6067,21 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-5932",
+      "package": "golang.org/x/crypto",
+      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 119
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",

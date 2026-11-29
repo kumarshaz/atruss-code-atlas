@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 # Repository Architecture Analysis: mattermost/mattermost-plugin-boards
 
 ## Metadata
-- **SHA**: `7f92224a171e00f99900823089a73ed89e91829c`
+- **SHA**: `d046f7cd63095e8458155cae86c1526398b71c91`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.93
-- **avg_cyclomatic_complexity**: 3.61
+- **avg_cognitive_complexity**: 3.91
+- **avg_cyclomatic_complexity**: 3.59
 - **component_count**: 95
 - **dead_code_count**: 60
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 85.79
+- **duplication_pct**: 85.82
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 592
+- **files_analyzed**: 596
 - **fitness_passed**: False
 - **fitness_violation_count**: 9
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 72418
-- **max_cognitive_complexity**: 147
-- **max_cyclomatic_complexity**: 88
-- **sloc**: 59693
-- **test_file_count**: 410
+- **loc**: 72977
+- **max_cognitive_complexity**: 151
+- **max_cyclomatic_complexity**: 92
+- **sloc**: 60160
+- **test_file_count**: 418
 
 # Architecture: mattermost/mattermost-plugin-boards
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-boards`
-- **SHA**: `7f92224a171e00f99900823089a73ed89e91829c`
+- **SHA**: `d046f7cd63095e8458155cae86c1526398b71c91`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/mattermost-plugin-boards
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -133,17 +134,17 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.36/100)
-- **Technical Debt Score**: 58.64
-- **Estimated Remediation Effort**: 98.82h
+- **Overall Grade**: `F` (42.48/100)
+- **Technical Debt Score**: 57.52
+- **Estimated Remediation Effort**: 370.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 27.56 | 0.20 | avg_cc=3.61, max_cc=88, duplication=85.79%, dead_code=60 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=2282, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.93, max_cognitive=147, fitness_violations=9, oversized_files=8 |
-| Pipeline Health | `D` | 69.00 | 0.15 | workflows=6, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=6 |
+| Code Quality | `F` | 27.64 | 0.20 | avg_cc=3.59, max_cc=92, duplication=85.82%, dead_code=60 |
+| Dependency Health | `A` | 98.36 | 0.15 | dependencies=2289, outdated=0, vulnerable=75, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.91, max_cognitive=151, fitness_violations=9, oversized_files=8 |
+| Pipeline Health | `C` | 78.00 | 0.15 | workflows=6, operational_antipatterns=8, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=273, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -154,13 +155,55 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ShowNicknameFullName -> WSClient -> ShowNicknameFullName)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ShowUsername -> WSClient -> ShowUsername)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TEAM_ADMIN_ROLE -> WSClient -> TEAM_ADMIN_ROLE)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.79) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (147.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (88.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.82) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (151.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (92.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2282 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 273 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.70.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `0.27.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `0.27.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xpg-4rpp-hhhm`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-43fc-jf86-j433`** `axios` `0.27.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-44c6-4v22-4mhx`** `semver-regex` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4528-x5fx-h6hg`** `joi` `17.13.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4cwx-7wf7-3272`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4ghx-8jw8-p76q`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.10.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.11.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vvj-4cpr-p986`** `webpack` `5.70.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5v-gmq8-25ch`** `semver-regex` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/swagger/README.md:40` (`{"token":"abcd***REDACTED***"}`)
@@ -169,26 +212,27 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ### Inventory Sample
 - `github.com/Masterminds/squirrel` `1.5.4` (golang, `go.mod`)
+- `github.com/go-sql-driver/mysql` `1.10.0` (golang, `go.mod`)
 - `github.com/golang/mock` `1.6.0` (golang, `go.mod`)
 - `github.com/gorilla/mux` `1.8.1` (golang, `go.mod`)
 - `github.com/gorilla/websocket` `1.5.3` (golang, `go.mod`)
 - `github.com/hashicorp/go-multierror` `1.1.1` (golang, `go.mod`)
 - `github.com/krolaw/zipstream` `0.0.0-20180621105154-0a2661891f94` (golang, `go.mod`)
-- `github.com/lib/pq` `1.10.9` (golang, `go.mod`)
-- `github.com/mattermost/logr/v2` `2.0.22` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.1.21` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (golang, `go.mod`)
+- `github.com/lib/pq` `1.12.3` (golang, `go.mod`)
+- `github.com/mattermost/logr/v2` `2.0.25` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.5.1-0.20261105084351-243e3d013520` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (golang, `go.mod`)
 - `github.com/mattermost/morph` `1.1.0` (golang, `go.mod`)
 - `github.com/mattn/go-sqlite3` `2.0.3+incompatible` (golang, `go.mod`)
 - `github.com/mgdelacroix/foundation` `0.0.0-20230510073833-0660207768ef` (golang, `go.mod`)
 - `github.com/oklog/run` `1.2.0` (golang, `go.mod`)
 - `github.com/pkg/errors` `0.9.1` (golang, `go.mod`)
-- `github.com/prometheus/client_golang` `1.22.0` (golang, `go.mod`)
+- `github.com/prometheus/client_golang` `1.24.1` (golang, `go.mod`)
 - `github.com/rivo/uniseg` `0.4.7` (golang, `go.mod`)
 - `github.com/rudderlabs/analytics-go` `3.3.3+incompatible` (golang, `go.mod`)
 - `github.com/sergi/go-diff` `1.3.1` (golang, `go.mod`)
 - `github.com/spf13/viper` `1.21.0` (golang, `go.mod`)
-- `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
+- `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/wiggin77/merror` `1.0.5` (golang, `go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
 - `@draft-js-plugins/editor` `4.1.2` (npm, `webapp/package.json`)
@@ -197,13 +241,13 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - `@draft-js-plugins/emoji` `4.6.7` (npm, `webapp/package-lock.json`)
 - `@draft-js-plugins/mention` `5.1.2` (npm, `webapp/package.json`)
 - `@draft-js-plugins/mention` `5.3.0` (npm, `webapp/package-lock.json`)
-- `@emotion/serialize` `1.1.4` (npm, `webapp/package-lock.json`)
-- ... (+2252 more dependencies)
+- ... (+2259 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -239,6 +283,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/mattermost-plugin-boards
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

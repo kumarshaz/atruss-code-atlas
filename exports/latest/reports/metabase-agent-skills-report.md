@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for metabase/agent-skills
 # Repository Architecture Analysis: metabase/agent-skills
 
 ## Metadata
-- **SHA**: `eea0362163a7da5fcfd3c8e14f69aa601886a985`
+- **SHA**: `8a32a12164573d44d67eac4d999b9b5592303c3e`
 - **Primary Ecosystem**: Unknown
 
 ## Quality Metrics
@@ -48,6 +48,7 @@ description: Arc42 and Pipeline report for metabase/agent-skills
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — metabase/agent-skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

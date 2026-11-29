@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for owncloud/ocis-charts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — owncloud/ocis-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -173,6 +174,7 @@ Showing top 60 representative components out of 184 across 4 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — owncloud/ocis-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

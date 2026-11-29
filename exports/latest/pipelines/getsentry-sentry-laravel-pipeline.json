@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-laravel",
-  "sha": "cf8f5ed70872a964d599b2caf43c163a07dc007b",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "a12f638826a4d09131b63d15ac6bc8e08b29b724",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -213,58 +213,6 @@
           "file_source": ".github/workflows/publish-release.yaml",
           "start_line": 21,
           "end_line": 44,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

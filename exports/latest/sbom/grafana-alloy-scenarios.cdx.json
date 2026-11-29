@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:3cda4133-5a65-49b4-b92e-515dc94d96a5",
+  "serialNumber": "urn:uuid:557c7b53-5c9d-4591-a7ab-f1b101adf184",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/alloy-scenarios@10a8373825acff859a35d2acaf1fbcdd884e1e1d",
+      "bom-ref": "pkg:github/grafana/alloy-scenarios@a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1",
       "name": "grafana/alloy-scenarios",
-      "version": "10a8373825acff859a35d2acaf1fbcdd884e1e1d"
+      "version": "a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1"
     }
   },
   "components": [
@@ -370,10 +370,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.11",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.15",
       "name": "Microsoft.Extensions.Hosting",
-      "version": "10.0.11",
-      "purl": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.11",
+      "version": "10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.15",
       "scope": "required",
       "properties": [
         {
@@ -392,10 +392,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.11",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.15",
       "name": "Microsoft.Extensions.Logging.Console",
-      "version": "10.0.11",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.11",
+      "version": "10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.15",
       "scope": "required",
       "properties": [
         {
@@ -414,10 +414,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.11",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
       "name": "Microsoft.Extensions.Logging",
-      "version": "10.0.11",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.11",
+      "version": "10.0.15",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
       "scope": "required",
       "properties": [
         {
@@ -1043,6 +1043,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": ".github/scripts/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/requests",
       "name": "requests",
       "purl": "pkg:pypi/requests",
@@ -1087,7 +1109,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/alloy-scenarios@10a8373825acff859a35d2acaf1fbcdd884e1e1d",
+      "ref": "pkg:github/grafana/alloy-scenarios@a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1",
       "dependsOn": [
         "pkg:golang/go.uber.org/zap@1.28.0",
         "pkg:maven/io.opentelemetry/opentelemetry-api",
@@ -1104,9 +1126,9 @@
         "pkg:npm/%40opentelemetry/sdk-trace-node@2.9.0",
         "pkg:npm/%40opentelemetry/semantic-conventions@1.41.1",
         "pkg:npm/prom-client@15.1.3",
-        "pkg:nuget/Microsoft.Extensions.Hosting@10.0.11",
-        "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.11",
-        "pkg:nuget/Microsoft.Extensions.Logging@10.0.11",
+        "pkg:nuget/Microsoft.Extensions.Hosting@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.15",
+        "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
         "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol@1.17.0",
         "pkg:nuget/OpenTelemetry@1.17.0",
         "pkg:nuget/prometheus-net.AspNetCore@8.2.1",
@@ -1135,6 +1157,7 @@
         "pkg:pypi/pyroscope-io@1.1.0",
         "pkg:pypi/pyroscope-otel@1.1.0",
         "pkg:pypi/python-dotenv@1.2.2",
+        "pkg:pypi/pyyaml@6.0.3",
         "pkg:pypi/requests",
         "pkg:pypi/requests@2.34.2"
       ]
@@ -1204,15 +1227,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.11",
+      "ref": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.15",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.11",
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.15",
       "dependsOn": []
     },
     {
-      "ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.11",
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
       "dependsOn": []
     },
     {
@@ -1328,6 +1351,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/pyyaml@6.0.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/requests",
       "dependsOn": []
     },
@@ -1336,5 +1363,1089 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3633-r77q-h3v3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3633-r77q-h3v3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/ddtrace"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "datadog-receiver-migration/generator/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4grg-w6v8-c28g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-562c-5r94-xh97"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5wv5-4vpf-pj6m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-652x-xj99-gmcc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-68rp-wp8r-4726"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9wx4-h78v-vm56"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ccrj-gw8r-854m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ccrj-gw8r-854m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/io.opentelemetry/opentelemetry-api"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "app-instrumentation/metrics/opentelemetry-sdk/java/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cfj3-7x9c-4p3h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j8r2-6x86-q33q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m2qf-hxjv-5gpq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mf5v-w3w3-f6cg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mf5v-w3w3-f6cg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api@1.40.0",
+          "versions": [
+            {
+              "version": "1.40.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-collector-to-alloy-migration/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mf5v-w3w3-f6cg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api@1.44.0",
+          "versions": [
+            {
+              "version": "1.44.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "game-of-tracing/ai_opponent/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mf5v-w3w3-f6cg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api@1.45.1",
+          "versions": [
+            {
+              "version": "1.45.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "app-instrumentation/metrics/opentelemetry-sdk/python/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mw54-j2v2-42hr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mw54-j2v2-42hr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/ddtrace"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "datadog-receiver-migration/generator/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p3m5-h5v9-vqj6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p3m5-h5v9-vqj6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/ddtrace"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "datadog-receiver-migration/generator/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pg2w-x9wp-vw92"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rcgg-9c38-7xpx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rcgg-9c38-7xpx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/io.opentelemetry/opentelemetry-api"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "app-instrumentation/metrics/opentelemetry-sdk/java/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x84v-xcm2-53pg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xcq7-p3pf-p88h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xcq7-p3pf-p88h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api@1.40.0",
+          "versions": [
+            {
+              "version": "1.40.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-collector-to-alloy-migration/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xcq7-p3pf-p88h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/opentelemetry-api@1.44.0",
+          "versions": [
+            {
+              "version": "1.44.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "game-of-tracing/ai_opponent/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2014-13"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2014-14"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2015-17"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2018-28"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2018-66"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2019-179"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2023-62"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2023-74"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-1377"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-1872"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-1873"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-2151"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/flask"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-2275"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/requests"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel-basic-tracing/app/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-3461",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-3461"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/ddtrace"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "datadog-receiver-migration/generator/requirements.txt"
+        }
+      ]
+    }
+  ]
 }

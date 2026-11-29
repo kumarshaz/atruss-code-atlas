@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "duckgres",
-  "sha": "7fb3ac9bb32d8d75858119e7ec2ca2621375051e",
-  "analyzed_at": "2026-11-15T05:22:54Z",
+  "sha": "e0f0e42043600d934bff2627071aab18531f7f02",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "_image-build.yml",
@@ -901,17 +901,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-mw-dev.yml",
-          "start_line": 80,
-          "end_line": 99,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
@@ -1153,28 +1142,6 @@
           "start_line": 55,
           "end_line": 192,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'scenario-runner-image' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/scenario-dev.yml",
-          "start_line": 26,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'duckgres-image' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/scenario-dev.yml",
-          "start_line": 37,
-          "end_line": 53,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-013",

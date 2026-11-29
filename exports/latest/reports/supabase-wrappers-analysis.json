@@ -1,6 +1,6 @@
 {
   "repository": "supabase/wrappers",
-  "sha": "e4397456efd345663f1386852a24275851113d9d",
+  "sha": "162212815d4c2e5d2043f2713d11cdd078d5e3ef",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 143,
@@ -585,7 +585,6 @@
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
         "[HIGH] NO_TEST_GATE: HIGH: Job 'build-linux-gnu' performs deployment without an upstream test job in its 'needs:' chain.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build-linux-gnu' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'publish-to-crates-io' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'build-linux-gnu' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
@@ -633,17 +632,6 @@
           "start_line": 207,
           "end_line": 207,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-to-crates-io' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 20,
-          "end_line": 26,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2250,10 +2238,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 54.43,
+    "overall_score": 53.73,
     "overall_grade": "F",
-    "technical_debt_score": 45.57,
-    "remediation_hours": 50.9,
+    "technical_debt_score": 46.27,
+    "remediation_hours": 303.57,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2267,7 +2255,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=6, pipeline_security_findings=5"
+        "details": "vulnerabilities=253, secrets=6, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2285,17 +2273,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 95.38,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1126, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=1126, outdated=0, vulnerable=104, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=8, operational_antipatterns=19, parallel_branches=True"
+        "details": "workflows=8, operational_antipatterns=18, parallel_branches=True"
       }
     }
   },
@@ -2441,7 +2429,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2021-0139"
+      ]
     },
     {
       "name": "anstream",
@@ -2519,7 +2509,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "apache-avro",
@@ -2740,7 +2732,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0442"
+      ]
     },
     {
       "name": "arrow-data",
@@ -2753,7 +2747,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0442"
+      ]
     },
     {
       "name": "arrow-ipc",
@@ -3234,7 +3230,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g98v-hv3f-hcfr",
+        "RUSTSEC-2021-0145",
+        "RUSTSEC-2024-0375"
+      ]
     },
     {
       "name": "autocfg",
@@ -3351,7 +3351,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g59m-gf8j-gjf5"
+      ]
     },
     {
       "name": "aws-sdk-s3tables",
@@ -3416,7 +3418,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g59m-gf8j-gjf5"
+      ]
     },
     {
       "name": "aws-sigv4",
@@ -3507,7 +3511,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8ffr-xgwf-xj56"
+      ]
     },
     {
       "name": "aws-smithy-observability",
@@ -3819,7 +3825,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0247"
+      ]
     },
     {
       "name": "bitvec",
@@ -4326,7 +4334,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "chrono-tz",
@@ -4339,7 +4349,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0555"
+      ]
     },
     {
       "name": "chrono-tz",
@@ -4352,7 +4364,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0555"
+      ]
     },
     {
       "name": "chrono-tz-build",
@@ -4365,7 +4379,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0559"
+      ]
     },
     {
       "name": "chrono-tz-build",
@@ -4378,7 +4394,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0559"
+      ]
     },
     {
       "name": "cipher",
@@ -5145,7 +5163,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0204"
+      ]
     },
     {
       "name": "crossbeam-queue",
@@ -5236,7 +5256,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0387"
+      ]
     },
     {
       "name": "crypto-bigint",
@@ -5249,7 +5271,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0387"
+      ]
     },
     {
       "name": "crypto-common",
@@ -5327,7 +5351,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0385"
+      ]
     },
     {
       "name": "darling",
@@ -5496,7 +5522,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0388"
+      ]
     },
     {
       "name": "derive-syn-parse",
@@ -6042,7 +6070,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0221"
+      ]
     },
     {
       "name": "event-listener-strategy",
@@ -6653,7 +6683,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0258"
+      ]
     },
     {
       "name": "h2",
@@ -6666,7 +6698,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0258"
+      ]
     },
     {
       "name": "half",
@@ -6874,7 +6908,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0506",
+        "RUSTSEC-2026-0507",
+        "RUSTSEC-2026-0508",
+        "RUSTSEC-2026-0509",
+        "RUSTSEC-2026-0517",
+        "RUSTSEC-2026-0518",
+        "RUSTSEC-2026-0519",
+        "RUSTSEC-2026-0520",
+        "RUSTSEC-2026-0539",
+        "RUSTSEC-2026-0540",
+        "RUSTSEC-2026-0541",
+        "RUSTSEC-2026-0556",
+        "RUSTSEC-2026-0557",
+        "RUSTSEC-2026-0558"
+      ]
     },
     {
       "name": "hickory-proto",
@@ -6887,7 +6936,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0487",
+        "RUSTSEC-2026-0488",
+        "RUSTSEC-2026-0489",
+        "RUSTSEC-2026-0490",
+        "RUSTSEC-2026-0491"
+      ]
     },
     {
       "name": "hickory-resolver",
@@ -6900,7 +6955,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5j98-2g5x-46v6",
+        "GHSA-6f2x-v7q7-m7m5",
+        "GHSA-6w6g-hm98-mhgm",
+        "RUSTSEC-2026-0513",
+        "RUSTSEC-2026-0514",
+        "RUSTSEC-2026-0515",
+        "RUSTSEC-2026-0516"
+      ]
     },
     {
       "name": "hkdf",
@@ -7082,7 +7145,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0174"
+      ]
     },
     {
       "name": "httparse",
@@ -7446,7 +7511,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0250"
+      ]
     },
     {
       "name": "indenter",
@@ -7537,7 +7604,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0384"
+      ]
     },
     {
       "name": "integer-encoding",
@@ -7953,7 +8022,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2326-pfpj-vx3h",
+        "RUSTSEC-2023-0086"
+      ]
     },
     {
       "name": "lexical-core",
@@ -8265,7 +8337,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rhfx-m35p-ff5j",
+        "RUSTSEC-2026-0002",
+        "RUSTSEC-2026-0253"
+      ]
     },
     {
       "name": "lru",
@@ -8278,7 +8354,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rhfx-m35p-ff5j",
+        "RUSTSEC-2026-0002",
+        "RUSTSEC-2026-0253"
+      ]
     },
     {
       "name": "lru-slab",
@@ -9149,7 +9229,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8c75-8mhr-p7r9",
+        "GHSA-ghm9-cr32-g9qj",
+        "GHSA-hppc-g8h3-xhp3",
+        "GHSA-phqj-4mhp-q6mq",
+        "GHSA-pqf5-4pqq-29f5",
+        "GHSA-xmgf-hq76-4vx2",
+        "GHSA-xp3w-r5p5-63rr",
+        "GHSA-xv59-967r-8726",
+        "RUSTSEC-2026-0463",
+        "RUSTSEC-2026-0473",
+        "RUSTSEC-2026-0474",
+        "RUSTSEC-2026-0475",
+        "RUSTSEC-2026-0476",
+        "RUSTSEC-2026-0477",
+        "RUSTSEC-2026-0478",
+        "RUSTSEC-2026-0479"
+      ]
     },
     {
       "name": "openssl-macros",
@@ -9396,7 +9493,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0595"
+      ]
     },
     {
       "name": "parse-zoneinfo",
@@ -9422,7 +9521,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0436"
+      ]
     },
     {
       "name": "pathdiff",
@@ -9799,7 +9900,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0441"
+      ]
     },
     {
       "name": "piper",
@@ -10124,7 +10227,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0173"
+      ]
     },
     {
       "name": "proc-macro2",
@@ -10397,7 +10502,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0194",
+        "RUSTSEC-2026-0195"
+      ]
     },
     {
       "name": "quick-xml",
@@ -10410,7 +10518,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0194",
+        "RUSTSEC-2026-0195"
+      ]
     },
     {
       "name": "quinn",
@@ -10436,7 +10547,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4w2j-m93h-cj5j",
+        "RUSTSEC-2026-0185",
+        "RUSTSEC-2026-0338",
+        "RUSTSEC-2026-0339",
+        "RUSTSEC-2026-0340",
+        "RUSTSEC-2026-0342",
+        "RUSTSEC-2026-0523",
+        "RUSTSEC-2026-0524"
+      ]
     },
     {
       "name": "quinn-udp",
@@ -10449,7 +10569,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0538"
+      ]
     },
     {
       "name": "quote",
@@ -10514,7 +10636,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cq8v-f236-94qc",
+        "RUSTSEC-2026-0097"
+      ]
     },
     {
       "name": "rand",
@@ -10527,7 +10652,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cq8v-f236-94qc",
+        "RUSTSEC-2026-0097"
+      ]
     },
     {
       "name": "rand",
@@ -10540,7 +10668,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cq8v-f236-94qc",
+        "RUSTSEC-2026-0097"
+      ]
     },
     {
       "name": "rand",
@@ -10969,7 +11100,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0001",
+        "RUSTSEC-2026-0235"
+      ]
     },
     {
       "name": "rkyv_derive",
@@ -11008,7 +11142,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2023-0071"
+      ]
     },
     {
       "name": "rust-ini",
@@ -11125,7 +11261,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0486"
+      ]
     },
     {
       "name": "rustls",
@@ -11138,7 +11276,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "rustls",
@@ -11151,7 +11295,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2mjx-qc3c-rqvc",
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0285",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0348",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "rustls-native-certs",
@@ -11203,7 +11356,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0134"
+      ]
     },
     {
       "name": "rustls-pemfile",
@@ -11216,7 +11371,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0134"
+      ]
     },
     {
       "name": "rustls-pki-types",
@@ -11242,7 +11399,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82j2-j2ch-gfr8",
+        "GHSA-965h-392x-2mh5",
+        "GHSA-xgp8-3hg3-c2mh",
+        "RUSTSEC-2026-0098",
+        "RUSTSEC-2026-0099",
+        "RUSTSEC-2026-0104",
+        "RUSTSEC-2026-0382"
+      ]
     },
     {
       "name": "rustls-webpki",
@@ -11255,7 +11420,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82j2-j2ch-gfr8",
+        "GHSA-965h-392x-2mh5",
+        "GHSA-xgp8-3hg3-c2mh",
+        "RUSTSEC-2026-0098",
+        "RUSTSEC-2026-0099",
+        "RUSTSEC-2026-0104",
+        "RUSTSEC-2026-0382"
+      ]
     },
     {
       "name": "rustversion",
@@ -11580,7 +11753,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2021-0127"
+      ]
     },
     {
       "name": "serde_core",
@@ -11684,7 +11859,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7gcf-g7xr-8hxj"
+      ]
     },
     {
       "name": "serde_with_macros",
@@ -11944,7 +12121,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0251",
+        "RUSTSEC-2026-0255"
+      ]
     },
     {
       "name": "slab",
@@ -12412,7 +12592,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3pv8-6f4r-ffg2"
+      ]
     },
     {
       "name": "target-lexicon",
@@ -12516,7 +12698,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2f9f-gq7v-9h6m",
+        "RUSTSEC-2026-0435"
+      ]
     },
     {
       "name": "tiberius",
@@ -12646,7 +12831,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-macros",
@@ -13257,7 +13444,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0449"
+      ]
     },
     {
       "name": "untrusted",
@@ -13309,7 +13498,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "urlencoding",
@@ -13868,7 +14059,20 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-897f-g5gm-fmxm",
+        "GHSA-mghf-wjfp-p5xm",
+        "RUSTSEC-2026-0222",
+        "RUSTSEC-2026-0269",
+        "RUSTSEC-2026-0316",
+        "RUSTSEC-2026-0363",
+        "RUSTSEC-2026-0379",
+        "RUSTSEC-2026-0380",
+        "RUSTSEC-2026-0424",
+        "RUSTSEC-2026-0566",
+        "RUSTSEC-2026-0569",
+        "RUSTSEC-2026-0571"
+      ]
     },
     {
       "name": "wasmtime-environ",
@@ -14141,7 +14345,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0381"
+      ]
     },
     {
       "name": "whoami",
@@ -15129,7 +15335,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0320"
+      ]
     },
     {
       "name": "yoke",
@@ -15207,7 +15415,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0371"
+      ]
     },
     {
       "name": "zerocopy",
@@ -15324,7 +15534,19 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8hxf-qr8p-62x4",
+        "GHSA-9hj8-73fh-9963",
+        "GHSA-m665-v7pm-7grj",
+        "GHSA-q7v9-x93c-xqv3",
+        "RUSTSEC-2026-0367",
+        "RUSTSEC-2026-0368",
+        "RUSTSEC-2026-0369",
+        "RUSTSEC-2026-0429",
+        "RUSTSEC-2026-0545",
+        "RUSTSEC-2026-0547",
+        "RUSTSEC-2026-0548"
+      ]
     },
     {
       "name": "zlib-rs",
@@ -15363,7 +15585,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0391"
+      ]
     },
     {
       "name": "zstd-safe",
@@ -15376,7 +15600,20 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0395",
+        "RUSTSEC-2026-0396",
+        "RUSTSEC-2026-0397",
+        "RUSTSEC-2026-0398",
+        "RUSTSEC-2026-0399",
+        "RUSTSEC-2026-0400",
+        "RUSTSEC-2026-0401",
+        "RUSTSEC-2026-0402",
+        "RUSTSEC-2026-0403",
+        "RUSTSEC-2026-0404",
+        "RUSTSEC-2026-0405",
+        "RUSTSEC-2026-0406"
+      ]
     },
     {
       "name": "zstd-sys",
@@ -15389,7 +15626,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0410"
+      ]
     },
     {
       "name": "zvariant",
@@ -15402,7 +15641,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0370"
+      ]
     },
     {
       "name": "zvariant_derive",
@@ -15415,7 +15656,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0372"
+      ]
     },
     {
       "name": "zvariant_utils",
@@ -15441,7 +15684,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qh9q-34h6-hcv9",
+        "PYSEC-2021-878"
+      ]
     },
     {
       "name": "mkdocs-material",
@@ -15454,7 +15700,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xvg9-69gf-fjrf",
+        "PYSEC-2026-3864"
+      ]
     },
     {
       "name": "syn",
@@ -15462,7 +15711,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/syn@1.0",
       "manifest_file": "supabase-wrappers-macros/Cargo.toml",
-      "line": 14,
+      "line": 13,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15475,7 +15724,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/quote@1.0",
       "manifest_file": "supabase-wrappers-macros/Cargo.toml",
-      "line": 15,
+      "line": 14,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15488,7 +15737,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/proc-macro2@1.0",
       "manifest_file": "supabase-wrappers-macros/Cargo.toml",
-      "line": 16,
+      "line": 15,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15501,7 +15750,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pgrx@0.19.2",
       "manifest_file": "supabase-wrappers/Cargo.toml",
-      "line": 23,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15514,7 +15763,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@1.0.63",
       "manifest_file": "supabase-wrappers/Cargo.toml",
-      "line": 24,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15527,12 +15776,16 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio@1.43",
       "manifest_file": "supabase-wrappers/Cargo.toml",
-      "line": 25,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rr8g-9fpq-6wmg",
+        "RUSTSEC-2025-0023",
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "uuid",
@@ -15540,7 +15793,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uuid@1.10.0",
       "manifest_file": "supabase-wrappers/Cargo.toml",
-      "line": 26,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15553,7 +15806,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/supabase-wrappers-macros@0.1",
       "manifest_file": "supabase-wrappers/Cargo.toml",
-      "line": 27,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15566,7 +15819,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15579,7 +15832,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15592,12 +15845,14 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono@0.4.38",
       "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "wit-bindgen-rt",
@@ -15605,7 +15860,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/calendly_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15618,7 +15873,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/calendly_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15631,12 +15886,14 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono@0.4.38",
       "manifest_file": "wasm-wrappers/fdw/calendly_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "wit-bindgen-rt",
@@ -15644,7 +15901,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/cfd1_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15657,7 +15914,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/cfd1_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15670,7 +15927,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/clerk_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15683,7 +15940,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/clerk_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15696,7 +15953,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/helloworld_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15709,7 +15966,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/hubspot_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15722,7 +15979,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/hubspot_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15735,7 +15992,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/infura_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15748,7 +16005,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/infura_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15761,7 +16018,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/langfuse_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15774,7 +16031,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/langfuse_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15787,7 +16044,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/base64@0.22",
       "manifest_file": "wasm-wrappers/fdw/langfuse_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15800,7 +16057,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/notion_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15813,7 +16070,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/notion_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15826,12 +16083,14 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono@0.4.38",
       "manifest_file": "wasm-wrappers/fdw/notion_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "wit-bindgen-rt",
@@ -15839,7 +16098,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/openapi_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15852,7 +16111,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde@1.0",
       "manifest_file": "wasm-wrappers/fdw/openapi_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15865,7 +16124,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/openapi_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15878,7 +16137,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_yaml_ng@0.10",
       "manifest_file": "wasm-wrappers/fdw/openapi_fdw/Cargo.toml",
-      "line": 15,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15891,7 +16150,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/urlencoding@2.1",
       "manifest_file": "wasm-wrappers/fdw/openapi_fdw/Cargo.toml",
-      "line": 16,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15904,7 +16163,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/orb_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15917,7 +16176,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/orb_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15930,7 +16189,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/paddle_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15943,7 +16202,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/paddle_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15956,12 +16215,14 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono@0.4.38",
       "manifest_file": "wasm-wrappers/fdw/paddle_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "wit-bindgen-rt",
@@ -15969,7 +16230,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/shopify_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15982,7 +16243,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/shopify_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15995,12 +16256,14 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono@0.4.38",
       "manifest_file": "wasm-wrappers/fdw/shopify_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "wit-bindgen-rt",
@@ -16008,7 +16271,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -16021,7 +16284,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde@1.0",
       "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -16034,7 +16297,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
-      "line": 14,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -16047,7 +16310,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen-rt@0.41.0",
       "manifest_file": "wasm-wrappers/fdw/snowflake_fdw/Cargo.toml",
-      "line": 12,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -16060,7 +16323,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0",
       "manifest_file": "wasm-wrappers/fdw/snowflake_fdw/Cargo.toml",
-      "line": 13,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -16104,7 +16367,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2mjx-qc3c-rqvc",
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0285",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0348",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "clickhouse-rs",
@@ -16130,7 +16402,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2020-0159",
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "chrono-tz",
@@ -16143,7 +16418,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0555"
+      ]
     },
     {
       "name": "either",
@@ -16312,7 +16589,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-m5pq-gvj9-9vr8",
+        "RUSTSEC-2022-0013"
+      ]
     },
     {
       "name": "url",
@@ -16325,7 +16605,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "aws-config",
@@ -16351,7 +16633,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g59m-gf8j-gjf5"
+      ]
     },
     {
       "name": "aws-sdk-s3vectors",
@@ -16416,7 +16700,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g59m-gf8j-gjf5"
+      ]
     },
     {
       "name": "csv",
@@ -16442,7 +16728,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2grh-hm3w-w7hv",
+        "GHSA-4q83-7cq4-p6wg",
+        "GHSA-fg7r-2g4j-5cgr",
+        "GHSA-rr8g-9fpq-6wmg",
+        "RUSTSEC-2021-0072",
+        "RUSTSEC-2021-0124",
+        "RUSTSEC-2023-0005",
+        "RUSTSEC-2025-0023",
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-util",
@@ -16494,7 +16790,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0595"
+      ]
     },
     {
       "name": "arrow-array",
@@ -16559,7 +16857,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3p6w-gv5g-xjw9"
+      ]
     },
     {
       "name": "bson",
@@ -16624,7 +16924,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-897f-g5gm-fmxm",
+        "GHSA-mghf-wjfp-p5xm",
+        "GHSA-p8xm-42r7-89xg",
+        "RUSTSEC-2026-0114",
+        "RUSTSEC-2026-0222",
+        "RUSTSEC-2026-0269",
+        "RUSTSEC-2026-0316",
+        "RUSTSEC-2026-0363",
+        "RUSTSEC-2026-0379",
+        "RUSTSEC-2026-0380",
+        "RUSTSEC-2026-0424",
+        "RUSTSEC-2026-0566",
+        "RUSTSEC-2026-0569",
+        "RUSTSEC-2026-0571"
+      ]
     },
     {
       "name": "warg-client",
@@ -16754,7 +17069,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "uuid",
@@ -16897,7 +17214,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8h2j-cgx8-6xv7",
+        "PYSEC-2021-100",
+        "PYSEC-2024-38"
+      ]
     },
     {
       "name": "uvicorn",
@@ -16910,7 +17231,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-33c7-2mpw-hg34",
+        "GHSA-f97h-2pfx-f59f",
+        "PYSEC-2020-150",
+        "PYSEC-2020-151"
+      ]
     },
     {
       "name": "fastapi",
@@ -16923,7 +17249,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8h2j-cgx8-6xv7",
+        "PYSEC-2021-100",
+        "PYSEC-2024-38"
+      ]
     },
     {
       "name": "uvicorn",
@@ -16936,10 +17266,3305 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-33c7-2mpw-hg34",
+        "GHSA-f97h-2pfx-f59f",
+        "PYSEC-2020-150",
+        "PYSEC-2020-151"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2021-0139",
+      "package": "ansi_term",
+      "purl": "pkg:cargo/ansi_term@0.12.1",
+      "installed_version": "0.12.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 11
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.100",
+      "installed_version": "1.0.100",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 17
+    },
+    {
+      "id": "RUSTSEC-2026-0442",
+      "package": "arrow-data",
+      "purl": "pkg:cargo/arrow-data@57.3.0",
+      "installed_version": "57.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 34
+    },
+    {
+      "id": "RUSTSEC-2026-0442",
+      "package": "arrow-data",
+      "purl": "pkg:cargo/arrow-data@58.4.0",
+      "installed_version": "58.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 35
+    },
+    {
+      "id": "GHSA-g98v-hv3f-hcfr",
+      "package": "atty",
+      "purl": "pkg:cargo/atty@0.2.14",
+      "installed_version": "0.2.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 72
+    },
+    {
+      "id": "RUSTSEC-2021-0145",
+      "package": "atty",
+      "purl": "pkg:cargo/atty@0.2.14",
+      "installed_version": "0.2.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 72
+    },
+    {
+      "id": "RUSTSEC-2024-0375",
+      "package": "atty",
+      "purl": "pkg:cargo/atty@0.2.14",
+      "installed_version": "0.2.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 72
+    },
+    {
+      "id": "GHSA-g59m-gf8j-gjf5",
+      "package": "aws-sdk-s3",
+      "purl": "pkg:cargo/aws-sdk-s3@1.109.0",
+      "installed_version": "1.109.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 81
+    },
+    {
+      "id": "GHSA-g59m-gf8j-gjf5",
+      "package": "aws-sdk-sts",
+      "purl": "pkg:cargo/aws-sdk-sts@1.89.0",
+      "installed_version": "1.89.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 86
+    },
+    {
+      "id": "GHSA-8ffr-xgwf-xj56",
+      "package": "aws-smithy-json",
+      "purl": "pkg:cargo/aws-smithy-json@0.61.9",
+      "installed_version": "0.61.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 93
+    },
+    {
+      "id": "RUSTSEC-2026-0247",
+      "package": "bitmaps",
+      "purl": "pkg:cargo/bitmaps@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 117
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.42",
+      "installed_version": "0.4.42",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 156
+    },
+    {
+      "id": "RUSTSEC-2026-0555",
+      "package": "chrono-tz",
+      "purl": "pkg:cargo/chrono-tz@0.6.3",
+      "installed_version": "0.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 157
+    },
+    {
+      "id": "RUSTSEC-2026-0555",
+      "package": "chrono-tz",
+      "purl": "pkg:cargo/chrono-tz@0.8.6",
+      "installed_version": "0.8.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 158
+    },
+    {
+      "id": "RUSTSEC-2026-0559",
+      "package": "chrono-tz-build",
+      "purl": "pkg:cargo/chrono-tz-build@0.0.3",
+      "installed_version": "0.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 159
+    },
+    {
+      "id": "RUSTSEC-2026-0559",
+      "package": "chrono-tz-build",
+      "purl": "pkg:cargo/chrono-tz-build@0.2.1",
+      "installed_version": "0.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 160
+    },
+    {
+      "id": "RUSTSEC-2026-0204",
+      "package": "crossbeam-epoch",
+      "purl": "pkg:cargo/crossbeam-epoch@0.9.18",
+      "installed_version": "0.9.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 219
+    },
+    {
+      "id": "RUSTSEC-2026-0387",
+      "package": "crypto-bigint",
+      "purl": "pkg:cargo/crypto-bigint@0.4.9",
+      "installed_version": "0.4.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 226
+    },
+    {
+      "id": "RUSTSEC-2026-0387",
+      "package": "crypto-bigint",
+      "purl": "pkg:cargo/crypto-bigint@0.5.5",
+      "installed_version": "0.5.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 227
+    },
+    {
+      "id": "RUSTSEC-2026-0385",
+      "package": "ctutils",
+      "purl": "pkg:cargo/ctutils@0.4.2",
+      "installed_version": "0.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 233
+    },
+    {
+      "id": "RUSTSEC-2024-0388",
+      "package": "derivative",
+      "purl": "pkg:cargo/derivative@2.2.0",
+      "installed_version": "2.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 246
+    },
+    {
+      "id": "RUSTSEC-2026-0221",
+      "package": "event-listener",
+      "purl": "pkg:cargo/event-listener@5.4.1",
+      "installed_version": "5.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 288
+    },
+    {
+      "id": "RUSTSEC-2026-0258",
+      "package": "h2",
+      "purl": "pkg:cargo/h2@0.3.27",
+      "installed_version": "0.3.27",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 335
+    },
+    {
+      "id": "RUSTSEC-2026-0258",
+      "package": "h2",
+      "purl": "pkg:cargo/h2@0.4.12",
+      "installed_version": "0.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 336
+    },
+    {
+      "id": "RUSTSEC-2026-0506",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0507",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0508",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0509",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0517",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0518",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0519",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0520",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0539",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0540",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0541",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0556",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0557",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0558",
+      "package": "hickory-net",
+      "purl": "pkg:cargo/hickory-net@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 352
+    },
+    {
+      "id": "RUSTSEC-2026-0487",
+      "package": "hickory-proto",
+      "purl": "pkg:cargo/hickory-proto@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0488",
+      "package": "hickory-proto",
+      "purl": "pkg:cargo/hickory-proto@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0489",
+      "package": "hickory-proto",
+      "purl": "pkg:cargo/hickory-proto@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0490",
+      "package": "hickory-proto",
+      "purl": "pkg:cargo/hickory-proto@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0491",
+      "package": "hickory-proto",
+      "purl": "pkg:cargo/hickory-proto@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "GHSA-5j98-2g5x-46v6",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "GHSA-6f2x-v7q7-m7m5",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "GHSA-6w6g-hm98-mhgm",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "RUSTSEC-2026-0513",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "RUSTSEC-2026-0514",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "RUSTSEC-2026-0515",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "RUSTSEC-2026-0516",
+      "package": "hickory-resolver",
+      "purl": "pkg:cargo/hickory-resolver@0.26.1",
+      "installed_version": "0.26.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 354
+    },
+    {
+      "id": "RUSTSEC-2026-0174",
+      "package": "http-types",
+      "purl": "pkg:cargo/http-types@2.12.0",
+      "installed_version": "2.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 368
+    },
+    {
+      "id": "RUSTSEC-2026-0250",
+      "package": "im-rc",
+      "purl": "pkg:cargo/im-rc@15.1.0",
+      "installed_version": "15.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 396
+    },
+    {
+      "id": "RUSTSEC-2024-0384",
+      "package": "instant",
+      "purl": "pkg:cargo/instant@0.1.13",
+      "installed_version": "0.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 403
+    },
+    {
+      "id": "GHSA-2326-pfpj-vx3h",
+      "package": "lexical-core",
+      "purl": "pkg:cargo/lexical-core@0.7.6",
+      "installed_version": "0.7.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 435
+    },
+    {
+      "id": "RUSTSEC-2023-0086",
+      "package": "lexical-core",
+      "purl": "pkg:cargo/lexical-core@0.7.6",
+      "installed_version": "0.7.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 435
+    },
+    {
+      "id": "GHSA-rhfx-m35p-ff5j",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.12.5",
+      "installed_version": "0.12.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 459
+    },
+    {
+      "id": "RUSTSEC-2026-0002",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.12.5",
+      "installed_version": "0.12.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 459
+    },
+    {
+      "id": "RUSTSEC-2026-0253",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.12.5",
+      "installed_version": "0.12.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 459
+    },
+    {
+      "id": "GHSA-rhfx-m35p-ff5j",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.14.0",
+      "installed_version": "0.14.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 460
+    },
+    {
+      "id": "RUSTSEC-2026-0002",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.14.0",
+      "installed_version": "0.14.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 460
+    },
+    {
+      "id": "RUSTSEC-2026-0253",
+      "package": "lru",
+      "purl": "pkg:cargo/lru@0.14.0",
+      "installed_version": "0.14.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 460
+    },
+    {
+      "id": "GHSA-8c75-8mhr-p7r9",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-ghm9-cr32-g9qj",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-hppc-g8h3-xhp3",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-phqj-4mhp-q6mq",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-pqf5-4pqq-29f5",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-xmgf-hq76-4vx2",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-xp3w-r5p5-63rr",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "GHSA-xv59-967r-8726",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0463",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0473",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0474",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0475",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0476",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0477",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0478",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0479",
+      "package": "openssl",
+      "purl": "pkg:cargo/openssl@0.10.74",
+      "installed_version": "0.10.74",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 527
+    },
+    {
+      "id": "RUSTSEC-2026-0595",
+      "package": "parquet",
+      "purl": "pkg:cargo/parquet@57.3.0",
+      "installed_version": "57.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 546
+    },
+    {
+      "id": "RUSTSEC-2024-0436",
+      "package": "paste",
+      "purl": "pkg:cargo/paste@1.0.15",
+      "installed_version": "1.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 548
+    },
+    {
+      "id": "RUSTSEC-2026-0441",
+      "package": "pin-utils",
+      "purl": "pkg:cargo/pin-utils@0.1.0",
+      "installed_version": "0.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 577
+    },
+    {
+      "id": "RUSTSEC-2026-0173",
+      "package": "proc-macro-error2",
+      "purl": "pkg:cargo/proc-macro-error2@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 602
+    },
+    {
+      "id": "RUSTSEC-2026-0194",
+      "package": "quick-xml",
+      "purl": "pkg:cargo/quick-xml@0.37.5",
+      "installed_version": "0.37.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 623
+    },
+    {
+      "id": "RUSTSEC-2026-0195",
+      "package": "quick-xml",
+      "purl": "pkg:cargo/quick-xml@0.37.5",
+      "installed_version": "0.37.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 623
+    },
+    {
+      "id": "RUSTSEC-2026-0194",
+      "package": "quick-xml",
+      "purl": "pkg:cargo/quick-xml@0.38.3",
+      "installed_version": "0.38.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 624
+    },
+    {
+      "id": "RUSTSEC-2026-0195",
+      "package": "quick-xml",
+      "purl": "pkg:cargo/quick-xml@0.38.3",
+      "installed_version": "0.38.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 624
+    },
+    {
+      "id": "GHSA-4w2j-m93h-cj5j",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0185",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0338",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0339",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0340",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0342",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0523",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0524",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.14",
+      "installed_version": "0.11.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 626
+    },
+    {
+      "id": "RUSTSEC-2026-0538",
+      "package": "quinn-udp",
+      "purl": "pkg:cargo/quinn-udp@0.5.14",
+      "installed_version": "0.5.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 627
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.7.3",
+      "installed_version": "0.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 632
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.7.3",
+      "installed_version": "0.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 632
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.8.5",
+      "installed_version": "0.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 633
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.8.5",
+      "installed_version": "0.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 633
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.9.2",
+      "installed_version": "0.9.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 634
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.9.2",
+      "installed_version": "0.9.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 634
+    },
+    {
+      "id": "RUSTSEC-2026-0001",
+      "package": "rkyv",
+      "purl": "pkg:cargo/rkyv@0.7.45",
+      "installed_version": "0.7.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 667
+    },
+    {
+      "id": "RUSTSEC-2026-0235",
+      "package": "rkyv",
+      "purl": "pkg:cargo/rkyv@0.7.45",
+      "installed_version": "0.7.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 667
+    },
+    {
+      "id": "RUSTSEC-2023-0071",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.9.10",
+      "installed_version": "0.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 670
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "package": "rustix",
+      "purl": "pkg:cargo/rustix@1.1.4",
+      "installed_version": "1.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 679
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 680
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 680
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 680
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 680
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 680
+    },
+    {
+      "id": "GHSA-2mjx-qc3c-rqvc",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 681
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "package": "rustls-pemfile",
+      "purl": "pkg:cargo/rustls-pemfile@1.0.4",
+      "installed_version": "1.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 685
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "package": "rustls-pemfile",
+      "purl": "pkg:cargo/rustls-pemfile@2.2.0",
+      "installed_version": "2.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 686
+    },
+    {
+      "id": "GHSA-82j2-j2ch-gfr8",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "GHSA-965h-392x-2mh5",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "GHSA-xgp8-3hg3-c2mh",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "RUSTSEC-2026-0098",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "RUSTSEC-2026-0099",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "RUSTSEC-2026-0104",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 688
+    },
+    {
+      "id": "GHSA-82j2-j2ch-gfr8",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "GHSA-965h-392x-2mh5",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "GHSA-xgp8-3hg3-c2mh",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "RUSTSEC-2026-0098",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "RUSTSEC-2026-0099",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "RUSTSEC-2026-0104",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.10",
+      "installed_version": "0.103.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 689
+    },
+    {
+      "id": "RUSTSEC-2021-0127",
+      "package": "serde_cbor",
+      "purl": "pkg:cargo/serde_cbor@0.11.2",
+      "installed_version": "0.11.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 714
+    },
+    {
+      "id": "GHSA-7gcf-g7xr-8hxj",
+      "package": "serde_with",
+      "purl": "pkg:cargo/serde_with@3.15.1",
+      "installed_version": "3.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 722
+    },
+    {
+      "id": "RUSTSEC-2026-0251",
+      "package": "sized-chunks",
+      "purl": "pkg:cargo/sized-chunks@0.6.5",
+      "installed_version": "0.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 742
+    },
+    {
+      "id": "RUSTSEC-2026-0255",
+      "package": "sized-chunks",
+      "purl": "pkg:cargo/sized-chunks@0.6.5",
+      "installed_version": "0.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 742
+    },
+    {
+      "id": "GHSA-3pv8-6f4r-ffg2",
+      "package": "tar",
+      "purl": "pkg:cargo/tar@0.4.45",
+      "installed_version": "0.4.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 778
+    },
+    {
+      "id": "GHSA-2f9f-gq7v-9h6m",
+      "package": "thrift",
+      "purl": "pkg:cargo/thrift@0.17.0",
+      "installed_version": "0.17.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 786
+    },
+    {
+      "id": "RUSTSEC-2026-0435",
+      "package": "thrift",
+      "purl": "pkg:cargo/thrift@0.17.0",
+      "installed_version": "0.17.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 786
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.48.0",
+      "installed_version": "1.48.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 796
+    },
+    {
+      "id": "RUSTSEC-2024-0449",
+      "package": "unsafe-libyaml",
+      "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "installed_version": "0.2.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 843
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.5.8",
+      "installed_version": "2.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "Cargo.lock",
+      "line": 847
+    },
+    {
+      "id": "GHSA-897f-g5gm-fmxm",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "GHSA-mghf-wjfp-p5xm",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0222",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0269",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0316",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0363",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0379",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0380",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0424",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0566",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0569",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0571",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 890
+    },
+    {
+      "id": "RUSTSEC-2026-0381",
+      "package": "webpki-roots",
+      "purl": "pkg:cargo/webpki-roots@1.0.3",
+      "installed_version": "1.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 911
+    },
+    {
+      "id": "RUSTSEC-2024-0320",
+      "package": "yaml-rust",
+      "purl": "pkg:cargo/yaml-rust@0.4.5",
+      "installed_version": "0.4.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 987
+    },
+    {
+      "id": "RUSTSEC-2026-0371",
+      "package": "zbus_names",
+      "purl": "pkg:cargo/zbus_names@2.6.1",
+      "installed_version": "2.6.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 993
+    },
+    {
+      "id": "GHSA-8hxf-qr8p-62x4",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "GHSA-9hj8-73fh-9963",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "GHSA-m665-v7pm-7grj",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "GHSA-q7v9-x93c-xqv3",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0367",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0368",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0369",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0429",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0545",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0547",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0548",
+      "package": "zip",
+      "purl": "pkg:cargo/zip@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1002
+    },
+    {
+      "id": "RUSTSEC-2026-0391",
+      "package": "zstd",
+      "purl": "pkg:cargo/zstd@0.13.3",
+      "installed_version": "0.13.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1005
+    },
+    {
+      "id": "RUSTSEC-2026-0395",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0396",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0397",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0398",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0399",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0400",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0401",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0402",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0403",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0404",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0405",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0406",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1006
+    },
+    {
+      "id": "RUSTSEC-2026-0410",
+      "package": "zstd-sys",
+      "purl": "pkg:cargo/zstd-sys@2.0.16+zstd.1.5.7",
+      "installed_version": "2.0.16+zstd.1.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1007
+    },
+    {
+      "id": "RUSTSEC-2026-0370",
+      "package": "zvariant",
+      "purl": "pkg:cargo/zvariant@3.15.2",
+      "installed_version": "3.15.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1008
+    },
+    {
+      "id": "RUSTSEC-2026-0372",
+      "package": "zvariant_derive",
+      "purl": "pkg:cargo/zvariant_derive@3.15.2",
+      "installed_version": "3.15.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 1009
+    },
+    {
+      "id": "GHSA-qh9q-34h6-hcv9",
+      "package": "mkdocs",
+      "purl": "pkg:pypi/mkdocs",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "docs/requirements_docs.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2021-878",
+      "package": "mkdocs",
+      "purl": "pkg:pypi/mkdocs",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "docs/requirements_docs.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-xvg9-69gf-fjrf",
+      "package": "mkdocs-material",
+      "purl": "pkg:pypi/mkdocs-material",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/requirements_docs.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-3864",
+      "package": "mkdocs-material",
+      "purl": "pkg:pypi/mkdocs-material",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/requirements_docs.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.43",
+      "installed_version": "1.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "supabase-wrappers/Cargo.toml",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.43",
+      "installed_version": "1.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "supabase-wrappers/Cargo.toml",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.43",
+      "installed_version": "1.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "supabase-wrappers/Cargo.toml",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wasm-wrappers/fdw/calendly_fdw/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wasm-wrappers/fdw/notion_fdw/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wasm-wrappers/fdw/paddle_fdw/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wasm-wrappers/fdw/shopify_fdw/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-2mjx-qc3c-rqvc",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.37",
+      "installed_version": "0.23.37",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 235
+    },
+    {
+      "id": "RUSTSEC-2020-0159",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4",
+      "installed_version": "0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 241
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4",
+      "installed_version": "0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 241
+    },
+    {
+      "id": "RUSTSEC-2026-0555",
+      "package": "chrono-tz",
+      "purl": "pkg:cargo/chrono-tz@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 242
+    },
+    {
+      "id": "GHSA-m5pq-gvj9-9vr8",
+      "package": "regex",
+      "purl": "pkg:cargo/regex@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 261
+    },
+    {
+      "id": "RUSTSEC-2022-0013",
+      "package": "regex",
+      "purl": "pkg:cargo/regex@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 261
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.3",
+      "installed_version": "2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 264
+    },
+    {
+      "id": "GHSA-g59m-gf8j-gjf5",
+      "package": "aws-sdk-s3",
+      "purl": "pkg:cargo/aws-sdk-s3@1.86.0",
+      "installed_version": "1.86.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 272
+    },
+    {
+      "id": "GHSA-g59m-gf8j-gjf5",
+      "package": "aws-sdk-dynamodb",
+      "purl": "pkg:cargo/aws-sdk-dynamodb@1.60.0",
+      "installed_version": "1.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 283
+    },
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 286
+    },
+    {
+      "id": "RUSTSEC-2026-0595",
+      "package": "parquet",
+      "purl": "pkg:cargo/parquet@57.3.0",
+      "installed_version": "57.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 296
+    },
+    {
+      "id": "GHSA-3p6w-gv5g-xjw9",
+      "package": "mongodb",
+      "purl": "pkg:cargo/mongodb@3.2",
+      "installed_version": "3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 310
+    },
+    {
+      "id": "GHSA-897f-g5gm-fmxm",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "GHSA-mghf-wjfp-p5xm",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "GHSA-p8xm-42r7-89xg",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0114",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0222",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0269",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0316",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0363",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0379",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0380",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0424",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0566",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0569",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0571",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 333
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.81",
+      "installed_version": "1.0.81",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 350
+    },
+    {
+      "id": "GHSA-8h2j-cgx8-6xv7",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2021-100",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2024-38",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-33c7-2mpw-hg34",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-f97h-2pfx-f59f",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2020-150",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2020-151",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/logflare/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-8h2j-cgx8-6xv7",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2021-100",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2024-38",
+      "package": "fastapi",
+      "purl": "pkg:pypi/fastapi",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-33c7-2mpw-hg34",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-f97h-2pfx-f59f",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2020-150",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2020-151",
+      "package": "uvicorn",
+      "purl": "pkg:pypi/uvicorn",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/dockerfiles/notion/requirements.txt",
+      "line": 2
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",

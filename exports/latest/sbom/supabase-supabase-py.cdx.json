@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e9a64584-39c1-405f-9fdc-1e29cb6bcfc6",
+  "serialNumber": "urn:uuid:29cf3030-c5f4-4200-b5c7-28f5213aae24",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/supabase-py@fd9ff93616616ee5b87aee2893c58c15fc773076",
+      "bom-ref": "pkg:github/supabase/supabase-py@54af20697b2bb18f5cabc095b1074d76c8b92ed9",
       "name": "supabase/supabase-py",
-      "version": "fd9ff93616616ee5b87aee2893c58c15fc773076"
+      "version": "54af20697b2bb18f5cabc095b1074d76c8b92ed9"
     }
   },
   "components": [
@@ -380,6 +380,28 @@
       "name": "cryptography",
       "version": "50.0.0",
       "purl": "pkg:pypi/cryptography@50.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docstring-parser-fork@0.0.16",
+      "name": "docstring-parser-fork",
+      "version": "0.0.16",
+      "purl": "pkg:pypi/docstring-parser-fork@0.0.16",
       "scope": "optional",
       "properties": [
         {
@@ -1118,7 +1140,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
+          "value": "src/realtime/pyproject.toml,src/supabase/pyproject.toml"
         }
       ]
     },
@@ -1272,7 +1294,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/auth/pyproject.toml,src/postgrest/pyproject.toml"
+          "value": "src/auth/pyproject.toml"
         }
       ]
     },
@@ -1295,6 +1317,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "src/realtime/pyproject.toml,src/storage/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.12",
+      "name": "pydantic",
+      "version": "2.12",
+      "purl": "pkg:pypi/pydantic@2.12",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "src/postgrest/pyproject.toml"
         }
       ]
     },
@@ -1339,6 +1383,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydoclint@0.12.0",
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "src/auth/pyproject.toml,src/functions/pyproject.toml,src/postgrest/pyproject.toml,src/realtime/pyproject.toml,src/storage/pyproject.toml,src/supabase/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2796,7 +2862,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/supabase-py@fd9ff93616616ee5b87aee2893c58c15fc773076",
+      "ref": "pkg:github/supabase/supabase-py@54af20697b2bb18f5cabc095b1074d76c8b92ed9",
       "dependsOn": [
         "pkg:pypi/aiohttp@3.14.4",
         "pkg:pypi/faker@37.4.0",
@@ -2806,7 +2872,9 @@
         "pkg:pypi/pudb@2025.1.5",
         "pkg:pypi/pydantic@2",
         "pkg:pypi/pydantic@2.11.7",
+        "pkg:pypi/pydantic@2.12",
         "pkg:pypi/pydantic@2.12.2",
+        "pkg:pypi/pydoclint@0.12.0",
         "pkg:pypi/pyiceberg@0.11.0",
         "pkg:pypi/pyjwt@2.15.1",
         "pkg:pypi/pyotp@2.9.0",
@@ -2901,6 +2969,10 @@
     },
     {
       "ref": "pkg:pypi/cryptography@50.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docstring-parser-fork@0.0.16",
       "dependsOn": []
     },
     {
@@ -3068,11 +3140,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/pydantic@2.12",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/pydantic@2.12.2",
       "dependsOn": []
     },
     {
       "ref": "pkg:pypi/pydantic@2.14.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydoclint@0.12.0",
       "dependsOn": []
     },
     {
@@ -3340,5 +3420,72 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-mr82-8j83-vxmv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mr82-8j83-vxmv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pydantic@2",
+          "versions": [
+            {
+              "version": "2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/auth/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-1812",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-1812"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pydantic@2",
+          "versions": [
+            {
+              "version": "2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/auth/pyproject.toml"
+        }
+      ]
+    }
+  ]
 }

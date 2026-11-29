@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:fc12e7cf-012c-4809-bea4-8a651e4458c8",
+  "serialNumber": "urn:uuid:d1a118e3-3886-4221-998e-383d3d86f75d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/android@d173d6837108f92e192f5ecf944aa250d72a0861",
+      "bom-ref": "pkg:github/bitwarden/android@2461e3bc9b0f77778ff963bb011d83e59aff8f31",
       "name": "bitwarden/android",
-      "version": "d173d6837108f92e192f5ecf944aa250d72a0861"
+      "version": "2461e3bc9b0f77778ff963bb011d83e59aff8f31"
     }
   },
   "components": [
@@ -46,10 +46,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:gem/csv@3.3.5",
+      "bom-ref": "pkg:gem/csv@3.3.7",
       "name": "csv",
-      "version": "3.3.5",
-      "purl": "pkg:gem/csv@3.3.5",
+      "version": "3.3.7",
+      "purl": "pkg:gem/csv@3.3.7",
       "scope": "required",
       "properties": [
         {
@@ -68,10 +68,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:gem/fastlane@2.236.1",
+      "bom-ref": "pkg:gem/fastlane@2.241.2",
       "name": "fastlane",
-      "version": "2.236.1",
-      "purl": "pkg:gem/fastlane@2.236.1",
+      "version": "2.241.2",
+      "purl": "pkg:gem/fastlane@2.241.2",
       "scope": "required",
       "properties": [
         {
@@ -134,10 +134,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:gem/nkf@0.2.0",
+      "bom-ref": "pkg:gem/nkf@0.3.0",
       "name": "nkf",
-      "version": "0.2.0",
-      "purl": "pkg:gem/nkf@0.2.0",
+      "version": "0.3.0",
+      "purl": "pkg:gem/nkf@0.3.0",
       "scope": "required",
       "properties": [
         {
@@ -178,10 +178,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:gem/time@0.4.2",
+      "bom-ref": "pkg:gem/time@0.5.0",
       "name": "time",
-      "version": "0.4.2",
-      "purl": "pkg:gem/time@0.4.2",
+      "version": "0.5.0",
+      "purl": "pkg:gem/time@0.5.0",
       "scope": "required",
       "properties": [
         {
@@ -333,16 +333,16 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/android@d173d6837108f92e192f5ecf944aa250d72a0861",
+      "ref": "pkg:github/bitwarden/android@2461e3bc9b0f77778ff963bb011d83e59aff8f31",
       "dependsOn": [
         "pkg:gem/abbrev@0.1.2",
-        "pkg:gem/csv@3.3.5",
-        "pkg:gem/fastlane@2.236.1",
+        "pkg:gem/csv@3.3.7",
+        "pkg:gem/fastlane@2.241.2",
         "pkg:gem/logger@1.7.0",
         "pkg:gem/mutex_m@0.3.0",
-        "pkg:gem/nkf@0.2.0",
+        "pkg:gem/nkf@0.3.0",
         "pkg:gem/ostruct@0.6.3",
-        "pkg:gem/time@0.4.2",
+        "pkg:gem/time@0.5.0",
         "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
         "pkg:npm/%40types/node@20.19.35",
         "pkg:npm/fast-xml-parser@4.5.0",
@@ -356,11 +356,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:gem/csv@3.3.5",
+      "ref": "pkg:gem/csv@3.3.7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:gem/fastlane@2.236.1",
+      "ref": "pkg:gem/fastlane@2.241.2",
       "dependsOn": []
     },
     {
@@ -372,7 +372,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:gem/nkf@0.2.0",
+      "ref": "pkg:gem/nkf@0.3.0",
       "dependsOn": []
     },
     {
@@ -380,7 +380,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:gem/time@0.4.2",
+      "ref": "pkg:gem/time@0.5.0",
       "dependsOn": []
     },
     {
@@ -408,5 +408,534 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-22jm-h49p-29qw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-22jm-h49p-29qw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-46jr-4wx8-v453",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-46jr-4wx8-v453"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-474x-hrwr-fgx4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-474x-hrwr-fgx4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5xrq-8626-4rwp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5xrq-8626-4rwp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vitest@3.1.1",
+          "versions": [
+            {
+              "version": "3.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6prh-2h8m-c8cw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6prh-2h8m-c8cw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6qxp-vccf-f47h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6qxp-vccf-f47h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-82fw-gwwq-j7x9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vitest@3.1.1",
+          "versions": [
+            {
+              "version": "3.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gc5-j5rx-235r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8gc5-j5rx-235r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f897-62hf-6gxq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f897-62hf-6gxq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fj3w-jwp8-x2g3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fj3w-jwp8-x2g3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gh4j-gqv2-49f6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gh4j-gqv2-49f6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jmr7-xgp7-cmfj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jmr7-xgp7-cmfj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jp2q-39xq-3w4g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jp2q-39xq-3w4g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m7jm-9gc2-mpf2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m7jm-9gc2-mpf2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/zod@3.24.2",
+          "versions": [
+            {
+              "version": "3.24.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rvq5-wwqv-78pq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rvq5-wwqv-78pq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/sdk@1.27.1",
+          "versions": [
+            {
+              "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    }
+  ]
 }

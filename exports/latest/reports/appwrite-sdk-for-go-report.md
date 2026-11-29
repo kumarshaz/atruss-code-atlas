@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 # Repository Architecture Analysis: appwrite/sdk-for-go
 
 ## Metadata
-- **SHA**: `ac4b239fee3e8ad8f36b7ac179bb1a5e90f7669b`
+- **SHA**: `9569fd58501e0b6b435ca3117dd6b9379ecb5322`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 754
+- **files_analyzed**: 836
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 0 entry(ies)
-- **loc**: 194500
+- **loc**: 215717
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 167301
-- **test_file_count**: 375
+- **sloc**: 185737
+- **test_file_count**: 416
 
 # Architecture: appwrite/sdk-for-go
 
 ## Context
 - **Repository**: `appwrite/sdk-for-go`
-- **SHA**: `ac4b239fee3e8ad8f36b7ac179bb1a5e90f7669b`
+- **SHA**: `9569fd58501e0b6b435ca3117dd6b9379ecb5322`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — appwrite/sdk-for-go
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,7 +50,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["appwrite/sdk-for-go (250 components)"]):::atlasRoot
-    dir_0_models["models (212)"]:::atlasCategory
+    dir_0_models["models (208)"]:::atlasCategory
     repo_root --> dir_0_models
     dir_1_account["account (2)"]:::atlasCategory
     repo_root --> dir_1_account
@@ -57,20 +58,21 @@ graph TD;
     repo_root --> dir_2_activities
     dir_3_advisor["advisor (2)"]:::atlasCategory
     repo_root --> dir_3_advisor
-    dir_4_analytics["analytics (2)"]:::atlasCategory
-    repo_root --> dir_4_analytics
-    dir_other_modules["+16 more modules (30)"]:::atlasMore
+    dir_4_alerts["alerts (2)"]:::atlasCategory
+    repo_root --> dir_4_alerts
+    dir_other_modules["+18 more modules (34)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 250 across 21 module group(s):
+Showing top 60 representative components out of 250 across 23 module group(s):
 
-- **Module `models`** (212 components — module: 212)
+- **Module `models`** (208 components — module: 208)
 - **Module `account`** (2 components — module: 2)
 - **Module `activities`** (2 components — module: 2)
 - **Module `advisor`** (2 components — module: 2)
+- **Module `alerts`** (2 components — module: 2)
 - **Module `analytics`** (2 components — module: 2)
 - **Module `apps`** (2 components — module: 2)
 - **Module `avatars`** (2 components — module: 2)
@@ -78,7 +80,6 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 - **Module `client`** (2 components — module: 2)
 - **Module `databases`** (2 components — module: 2)
 - **Module `documentsdb`** (2 components — module: 2)
-- **Module `domains`** (2 components — module: 2)
 
 - **account** (`account/account.go`): module
 - **account** (`models/account.go`): module
@@ -94,6 +95,12 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 - **additionalResource_test** (`models/additionalResource_test.go`): module
 - **advisor** (`advisor/advisor.go`): module
 - **advisor_test** (`advisor/advisor_test.go`): module
+- **alert** (`models/alert.go`): module
+- **alertList** (`models/alertList.go`): module
+- **alertList_test** (`models/alertList_test.go`): module
+- **alert_test** (`models/alert_test.go`): module
+- **alerts** (`alerts/alerts.go`): module
+- **alerts_test** (`alerts/alerts_test.go`): module
 - **algoArgon2** (`models/algoArgon2.go`): module
 - **algoArgon2_test** (`models/algoArgon2_test.go`): module
 - **algoBcrypt** (`models/algoBcrypt.go`): module
@@ -109,6 +116,10 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 - **algoSha** (`models/algoSha.go`): module
 - **algoSha_test** (`models/algoSha_test.go`): module
 - **analytics** (`analytics/analytics.go`): module
+- **analyticsAnnotation** (`models/analyticsAnnotation.go`): module
+- **analyticsAnnotationList** (`models/analyticsAnnotationList.go`): module
+- **analyticsAnnotationList_test** (`models/analyticsAnnotationList_test.go`): module
+- **analyticsAnnotation_test** (`models/analyticsAnnotation_test.go`): module
 - **analyticsMetric** (`models/analyticsMetric.go`): module
 - **analyticsMetricList** (`models/analyticsMetricList.go`): module
 - **analyticsMetricList_test** (`models/analyticsMetricList_test.go`): module
@@ -130,29 +141,19 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 - **appScope** (`models/appScope.go`): module
 - **appScopeList** (`models/appScopeList.go`): module
 - **appScopeList_test** (`models/appScopeList_test.go`): module
-- **appScope_test** (`models/appScope_test.go`): module
-- **appSecret** (`models/appSecret.go`): module
-- **appSecretList** (`models/appSecretList.go`): module
-- **appSecretList_test** (`models/appSecretList_test.go`): module
-- **appSecretPlaintext** (`models/appSecretPlaintext.go`): module
-- **appSecretPlaintext_test** (`models/appSecretPlaintext_test.go`): module
-- **appSecret_test** (`models/appSecret_test.go`): module
-- **app_test** (`models/app_test.go`): module
-- **apps** (`apps/apps.go`): module
-- **appsList** (`models/appsList.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.55/100)
-- **Technical Debt Score**: 26.45
-- **Estimated Remediation Effort**: 50.61h
+- **Overall Grade**: `C` (74.00/100)
+- **Technical Debt Score**: 26.00
+- **Estimated Remediation Effort**: 50.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
+| Pipeline Health | `A` | 100.00 | 0.15 | workflows=1, operational_antipatterns=0, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=21, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
@@ -175,8 +176,8 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `models/resourceTokenList_test.go:49` (`...020-10-15T06:38:00.000+00:00", Secret: "eyJh***REDACTED***", AccessedAt: "2020-10-15T06:38:00.000+...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/resourceToken_test.go:10` (`...020-10-15T06:38:00.000+00:00", Secret: "eyJh***REDACTED***", AccessedAt: "2020-10-15T06:38:00.000+...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/resourceToken_test.go:163` (`...020-10-15T06:38:00.000+00:00", Secret: "eyJh***REDACTED***", AccessedAt: "2020-10-15T06:38:00.000+...`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `project/project_test.go:871` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `project/project_test.go:1611` (`"applicationSecret": "A1bC***REDACTED***",`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `project/project_test.go:1050` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[HIGH] `ATRUSS-SEC-005`** at `project/project_test.go:1935` (`"applicationSecret": "A1bC***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tokens/tokens_test.go:30` (`"secret": "eyJh***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tokens/tokens_test.go:64` (`"secret": "eyJh***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tokens/tokens_test.go:96` (`"secret": "eyJh***REDACTED***",`)
@@ -187,26 +188,28 @@ Showing top 60 representative components out of 250 across 21 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9e0938a4_fba2_4a4f_a018_2776c9038953["9e0938a4-fba2-4a4f-a018-2776c9038953"]:::atlasCategory
+        mod_baf69388_c059_4a5f_a627_e5f5f33b96a9["baf69388-c059-4a5f-a627-e5f5f33b96a9"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_autoclose_yml_auto_close["autoclose.yml#auto_close"]:::atlasJob
     end
-    mod_9e0938a4_fba2_4a4f_a018_2776c9038953 -->|BUILT_BY| job_autoclose_yml_auto_close
+    mod_baf69388_c059_4a5f_a627_e5f5f33b96a9 -->|BUILT_BY| job_autoclose_yml_auto_close
 ```
 
-- `9e0938a4-fba2-4a4f-a018-2776c9038953` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
+- `baf69388-c059-4a5f-a627-e5f5f33b96a9` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/sdk-for-go
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

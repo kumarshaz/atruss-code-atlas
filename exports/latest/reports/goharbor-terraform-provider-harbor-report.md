@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for goharbor/terraform-provider-harbor
 # Repository Architecture Analysis: goharbor/terraform-provider-harbor
 
 ## Metadata
-- **SHA**: `2e6ad043deb1e1c5199aec8ac88feadc25a7a7bb`
+- **SHA**: `68455b209ec955b7abae5445625fff7b74d788ca`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 99
+- **component_count**: 103
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 99
+- **files_analyzed**: 103
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 11080
+- **loc**: 11565
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9521
-- **test_file_count**: 30
+- **sloc**: 9959
+- **test_file_count**: 34
 
 # Architecture: goharbor/terraform-provider-harbor
 
 ## Context
 - **Repository**: `goharbor/terraform-provider-harbor`
-- **SHA**: `2e6ad043deb1e1c5199aec8ac88feadc25a7a7bb`
+- **SHA**: `68455b209ec955b7abae5445625fff7b74d788ca`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/terraform-provider-harbor
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/terraform-provider-harbor
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,8 +49,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["goharbor/terraform-provider-harbor (99 components)"]):::atlasRoot
-    dir_0_provider["provider (56)"]:::atlasCategory
+    repo_root(["goharbor/terraform-provider-harbor (103 components)"]):::atlasRoot
+    dir_0_provider["provider (60)"]:::atlasCategory
     repo_root --> dir_0_provider
     dir_1_client["client (22)"]:::atlasCategory
     repo_root --> dir_1_client
@@ -61,9 +62,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 99 across 4 module group(s):
+Showing top 60 representative components out of 103 across 4 module group(s):
 
-- **Module `provider`** (56 components — module: 56)
+- **Module `provider`** (60 components — module: 60)
 - **Module `client`** (22 components — module: 22)
 - **Module `models`** (20 components — module: 20)
 - **Module `(root)`** (1 components — module: 1)
@@ -121,13 +122,13 @@ Showing top 60 representative components out of 99 across 4 module group(s):
 - **resource_config_security** (`provider/resource_config_security.go`): module
 - **resource_config_system** (`provider/resource_config_system.go`): module
 - **resource_config_system_test** (`provider/resource_config_system_test.go`): module
+- **resource_config_system_unit_test** (`provider/resource_config_system_unit_test.go`): module
 - **resource_garbage_collection** (`provider/resource_garbage_collection.go`): module
 - **resource_garbage_collection_test** (`provider/resource_garbage_collection_test.go`): module
 - **resource_garbage_collection_unit_test** (`provider/resource_garbage_collection_unit_test.go`): module
 - **resource_group** (`provider/resource_group.go`): module
 - **resource_harbor_project_webhook** (`provider/resource_harbor_project_webhook.go`): module
 - **resource_harbor_project_webhook_test** (`provider/resource_harbor_project_webhook_test.go`): module
-- **resource_immutable_tag_rule** (`provider/resource_immutable_tag_rule.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -138,7 +139,7 @@ Showing top 60 representative components out of 99 across 4 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=51, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=52, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `D` | 67.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
 | Security | `F` | 4.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=6 |
@@ -146,16 +147,17 @@ Showing top 60 representative components out of 99 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 51 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 52 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `github.com/hashicorp/go-cty` `1.5.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-plugin-sdk/v2` `2.40.1` (golang, `go.mod`)
-- `github.com/ProtonMail/go-crypto` `1.4.1` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-plugin-sdk/v2` `2.41.1` (golang, `go.mod`)
+- `github.com/ProtonMail/go-crypto` `1.5.2` (golang, `go.mod`)
 - `github.com/agext/levenshtein` `1.2.3` (golang, `go.mod`)
 - `github.com/apparentlymart/go-textseg/v15` `15.0.0` (golang, `go.mod`)
+- `github.com/apparentlymart/go-textseg/v17` `17.0.1` (golang, `go.mod`)
 - `github.com/cloudflare/circl` `1.6.3` (golang, `go.mod`)
-- `github.com/fatih/color` `1.18.0` (golang, `go.mod`)
+- `github.com/fatih/color` `1.19.0` (golang, `go.mod`)
 - `github.com/golang/protobuf` `1.5.4` (golang, `go.mod`)
 - `github.com/google/go-cmp` `0.7.0` (golang, `go.mod`)
 - `github.com/hashicorp/errwrap` `1.1.0` (golang, `go.mod`)
@@ -163,34 +165,34 @@ Showing top 60 representative components out of 99 across 4 module group(s):
 - `github.com/hashicorp/go-cleanhttp` `0.5.2` (golang, `go.mod`)
 - `github.com/hashicorp/go-hclog` `1.6.3` (golang, `go.mod`)
 - `github.com/hashicorp/go-multierror` `1.1.1` (golang, `go.mod`)
-- `github.com/hashicorp/go-plugin` `1.7.0` (golang, `go.mod`)
+- `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
 - `github.com/hashicorp/go-retryablehttp` `0.7.8` (golang, `go.mod`)
-- `github.com/hashicorp/go-uuid` `1.0.3` (golang, `go.mod`)
+- `github.com/hashicorp/go-uuid` `1.0.4` (golang, `go.mod`)
 - `github.com/hashicorp/go-version` `1.9.0` (golang, `go.mod`)
-- `github.com/hashicorp/hc-install` `0.9.4` (golang, `go.mod`)
-- `github.com/hashicorp/hcl/v2` `2.24.0` (golang, `go.mod`)
+- `github.com/hashicorp/hc-install` `0.10.0` (golang, `go.mod`)
+- `github.com/hashicorp/hcl/v2` `2.25.0` (golang, `go.mod`)
 - `github.com/hashicorp/logutils` `1.0.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-exec` `0.25.1` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-json` `0.27.2` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-exec` `0.25.2` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-json` `0.28.0` (golang, `go.mod`)
 - `github.com/hashicorp/terraform-plugin-go` `0.31.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-plugin-log` `0.10.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-registry-address` `0.4.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-svchost` `0.1.1` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-plugin-log` `0.11.0` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-registry-address` `0.5.1` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-svchost` `0.2.1` (golang, `go.mod`)
 - `github.com/hashicorp/yamux` `0.1.2` (golang, `go.mod`)
-- `github.com/mattn/go-colorable` `0.1.14` (golang, `go.mod`)
-- `github.com/mattn/go-isatty` `0.0.20` (golang, `go.mod`)
-- ... (+21 more dependencies)
+- `github.com/mattn/go-colorable` `0.1.16` (golang, `go.mod`)
+- ... (+22 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541["01fbd68d-e9d3-4b20-8a24-076bdbcbb541"]:::atlasCategory
+        mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2["e50abbbd-12d4-47c2-a76d-92b931a2aad2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -206,28 +208,29 @@ flowchart LR
     end
     job_test_yml_test -->|DEPLOYS_TO| env_azure
     job_test_yml_test -->|DEPLOYS_TO| env_kubernetes
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|BUILT_BY| job_codeql_yml_analyze
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|BUILT_BY| job_scorecard_yml_analysis
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|BUILT_BY| job_test_yml_build
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|BUILT_BY| job_test_yml_generate
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|DEPLOYED_BY| job_release_yml_goreleaser
-    mod_01fbd68d_e9d3_4b20_8a24_076bdbcbb541 -->|DEPLOYED_BY| job_test_yml_test
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|BUILT_BY| job_codeql_yml_analyze
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|BUILT_BY| job_scorecard_yml_analysis
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|BUILT_BY| job_test_yml_build
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|BUILT_BY| job_test_yml_generate
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|DEPLOYED_BY| job_release_yml_goreleaser
+    mod_e50abbbd_12d4_47c2_a76d_92b931a2aad2 -->|DEPLOYED_BY| job_test_yml_test
 ```
 
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
-- `01fbd68d-e9d3-4b20-8a24-076bdbcbb541` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
+- `e50abbbd-12d4-47c2-a76d-92b931a2aad2` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/terraform-provider-harbor
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

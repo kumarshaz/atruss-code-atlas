@@ -1,8 +1,8 @@
 {
   "org": "discourse",
   "repository": "discourse-activity-pub",
-  "sha": "d89d1b0131bbce4dc4102b1409f797be39b41961",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "bc08202aa94cdb74159c0aec1e3d2c47b88a8f66",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "d-compat-branch.yml",
@@ -61,17 +61,6 @@
           "start_line": 3,
           "end_line": 6,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/d-compat-branch.yml",
-          "start_line": 9,
-          "end_line": 10,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -132,17 +121,6 @@
           "start_line": 3,
           "end_line": 7,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/discourse-plugin.yml",
-          "start_line": 10,
-          "end_line": 11,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     }

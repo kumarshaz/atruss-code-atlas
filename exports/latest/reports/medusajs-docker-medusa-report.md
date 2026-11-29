@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for medusajs/docker-medusa
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/docker-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -76,14 +77,15 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7c4d8431_5762_4afb_aef1_c01b387eb837["7c4d8431-5762-4afb-aef1-c01b387eb837"]:::atlasCategory
         mod_admin["admin"]:::atlasCategory
         mod_backend["backend"]:::atlasCategory
+        mod_bd3998ff_810e_4985_81e3_726458cc6c80["bd3998ff-810e-4985-81e3-726458cc6c80"]:::atlasCategory
         mod_storefront["storefront"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -97,9 +99,6 @@ flowchart LR
         art_storefront_Dockerfile["storefront/Dockerfile"]:::atlasWorkflow
         art_storefront_Dockerfile_prod["storefront/Dockerfile.prod"]:::atlasWorkflow
     end
-    mod_7c4d8431_5762_4afb_aef1_c01b387eb837 -->|PACKAGED_BY| art_docker_compose_override_yml
-    mod_7c4d8431_5762_4afb_aef1_c01b387eb837 -->|PACKAGED_BY| art_docker_compose_prod_yml
-    mod_7c4d8431_5762_4afb_aef1_c01b387eb837 -->|PACKAGED_BY| art_docker_compose_yml
     mod_admin -->|PACKAGED_BY| art_admin_Dockerfile
     mod_admin -->|PACKAGED_BY| art_admin_Dockerfile_prod
     mod_admin -->|PACKAGED_BY| art_docker_compose_override_yml
@@ -110,6 +109,9 @@ flowchart LR
     mod_backend -->|PACKAGED_BY| art_docker_compose_override_yml
     mod_backend -->|PACKAGED_BY| art_docker_compose_prod_yml
     mod_backend -->|PACKAGED_BY| art_docker_compose_yml
+    mod_bd3998ff_810e_4985_81e3_726458cc6c80 -->|PACKAGED_BY| art_docker_compose_override_yml
+    mod_bd3998ff_810e_4985_81e3_726458cc6c80 -->|PACKAGED_BY| art_docker_compose_prod_yml
+    mod_bd3998ff_810e_4985_81e3_726458cc6c80 -->|PACKAGED_BY| art_docker_compose_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_override_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_prod_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_yml
@@ -117,9 +119,6 @@ flowchart LR
     mod_storefront -->|PACKAGED_BY| art_storefront_Dockerfile_prod
 ```
 
-- `7c4d8431-5762-4afb-aef1-c01b387eb837` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
-- `7c4d8431-5762-4afb-aef1-c01b387eb837` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
-- `7c4d8431-5762-4afb-aef1-c01b387eb837` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `admin/Dockerfile` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `admin/Dockerfile.prod` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
@@ -130,6 +129,9 @@ flowchart LR
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `bd3998ff-810e-4985-81e3-726458cc6c80` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
+- `bd3998ff-810e-4985-81e3-726458cc6c80` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
+- `bd3998ff-810e-4985-81e3-726458cc6c80` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
@@ -141,6 +143,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/docker-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

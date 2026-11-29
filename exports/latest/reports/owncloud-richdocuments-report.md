@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 # Repository Architecture Analysis: owncloud/richdocuments
 
 ## Metadata
-- **SHA**: `343291f22b3c88593156269700feefe9af443dcf`
+- **SHA**: `30eb49d1ab171a1bf927b2b6c9bebd7ee2634a8d`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 
 ## Context
 - **Repository**: `owncloud/richdocuments`
-- **SHA**: `343291f22b3c88593156269700feefe9af443dcf`
+- **SHA**: `30eb49d1ab171a1bf927b2b6c9bebd7ee2634a8d`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — owncloud/richdocuments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -132,22 +133,37 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (87.85/100)
-- **Technical Debt Score**: 12.15
-- **Estimated Remediation Effort**: 11.04h
+- **Overall Grade**: `C` (74.09/100)
+- **Technical Debt Score**: 25.91
+- **Estimated Remediation Effort**: 22.48h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=583, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.57 | 0.15 | dependencies=583, outdated=0, vulnerable=5, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 49.00 | 0.15 | workflows=6, operational_antipatterns=13, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `C` | 79.00 | 0.15 | workflows=6, operational_antipatterns=3, parallel_branches=True |
+| Security | `F` | 9.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 583 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 583 | **Vulnerabilities**: 13 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73rr-hh4g-fpgx`** `diff` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hmqg-cxww-wqhq`** `squizlabs/php_codesniffer` `3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `behat/behat` `3.31` (composer, `vendor-bin/behat/composer.json`)
@@ -177,8 +193,8 @@ graph TD;
 - `@ownclouders/web-pkg` `0.0.3` (npm, `pnpm-lock.yaml`)
 - `@types/node` `26.6.6` (npm, `package.json`)
 - `@types/node` `26.6.6` (npm, `pnpm-lock.yaml`)
-- `axios` `1.21.0` (npm, `package.json`)
-- `axios` `1.21.0` (npm, `pnpm-lock.yaml`)
+- `axios` `1.21.1` (npm, `package.json`)
+- `axios` `1.21.1` (npm, `pnpm-lock.yaml`)
 - `easygettext` `*` (npm, `package.json`)
 - ... (+553 more dependencies)
 
@@ -187,6 +203,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — owncloud/richdocuments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

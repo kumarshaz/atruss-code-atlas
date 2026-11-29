@@ -1,6 +1,6 @@
 {
   "repository": "plausible/website",
-  "sha": "f9eaf9adc468b6369882977021cd9860a1b816d6",
+  "sha": "7467b19d589067f318d7ef8a823c92c466474f2f",
   "ecosystem": "Ruby",
   "metrics": {
     "files_analyzed": 1,
@@ -32,30 +32,32 @@
       ],
       "jobs": {
         "build": {
+          "name": "Build",
           "runs-on": "ubuntu-latest",
+          "timeout-minutes": 20,
+          "permissions": {
+            "contents": "read"
+          },
           "steps": [
             {
-              "uses": "actions/checkout@v3"
-            },
-            {
-              "name": "Read .tool-versions",
-              "uses": "marocchino/tool-versions-action@v1",
-              "id": "versions"
-            },
-            {
-              "uses": "actions/setup-node@v3",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "node-version": "${{steps.versions.outputs.nodejs}}",
+                "persist-credentials": false
+              }
+            },
+            {
+              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "with": {
+                "node-version-file": ".tool-versions",
                 "cache": "npm"
               }
             },
             {
-              "run": "npm install"
+              "run": "npm ci"
             },
             {
-              "uses": "ruby/setup-ruby@v1",
+              "uses": "ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18",
               "with": {
-                "ruby-version": "${{steps.versions.outputs.ruby}}",
                 "bundler-cache": true
               }
             },
@@ -67,34 +69,57 @@
               "run": "bundle exec jekyll build"
             },
             {
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "site",
+                "path": "_site/",
+                "retention-days": 1,
+                "if-no-files-found": "error",
+                "include-hidden-files": true
+              }
+            }
+          ]
+        },
+        "deploy": {
+          "name": "Deploy",
+          "needs": "build",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 15,
+          "environment": "production",
+          "permissions": {},
+          "steps": [
+            {
+              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "with": {
+                "name": "site",
+                "path": "_site/"
+              }
+            },
+            {
               "name": "Tailscale",
-              "uses": "tailscale/github-action@v2",
+              "uses": "tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c",
               "with": {
                 "oauth-client-id": "${{ secrets.TS_OAUTH_CLIENT_ID }}",
                 "oauth-secret": "${{ secrets.TS_OAUTH_SECRET }}",
-                "version": "1.50.1",
                 "tags": "tag:static-sites"
               }
             },
             {
               "name": "Deploy to Static Sites Host",
-              "uses": "burnett01/rsync-deployments@6.0.0",
-              "with": {
-                "switches": "-avzr --delete",
-                "path": "_site/",
-                "remote_path": "/var/www/website/",
-                "remote_host": "${{ secrets.DEPLOY_STATIC_SITE_HOST }}",
-                "remote_user": "${{ secrets.DEPLOY_STATIC_SITE_USER }}",
-                "remote_key": "${{ secrets.DEPLOY_STATIC_SITE_KEY }}"
-              }
+              "env": {
+                "DEPLOY_HOST": "${{ secrets.DEPLOY_STATIC_SITE_HOST }}",
+                "DEPLOY_USER": "${{ secrets.DEPLOY_STATIC_SITE_USER }}",
+                "DEPLOY_KNOWN_HOSTS": "${{ vars.DEPLOY_STATIC_SITE_KNOWN_HOSTS }}"
+              },
+              "run": "test -n \"$DEPLOY_KNOWN_HOSTS\" || { echo \"::error::DEPLOY_STATIC_SITE_KNOWN_HOSTS is not set\"; exit 1; }\ninstall -m 700 -d ~/.ssh\nprintf '%s\\n' \"$DEPLOY_KNOWN_HOSTS\" > ~/.ssh/known_hosts\nrsync -avzr --delete \\\n  -e \"ssh -o BatchMode=yes -o HostKeyAlias=static-sites -o StrictHostKeyChecking=yes\" \\\n  _site/ \"$DEPLOY_USER@$DEPLOY_HOST:/var/www/website/\"\n"
             },
             {
               "name": "Purge BunnyCDN cache",
-              "uses": "eayllon/bunnycdn-purge-cache@253ab627f8e743b4d7f96e7020e8bc04377ac49d",
-              "with": {
-                "accessKey": "${{ secrets.BUNNY_API_KEY }}",
-                "zoneID": "${{ secrets.BUNNY_ZONE_ID }}"
-              }
+              "env": {
+                "BUNNY_API_KEY": "${{ secrets.BUNNY_API_KEY }}",
+                "BUNNY_ZONE_ID": "${{ secrets.BUNNY_ZONE_ID }}"
+              },
+              "run": "printf 'AccessKey: %s\\n' \"$BUNNY_API_KEY\" |\n  curl -sS --fail-with-body --proto '=https' --max-time 60 -X POST -H @- \\\n    \"https://api.bunny.net/pullzone/$BUNNY_ZONE_ID/purgeCache\"\n"
             }
           ]
         }
@@ -102,110 +127,66 @@
       "job_nodes": [
         {
           "id": "build",
-          "name": "build",
+          "name": "Build",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 6,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "deploy",
+          "name": "Deploy",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "build"
+          ],
+          "environment": "production"
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 2 uses unpinned action 'marocchino/tool-versions-action@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 5 uses unpinned action 'ruby/setup-ruby@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 7 uses unpinned action 'tailscale/github-action@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 8 uses unpinned action 'burnett01/rsync-deployments@6.0.0'. Pin to a 40-character commit SHA.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain."
       ],
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
           "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'marocchino/tool-versions-action@v1'. Pin to a 40-character commit SHA.",
+          "message": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 15,
-          "end_line": 15,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 5 uses unpinned action 'ruby/setup-ruby@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 7 uses unpinned action 'tailscale/github-action@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 35,
-          "end_line": 35,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 8 uses unpinned action 'burnett01/rsync-deployments@6.0.0'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 43,
-          "end_line": 43,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 3,
-          "end_line": 6,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 9,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 49,
+          "end_line": 89,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "deploy": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.350877,
+          "deploy": 0.649123
         },
         "downstream_impact": {
-          "build": []
+          "build": [
+            "deploy"
+          ],
+          "deploy": []
         },
         "critical_nodes": [
+          "deploy",
           "build"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     }
   ],
@@ -218,10 +199,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 78.55,
-    "overall_grade": "C",
-    "technical_debt_score": 21.45,
-    "remediation_hours": 13.36,
+    "overall_score": 68.56,
+    "overall_grade": "D",
+    "technical_debt_score": 31.44,
+    "remediation_hours": 69.36,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -232,10 +213,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 40.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=60, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -253,15 +234,15 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 95.73,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=211, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=211, outdated=0, vulnerable=18, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 97.0,
-        "grade": "A",
+        "score": 88.0,
+        "grade": "B",
         "weight": 0.15,
         "details": "workflows=1, operational_antipatterns=1, parallel_branches=False"
       }
@@ -279,7 +260,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4xjh-m3qx-49wc"
+      ]
     },
     {
       "name": "jekyll-feed",
@@ -383,7 +366,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6f62-3596-g6w7",
+        "GHSA-r995-q44h-hr64"
+      ]
     },
     {
       "name": "@fullhuman/postcss-purgecss",
@@ -422,7 +408,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-566m-qj78-rww5",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-hwj9-h5mp-3pm3",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "purgecss",
@@ -695,7 +689,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895",
+        "GHSA-v6h2-p8h4-qcjw"
+      ]
     },
     {
       "name": "braces",
@@ -708,7 +711,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-grv7-fg5c-xmjg"
+      ]
     },
     {
       "name": "browserslist",
@@ -721,7 +726,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-73wf-gq98-2v4g",
+        "GHSA-c83g-rgw3-j3cx"
+      ]
     },
     {
       "name": "caniuse-lite",
@@ -1592,7 +1600,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68",
+        "GHSA-mh29-5h37-fv8m"
+      ]
     },
     {
       "name": "json-parse-better-errors",
@@ -1657,7 +1671,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg"
+      ]
     },
     {
       "name": "lodash.toarray",
@@ -1709,7 +1726,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-952p-6rrq-rcjv"
+      ]
     },
     {
       "name": "mini-svg-data-uri",
@@ -1735,7 +1754,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-23c5-xmqv-rm74",
+        "GHSA-3ppc-4f35-3m26",
+        "GHSA-7r86-cg39-jmmj",
+        "GHSA-f8q6-p94x-37v3"
+      ]
     },
     {
       "name": "minimist",
@@ -1761,7 +1785,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-28wg-ghj8-5hjv",
+        "GHSA-2v37-7h3g-55p8",
+        "GHSA-mwcw-c2x4-8c55",
+        "GHSA-xwg4-73v4-xw9w"
+      ]
     },
     {
       "name": "node-emoji",
@@ -1995,7 +2024,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "pify",
@@ -2021,7 +2053,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-566m-qj78-rww5",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-hwj9-h5mp-3pm3",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "postcss-cli",
@@ -2138,7 +2178,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-566m-qj78-rww5",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "postcss-value-parser",
@@ -2255,7 +2302,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf"
+      ]
     },
     {
       "name": "postcss-value-parser",
@@ -2320,7 +2369,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "postcss-selector-parser",
@@ -2333,7 +2388,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf"
+      ]
     },
     {
       "name": "read-cache",
@@ -2541,7 +2598,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68fv-2mgg-jv7q"
+      ]
     },
     {
       "name": "sprintf-js",
@@ -3012,26 +3071,821 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-4xjh-m3qx-49wc",
+      "package": "jekyll",
+      "purl": "pkg:gem/jekyll@3.5",
+      "installed_version": "3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "Gemfile",
+      "line": 3
+    },
+    {
+      "id": "GHSA-6f62-3596-g6w7",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick@1.7",
+      "installed_version": "1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 15
+    },
+    {
+      "id": "GHSA-r995-q44h-hr64",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick@1.7",
+      "installed_version": "1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 15
+    },
+    {
+      "id": "GHSA-566m-qj78-rww5",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-hwj9-h5mp-3pm3",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.32",
+      "installed_version": "7.0.32",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-v6h2-p8h4-qcjw",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.11",
+      "installed_version": "1.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 264
+    },
+    {
+      "id": "GHSA-grv7-fg5c-xmjg",
+      "package": "braces",
+      "purl": "pkg:npm/braces@3.0.2",
+      "installed_version": "3.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 273
+    },
+    {
+      "id": "GHSA-73wf-gq98-2v4g",
+      "package": "browserslist",
+      "purl": "pkg:npm/browserslist@4.20.2",
+      "installed_version": "4.20.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 284
+    },
+    {
+      "id": "GHSA-c83g-rgw3-j3cx",
+      "package": "browserslist",
+      "purl": "pkg:npm/browserslist@4.20.2",
+      "installed_version": "4.20.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 284
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.1",
+      "installed_version": "3.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 950
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.1",
+      "installed_version": "3.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 950
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.1",
+      "installed_version": "3.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 950
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.1",
+      "installed_version": "3.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 950
+    },
+    {
+      "id": "GHSA-mh29-5h37-fv8m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.1",
+      "installed_version": "3.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 950
+    },
+    {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "package": "lodash",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "installed_version": "4.17.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 997
+    },
+    {
+      "id": "GHSA-xxjr-mmjv-4gpg",
+      "package": "lodash",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "installed_version": "4.17.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 997
+    },
+    {
+      "id": "GHSA-952p-6rrq-rcjv",
+      "package": "micromatch",
+      "purl": "pkg:npm/micromatch@4.0.2",
+      "installed_version": "4.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1026
+    },
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.0.4",
+      "installed_version": "3.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1046
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.0.4",
+      "installed_version": "3.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1046
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.0.4",
+      "installed_version": "3.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1046
+    },
+    {
+      "id": "GHSA-f8q6-p94x-37v3",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.0.4",
+      "installed_version": "3.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1046
+    },
+    {
+      "id": "GHSA-28wg-ghj8-5hjv",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1062
+    },
+    {
+      "id": "GHSA-2v37-7h3g-55p8",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1062
+    },
+    {
+      "id": "GHSA-mwcw-c2x4-8c55",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1062
+    },
+    {
+      "id": "GHSA-xwg4-73v4-xw9w",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1062
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.2.2",
+      "installed_version": "2.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1210
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.2.2",
+      "installed_version": "2.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1210
+    },
+    {
+      "id": "GHSA-566m-qj78-rww5",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-hwj9-h5mp-3pm3",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@7.0.35",
+      "installed_version": "7.0.35",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1229
+    },
+    {
+      "id": "GHSA-566m-qj78-rww5",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@6.0.23",
+      "installed_version": "6.0.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1346
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.0.4",
+      "installed_version": "6.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1442
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.4.12",
+      "installed_version": "8.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1502
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.4.12",
+      "installed_version": "8.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1502
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.4.12",
+      "installed_version": "8.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1502
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.4.12",
+      "installed_version": "8.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1502
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.4.12",
+      "installed_version": "8.4.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1502
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.0.10",
+      "installed_version": "6.0.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1525
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "purl": "pkg:npm/source-map-js@1.0.2",
+      "installed_version": "1.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1665
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "fc5b4c8d-5b3d-4445-b7b8-71a590e38b47",
+      "source": "jekyll.yml#deploy",
+      "source_type": "ci_job",
+      "target": "production",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
       "source_type": "code_module",
       "target": "jekyll.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
+      "source_type": "code_module",
+      "target": "jekyll.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "fc5b4c8d-5b3d-4445-b7b8-71a590e38b47",
+      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "fc5b4c8d-5b3d-4445-b7b8-71a590e38b47",
+      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
@@ -3040,14 +3894,14 @@
     {
       "source": "Dockerfile",
       "source_type": "container",
-      "target": "jekyll.yml#build",
+      "target": "jekyll.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
       "source": "docker-compose.yml",
       "source_type": "container",
-      "target": "jekyll.yml#build",
+      "target": "jekyll.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     }

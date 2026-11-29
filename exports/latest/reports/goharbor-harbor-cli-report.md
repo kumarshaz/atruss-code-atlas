@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 # Repository Architecture Analysis: goharbor/harbor-cli
 
 ## Metadata
-- **SHA**: `c99361631b4eeebbfef9dc5b0eb2d8796a1f0439`
+- **SHA**: `d4db58eaaa0dfd254cd50f60c98516818d30a5ae`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 380
+- **files_analyzed**: 399
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 40493
+- **loc**: 42988
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29976
-- **test_file_count**: 44
+- **sloc**: 31777
+- **test_file_count**: 63
 
 # Architecture: goharbor/harbor-cli
 
 ## Context
 - **Repository**: `goharbor/harbor-cli`
-- **SHA**: `c99361631b4eeebbfef9dc5b0eb2d8796a1f0439`
+- **SHA**: `d4db58eaaa0dfd254cd50f60c98516818d30a5ae`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/harbor-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["goharbor/harbor-cli (254 components)"]):::atlasRoot
-    subgraph sg_dir_0_cmd["cmd (186)"]
+    subgraph sg_dir_0_cmd["cmd (189)"]
       direction TB
-      dir_0_cmd["cmd (186)"]:::atlasCategory
-      sub_0_0_harbor_root["harbor/root (184)"]:::atlasWorkflow
+      dir_0_cmd["cmd (189)"]:::atlasCategory
+      sub_0_0_harbor_root["harbor/root (187)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_harbor_root
       sub_0_1_harbor["harbor (1)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_harbor
@@ -60,16 +61,16 @@ graph TD;
       dir_0_cmd --> sub_0_2_harbor_internal
     end
     repo_root --> dir_0_cmd
-    subgraph sg_dir_1_pkg["pkg (45)"]
+    subgraph sg_dir_1_pkg["pkg (42)"]
       direction TB
-      dir_1_pkg["pkg (45)"]:::atlasCategory
-      sub_1_0_api["api (32)"]:::atlasWorkflow
+      dir_1_pkg["pkg (42)"]:::atlasCategory
+      sub_1_0_api["api (36)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_0_api
       sub_1_1_config["config (3)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_1_config
-      sub_1_2_errors["errors (3)"]:::atlasWorkflow
+      sub_1_2_errors["errors (2)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_2_errors
-      sub_1_more["+5 more submodules (7)"]:::atlasMore
+      sub_1_more["+1 more submodules (1)"]:::atlasMore
       dir_1_pkg --> sub_1_more
     end
     repo_root --> dir_1_pkg
@@ -85,8 +86,8 @@ graph TD;
 
 Showing top 60 representative components out of 254 across 5 module group(s):
 
-- **Module `cmd`** (186 components — module: 186)
-- **Module `pkg`** (45 components — module: 45)
+- **Module `cmd`** (189 components — module: 189)
+- **Module `pkg`** (42 components — module: 42)
 - **Module `.dagger`** (16 components — module: 16)
 - **Module `test`** (4 components — module: 4)
 - **Module `doc`** (3 components — module: 3)
@@ -98,12 +99,11 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **apt** (`.dagger/apt.go`): module
 - **archive** (`.dagger/archive.go`): module
 - **artifact_handler** (`pkg/api/artifact_handler.go`): module
+- **artifact_handler_test** (`pkg/api/artifact_handler_test.go`): module
 - **auditLogs_handler** (`pkg/api/auditLogs_handler.go`): module
 - **build** (`.dagger/build.go`): module
 - **buildDev** (`.dagger/buildDev.go`): module
 - **checksum** (`.dagger/checksum.go`): module
-- **client** (`pkg/utils/client.go`): module
-- **client_test** (`pkg/utils/client_test.go`): module
 - **cmd** (`cmd/harbor/root/artifact/cmd.go`): module
 - **cmd** (`cmd/harbor/root/artifact/label/cmd.go`): module
 - **cmd** (`cmd/harbor/root/cmd.go`): module
@@ -151,63 +151,80 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **create** (`cmd/harbor/root/tag/immutable/create.go`): module
 - **create** (`cmd/harbor/root/tag/retention/create.go`): module
 - **create** (`cmd/harbor/root/user/create.go`): module
+- **create** (`cmd/harbor/root/webhook/create.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (89.65/100)
-- **Technical Debt Score**: 10.35
-- **Estimated Remediation Effort**: 7.09h
+- **Overall Grade**: `C` (70.97/100)
+- **Technical Debt Score**: 29.03
+- **Estimated Remediation Effort**: 24.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=114, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.77 | 0.15 | dependencies=124, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=2, operational_antipatterns=7, parallel_branches=True |
-| Security | `A` | 94.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 3.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 114 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 13 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-hjf4-fphr-2h65`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/sdk` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w34q-cm8f-9c5x`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w8rr-5gcm-pp58`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4985`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6508`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6615`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `github.com/99designs/gqlgen` `0.17.81` (golang, `.dagger/go.mod`)
 - `github.com/Khan/genqlient` `0.8.1` (golang, `.dagger/go.mod`)
 - `github.com/atotto/clipboard` `0.1.4` (golang, `go.mod`)
 - `github.com/charmbracelet/bubbles` `1.0.0` (golang, `go.mod`)
 - `github.com/charmbracelet/bubbletea` `1.3.10` (golang, `go.mod`)
 - `github.com/charmbracelet/huh` `1.0.0` (golang, `go.mod`)
 - `github.com/charmbracelet/lipgloss` `1.1.0` (golang, `go.mod`)
-- `github.com/charmbracelet/x/ansi` `0.11.8` (golang, `go.mod`)
-- `github.com/go-openapi/strfmt` `0.27.0` (golang, `go.mod`)
-- `github.com/gocarina/gocsv` `0.0.0-20240520201108-78e41c74b4b1` (golang, `go.mod`)
+- `github.com/charmbracelet/x/ansi` `0.11.10` (golang, `go.mod`)
+- `github.com/dagger/otel-go` `1.43.0` (golang, `.dagger/go.mod`)
+- `github.com/dagger/querybuilder` `0.0.0-20260402040506-574a5e81cb59` (golang, `.dagger/go.mod`)
+- `github.com/go-openapi/strfmt` `0.27.4` (golang, `go.mod`)
+- `github.com/gocarina/gocsv` `0.0.0-20261121203658-07c44a65ffb9` (golang, `go.mod`)
 - `github.com/goharbor/go-client` `0.213.1` (golang, `go.mod`)
 - `github.com/sahilm/fuzzy` `0.1.3` (golang, `go.mod`)
 - `github.com/sirupsen/logrus` `1.10.2` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
-- `github.com/spf13/pflag` `1.0.10` (golang, `go.mod`)
+- `github.com/spf13/pflag` `1.1.0` (golang, `go.mod`)
 - `github.com/spf13/viper` `1.21.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
-- `github.com/vektah/gqlparser/v2` `2.5.30` (golang, `.dagger/go.mod`)
+- `github.com/vektah/gqlparser/v2` `2.5.32` (golang, `.dagger/go.mod`)
 - `github.com/zalando/go-keyring` `0.2.8` (golang, `go.mod`)
-- `go.opentelemetry.io/otel` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` `0.14.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp` `0.14.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/log` `0.14.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/metric` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/sdk` `1.38.0` (golang, `.dagger/go.mod`)
-- `go.opentelemetry.io/otel/sdk/log` `0.14.0` (golang, `.dagger/go.mod`)
-- ... (+84 more dependencies)
+- `go.opentelemetry.io/otel` `1.46.0` (golang, `.dagger/go.mod`)
+- `go.opentelemetry.io/otel/sdk` `1.46.0` (golang, `.dagger/go.mod`)
+- `go.opentelemetry.io/otel/trace` `1.46.0` (golang, `.dagger/go.mod`)
+- `go.yaml.in/yaml/v4` `4.0.0` (golang, `go.mod`)
+- `golang.org/x/term` `0.48.0` (golang, `go.mod`)
+- `golang.org/x/text` `0.44.0` (golang, `go.mod`)
+- `gopkg.in/yaml.v2` `2.4.0` (golang, `go.mod`)
+- `github.com/99designs/gqlgen` `0.17.89` (golang, `.dagger/go.mod`)
+- `github.com/aymanbagabas/go-osc52/v2` `2.0.1` (golang, `go.mod`)
+- `github.com/catppuccin/go` `0.3.0` (golang, `go.mod`)
+- ... (+94 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -235,6 +252,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/harbor-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,11 +1,11 @@
 {
   "repository": "appwrite/sdk-for-cli",
-  "sha": "0c01f932782178340f1d9dc7c6bb1fea22317d09",
+  "sha": "e0f2942a8667095ea3954d9253b0622bde124243",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 309,
-    "loc": 117273,
-    "sloc": 93183,
+    "files_analyzed": 313,
+    "loc": 122201,
+    "sloc": 97446,
     "component_count": 252,
     "avg_cyclomatic_complexity": 5.29,
     "max_cyclomatic_complexity": 7,
@@ -63,10 +63,7 @@
         "publish": {
           "runs-on": "ubuntu-latest",
           "env": {
-            "HOMEBREW_TAP_REPO": "appwrite/homebrew-appwrite",
-            "WINDOWS_SIGNING_PROJECT_SLUG": "${{ vars.WINDOWS_SIGNING_PROJECT_SLUG || 'sdk-for-cli' }}",
-            "WINDOWS_SIGNING_POLICY_SLUG": "${{ vars.WINDOWS_SIGNING_POLICY_SLUG || 'release-signing' }}",
-            "WINDOWS_SIGNING_ARTIFACT_CONFIGURATION_SLUG": "${{ vars.WINDOWS_SIGNING_ARTIFACT_CONFIGURATION_SLUG || 'initial' }}"
+            "HOMEBREW_TAP_REPO": "appwrite/homebrew-appwrite"
           },
           "steps": [
             {
@@ -131,46 +128,7 @@
               "run": "set -euo pipefail\nversion=\"${RELEASE_TAG#v}\"\n\nGOOS=js GOARCH=wasm go build -tags browser -trimpath \\\n  -ldflags=\"-s -w -X github.com/appwrite/sdk-for-cli/internal/app.Version=${version}\" \\\n  -o staging/appwrite.wasm .\n\n# Go 1.24 moved this from misc/wasm to lib/wasm.\ncp \"$(go env GOROOT)/lib/wasm/wasm_exec.js\" staging/\n\n# The linker silently ignores an invalid -X symbol.\nnode -e '\n  const fs = require(\"node:fs\");\n  const wanted = process.argv[1];\n  const bytes = fs.readFileSync(\"staging/appwrite.wasm\");\n  if (!bytes.includes(Buffer.from(wanted))) {\n    console.error(`version ${wanted} was not linked into the wasm artifact`);\n    process.exit(1);\n  }\n' \"$version\"\n"
             },
             {
-              "name": "Detect Windows code signing",
-              "id": "signing",
-              "env": {
-                "SIGNING_TOKEN": "${{ secrets.WINDOWS_SIGNING_API_TOKEN }}"
-              },
-              "run": "set -euo pipefail\n\nif [ -n \"${SIGNING_TOKEN}\" ]; then\n  echo \"enabled=true\" >> \"$GITHUB_OUTPUT\"\nelse\n  echo \"enabled=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"::warning title=Windows binaries are unsigned::\\\nWINDOWS_SIGNING_API_TOKEN is not set, so the .exe assets ship unsigned \\\nand Windows SmartScreen will warn on first run. Set the secret to sign them.\"\nfi\n"
-            },
-            {
-              "name": "Upload unsigned Windows binaries",
-              "id": "upload-windows-unsigned",
-              "if": "${{ steps.signing.outputs.enabled == 'true' }}",
-              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
-              "with": {
-                "name": "windows-unsigned",
-                "path": "staging/appwrite-cli-win-x64.exe\nstaging/appwrite-cli-win-arm64.exe\n"
-              }
-            },
-            {
-              "name": "Submit Windows binaries for signing",
-              "if": "${{ steps.signing.outputs.enabled == 'true' }}",
-              "uses": "signpath/github-action-submit-signing-request@b9d91eadd323de506c0c81cf0c7fe7438f3360fd",
-              "with": {
-                "api-token": "${{ secrets.WINDOWS_SIGNING_API_TOKEN }}",
-                "organization-id": "${{ vars.WINDOWS_SIGNING_ORGANIZATION_ID }}",
-                "project-slug": "${{ env.WINDOWS_SIGNING_PROJECT_SLUG }}",
-                "signing-policy-slug": "${{ env.WINDOWS_SIGNING_POLICY_SLUG }}",
-                "artifact-configuration-slug": "${{ env.WINDOWS_SIGNING_ARTIFACT_CONFIGURATION_SLUG }}",
-                "github-artifact-id": "${{ steps.upload-windows-unsigned.outputs.artifact-id }}",
-                "wait-for-completion": true,
-                "output-artifact-directory": "signed",
-                "parameters": "version: \"${{ github.event.release.tag_name }}\"\n"
-              }
-            },
-            {
-              "name": "Replace unsigned Windows binaries",
-              "if": "${{ steps.signing.outputs.enabled == 'true' }}",
-              "run": "set -euo pipefail\n\nfor arch in x64 arm64; do\n  asset=\"appwrite-cli-win-${arch}.exe\"\n  signed=\"$(find signed -type f -name \"$asset\" -print -quit)\"\n\n  if [ -z \"$signed\" ]; then\n    echo \"signed $asset not found\"\n    find signed -type f -print\n    exit 1\n  fi\n\n  cp \"$signed\" \"staging/$asset\"\ndone\n"
-            },
-            {
-              "name": "Recompute checksums",
+              "name": "Write checksums",
               "working-directory": "staging",
               "run": "set -euo pipefail\nsha256sum appwrite-cli-* \\\n  appwrite.wasm wasm_exec.js > checksums.txt\n"
             },
@@ -260,7 +218,7 @@
           "id": "publish",
           "name": "publish",
           "runner": "ubuntu-latest",
-          "steps_count": 24,
+          "steps_count": 20,
           "needs": [],
           "environment": null
         }
@@ -274,8 +232,7 @@
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'publish' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -285,8 +242,8 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 23,
-          "end_line": 335,
+          "start_line": 20,
+          "end_line": 269,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -296,8 +253,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 58,
-          "end_line": 58,
+          "start_line": 52,
+          "end_line": 52,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -307,20 +264,9 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 23,
-          "end_line": 335,
+          "start_line": 20,
+          "end_line": 269,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-013",
-          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
-          "severity": "MEDIUM",
-          "message": "Job 'publish' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 256,
-          "end_line": 256,
-          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
@@ -1183,6 +1129,12 @@
       "line": 1
     },
     {
+      "name": "alerts",
+      "type": "module",
+      "file": "internal/cmd/services/alerts.go",
+      "line": 1
+    },
+    {
       "name": "analytics",
       "type": "module",
       "file": "internal/cmd/services/analytics.go",
@@ -1243,6 +1195,12 @@
       "line": 1
     },
     {
+      "name": "logs",
+      "type": "module",
+      "file": "internal/cmd/services/logs.go",
+      "line": 1
+    },
+    {
       "name": "messaging",
       "type": "module",
       "file": "internal/cmd/services/messaging.go",
@@ -1258,6 +1216,12 @@
       "name": "mongo",
       "type": "module",
       "file": "internal/cmd/services/mongo.go",
+      "line": 1
+    },
+    {
+      "name": "monitors",
+      "type": "module",
+      "file": "internal/cmd/services/monitors.go",
       "line": 1
     },
     {
@@ -1348,6 +1312,12 @@
       "name": "vectorsdb",
       "type": "module",
       "file": "internal/cmd/services/vectorsdb.go",
+      "line": 1
+    },
+    {
+      "name": "videos",
+      "type": "module",
+      "file": "internal/cmd/services/videos.go",
       "line": 1
     },
     {
@@ -1819,30 +1789,6 @@
       "line": 1
     },
     {
-      "name": "client",
-      "type": "module",
-      "file": "internal/terminal/appwrite/client.go",
-      "line": 1
-    },
-    {
-      "name": "client_test",
-      "type": "module",
-      "file": "internal/terminal/appwrite/client_test.go",
-      "line": 1
-    },
-    {
-      "name": "doc",
-      "type": "module",
-      "file": "internal/terminal/appwrite/doc.go",
-      "line": 1
-    },
-    {
-      "name": "filter",
-      "type": "module",
-      "file": "internal/terminal/appwrite/filter.go",
-      "line": 1
-    },
-    {
       "name": "appwrite-apple-helper",
       "type": "MODULE",
       "file": "internal/apns/expo/helper/package.json",
@@ -1861,7 +1807,7 @@
     "overall_score": 69.31,
     "overall_grade": "D",
     "technical_debt_score": 30.69,
-    "remediation_hours": 28.18,
+    "remediation_hours": 27.18,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1875,7 +1821,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=8, pipeline_security_findings=1"
+        "details": "vulnerabilities=0, secrets=8, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1949,9 +1895,9 @@
     },
     {
       "name": "github.com/appwrite/sdk-for-go/v7",
-      "version": "7.19.0",
+      "version": "7.25.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/appwrite/sdk-for-go/v7@7.19.0",
+      "purl": "pkg:golang/github.com/appwrite/sdk-for-go/v7@7.25.0",
       "manifest_file": "go.mod",
       "line": 12,
       "is_direct": true,
@@ -2183,8 +2129,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "internal/cmd/services/project.go",
-      "start_line": 1152,
-      "end_line": 1152,
+      "start_line": 1326,
+      "end_line": 1326,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 5.1481,
       "message": "Private key material header detected."

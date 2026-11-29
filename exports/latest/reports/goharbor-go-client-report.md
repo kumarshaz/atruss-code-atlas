@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/go-client
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/go-client
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -136,22 +137,64 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (86.35/100)
-- **Technical Debt Score**: 13.65
-- **Estimated Remediation Effort**: 8.41h
+- **Overall Grade**: `D` (65.31/100)
+- **Technical Debt Score**: 34.69
+- **Estimated Remediation Effort**: 58.67h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=29, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 78.10 | 0.15 | dependencies=29, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 54.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 29 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 29 | **Vulnerabilities**: 45 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2wrh-6pvc-2jm9`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4374-p667-p6c8`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v7x-pqxf-cx7m`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69cg-p879-7622`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69ch-w2m2-3vjp`** `golang.org/x/text` `0.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cp6g-7hqx-qxhp`** `go.mongodb.org/mongo-driver` `1.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hp87-p4gw-j4gq`** `gopkg.in/yaml.v3` `3.0.0-20210107192922-496545a6307b` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qppj-fm5r-hxr3`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxp5-gwg8-xv66`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvgc-356p-c3xw`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvpx-j8f3-3w6h`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xrjj-mj9h-534m`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-0288`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-0603`** `gopkg.in/yaml.v3` `3.0.0-20210107192922-496545a6307b` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-0969`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-1059`** `golang.org/x/text` `0.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-1144`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2023-1571`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2023-1988`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2023-2102`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2024-2687`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2024-3333`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3503`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3595`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4440`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4441`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4918`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5025`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5026`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5027`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5028`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5029`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5030`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5327`** `go.mongodb.org/mongo-driver` `1.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5942`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5970`** `golang.org/x/text` `0.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/go-openapi/errors` `0.20.1` (golang, `go.mod`)
@@ -188,29 +231,31 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a81ccd6a_816f_48a1_abcf_d0f3fe4c71f4["a81ccd6a-816f-48a1-abcf-d0f3fe4c71f4"]:::atlasCategory
+        mod_ac474702_0ab0_422f_8a8a_977027fbb840["ac474702-0ab0-422f-8a8a-977027fbb840"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_prepare_new_version_yml_prepare_new_release["prepare-new-version.yml#prepare_new_release"]:::atlasJob
         job_tag_release_yml_release_version["tag-release.yml#release_version"]:::atlasJob
     end
-    mod_a81ccd6a_816f_48a1_abcf_d0f3fe4c71f4 -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
-    mod_a81ccd6a_816f_48a1_abcf_d0f3fe4c71f4 -->|DEPLOYED_BY| job_tag_release_yml_release_version
+    mod_ac474702_0ab0_422f_8a8a_977027fbb840 -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
+    mod_ac474702_0ab0_422f_8a8a_977027fbb840 -->|DEPLOYED_BY| job_tag_release_yml_release_version
 ```
 
-- `a81ccd6a-816f-48a1-abcf-d0f3fe4c71f4` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
-- `a81ccd6a-816f-48a1-abcf-d0f3fe4c71f4` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
+- `ac474702-0ab0-422f-8a8a-977027fbb840` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
+- `ac474702-0ab0-422f-8a8a-977027fbb840` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/go-client
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

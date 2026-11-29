@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-kiosk
 # Repository Architecture Analysis: grafana/grafana-kiosk
 
 ## Metadata
-- **SHA**: `c5fa9c45a1b464069e836c96f832f793623de77f`
+- **SHA**: `c023f4d94ade893730223a72065fbc9c901a4b28`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/grafana-kiosk
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 4436
+- **loc**: 4507
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 3656
+- **sloc**: 3714
 - **test_file_count**: 19
 
 # Architecture: grafana/grafana-kiosk
 
 ## Context
 - **Repository**: `grafana/grafana-kiosk`
-- **SHA**: `c5fa9c45a1b464069e836c96f832f793623de77f`
+- **SHA**: `c023f4d94ade893730223a72065fbc9c901a4b28`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/grafana-kiosk
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/grafana-kiosk
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -108,22 +109,27 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (89.65/100)
-- **Technical Debt Score**: 10.35
-- **Estimated Remediation Effort**: 7.09h
+- **Overall Grade**: `B` (85.71/100)
+- **Technical Debt Score**: 14.29
+- **Estimated Remediation Effort**: 10.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=80, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.73 | 0.15 | dependencies=79, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `B` | 84.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=True |
-| Security | `A` | 94.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Pipeline Health | `B` | 87.00 | 0.15 | workflows=5, operational_antipatterns=6, parallel_branches=True |
+| Security | `C` | 73.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 80 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 79 | **Vulnerabilities**: 3 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/chromedp/cdproto` `0.0.0-20260804232424-e85f50dbfd32` (golang, `go.mod`)
@@ -156,18 +162,19 @@ graph TD;
 - `github.com/go-json-experiment/json` `0.0.0-20260820222146-c27c302e5fc3` (golang, `go.mod`)
 - `github.com/go-logr/logr` `1.4.4` (golang, `go.mod`)
 - `github.com/go-logr/stdr` `1.2.2` (golang, `go.mod`)
-- ... (+50 more dependencies)
+- ... (+49 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0012e551_6fc9_4d7f_94d0_418d01692947["0012e551-6fc9-4d7f-94d0-418d01692947"]:::atlasCategory
+        mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510["fe1ac68b-7062-4f5f-98d4-03e63dc10510"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_actionlint["ci.yml#actionlint"]:::atlasJob
@@ -178,28 +185,29 @@ flowchart LR
         job_osv_scanner_pr_yml_scan_pr["osv-scanner-pr.yml#scan-pr"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_ci_yml_actionlint
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_ci_yml_build
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_ci_yml_integration
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_cspell_yml_cspell
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_markdownlint_yml_markdownlint
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_osv_scanner_pr_yml_scan_pr
-    mod_0012e551_6fc9_4d7f_94d0_418d01692947 -->|BUILT_BY| job_stale_yml_stale
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_ci_yml_actionlint
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_ci_yml_build
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_ci_yml_integration
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_cspell_yml_cspell
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_markdownlint_yml_markdownlint
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_osv_scanner_pr_yml_scan_pr
+    mod_fe1ac68b_7062_4f5f_98d4_03e63dc10510 -->|BUILT_BY| job_stale_yml_stale
 ```
 
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `ci.yml#actionlint` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `cspell.yml#cspell` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `markdownlint.yml#markdownlint` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `osv-scanner-pr.yml#scan-pr` (ci_job)
-- `0012e551-6fc9-4d7f-94d0-418d01692947` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `ci.yml#actionlint` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `cspell.yml#cspell` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `markdownlint.yml#markdownlint` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `osv-scanner-pr.yml#scan-pr` (ci_job)
+- `fe1ac68b-7062-4f5f-98d4-03e63dc10510` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/grafana-kiosk
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

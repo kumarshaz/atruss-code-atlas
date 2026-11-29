@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-python",
-  "sha": "26ef57190d48d90e5ae2483db52dd4ce9b863f15",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "566beb013a983bbcf8bd2423e07ec2818054f9ac",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "changelog-preview.yml",
@@ -49,19 +49,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changelog-preview.yml",
-          "start_line": 17,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "ci.yml",
@@ -76,7 +64,7 @@
           "id": "lint",
           "name": "Lint Sources",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": []
         },
         {
@@ -132,8 +120,8 @@
           "message": "Job 'build_lambda_layer' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 49,
-          "end_line": 49,
+          "start_line": 52,
+          "end_line": 52,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -143,8 +131,8 @@
           "message": "Job 'docs' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 74,
-          "end_line": 74,
+          "start_line": 77,
+          "end_line": 77,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -212,6 +200,46 @@
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
+    },
+    {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "release-comment-issues.yml",
@@ -982,7 +1010,7 @@
           "id": "test-misc",
           "name": "Misc",
           "runner": "${{ matrix.os }}",
-          "steps_count": 14,
+          "steps_count": 11,
           "needs": []
         }
       ],
@@ -1171,7 +1199,7 @@
           "id": "test-web_1",
           "name": "Web 1",
           "runner": "${{ matrix.os }}",
-          "steps_count": 9,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -1234,7 +1262,7 @@
           "id": "test-web_2",
           "name": "Web 2",
           "runner": "${{ matrix.os }}",
-          "steps_count": 15,
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -1279,6 +1307,69 @@
           "message": "Job 'test-web_2' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-integrations-web-2.yml",
+          "start_line": 27,
+          "end_line": 27,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "test-integrations-web-3.yml",
+      "path": ".github/workflows/test-integrations-web-3.yml",
+      "name": "Test Web 3",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "test-web_3",
+          "name": "Web 3",
+          "runner": "${{ matrix.os }}",
+          "steps_count": 15,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "test-web_3": 0.0
+        },
+        "pagerank": {
+          "test-web_3": 1.0
+        },
+        "downstream_impact": {
+          "test-web_3": []
+        },
+        "critical_nodes": [
+          "test-web_3"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-integrations-web-3.yml",
+          "start_line": 38,
+          "end_line": 39,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'test-web_3' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-integrations-web-3.yml",
           "start_line": 27,
           "end_line": 27,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
@@ -1428,6 +1519,15 @@
           ]
         },
         {
+          "id": "web_3",
+          "name": "Web 3",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "files-changed"
+          ]
+        },
+        {
           "id": "misc",
           "name": "Misc",
           "runner": "unspecified",
@@ -1457,6 +1557,7 @@
             "tasks",
             "web_1",
             "web_2",
+            "web_3",
             "misc"
           ]
         },
@@ -1481,13 +1582,14 @@
             "tasks",
             "web_1",
             "web_2",
+            "web_3",
             "misc"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 18,
-        "edge_count": 47,
+        "node_count": 19,
+        "edge_count": 50,
         "is_valid_dag": true,
         "max_depth": 2
       },
@@ -1581,6 +1683,12 @@
           "source_job": "web_2",
           "target_workflow": ".github/workflows/test-integrations-web-2.yml",
           "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/test.yml",
+          "source_job": "web_3",
+          "target_workflow": ".github/workflows/test-integrations-web-3.yml",
+          "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
@@ -1602,27 +1710,29 @@
           "report": 0.0,
           "tasks": 0.0,
           "web_1": 0.0,
-          "web_2": 0.0
+          "web_2": 0.0,
+          "web_3": 0.0
         },
         "pagerank": {
-          "agents": 0.032571,
-          "ai": 0.032571,
-          "ai_workflow": 0.032571,
-          "check-required": 0.240211,
-          "cloud": 0.032571,
-          "common": 0.032571,
-          "dbs": 0.032571,
-          "files-changed": 0.03102,
-          "flags": 0.032571,
-          "gevent": 0.032571,
-          "graphql": 0.032571,
-          "mcp": 0.032571,
-          "misc": 0.032571,
-          "network": 0.032571,
-          "report": 0.240211,
-          "tasks": 0.032571,
-          "web_1": 0.032571,
-          "web_2": 0.032571
+          "agents": 0.030718,
+          "ai": 0.030718,
+          "ai_workflow": 0.030718,
+          "check-required": 0.239593,
+          "cloud": 0.030718,
+          "common": 0.030718,
+          "dbs": 0.030718,
+          "files-changed": 0.029332,
+          "flags": 0.030718,
+          "gevent": 0.030718,
+          "graphql": 0.030718,
+          "mcp": 0.030718,
+          "misc": 0.030718,
+          "network": 0.030718,
+          "report": 0.239593,
+          "tasks": 0.030718,
+          "web_1": 0.030718,
+          "web_2": 0.030718,
+          "web_3": 0.030718
         },
         "downstream_impact": {
           "agents": [
@@ -1667,7 +1777,8 @@
             "report",
             "tasks",
             "web_1",
-            "web_2"
+            "web_2",
+            "web_3"
           ],
           "flags": [
             "check-required",
@@ -1705,6 +1816,10 @@
           "web_2": [
             "check-required",
             "report"
+          ],
+          "web_3": [
+            "check-required",
+            "report"
           ]
         },
         "critical_nodes": [
@@ -1725,9 +1840,10 @@
           "tasks",
           "web_1",
           "web_2",
+          "web_3",
           "files-changed"
         ],
-        "max_blast_radius": 17
+        "max_blast_radius": 18
       },
       "anti_patterns": [
         {
@@ -1737,174 +1853,9 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 171,
-          "end_line": 176,
+          "start_line": 177,
+          "end_line": 182,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'common' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 63,
-          "end_line": 67,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'mcp' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 68,
-          "end_line": 72,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'agents' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 73,
-          "end_line": 77,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ai_workflow' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 78,
-          "end_line": 82,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ai' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 83,
-          "end_line": 87,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'cloud' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 88,
-          "end_line": 92,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'dbs' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 93,
-          "end_line": 97,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'flags' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 98,
-          "end_line": 102,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'gevent' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 103,
-          "end_line": 107,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'graphql' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 108,
-          "end_line": 112,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'network' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 113,
-          "end_line": 117,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'tasks' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 118,
-          "end_line": 122,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'web_1' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 123,
-          "end_line": 127,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'web_2' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 128,
-          "end_line": 132,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'misc' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 133,
-          "end_line": 137,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1913,8 +1864,8 @@
           "message": "Job 'report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 138,
-          "end_line": 185,
+          "start_line": 143,
+          "end_line": 191,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1924,8 +1875,8 @@
           "message": "Job 'check-required' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 186,
-          "end_line": 212,
+          "start_line": 192,
+          "end_line": 219,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1970,58 +1921,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": []
-    },
-    {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
     }
   ]
 }

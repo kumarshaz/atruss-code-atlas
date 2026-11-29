@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/grafana-plugin-sdk-rust
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/grafana-plugin-sdk-rust
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -108,17 +109,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `A` (90.85/100)
-- **Technical Debt Score**: 9.15
-- **Estimated Remediation Effort**: 5.79h
+- **Overall Grade**: `B` (87.70/100)
+- **Technical Debt Score**: 12.30
+- **Estimated Remediation Effort**: 8.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=43, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 82.67 | 0.15 | dependencies=43, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `B` | 86.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -129,7 +130,11 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 43 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 43 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `RUSTSEC-2024-0436`** `paste` `1.0.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.26` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `arrow` `60.0.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
@@ -169,6 +174,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/grafana-plugin-sdk-rust
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

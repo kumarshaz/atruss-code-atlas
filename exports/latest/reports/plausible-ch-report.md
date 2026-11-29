@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/ch
 # Repository Architecture Analysis: plausible/ch
 
 ## Metadata
-- **SHA**: `f673d1b65a71916995ff4ec25c451e94db3435c7`
+- **SHA**: `b53f4b5f40d02fa79b9ab7f372b1dde095cd1927`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for plausible/ch
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 12504
+- **loc**: 12526
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9788
+- **sloc**: 9805
 - **test_file_count**: 28
 
 # Architecture: plausible/ch
 
 ## Context
 - **Repository**: `plausible/ch`
-- **SHA**: `f673d1b65a71916995ff4ec25c451e94db3435c7`
+- **SHA**: `b53f4b5f40d02fa79b9ab7f372b1dde095cd1927`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for plausible/ch
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — plausible/ch
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -108,22 +109,44 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (87.85/100)
-- **Technical Debt Score**: 12.15
-- **Estimated Remediation Effort**: 8.04h
+- **Overall Grade**: `C` (71.72/100)
+- **Technical Debt Score**: 28.28
+- **Estimated Remediation Effort**: 32.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=9, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 77.78 | 0.15 | dependencies=9, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=20, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 9 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 9 | **Vulnerabilities**: 20 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `EEF-CVE-2026-118391`** `ecto` `3.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-133555`** `db_connection` `2.10.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-48861`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-48862`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-49753`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-49754`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56810`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58229`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59246`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59249`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-82672`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-82728`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-91043`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-92103`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-94194`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-97853`** `decimal` `3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p26-p43x-fhp8`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2pg6-44cx-c49v`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g586-ccqf-7x4r`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mjqx-c6f6-7rc2`** `mint` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `db_connection` `2.10.1` (hex, `mix.exs`)
@@ -140,26 +163,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_10ebc763_dfb4_490a_a5ae_56ef0d153471["10ebc763-dfb4-490a-a5ae-56ef0d153471"]:::atlasCategory
+        mod_548bf20f_2351_4bbc_b927_c4a96b123165["548bf20f-2351-4bbc-b927-c4a96b123165"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_10ebc763_dfb4_490a_a5ae_56ef0d153471 -->|BUILT_BY| job_ci_yml_test
+    mod_548bf20f_2351_4bbc_b927_c4a96b123165 -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `10ebc763-dfb4-490a-a5ae-56ef0d153471` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `548bf20f-2351-4bbc-b927-c4a96b123165` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — plausible/ch
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

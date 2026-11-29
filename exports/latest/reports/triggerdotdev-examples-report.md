@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for triggerdotdev/examples
 # Repository Architecture Analysis: triggerdotdev/examples
 
 ## Metadata
-- **SHA**: `b6336ff0ed2bb1e6670fe32e8909ff76ed1d7b06`
+- **SHA**: `254ba91017356c126f03fa68fa448e6a016421e9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for triggerdotdev/examples
 
 ## Context
 - **Repository**: `triggerdotdev/examples`
-- **SHA**: `b6336ff0ed2bb1e6670fe32e8909ff76ed1d7b06`
+- **SHA**: `254ba91017356c126f03fa68fa448e6a016421e9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for triggerdotdev/examples
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — triggerdotdev/examples
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -129,17 +130,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.65/100)
-- **Technical Debt Score**: 36.35
-- **Estimated Remediation Effort**: 28.55h
+- **Overall Grade**: `F` (42.97/100)
+- **Technical Debt Score**: 57.03
+- **Estimated Remediation Effort**: 3969.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 44.24 | 0.20 | avg_cc=3.44, max_cc=43, duplication=64.81%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=18310, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 95.50 | 0.15 | dependencies=19151, outdated=0, vulnerable=1722, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.48, max_cognitive=72, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3936, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -150,10 +151,52 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 18310 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 19151 | **Vulnerabilities**: 3936 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.27` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.27` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `Pillow` `10.3.0` (PyPI, `python-image-processing/requirements.txt`)
+- `Pillow` `13.0.0` (PyPI, `python-image-processing/requirements.txt`)
 - `PyMuPDF` `1.23.8` (PyPI, `python-pdf-form-extractor/requirements.txt`)
 - `crawl4ai` `*` (PyPI, `python-crawl4ai/requirements.txt`)
 - `markitdown` `*` (PyPI, `python-doc-to-markdown-converter/requirements.txt`)
@@ -183,13 +226,14 @@ graph TD;
 - `@ai-sdk/openai` `1.0.6` (npm, `batch-llm-evaluator/package.json`)
 - `@ai-sdk/openai` `1.1.5` (npm, `vercel-ai-sdk-deep-research-agent/package-lock.json`)
 - `@ai-sdk/openai` `1.1.5` (npm, `vercel-ai-sdk-deep-research-agent/package.json`)
-- ... (+18280 more dependencies)
+- ... (+19121 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — triggerdotdev/examples
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

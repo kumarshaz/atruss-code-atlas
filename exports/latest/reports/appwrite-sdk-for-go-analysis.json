@@ -1,11 +1,11 @@
 {
   "repository": "appwrite/sdk-for-go",
-  "sha": "ac4b239fee3e8ad8f36b7ac179bb1a5e90f7669b",
+  "sha": "9569fd58501e0b6b435ca3117dd6b9379ecb5322",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 754,
-    "loc": 194500,
-    "sloc": 167301,
+    "files_analyzed": 836,
+    "loc": 215717,
+    "sloc": 185737,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 375,
+    "test_file_count": 416,
     "framework": "Unknown",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -55,8 +55,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'auto_close' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
       ],
       "anti_patterns": [
         {
@@ -69,17 +68,6 @@
           "start_line": 3,
           "end_line": 5,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'auto_close' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/autoclose.yml",
-          "start_line": 8,
-          "end_line": 11,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -142,6 +130,18 @@
       "name": "advisor_test",
       "type": "module",
       "file": "advisor/advisor_test.go",
+      "line": 1
+    },
+    {
+      "name": "alerts",
+      "type": "module",
+      "file": "alerts/alerts.go",
+      "line": 1
+    },
+    {
+      "name": "alerts_test",
+      "type": "module",
+      "file": "alerts/alerts_test.go",
       "line": 1
     },
     {
@@ -313,6 +313,18 @@
       "line": 1
     },
     {
+      "name": "logs",
+      "type": "module",
+      "file": "logs/logs.go",
+      "line": 1
+    },
+    {
+      "name": "logs_test",
+      "type": "module",
+      "file": "logs/logs_test.go",
+      "line": 1
+    },
+    {
       "name": "messaging",
       "type": "module",
       "file": "messaging/messaging.go",
@@ -382,6 +394,30 @@
       "name": "additionalResource_test",
       "type": "module",
       "file": "models/additionalResource_test.go",
+      "line": 1
+    },
+    {
+      "name": "alert",
+      "type": "module",
+      "file": "models/alert.go",
+      "line": 1
+    },
+    {
+      "name": "alertList",
+      "type": "module",
+      "file": "models/alertList.go",
+      "line": 1
+    },
+    {
+      "name": "alertList_test",
+      "type": "module",
+      "file": "models/alertList_test.go",
+      "line": 1
+    },
+    {
+      "name": "alert_test",
+      "type": "module",
+      "file": "models/alert_test.go",
       "line": 1
     },
     {
@@ -466,6 +502,30 @@
       "name": "algoSha_test",
       "type": "module",
       "file": "models/algoSha_test.go",
+      "line": 1
+    },
+    {
+      "name": "analyticsAnnotation",
+      "type": "module",
+      "file": "models/analyticsAnnotation.go",
+      "line": 1
+    },
+    {
+      "name": "analyticsAnnotationList",
+      "type": "module",
+      "file": "models/analyticsAnnotationList.go",
+      "line": 1
+    },
+    {
+      "name": "analyticsAnnotationList_test",
+      "type": "module",
+      "file": "models/analyticsAnnotationList_test.go",
+      "line": 1
+    },
+    {
+      "name": "analyticsAnnotation_test",
+      "type": "module",
+      "file": "models/analyticsAnnotation_test.go",
       "line": 1
     },
     {
@@ -1535,85 +1595,13 @@
       "type": "module",
       "file": "models/database_test.go",
       "line": 1
-    },
-    {
-      "name": "dedicatedDatabase",
-      "type": "module",
-      "file": "models/dedicatedDatabase.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackup",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackup.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackupList",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackupList.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackupList_test",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackupList_test.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackupStorage",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackupStorage.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackupStorage_test",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackupStorage_test.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBackup_test",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBackup_test.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBranch",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBranch.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBranchList",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBranchList.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBranchList_test",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBranchList_test.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseBranch_test",
-      "type": "module",
-      "file": "models/dedicatedDatabaseBranch_test.go",
-      "line": 1
-    },
-    {
-      "name": "dedicatedDatabaseExecution",
-      "type": "module",
-      "file": "models/dedicatedDatabaseExecution.go",
-      "line": 1
     }
   ],
   "scorecard": {
-    "overall_score": 73.55,
+    "overall_score": 74.0,
     "overall_grade": "C",
-    "technical_debt_score": 26.45,
-    "remediation_hours": 50.61,
+    "technical_debt_score": 26.0,
+    "remediation_hours": 50.0,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1652,10 +1640,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 97.0,
+        "score": 100.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=1, operational_antipatterns=1, parallel_branches=False"
+        "details": "workflows=1, operational_antipatterns=0, parallel_branches=False"
       }
     }
   },
@@ -1821,8 +1809,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "project/project_test.go",
-      "start_line": 871,
-      "end_line": 871,
+      "start_line": 1050,
+      "end_line": 1050,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.3536,
       "message": "Private key material header detected."
@@ -1832,8 +1820,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "project/project_test.go",
-      "start_line": 1611,
-      "end_line": 1611,
+      "start_line": 1935,
+      "end_line": 1935,
       "redacted_snippet": "\"applicationSecret\": \"A1bC***REDACTED***\",",
       "entropy": 4.9069,
       "message": "High-entropy credential candidate (H=4.91 > 4.5) detected."
@@ -1897,7 +1885,7 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "9e0938a4-fba2-4a4f-a018-2776c9038953",
+      "source": "baf69388-c059-4a5f-a627-e5f5f33b96a9",
       "source_type": "code_module",
       "target": "autoclose.yml#auto_close",
       "target_type": "ci_job",

@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for chatwoot/ai-agents
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — chatwoot/ai-agents
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -152,22 +153,35 @@ Showing top 60 representative components out of 79 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (87.40/100)
-- **Technical Debt Score**: 12.60
-- **Estimated Remediation Effort**: 8.65h
+- **Overall Grade**: `C` (73.28/100)
+- **Technical Debt Score**: 26.72
+- **Estimated Remediation Effort**: 23.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=17, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `A` | 91.18 | 0.15 | dependencies=17, outdated=0, vulnerable=3, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=2, operational_antipatterns=2, parallel_branches=False |
-| Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 17 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 17 | **Vulnerabilities**: 11 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-369m-2gv6-mw28`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xjh-m3qx-49wc`** `jekyll` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6f62-3596-g6w7`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6mq2-37j5-w6r6`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8474-xrp6-wh69`** `activesupport` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89vf-4333-qx8v`** `activesupport` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg4j-q9v8-6v38`** `activesupport` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gwfg-cqmg-cf8f`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r995-q44h-hr64`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wfrc-r6c6-7j9r`** `webrick` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `activesupport` `7.2` (gem, `Gemfile`)
@@ -193,6 +207,7 @@ Showing top 60 representative components out of 79 across 3 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — chatwoot/ai-agents
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

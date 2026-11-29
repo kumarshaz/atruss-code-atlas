@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.Electron
 # Repository Architecture Analysis: RocketChat/Rocket.Chat.Electron
 
 ## Metadata
-- **SHA**: `3464c10bff4cc615100b31c3fa5d82c084a8c7fe`
+- **SHA**: `3898414727e17fb889f474c8c4010cb23a5af3c9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.42
-- **avg_cyclomatic_complexity**: 3.51
+- **avg_cyclomatic_complexity**: 3.5
 - **component_count**: 178
-- **dead_code_count**: 27
-- **dead_code_symbols**: 27 entry(ies)
-- **duplication_pct**: 86.22
+- **dead_code_count**: 28
+- **dead_code_symbols**: 28 entry(ies)
+- **duplication_pct**: 85.93
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 743
+- **files_analyzed**: 766
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 122250
+- **loc**: 127766
 - **max_cognitive_complexity**: 199
 - **max_cyclomatic_complexity**: 126
-- **sloc**: 101639
-- **test_file_count**: 284
+- **sloc**: 106220
+- **test_file_count**: 294
 
 # Architecture: RocketChat/Rocket.Chat.Electron
 
 ## Context
 - **Repository**: `RocketChat/Rocket.Chat.Electron`
-- **SHA**: `3464c10bff4cc615100b31c3fa5d82c084a8c7fe`
+- **SHA**: `3898414727e17fb889f474c8c4010cb23a5af3c9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.Electron
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — RocketChat/Rocket.Chat.Electron
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -149,23 +150,23 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.44/100)
-- **Technical Debt Score**: 52.56
-- **Estimated Remediation Effort**: 77.63h
+- **Overall Grade**: `F` (46.91/100)
+- **Technical Debt Score**: 53.09
+- **Estimated Remediation Effort**: 139.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 27.96 | 0.20 | avg_cc=3.51, max_cc=126, duplication=86.22%, dead_code=27 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=124, outdated=0, vulnerable=0, has_lockfile=False |
+| Code Quality | `F` | 28.00 | 0.20 | avg_cc=3.50, max_cc=126, duplication=85.93%, dead_code=28 |
+| Dependency Health | `B` | 81.37 | 0.15 | dependencies=124, outdated=0, vulnerable=9, has_lockfile=False |
 | Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.42, max_cognitive=199, fitness_violations=4, oversized_files=13 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DownloadsStatusBar -> LogStatusBar -> DownloadsStatusBar)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.22) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.93) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (199.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (126.0) exceeds policy threshold (20.0).
 
@@ -174,7 +175,49 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 62 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `11.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pq3-5fj3-cg6v`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3w6x-2g7m-8v23`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-445q-vr5w-6q77`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4hqw-qxg8-jxx2`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-542g-h47m-68v8`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6chq-wfr3-2hj9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.7.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-76mc-f452-cxcm`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-777c-7fjr-54vf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7q8q-rj6j-mhjq`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-898c-q2cr-xwhg`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9fr6-4gfg-395g`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c2j3-45gr-mqc4`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cmwh-pvxp-8882`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-crv5-9vww-q3g8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fvcv-3m26-pcqx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gvmj-g25r-r7wr`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h7mw-gpvr-xq4m`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hfxv-24rg-xrqf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hpcv-96wg-7vj8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j5f8-grm9-p9fc`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8rh-479h-cp32`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/core` `1.10.1` (npm, `workspaces/desktop-release-action/package.json`)
@@ -213,6 +256,7 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -233,6 +277,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — RocketChat/Rocket.Chat.Electron
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

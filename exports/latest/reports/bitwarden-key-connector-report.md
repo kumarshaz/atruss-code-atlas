@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 # Repository Architecture Analysis: bitwarden/key-connector
 
 ## Metadata
-- **SHA**: `a41978a24fb9ebaf357ca13c4b525e46d103b574`
+- **SHA**: `1bda04b7aac31db9e770756e0f87c631454437e5`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 
 ## Context
 - **Repository**: `bitwarden/key-connector`
-- **SHA**: `a41978a24fb9ebaf357ca13c4b525e46d103b574`
+- **SHA**: `1bda04b7aac31db9e770756e0f87c631454437e5`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/key-connector
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -108,16 +109,16 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.40/100)
-- **Technical Debt Score**: 56.60
-- **Estimated Remediation Effort**: 126.65h
+- **Overall Grade**: `F` (44.30/100)
+- **Technical Debt Score**: 55.70
+- **Estimated Remediation Effort**: 125.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.33, max_cc=13, duplication=80.00%, dead_code=16 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=32, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.38, max_cognitive=16, fitness_violations=22, oversized_files=1 |
-| Pipeline Health | `D` | 61.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
+| Pipeline Health | `D` | 67.00 | 0.15 | workflows=6, operational_antipatterns=7, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=10 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -197,6 +198,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -229,6 +231,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/key-connector
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

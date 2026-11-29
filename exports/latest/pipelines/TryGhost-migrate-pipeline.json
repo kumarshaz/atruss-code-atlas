@@ -1,23 +1,24 @@
 {
   "org": "TryGhost",
   "repository": "migrate",
-  "sha": "c107687d87552cd03ed5adf40f018728f74029a6",
-  "analyzed_at": "2026-11-15T05:22:58Z",
+  "sha": "d04fadd05171b4e48062b8e54570a7c53dda52c3",
+  "analyzed_at": "2026-11-29T16:13:13Z",
   "workflows": [
     {
       "id": "publish.yml",
       "path": ".github/workflows/publish.yml",
-      "name": "Publish",
+      "name": "Release and Publish",
       "triggers": [
+        "schedule",
         "workflow_run",
         "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "publish",
-          "name": "Publish to npm",
+          "name": "Release and publish to npm",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 14,
           "needs": []
         }
       ],
@@ -58,20 +59,20 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 33,
-          "end_line": 213,
+          "start_line": 49,
+          "end_line": 279,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 33,
-          "end_line": 213,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 108,
+          "end_line": 108,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ]
     },
@@ -88,7 +89,7 @@
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -152,7 +153,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 12,
-          "end_line": 23,
+          "end_line": 24,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -162,8 +163,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 25,
-          "end_line": 42,
+          "start_line": 26,
+          "end_line": 43,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -173,8 +174,8 @@
           "message": "Job 'required-checks-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 44,
-          "end_line": 55,
+          "start_line": 45,
+          "end_line": 56,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

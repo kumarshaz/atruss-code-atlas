@@ -122,6 +122,22 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GO-2026-5932",
+              "name": "VULNERABILITY_GO-2026-5932",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5932 affecting golang.org/x/crypto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -1529,6 +1545,32 @@
             "category": "pipeline",
             "repository": "apache/camel-k",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.58.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 119,
+                  "endLine": 119
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/camel-k"
           }
         },
         {

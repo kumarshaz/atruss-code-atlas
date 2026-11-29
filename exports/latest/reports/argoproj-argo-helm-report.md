@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 # Repository Architecture Analysis: argoproj/argo-helm
 
 ## Metadata
-- **SHA**: `c947077fd0de0259fc932f996a4e4acb6763b926`
+- **SHA**: `4cc80e4b7ca264085e942f12e1aa7af9916d8498`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.89
 - **avg_cyclomatic_complexity**: 3.78
-- **component_count**: 297
+- **component_count**: 303
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.21
 - **file_complexities**: 5 entry(ies)
-- **files_analyzed**: 302
+- **files_analyzed**: 308
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 20 entry(ies)
-- **loc**: 92035
+- **loc**: 92126
 - **max_cognitive_complexity**: 16
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86288
+- **sloc**: 86356
 
 # Architecture: argoproj/argo-helm
 
 ## Context
 - **Repository**: `argoproj/argo-helm`
-- **SHA**: `c947077fd0de0259fc932f996a4e4acb6763b926`
+- **SHA**: `4cc80e4b7ca264085e942f12e1aa7af9916d8498`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argo-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -47,13 +48,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["argoproj/argo-helm (297 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_argo_cd["charts/argo-cd (155)"]
+    repo_root(["argoproj/argo-helm (303 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_argo_cd["charts/argo-cd (161)"]
       direction TB
-      dir_0_charts_argo_cd["charts/argo-cd (155)"]:::atlasCategory
+      dir_0_charts_argo_cd["charts/argo-cd (161)"]:::atlasCategory
       sub_0_0_templates["templates (135)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_0_templates
-      sub_0_1_ci["ci (18)"]:::atlasWorkflow
+      sub_0_1_ci["ci (24)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_1_ci
       sub_0_2__module_root_["(module root) (2)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_2__module_root_
@@ -111,9 +112,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 297 across 6 module group(s):
+Showing top 60 representative components out of 303 across 6 module group(s):
 
-- **Module `charts/argo-cd`** (155 components — module: 155)
+- **Module `charts/argo-cd`** (161 components — module: 161)
 - **Module `charts/argo-workflows`** (52 components — module: 52)
 - **Module `charts/argo-rollouts`** (32 components — module: 32)
 - **Module `charts/argo-events`** (21 components — module: 21)
@@ -183,22 +184,40 @@ Showing top 60 representative components out of 297 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.01/100)
-- **Technical Debt Score**: 34.99
-- **Estimated Remediation Effort**: 28.79h
+- **Overall Grade**: `F` (55.31/100)
+- **Technical Debt Score**: 44.69
+- **Estimated Remediation Effort**: 46.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 96.56 | 0.20 | avg_cc=3.78, max_cc=11, duplication=0.21%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=2, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `D` | 60.00 | 0.15 | dependencies=2, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=3.89, max_cognitive=16, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 7.00 | 0.15 | workflows=10, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 32.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=0 |
+| Pipeline Health | `F` | 10.00 | 0.15 | workflows=10, operational_antipatterns=19, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=3, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 2 | **Vulnerabilities**: 16 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9hjg-9r4m-mvj7`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9wx4-h78v-vm56`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cfj3-7x9c-4p3h`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8r2-6x86-q33q`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pg2w-x9wp-vw92`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x84v-xcm2-53pg`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2014-13`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2014-14`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2015-17`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2018-28`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2023-74`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1872`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1873`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-2275`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `CONTRIBUTING.md:150` (`"admin.password": "$2a$***REDACTED***",`)
@@ -213,6 +232,7 @@ Showing top 60 representative components out of 297 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -257,6 +277,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argo-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

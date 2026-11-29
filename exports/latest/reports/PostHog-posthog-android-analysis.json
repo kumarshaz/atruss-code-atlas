@@ -1,56 +1,67 @@
 {
   "repository": "PostHog/posthog-android",
-  "sha": "9621c396b6d22a03a5f0f653bddc3605ba7fefbb",
+  "sha": "2096bec469e8d9bb8bbb47d667954a20cc206fdd",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 481,
-    "loc": 117952,
-    "sloc": 92153,
+    "files_analyzed": 508,
+    "loc": 135448,
+    "sloc": 106235,
     "component_count": 3,
-    "avg_cyclomatic_complexity": 21.39,
-    "max_cyclomatic_complexity": 898,
+    "avg_cyclomatic_complexity": 23.51,
+    "max_cyclomatic_complexity": 1096,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 13.05,
-    "max_cognitive_complexity": 984,
-    "duplication_pct": 81.35,
-    "dead_code_count": 0,
-    "dead_code_symbols": [],
+    "avg_cognitive_complexity": 14.06,
+    "max_cognitive_complexity": 969,
+    "duplication_pct": 82.18,
+    "dead_code_count": 2,
+    "dead_code_symbols": [
+      {
+        "name": "LogLine",
+        "file": "posthog-android/src/main/java/com/posthog/android/replay/internal/LogLine.java",
+        "line": 11
+      },
+      {
+        "name": "LogcatParser",
+        "file": "posthog-android/src/main/java/com/posthog/android/replay/internal/LogcatParser.java",
+        "line": 12
+      }
+    ],
     "file_complexities": [
       {
         "file": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
-        "loc": 3905,
-        "cyclomatic": 898,
-        "cognitive": 984
+        "loc": 3825,
+        "cyclomatic": 921,
+        "cognitive": 969
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHog.kt",
-        "loc": 3048,
-        "cyclomatic": 842,
-        "cognitive": 640
+        "loc": 3865,
+        "cyclomatic": 1096,
+        "cognitive": 776
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/FlagEvaluator.kt",
-        "loc": 1722,
-        "cyclomatic": 344,
-        "cognitive": 416
-      },
-      {
-        "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogFeatureFlags.kt",
-        "loc": 1500,
-        "cyclomatic": 440,
-        "cognitive": 287
+        "loc": 1955,
+        "cyclomatic": 393,
+        "cognitive": 446
       },
       {
         "file": "posthog/src/main/java/com/posthog/internal/PostHogRemoteConfig.kt",
-        "loc": 1783,
-        "cyclomatic": 443,
-        "cognitive": 263
+        "loc": 2035,
+        "cyclomatic": 496,
+        "cognitive": 297
+      },
+      {
+        "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogFeatureFlags.kt",
+        "loc": 1547,
+        "cyclomatic": 473,
+        "cognitive": 283
       },
       {
         "file": "posthog-android/src/test/java/com/posthog/android/replay/PostHogReplayIntegrationTest.kt",
-        "loc": 6616,
-        "cyclomatic": 256,
-        "cognitive": 250
+        "loc": 8220,
+        "cyclomatic": 295,
+        "cognitive": 271
       },
       {
         "file": "posthog/src/main/java/com/posthog/internal/PostHogPushSubscriptionManager.kt",
@@ -60,33 +71,45 @@
       },
       {
         "file": "posthog-android/src/main/java/com/posthog/android/surveys/PostHogSurveysIntegration.kt",
-        "loc": 1294,
-        "cyclomatic": 252,
-        "cognitive": 183
-      },
-      {
-        "file": "posthog-server/src/test/java/com/posthog/server/internal/PostHogFeatureFlagsTest.kt",
-        "loc": 5064,
-        "cyclomatic": 222,
-        "cognitive": 153
-      },
-      {
-        "file": "posthog-server/src/test/java/com/posthog/server/internal/FlagEvaluatorTest.kt",
-        "loc": 3929,
-        "cyclomatic": 183,
-        "cognitive": 138
+        "loc": 1296,
+        "cyclomatic": 255,
+        "cognitive": 186
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHogStateless.kt",
-        "loc": 981,
-        "cyclomatic": 285,
-        "cognitive": 131
+        "loc": 1139,
+        "cyclomatic": 335,
+        "cognitive": 170
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogQueue.kt",
+        "loc": 826,
+        "cyclomatic": 130,
+        "cognitive": 163
+      },
+      {
+        "file": "posthog-server/src/test/java/com/posthog/server/internal/FlagEvaluatorTest.kt",
+        "loc": 4169,
+        "cyclomatic": 204,
+        "cognitive": 156
+      },
+      {
+        "file": "posthog-server/src/test/java/com/posthog/server/internal/PostHogFeatureFlagsTest.kt",
+        "loc": 5067,
+        "cyclomatic": 225,
+        "cognitive": 153
       },
       {
         "file": "posthog/src/test/java/com/posthog/PostHogTest.kt",
-        "loc": 7189,
-        "cyclomatic": 234,
-        "cognitive": 124
+        "loc": 8305,
+        "cyclomatic": 261,
+        "cognitive": 141
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogApi.kt",
+        "loc": 1012,
+        "cyclomatic": 175,
+        "cognitive": 116
       },
       {
         "file": "posthog-android/src/main/java/com/posthog/android/internal/InteractionTarget.kt",
@@ -95,10 +118,16 @@
         "cognitive": 103
       },
       {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogQueue.kt",
-        "loc": 567,
-        "cyclomatic": 82,
-        "cognitive": 84
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogSendCachedEventsIntegration.kt",
+        "loc": 215,
+        "cyclomatic": 52,
+        "cognitive": 94
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/internal/replay/PostHogTriggerGroupsEvaluator.kt",
+        "loc": 413,
+        "cyclomatic": 103,
+        "cognitive": 93
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogMemoryQueue.kt",
@@ -114,14 +143,26 @@
       },
       {
         "file": "posthog/src/main/java/com/posthog/internal/errortracking/ThrowableCoercer.kt",
-        "loc": 433,
+        "loc": 431,
         "cyclomatic": 63,
         "cognitive": 76
       },
       {
+        "file": "posthog-server/src/test/java/com/posthog/server/PostHogKnownAbsentPropertyKeysTest.kt",
+        "loc": 1103,
+        "cyclomatic": 36,
+        "cognitive": 70
+      },
+      {
+        "file": "posthog-android/src/main/java/com/posthog/android/internal/PostHogActivityLifecycleCallbackIntegration.kt",
+        "loc": 253,
+        "cyclomatic": 50,
+        "cognitive": 64
+      },
+      {
         "file": "posthog-android/src/main/java/com/posthog/android/PostHogAndroid.kt",
-        "loc": 304,
-        "cyclomatic": 48,
+        "loc": 308,
+        "cyclomatic": 49,
         "cognitive": 64
       },
       {
@@ -131,40 +172,10 @@
         "cognitive": 63
       },
       {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogSendCachedEventsIntegration.kt",
-        "loc": 159,
-        "cyclomatic": 33,
-        "cognitive": 60
-      },
-      {
         "file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHost.kt",
         "loc": 406,
         "cyclomatic": 79,
         "cognitive": 59
-      },
-      {
-        "file": "posthog-android/src/main/java/com/posthog/android/internal/PostHogActivityLifecycleCallbackIntegration.kt",
-        "loc": 250,
-        "cyclomatic": 49,
-        "cognitive": 59
-      },
-      {
-        "file": "posthog-android/src/main/java/com/posthog/android/internal/InteractionResponseSnapshot.kt",
-        "loc": 135,
-        "cyclomatic": 45,
-        "cognitive": 58
-      },
-      {
-        "file": "posthog-android/src/test/java/com/posthog/android/replay/WindowDrawStateProtocolTest.kt",
-        "loc": 209,
-        "cyclomatic": 26,
-        "cognitive": 56
-      },
-      {
-        "file": "posthog-server/src/main/java/com/posthog/server/PostHogRequestContext.kt",
-        "loc": 348,
-        "cyclomatic": 72,
-        "cognitive": 55
       }
     ],
     "import_edges": [
@@ -226,11 +237,6 @@
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogAndroidGradlePlugin.kt",
         "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
-        "target_symbol": "add",
         "confidence": 0.8
       },
       {
@@ -371,6 +377,11 @@
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
         "target_symbol": "toString",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliCommandLineTest.kt",
+        "target_symbol": "posthog",
         "confidence": 0.8
       },
       {
@@ -669,7 +680,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 240,
+    "test_file_count": 259,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -708,7 +719,7 @@
             {
               "name": "Set up Java 17",
               "if": "needs.detect-markdown-only.outputs.markdown_only != 'true'",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -784,22 +795,10 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'detect-markdown-only' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-markdown-only' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build.yml",
-          "start_line": 15,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -881,22 +880,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changeset-hygiene.yml",
-          "start_line": 17,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/changeset-hygiene.yml",
@@ -959,7 +944,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@1fc58d04a4d4374f921bdac573c3811c240f9c26",
+              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -968,7 +953,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@1fc58d04a4d4374f921bdac573c3811c240f9c26",
+              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1036,6 +1021,7 @@
         "generate-references": {
           "name": "Generate SDK reference",
           "runs-on": "ubuntu-latest",
+          "environment": "Release",
           "permissions": {
             "contents": "read"
           },
@@ -1068,7 +1054,7 @@
             },
             {
               "name": "Set up Java 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -1076,7 +1062,7 @@
             },
             {
               "name": "Set up Python",
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "3.13"
               }
@@ -1110,7 +1096,7 @@
           "runner": "ubuntu-latest",
           "steps_count": 7,
           "needs": [],
-          "environment": null
+          "environment": "Release"
         }
       ],
       "dag_metrics": {
@@ -1120,10 +1106,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[LOW] NO_TIMEOUT: Job 'generate-references' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/generate-references.yml",
+          "start_line": 11,
+          "end_line": 67,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
         {
           "rule_id": "ATRUSS-PIPE-002",
           "type": "NO_CACHE",
@@ -1131,8 +1129,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
-          "start_line": 50,
-          "end_line": 55,
+          "start_line": 52,
+          "end_line": 57,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1143,7 +1141,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 65,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1267,22 +1265,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'lint-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-pr.yml",
-          "start_line": 16,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/lint-pr.yml",
@@ -1544,7 +1528,7 @@
             },
             {
               "name": "Set up Java 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -1552,7 +1536,7 @@
             },
             {
               "name": "Set up Python",
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "3.13"
               }
@@ -1723,7 +1707,7 @@
             },
             {
               "name": "Set up Java 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -1895,7 +1879,6 @@
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[LOW] NO_TIMEOUT: Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'version-bump' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -1922,17 +1905,6 @@
           "file_source": ".github/workflows/release.yml",
           "start_line": 20,
           "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 44,
-          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2058,11 +2030,11 @@
       ],
       "jobs": {
         "test-android-sdk": {
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@75fb00092c6045daef60c30acc10ac83afefbfe9",
+          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@003d4162421193b458bbaa93fbb7bb0d0104bc3b",
           "with": {
             "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
             "adapter-context": ".",
-            "test-harness-version": "0.10.0",
+            "test-harness-version": "1.34.0",
             "report-name": "android-sdk-compliance-report"
           }
         }
@@ -2083,22 +2055,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'test-android-sdk' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test-android-sdk' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdk-compliance-tests.yml",
-          "start_line": 24,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/sdk-compliance-tests.yml",
@@ -2235,31 +2193,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 38.63,
+    "overall_score": 36.05,
     "overall_grade": "F",
-    "technical_debt_score": 61.37,
-    "remediation_hours": 103.61,
+    "technical_debt_score": 63.95,
+    "remediation_hours": 130.42,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 20.0,
+        "score": 16.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=21.39, max_cc=898, duplication=81.35%, dead_code=0"
+        "details": "avg_cc=23.51, max_cc=1096, duplication=82.18%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=18, pipeline_security_findings=1"
+        "details": "vulnerabilities=23, secrets=18, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 12.85,
+        "score": 12.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=13.05, max_cognitive=984, fitness_violations=3, oversized_files=14"
+        "details": "avg_cognitive=14.06, max_cognitive=969, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2270,17 +2228,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 93.98,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=131, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=133, outdated=0, vulnerable=16, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 48.0,
+        "score": 43.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=17, parallel_branches=True"
+        "details": "workflows=10, operational_antipatterns=13, parallel_branches=True"
       }
     }
   },
@@ -2322,7 +2280,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r937-wjx7-w2jp"
+      ]
     },
     {
       "name": "org.jetbrains.kotlin:compose-compiler-gradle-plugin",
@@ -2790,7 +2750,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-r825-w8mm-5pxw"
+      ]
     },
     {
       "name": "package-manager-detector",
@@ -2855,7 +2819,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-pqg4-j6r4-53mv"
+      ]
     },
     {
       "name": "sisteransi",
@@ -3102,7 +3068,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-269g-pwp5-87pp"
+      ]
     },
     {
       "name": "org.jetbrains.kotlin:kotlin-test-junit",
@@ -3258,7 +3226,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4jrv-ppp4-jm57"
+      ]
     },
     {
       "name": "org.jetbrains.kotlin:kotlin-test-junit",
@@ -3479,7 +3449,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj",
+        "GHSA-4hc2-jh7r-wrc3"
+      ]
     },
     {
       "name": "androidx.compose.ui:ui-tooling",
@@ -3531,7 +3504,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj",
+        "GHSA-4hc2-jh7r-wrc3"
+      ]
     },
     {
       "name": "com.google.code.gson:gson",
@@ -3544,7 +3520,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4jrv-ppp4-jm57"
+      ]
     },
     {
       "name": "org.slf4j:slf4j-simple",
@@ -3583,7 +3561,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-36p3-wjmg-h94x"
+      ]
     },
     {
       "name": "org.springframework.boot:spring-boot-starter-test",
@@ -3622,7 +3602,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4jrv-ppp4-jm57"
+      ]
     },
     {
       "name": "org.mockito.kotlin:mockito-kotlin",
@@ -3674,7 +3656,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4jrv-ppp4-jm57"
+      ]
     },
     {
       "name": "com.squareup.okhttp3:okhttp",
@@ -3687,7 +3671,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj",
+        "GHSA-4hc2-jh7r-wrc3"
+      ]
     },
     {
       "name": "org.codehaus.mojo:animal-sniffer-annotations",
@@ -3817,7 +3804,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4jrv-ppp4-jm57"
+      ]
     },
     {
       "name": "com.squareup.okhttp3:okhttp",
@@ -3830,7 +3819,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj",
+        "GHSA-4hc2-jh7r-wrc3"
+      ]
     },
     {
       "name": "com.squareup.okio:okio",
@@ -3843,6 +3835,34 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-w33c-445m-f8w7"
+      ]
+    },
+    {
+      "name": "com.posthog:posthog-android",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/com.posthog/posthog-android",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 118,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "com.posthog:posthog-server",
+      "version": "2.26.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/com.posthog/posthog-server@2.26.0",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 124,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
       "vulnerability_ids": []
     },
     {
@@ -3851,7 +3871,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations",
       "manifest_file": "posthog/build.gradle.kts",
-      "line": 112,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3864,7 +3884,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito.kotlin/mockito-kotlin",
       "manifest_file": "posthog/build.gradle.kts",
-      "line": 124,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3877,7 +3897,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-inline",
       "manifest_file": "posthog/build.gradle.kts",
-      "line": 125,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3890,7 +3910,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-test-junit",
       "manifest_file": "posthog/build.gradle.kts",
-      "line": 126,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3903,7 +3923,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.squareup.okhttp3/mockwebserver",
       "manifest_file": "posthog/build.gradle.kts",
-      "line": 127,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3986,10 +4006,313 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj",
+        "GHSA-4hc2-jh7r-wrc3"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-r937-wjx7-w2jp",
+      "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "buildSrc/build.gradle.kts",
+      "line": 27
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 149
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 149
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 149
+    },
+    {
+      "id": "GHSA-pqg4-j6r4-53mv",
+      "package": "shell-quote",
+      "purl": "pkg:npm/shell-quote@1.10.0",
+      "installed_version": "1.10.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 167
+    },
+    {
+      "id": "GHSA-269g-pwp5-87pp",
+      "package": "junit:junit",
+      "purl": "pkg:maven/junit/junit",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-android-surveys-compose/build.gradle.kts",
+      "line": 99
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "package": "com.google.code.gson:gson",
+      "purl": "pkg:maven/com.google.code.gson/gson",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-android/build.gradle.kts",
+      "line": 139
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-samples/posthog-android-sample/build.gradle.kts",
+      "line": 97
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-samples/posthog-android-sample/build.gradle.kts",
+      "line": 97
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-samples/posthog-java-sample/build.gradle.kts",
+      "line": 22
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-samples/posthog-java-sample/build.gradle.kts",
+      "line": 22
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "package": "com.google.code.gson:gson",
+      "purl": "pkg:maven/com.google.code.gson/gson",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-samples/posthog-java-sample/build.gradle.kts",
+      "line": 23
+    },
+    {
+      "id": "GHSA-36p3-wjmg-h94x",
+      "package": "org.springframework.boot:spring-boot-starter-web",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-samples/posthog-spring-sample/build.gradle.kts",
+      "line": 17
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "package": "com.google.code.gson:gson",
+      "purl": "pkg:maven/com.google.code.gson/gson",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-server-openfeature/build.gradle.kts",
+      "line": 85
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "package": "com.google.code.gson:gson",
+      "purl": "pkg:maven/com.google.code.gson/gson",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog-server/build.gradle.kts",
+      "line": 100
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-server/build.gradle.kts",
+      "line": 103
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog-server/build.gradle.kts",
+      "line": 103
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "package": "com.google.code.gson:gson",
+      "purl": "pkg:maven/com.google.code.gson/gson",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 106
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 109
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 109
+    },
+    {
+      "id": "GHSA-w33c-445m-f8w7",
+      "package": "com.squareup.okio:okio",
+      "purl": "pkg:maven/com.squareup.okio/okio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "posthog/build.gradle.kts",
+      "line": 111
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "sdk_compliance_adapter/build.gradle.kts",
+      "line": 25
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "sdk_compliance_adapter/build.gradle.kts",
+      "line": 25
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -4001,17 +4324,6 @@
       "redacted_snippet": "private val closedKey = \"$CLO***REDACTED***\"",
       "entropy": 4.5427,
       "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "posthog-android/src/test/resources/json/snapshots/batch-request.json",
-      "start_line": 11,
-      "end_line": 11,
-      "redacted_snippet": "\"api_key\": \"_6SG***REDACTED***\",",
-      "entropy": 5.0542,
-      "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -4040,8 +4352,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt",
-      "start_line": 16,
-      "end_line": 16,
+      "start_line": 15,
+      "end_line": 15,
       "redacted_snippet": "//        val projectToken = \"_6SG***REDACTED***\"",
       "entropy": 5.0542,
       "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
@@ -4051,8 +4363,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt",
-      "start_line": 18,
-      "end_line": 18,
+      "start_line": 17,
+      "end_line": 17,
       "redacted_snippet": "val projectToken = \"phc_***REDACTED***\"",
       "entropy": 4.8842,
       "message": "High-entropy credential candidate (H=4.88 > 4.5) detected."
@@ -4062,8 +4374,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt",
-      "start_line": 20,
-      "end_line": 20,
+      "start_line": 19,
+      "end_line": 19,
       "redacted_snippet": "//        val projectToken = \"phc_***REDACTED***\"",
       "entropy": 4.8151,
       "message": "High-entropy credential candidate (H=4.82 > 4.5) detected."
@@ -4073,8 +4385,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt",
-      "start_line": 98,
-      "end_line": 98,
+      "start_line": 100,
+      "end_line": 100,
       "redacted_snippet": "\"api_key\": \"_6SG***REDACTED***\",",
       "entropy": 5.0542,
       "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
@@ -4084,8 +4396,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt",
-      "start_line": 233,
-      "end_line": 233,
+      "start_line": 235,
+      "end_line": 235,
       "redacted_snippet": "\"api_key\": \"_6SG***REDACTED***\",",
       "entropy": 5.0542,
       "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
@@ -4188,6 +4500,17 @@
       "redacted_snippet": "\"api_key\": \"_6SG***REDACTED***\",",
       "entropy": 5.0542,
       "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthog/src/test/resources/json/remote-config-v2-trigger-groups.json",
+      "start_line": 2,
+      "end_line": 2,
+      "redacted_snippet": "\"token\": \"phc_***REDACTED***\",",
+      "entropy": 5.0704,
+      "message": "High-entropy credential candidate (H=5.07 > 4.5) detected."
     }
   ],
   "fitness_violations": [
@@ -4195,7 +4518,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (81.35) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (82.18) exceeds policy threshold (15.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4208,7 +4531,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (984.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (969.0) exceeds policy threshold (25.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -4221,7 +4544,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (898.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (1096.0) exceeds policy threshold (20.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -4232,6 +4555,13 @@
     }
   ],
   "code_to_cloud_edges": [
+    {
+      "source": "generate-references.yml#generate-references",
+      "source_type": "ci_job",
+      "target": "Release",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
     {
       "source": "release.yml#version-bump",
       "source_type": "ci_job",

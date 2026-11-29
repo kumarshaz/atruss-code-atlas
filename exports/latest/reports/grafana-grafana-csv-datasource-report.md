@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-csv-datasource
 # Repository Architecture Analysis: grafana/grafana-csv-datasource
 
 ## Metadata
-- **SHA**: `37d4eb52886ce418997fe8f3403b0a899d86c069`
+- **SHA**: `350568edd69a87dc69d1dad85ccf37ca82a8b8b9`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-csv-datasource
 
 ## Context
 - **Repository**: `grafana/grafana-csv-datasource`
-- **SHA**: `37d4eb52886ce418997fe8f3403b0a899d86c069`
+- **SHA**: `350568edd69a87dc69d1dad85ccf37ca82a8b8b9`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/grafana-csv-datasource
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/grafana-csv-datasource
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -86,22 +87,34 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.17/100)
-- **Technical Debt Score**: 15.83
-- **Estimated Remediation Effort**: 12.51h
+- **Overall Grade**: `C` (71.89/100)
+- **Technical Debt Score**: 28.11
+- **Estimated Remediation Effort**: 23.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 84.61 | 0.20 | avg_cc=1.73, max_cc=10, duplication=10.26%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1718, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.44 | 0.15 | dependencies=1707, outdated=0, vulnerable=19, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.05, max_cognitive=9, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `F` | 57.00 | 0.15 | workflows=5, operational_antipatterns=3, parallel_branches=False |
+| Security | `F` | 30.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1718 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1707 | **Vulnerabilities**: 10 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.16.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `19.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/grafana/dsconfig/schema` `0.0.13` (golang, `go.mod`)
@@ -134,19 +147,20 @@ graph TD;
 - `@grafana/tsconfig` `2.2.0` (npm, `package.json`)
 - `@grafana/ui` `13.2.4` (npm, `package-lock.json`)
 - `@grafana/ui` `13.2.4` (npm, `package.json`)
-- ... (+1688 more dependencies)
+- ... (+1677 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_bc69a8e2_5e50_4c94_a52f_0bffb36a3ea5["bc69a8e2-5e50-4c94-a52f-0bffb36a3ea5"]:::atlasCategory
+        mod_aaa38ff3_5dac_48f8_8e40_23ba9dd162cb["aaa38ff3-5dac-48f8-8e40-23ba9dd162cb"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -156,21 +170,22 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_docker_compose_yaml
-    mod_bc69a8e2_5e50_4c94_a52f_0bffb36a3ea5 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_bc69a8e2_5e50_4c94_a52f_0bffb36a3ea5 -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_aaa38ff3_5dac_48f8_8e40_23ba9dd162cb -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_aaa38ff3_5dac_48f8_8e40_23ba9dd162cb -->|PACKAGED_BY| art_docker_compose_yaml
 ```
 
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
-- `bc69a8e2-5e50-4c94-a52f-0bffb36a3ea5` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
-- `bc69a8e2-5e50-4c94-a52f-0bffb36a3ea5` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `aaa38ff3-5dac-48f8-8e40-23ba9dd162cb` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `aaa38ff3-5dac-48f8-8e40-23ba9dd162cb` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/grafana-csv-datasource
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/realtime
 # Repository Architecture Analysis: supabase/realtime
 
 ## Metadata
-- **SHA**: `da941e1a64a2937a4d06147172c2d3b6f6d2f2a9`
+- **SHA**: `ccb1bf8c47e34fc3d29710935972244d2437086d`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/realtime
 - **component_count**: 253
 - **dead_code_count**: 12
 - **dead_code_symbols**: 12 entry(ies)
-- **duplication_pct**: 2.11
+- **duplication_pct**: 1.98
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 689
+- **files_analyzed**: 723
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Phoenix
 - **import_edges**: 100 entry(ies)
-- **loc**: 141173
+- **loc**: 152145
 - **max_cognitive_complexity**: 38
 - **max_cyclomatic_complexity**: 30
-- **sloc**: 108814
-- **test_file_count**: 425
+- **sloc**: 117051
+- **test_file_count**: 445
 
 # Architecture: supabase/realtime
 
 ## Context
 - **Repository**: `supabase/realtime`
-- **SHA**: `da941e1a64a2937a4d06147172c2d3b6f6d2f2a9`
+- **SHA**: `ccb1bf8c47e34fc3d29710935972244d2437086d`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/realtime
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/realtime
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["supabase/realtime (253 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (212)"]
+    subgraph sg_dir_0_lib["lib (209)"]
       direction TB
-      dir_0_lib["lib (212)"]:::atlasCategory
-      sub_0_0_realtime["realtime (198)"]:::atlasWorkflow
+      dir_0_lib["lib (209)"]:::atlasCategory
+      sub_0_0_realtime["realtime (195)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_realtime
       sub_0_1_extensions["extensions (10)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_extensions
@@ -75,7 +76,14 @@ graph TD;
       dir_1_forum --> sub_1_more
     end
     repo_root --> dir_1_forum
-    dir_2_dev["dev (7)"]:::atlasCategory
+    subgraph sg_dir_2_dev["dev (10)"]
+      direction TB
+      dir_2_dev["dev (10)"]:::atlasCategory
+      sub_2_0_bench["bench (8)"]:::atlasWorkflow
+      dir_2_dev --> sub_2_0_bench
+      sub_2_1_scripts["scripts (2)"]:::atlasWorkflow
+      dir_2_dev --> sub_2_1_scripts
+    end
     repo_root --> dir_2_dev
     dir_3_config["config (5)"]:::atlasCategory
     repo_root --> dir_3_config
@@ -89,9 +97,9 @@ graph TD;
 
 Showing top 60 representative components out of 253 across 8 module group(s):
 
-- **Module `lib`** (212 components — module: 212)
+- **Module `lib`** (209 components — module: 209)
 - **Module `forum`** (21 components — module: 21)
-- **Module `dev`** (7 components — module: 7)
+- **Module `dev`** (10 components — module: 10)
 - **Module `config`** (5 components — module: 5)
 - **Module `(root)`** (4 components — module: 4)
 - **Module `test`** (2 components — MODULE: 1, module: 1)
@@ -161,17 +169,17 @@ Showing top 60 representative components out of 253 across 8 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.60/100)
-- **Technical Debt Score**: 56.40
-- **Estimated Remediation Effort**: 175.02h
+- **Overall Grade**: `F` (43.13/100)
+- **Technical Debt Score**: 56.87
+- **Estimated Remediation Effort**: 213.61h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.77 | 0.20 | avg_cc=3.89, max_cc=30, duplication=2.11%, dead_code=12 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=130, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 50.97 | 0.20 | avg_cc=3.89, max_cc=30, duplication=1.98%, dead_code=12 |
+| Dependency Health | `A` | 96.56 | 0.15 | dependencies=131, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `F` | 53.00 | 0.15 | avg_cognitive=3.50, max_cognitive=38, fitness_violations=2, oversized_files=2 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=10, pipeline_security_findings=64 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=40, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=40, secrets=10, pipeline_security_findings=64 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -181,7 +189,49 @@ Showing top 60 representative components out of 253 across 8 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 130 | **Vulnerabilities**: 0 | **Secrets**: 10
+- **Dependencies Parsed**: 131 | **Vulnerabilities**: 40 | **Secrets**: 10
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `EEF-CVE-2026-117645`** `phoenix_html` `3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-133555`** `db_connection` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32687`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32687`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32688`** `plug_cowboy` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-48861`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-48862`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-49753`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-49754`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56810`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56811`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56812`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58225`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58225`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58229`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59246`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59249`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-64941`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-66838`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-66838`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-82672`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-82728`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-91043`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-92103`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-92106`** `lazy_html` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-94194`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p26-p43x-fhp8`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2pg6-44cx-c49v`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-628h-q48j-jr6q`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-63mc-hw7g-86rr`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6983-jfq8-485w`** `phoenix` `1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g586-ccqf-7x4r`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mjqx-c6f6-7rc2`** `mint` `1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q8x4-x7mp-5vg2`** `plug_cowboy` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r73h-97w8-m54h`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r73h-97w8-m54h`** `postgrex` `0.22` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `compose.tests.yml:80` (`SECRET_KEY_BASE: UpNV***REDACTED***`)
@@ -214,6 +264,7 @@ Showing top 60 representative components out of 253 across 8 module group(s):
 - `ex_json_schema` `0.11` (hex, `mix.exs`)
 - `excoveralls` `0.18` (hex, `mix.exs`)
 - `floki` `0.30.0` (hex, `mix.exs`)
+- `gen_stage` `1.3` (hex, `mix.exs`)
 - `gettext` `1.0` (hex, `mix.exs`)
 - `jason` `1.3` (hex, `mix.exs`)
 - `joken` `2.6` (hex, `mix.exs`)
@@ -225,21 +276,21 @@ Showing top 60 representative components out of 253 across 8 module group(s):
 - `mimic` `2.0` (hex, `mix.exs`)
 - `mint` `1.4` (hex, `mix.exs`)
 - `mint_web_socket` `1.0` (hex, `mix.exs`)
-- `mix_test_watch` `1.0` (hex, `forum/mix.exs`)
-- ... (+100 more dependencies)
+- ... (+101 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
+        mod_406e9c8f_ad41_4b64_8162_43842303f089["406e9c8f-ad41-4b64-8162-43842303f089"]:::atlasCategory
         mod_assets["assets"]:::atlasCategory
-        mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b["cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b"]:::atlasCategory
         mod_forum["forum"]:::atlasCategory
         mod_policy_eval["policy_eval"]:::atlasCategory
         mod_rollcall["rollcall"]:::atlasCategory
@@ -266,16 +317,16 @@ flowchart LR
         job_update_supabase_js_yml_update_supabase_js["update-supabase-js.yml#update-supabase-js"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|BUILT_BY| job_packaging_yml_docker_arm_build
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|BUILT_BY| job_packaging_yml_docker_x86_build
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|DEPLOYED_BY| job_manual_prod_build_yml_docker_arm_release
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|DEPLOYED_BY| job_prod_build_yml_docker_arm_release
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|DEPLOYED_BY| job_prod_build_yml_docker_x86_release
+    mod_406e9c8f_ad41_4b64_8162_43842303f089 -->|PACKAGED_BY| art_Dockerfile
     mod_assets -->|BUILT_BY| job_lint_yml_assets
     mod_assets -->|BUILT_BY| job_tests_yml_assets_tests
     mod_assets -->|BUILT_BY| job_update_supabase_js_yml_update_supabase_js
     mod_assets -->|PACKAGED_BY| art_Dockerfile
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|BUILT_BY| job_packaging_yml_docker_arm_build
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|BUILT_BY| job_packaging_yml_docker_x86_build
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|DEPLOYED_BY| job_manual_prod_build_yml_docker_arm_release
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|DEPLOYED_BY| job_prod_build_yml_docker_arm_release
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|DEPLOYED_BY| job_prod_build_yml_docker_x86_release
-    mod_cb50dfc3_144a_4cf2_a9c4_107bbc50aa3b -->|PACKAGED_BY| art_Dockerfile
     mod_forum -->|PACKAGED_BY| art_Dockerfile
     mod_policy_eval -->|PACKAGED_BY| art_Dockerfile
     mod_rollcall -->|PACKAGED_BY| art_Dockerfile
@@ -300,16 +351,16 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[BUILT_BY]--> `packaging.yml#docker_arm_build` (ci_job)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[BUILT_BY]--> `packaging.yml#docker_x86_build` (ci_job)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[DEPLOYED_BY]--> `manual_prod_build.yml#docker_arm_release` (ci_job)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[DEPLOYED_BY]--> `prod_build.yml#docker_arm_release` (ci_job)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[DEPLOYED_BY]--> `prod_build.yml#docker_x86_release` (ci_job)
+- `406e9c8f-ad41-4b64-8162-43842303f089` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `assets` (code_module) --[BUILT_BY]--> `lint.yml#assets` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `tests.yml#assets_tests` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `update-supabase-js.yml#update-supabase-js` (ci_job)
 - `assets` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[BUILT_BY]--> `packaging.yml#docker_arm_build` (ci_job)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[BUILT_BY]--> `packaging.yml#docker_x86_build` (ci_job)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[DEPLOYED_BY]--> `manual_prod_build.yml#docker_arm_release` (ci_job)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[DEPLOYED_BY]--> `prod_build.yml#docker_arm_release` (ci_job)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[DEPLOYED_BY]--> `prod_build.yml#docker_x86_release` (ci_job)
-- `cb50dfc3-144a-4cf2-a9c4-107bbc50aa3b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `forum` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `policy_eval` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `rollcall` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -337,6 +388,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/realtime
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

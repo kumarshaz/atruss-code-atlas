@@ -100,6 +100,38 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -244,33 +276,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'audit' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/audit-external-plugin.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -322,145 +327,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/respond.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "endLine": 28
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/review-code.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10,
-                  "endLine": 21
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test-automation-mcp-server-test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 28,
-                  "endLine": 75
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'testing' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test-automation-mcp-server-test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 54,
-                  "endLine": 59
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'launch' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test-automation-mcp-server-test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 77,
-                  "endLine": 133
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/ai-plugins",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (83.43) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (86.12) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -531,6 +401,58 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 92,
+                  "endLine": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 156,
+                  "endLine": 156
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "bitwarden/ai-plugins"
           }
         },

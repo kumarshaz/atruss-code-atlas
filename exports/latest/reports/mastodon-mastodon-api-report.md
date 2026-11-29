@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon-api
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mastodon/mastodon-api
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -138,22 +139,31 @@ Showing top 60 representative components out of 74 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (85.15/100)
-- **Technical Debt Score**: 14.85
-- **Estimated Remediation Effort**: 7.71h
+- **Overall Grade**: `C` (73.10/100)
+- **Technical Debt Score**: 26.90
+- **Estimated Remediation Effort**: 17.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=10, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=10, outdated=0, vulnerable=3, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 39.00 | 0.20 | vulnerabilities=7, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 10 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 10 | **Vulnerabilities**: 7 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3jfp-46x4-xgfj`** `yard` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8mq4-9jjh-9xrc`** `yard` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gj4p-3wh3-2rmf`** `yard` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jppv-gw3r-w3q8`** `rake` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pxcc-8665-phx8`** `yard` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wmjf-jpjj-9f3j`** `rubocop` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xfhh-rx56-rxcr`** `yard` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `fuubar` `*` (gem, `Gemfile`)
@@ -171,26 +181,28 @@ Showing top 60 representative components out of 74 across 2 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c502c201_747f_4532_ad03_5e1675050549["c502c201-747f-4532-ad03-5e1675050549"]:::atlasCategory
+        mod_cbd757fd_867c_42fc_a2c3_0b8bdd14c1b3["cbd757fd-867c-42fc-a2c3-0b8bdd14c1b3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_gempush_yml_build["gempush.yml#build"]:::atlasJob
     end
-    mod_c502c201_747f_4532_ad03_5e1675050549 -->|DEPLOYED_BY| job_gempush_yml_build
+    mod_cbd757fd_867c_42fc_a2c3_0b8bdd14c1b3 -->|DEPLOYED_BY| job_gempush_yml_build
 ```
 
-- `c502c201-747f-4532-ad03-5e1675050549` (code_module) --[DEPLOYED_BY]--> `gempush.yml#build` (ci_job)
+- `cbd757fd-867c-42fc-a2c3-0b8bdd14c1b3` (code_module) --[DEPLOYED_BY]--> `gempush.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mastodon/mastodon-api
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

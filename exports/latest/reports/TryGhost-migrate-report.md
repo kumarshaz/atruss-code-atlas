@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/migrate
 # Repository Architecture Analysis: TryGhost/migrate
 
 ## Metadata
-- **SHA**: `c107687d87552cd03ed5adf40f018728f74029a6`
+- **SHA**: `d04fadd05171b4e48062b8e54570a7c53dda52c3`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for TryGhost/migrate
 - **component_count**: 40
 - **dead_code_count**: 11
 - **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 89.4
+- **duplication_pct**: 89.3
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 520
+- **files_analyzed**: 527
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 100457
-- **max_cognitive_complexity**: 211
-- **max_cyclomatic_complexity**: 145
-- **sloc**: 84657
-- **test_file_count**: 308
+- **loc**: 101474
+- **max_cognitive_complexity**: 202
+- **max_cyclomatic_complexity**: 146
+- **sloc**: 85553
+- **test_file_count**: 315
 
 # Architecture: TryGhost/migrate
 
 ## Context
 - **Repository**: `TryGhost/migrate`
-- **SHA**: `c107687d87552cd03ed5adf40f018728f74029a6`
+- **SHA**: `d04fadd05171b4e48062b8e54570a7c53dda52c3`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/migrate
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/migrate
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -67,7 +68,7 @@ graph TD;
 ```
 
 ## Component Details
-- **0c19b36e-8aa2-4d57-9763-e10bb6da2e13** (`package.json`): MODULE
+- **1c777d7f-94ca-40f1-b664-2c1e8a33c642** (`package.json`): MODULE
 - **@tryghost/listr-smart-renderer** (`packages/listr-smart-renderer/package.json`): MODULE
 - **@tryghost/mg-assetscraper-db** (`packages/mg-assetscraper-db/package.json`): MODULE
 - **@tryghost/mg-beehiiv** (`packages/mg-beehiiv/package.json`): MODULE
@@ -110,24 +111,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.05/100)
-- **Technical Debt Score**: 34.95
-- **Estimated Remediation Effort**: 51.37h
+- **Overall Grade**: `F` (44.33/100)
+- **Technical Debt Score**: 55.67
+- **Estimated Remediation Effort**: 159.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 26.52 | 0.20 | avg_cc=3.87, max_cc=145, duplication=89.40%, dead_code=11 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=354, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.42, max_cognitive=211, fitness_violations=3, oversized_files=9 |
-| Pipeline Health | `C` | 73.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Code Quality | `F` | 26.52 | 0.20 | avg_cc=3.87, max_cc=146, duplication=89.30%, dead_code=11 |
+| Dependency Health | `B` | 83.16 | 0.15 | dependencies=354, outdated=0, vulnerable=13, has_lockfile=False |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.42, max_cognitive=202, fitness_violations=3, oversized_files=9 |
+| Pipeline Health | `C` | 70.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=102, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.4) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (211.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (145.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.3) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (202.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (146.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@tryghost/listr-smart-renderer** (`packages/listr-smart-renderer`, react_ts_js, pnpm)
@@ -166,19 +167,61 @@ graph TD;
 - **@tryghost/mg-utils** (`packages/mg-utils`, react_ts_js, pnpm)
 - **@tryghost/mg-webscraper** (`packages/mg-webscraper`, react_ts_js, pnpm)
 - **@tryghost/mg-wix-csv** (`packages/mg-wix-csv`, react_ts_js, pnpm) -> internal deps: `@tryghost/mg-context, @tryghost/mg-fs-utils, @tryghost/mg-ghost-authors, @tryghost/mg-utils`
-- **@tryghost/mg-wp-api** (`packages/mg-wp-api`, react_ts_js, pnpm) -> internal deps: `@tryghost/mg-context, @tryghost/mg-fs-utils, @tryghost/mg-ghost-authors, @tryghost/mg-shortcodes, @tryghost/mg-utils, @tryghost/mg-webscraper`
+- **@tryghost/mg-wp-api** (`packages/mg-wp-api`, react_ts_js, pnpm) -> internal deps: `@tryghost/mg-clean-html, @tryghost/mg-context, @tryghost/mg-fs-utils, @tryghost/mg-ghost-authors, @tryghost/mg-shortcodes, @tryghost/mg-utils, @tryghost/mg-webscraper`
 - **@tryghost/mg-wp-xml** (`packages/mg-wp-xml`, react_ts_js, pnpm) -> internal deps: `@tryghost/mg-context, @tryghost/mg-fs-utils, @tryghost/mg-ghost-authors, @tryghost/mg-utils, @tryghost/mg-wp-api`
 - **@tryghost/migrate** (`packages/migrate`, react_ts_js, pnpm) -> internal deps: `@tryghost/listr-smart-renderer, @tryghost/mg-assetscraper-db, @tryghost/mg-beehiiv, @tryghost/mg-beehiiv-api, @tryghost/mg-beehiiv-api-members, @tryghost/mg-beehiiv-members, @tryghost/mg-blogger, @tryghost/mg-buttondown, @tryghost/mg-chorus, @tryghost/mg-context, @tryghost/mg-curated-export, @tryghost/mg-curated-members-csv, @tryghost/mg-fs-utils, @tryghost/mg-ghost-api, @tryghost/mg-ghost-authors, @tryghost/mg-html-lexical, @tryghost/mg-jekyll-export, @tryghost/mg-json, @tryghost/mg-letterdrop, @tryghost/mg-libsyn, @tryghost/mg-linkfixer, @tryghost/mg-mailchimp-members, @tryghost/mg-medium-export, @tryghost/mg-medium-members, @tryghost/mg-squarespace-xml, @tryghost/mg-stripe, @tryghost/mg-substack, @tryghost/mg-substack-members-csv, @tryghost/mg-tinynews, @tryghost/mg-tinynews-members, @tryghost/mg-utils, @tryghost/mg-webscraper, @tryghost/mg-wix-csv, @tryghost/mg-wp-api, @tryghost/mg-wp-xml`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 354 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 354 | **Vulnerabilities**: 102 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-374f-7chj-9948`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-374f-7chj-9948`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-374f-7chj-9948`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3j7m-hmh3-9jmp`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3j7m-hmh3-9jmp`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3j7m-hmh3-9jmp`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-54xq-cgqr-rpm3`** `sharp` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-54xq-cgqr-rpm3`** `sharp` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w63-h3fj-q4vw`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8gc5-j5rx-235r`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r6m-32jq-jx6q`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9mrh-v2v3-xpfm`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9mrh-v2v3-xpfm`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9mrh-v2v3-xpfm`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c9rx-x947-fp3h`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c9rx-x947-fp3h`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c9rx-x947-fp3h`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cgfm-xwp7-2cvr`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cgfm-xwp7-2cvr`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cgfm-xwp7-2cvr`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cv27-6wvh-8x7j`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cv27-6wvh-8x7j`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cv27-6wvh-8x7j`** `sanitize-html` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f88m-g3jw-g9cj`** `sharp` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f88m-g3jw-g9cj`** `sharp` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fj3w-jwp8-x2g3`** `fast-xml-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
-- `@inquirer/input` `5.2.0` (npm, `packages/mg-stripe/package.json`)
-- `@inquirer/prompts` `8.8.0` (npm, `packages/mg-stripe/package.json`)
-- `@inquirer/select` `5.2.8` (npm, `packages/mg-stripe/package.json`)
-- `@nx/js` `24.0.5` (npm, `package.json`)
+- `@inquirer/input` `5.2.1` (npm, `packages/mg-stripe/package.json`)
+- `@inquirer/prompts` `8.8.1` (npm, `packages/mg-stripe/package.json`)
+- `@inquirer/select` `5.3.1` (npm, `packages/mg-stripe/package.json`)
+- `@nx/js` `24.0.6` (npm, `package.json`)
 - `@tryghost/admin-api` `*` (npm, `packages/mg-ghost-api/package.json`)
 - `@tryghost/admin-api` `*` (npm, `packages/mg-ghost-authors/package.json`)
 - `@tryghost/debug` `*` (npm, `packages/mg-substack/package.json`)
@@ -212,6 +255,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/migrate
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -220,7 +264,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["TryGhost/migrate"]):::atlasRoot
-  subgraph Publish_0["Publish"]
+  subgraph Release_and_Publish_0["Release and Publish"]
     direction TB
     0_publish["publish"]:::atlasJob
   end

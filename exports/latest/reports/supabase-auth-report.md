@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/auth
 # Repository Architecture Analysis: supabase/auth
 
 ## Metadata
-- **SHA**: `3e79d8513b67d7dc3f234153aacc074daf82db5f`
+- **SHA**: `0725a1d90cd9fbbb2a26f3baf18afd400a436f66`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for supabase/auth
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 408
+- **files_analyzed**: 413
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 104180
+- **loc**: 106781
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 81130
-- **test_file_count**: 168
+- **sloc**: 83232
+- **test_file_count**: 172
 
 # Architecture: supabase/auth
 
 ## Context
 - **Repository**: `supabase/auth`
-- **SHA**: `3e79d8513b67d7dc3f234153aacc074daf82db5f`
+- **SHA**: `0725a1d90cd9fbbb2a26f3baf18afd400a436f66`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/auth
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/auth
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -52,9 +53,9 @@ graph TD;
     subgraph sg_dir_0_internal["internal (225)"]
       direction TB
       dir_0_internal["internal (225)"]:::atlasCategory
-      sub_0_0_api["api (209)"]:::atlasWorkflow
+      sub_0_0_api["api (214)"]:::atlasWorkflow
       dir_0_internal --> sub_0_0_api
-      sub_0_1_conf["conf (16)"]:::atlasWorkflow
+      sub_0_1_conf["conf (11)"]:::atlasWorkflow
       dir_0_internal --> sub_0_1_conf
     end
     repo_root --> dir_0_internal
@@ -111,17 +112,21 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **bitbucket** (`internal/api/provider/bitbucket.go`): module
 - **captcha_mock_test** (`internal/api/captcha_mock_test.go`): module
 - **client** (`client/admin/client.go`): module
+- **client_assertion** (`internal/api/provider/client_assertion.go`): module
+- **client_assertion** (`internal/conf/client_assertion.go`): module
+- **client_assertion_exchange_test** (`internal/api/provider/client_assertion_exchange_test.go`): module
+- **client_assertion_test** (`internal/api/provider/client_assertion_test.go`): module
+- **client_assertion_test** (`internal/conf/client_assertion_test.go`): module
 - **client_auth** (`internal/api/oauthserver/client_auth.go`): module
 - **client_auth_test** (`internal/api/oauthserver/client_auth_test.go`): module
 - **configuration** (`internal/conf/configuration.go`): module
 - **configuration_test** (`internal/conf/configuration_test.go`): module
-- **confload** (`internal/conf/confload/confload.go`): module
-- **confload_test** (`internal/conf/confload/confload_test.go`): module
 - **context** (`internal/api/context.go`): module
 - **context** (`internal/api/shared/context.go`): module
 - **core** (`internal/api/scim/core/core.go`): module
 - **custom_oauth** (`internal/api/provider/custom_oauth.go`): module
 - **custom_oauth_admin** (`internal/api/custom_oauth_admin.go`): module
+- **custom_oauth_admin_client_auth_test** (`internal/api/custom_oauth_admin_client_auth_test.go`): module
 - **custom_oauth_admin_test** (`internal/api/custom_oauth_admin_test.go`): module
 - **custom_oauth_claims_test** (`internal/api/provider/custom_oauth_claims_test.go`): module
 - **custom_oauth_test** (`internal/api/provider/custom_oauth_test.go`): module
@@ -137,29 +142,67 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **errors** (`internal/api/errors.go`): module
 - **errors** (`internal/api/provider/errors.go`): module
 - **errors_test** (`internal/api/errors_test.go`): module
-- **external** (`internal/api/external.go`): module
-- **external_apple_test** (`internal/api/external_apple_test.go`): module
-- **external_azure_test** (`internal/api/external_azure_test.go`): module
-- **external_bitbucket_test** (`internal/api/external_bitbucket_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (62.15/100)
-- **Technical Debt Score**: 37.85
-- **Estimated Remediation Effort**: 81.46h
+- **Overall Grade**: `D` (62.00/100)
+- **Technical Debt Score**: 38.00
+- **Estimated Remediation Effort**: 127.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=254, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.03 | 0.15 | dependencies=252, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 26.00 | 0.15 | workflows=5, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=29, pipeline_security_findings=2 |
+| Pipeline Health | `F` | 29.00 | 0.15 | workflows=5, operational_antipatterns=10, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=46, secrets=29, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 254 | **Vulnerabilities**: 0 | **Secrets**: 29
+- **Dependencies Parsed**: 252 | **Vulnerabilities**: 46 | **Secrets**: 29
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.83.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v4` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-74vm-87hj-r66f`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fh4f-47mf-f2gj`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g8cf-rcjf-c8cf`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j6qf-3m9c-vwj3`** `github.com/go-chi/chi/v5` `5.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j88v-2chj-qfwx`** `github.com/jackc/pgx/v4` `4.18.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jpcw-4wr7-c3vq`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jqcq-xjh3-6g23`** `github.com/jackc/pgproto3/v2` `2.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mgcc-cww5-fp2q`** `github.com/go-jose/go-jose/v4` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh7x-f8wq-4jhx`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mmfr-pmjx-hw9w`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r277-6w6q-xmqw`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rj39-cv6w-8wv7`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rjwr-m7qx-3fjr`** `github.com/oapi-codegen/oapi-codegen/v2` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvm8-gf78-28g4`** `github.com/go-jose/go-jose/v4` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xhj3-7xw9-vr34`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4518`** `github.com/jackc/pgproto3/v2` `2.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5004`** `github.com/jackc/pgx/v4` `4.18.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6016`** `github.com/oapi-codegen/oapi-codegen/v2` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6095`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6112`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6274`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6275`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6443`** `google.golang.org/grpc` `1.83.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6783`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6785`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6789`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6795`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6804`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `hack/test.env:132` (`GOTRUE_SAML_PRIVATE_KEY="MIIE***REDACTED***"`)
@@ -223,18 +266,19 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
 - `github.com/kelseyhightower/envconfig` `1.4.0` (golang, `go.mod`)
 - `github.com/lestrrat-go/jwx/v2` `2.1.0` (golang, `go.mod`)
-- ... (+224 more dependencies)
+- ... (+222 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99["60840523-d42c-4a5b-8f9a-e82dec5f2a99"]:::atlasCategory
+        mod_3940d608_fad7_44bb_b308_146bda113173["3940d608-fad7-44bb-b308-146bda113173"]:::atlasCategory
         mod_internal_forks_godotenv["internal/forks/godotenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -251,11 +295,11 @@ flowchart LR
         env_aws["aws"]:::atlasTarget
     end
     job_release_yml_release_please -->|DEPLOYS_TO| env_aws
-    mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99 -->|PACKAGED_BY| art_Dockerfile
-    mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
-    mod_60840523_d42c_4a5b_8f9a_e82dec5f2a99 -->|PACKAGED_BY| art_docker_compose_dev_yml
+    mod_3940d608_fad7_44bb_b308_146bda113173 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile
+    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
+    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_docker_compose_dev_yml
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile_dev
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish
@@ -263,11 +307,11 @@ flowchart LR
 ```
 
 - `release.yml#release_please` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `60840523-d42c-4a5b-8f9a-e82dec5f2a99` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `60840523-d42c-4a5b-8f9a-e82dec5f2a99` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `60840523-d42c-4a5b-8f9a-e82dec5f2a99` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `60840523-d42c-4a5b-8f9a-e82dec5f2a99` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
-- `60840523-d42c-4a5b-8f9a-e82dec5f2a99` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
+- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
+- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
@@ -278,6 +322,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/auth
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

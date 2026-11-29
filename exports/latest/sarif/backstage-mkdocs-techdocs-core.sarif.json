@@ -119,6 +119,38 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-5wmx-573v-2qwq",
+              "name": "VULNERABILITY_GHSA-5wmx-573v-2qwq",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5wmx-573v-2qwq affecting Markdown."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-89",
+              "name": "VULNERABILITY_PYSEC-2026-89",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-89 affecting Markdown."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -662,6 +694,58 @@
             "category": "pipeline",
             "repository": "backstage/mkdocs-techdocs-core",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "GHSA-5wmx-573v-2qwq",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5wmx-573v-2qwq] Markdown 3.2: Vulnerable package Markdown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "backstage/mkdocs-techdocs-core"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-89",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-89] Markdown 3.2: Vulnerable package Markdown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "backstage/mkdocs-techdocs-core"
           }
         },
         {

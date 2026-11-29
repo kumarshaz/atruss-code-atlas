@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:3dddd541-76f1-427a-9f03-86028f053009",
+  "serialNumber": "urn:uuid:a1833d1c-b188-4451-a67e-11aea9ad126c",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/grafana-kiosk@c5fa9c45a1b464069e836c96f832f793623de77f",
+      "bom-ref": "pkg:github/grafana/grafana-kiosk@c023f4d94ade893730223a72065fbc9c901a4b28",
       "name": "grafana/grafana-kiosk",
-      "version": "c5fa9c45a1b464069e836c96f832f793623de77f"
+      "version": "c023f4d94ade893730223a72065fbc9c901a4b28"
     }
   },
   "components": [
@@ -618,32 +618,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/gobwas/pool@0.2.1",
-      "name": "github.com/gobwas/pool",
-      "version": "0.2.1",
-      "purl": "pkg:golang/github.com/gobwas/pool@0.2.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/gobwas/ws@1.4.0",
+      "bom-ref": "pkg:golang/github.com/gobwas/ws@1.5.0",
       "name": "github.com/gobwas/ws",
-      "version": "1.4.0",
-      "purl": "pkg:golang/github.com/gobwas/ws@1.4.0",
+      "version": "1.5.0",
+      "purl": "pkg:golang/github.com/gobwas/ws@1.5.0",
       "scope": "optional",
       "properties": [
         {
@@ -1785,7 +1763,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/grafana-kiosk@c5fa9c45a1b464069e836c96f832f793623de77f",
+      "ref": "pkg:github/grafana/grafana-kiosk@c023f4d94ade893730223a72065fbc9c901a4b28",
       "dependsOn": [
         "pkg:golang/github.com/chromedp/cdproto@0.0.0-20260804232424-e85f50dbfd32",
         "pkg:golang/github.com/chromedp/chromedp@0.16.0",
@@ -1905,11 +1883,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/gobwas/pool@0.2.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/gobwas/ws@1.4.0",
+      "ref": "pkg:golang/github.com/gobwas/ws@1.5.0",
       "dependsOn": []
     },
     {
@@ -2117,5 +2091,105 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6975",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6975"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    }
+  ]
 }

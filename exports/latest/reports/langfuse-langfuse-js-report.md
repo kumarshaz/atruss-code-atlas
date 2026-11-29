@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 # Repository Architecture Analysis: langfuse/langfuse-js
 
 ## Metadata
-- **SHA**: `280e323c3d5c1408ef0c52e83fe03e70ceb7bcb6`
+- **SHA**: `5fb6834e381f784770969755eff391824d69b5e7`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.76
-- **avg_cyclomatic_complexity**: 3.47
-- **component_count**: 154
+- **avg_cognitive_complexity**: 1.73
+- **avg_cyclomatic_complexity**: 3.46
+- **component_count**: 163
 - **dead_code_count**: 5
 - **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 86.89
+- **duplication_pct**: 87.1
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 701
+- **files_analyzed**: 740
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 70663
+- **loc**: 72280
 - **max_cognitive_complexity**: 126
 - **max_cyclomatic_complexity**: 40
-- **sloc**: 50831
+- **sloc**: 51926
 - **test_file_count**: 51
 
 # Architecture: langfuse/langfuse-js
 
 ## Context
 - **Repository**: `langfuse/langfuse-js`
-- **SHA**: `280e323c3d5c1408ef0c52e83fe03e70ceb7bcb6`
+- **SHA**: `5fb6834e381f784770969755eff391824d69b5e7`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/langfuse-js
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["langfuse/langfuse-js (154 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (152)"]
+    repo_root(["langfuse/langfuse-js (163 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (161)"]
       direction TB
-      dir_0_packages["packages (152)"]:::atlasCategory
-      sub_0_0_core["core (138)"]:::atlasWorkflow
+      dir_0_packages["packages (161)"]:::atlasCategory
+      sub_0_0_core["core (147)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_core
       sub_0_1_client["client (5)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_client
@@ -70,9 +71,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 154 across 3 module group(s):
+Showing top 60 representative components out of 163 across 3 module group(s):
 
-- **Module `packages`** (152 components — API_ROUTE: 135, MODULE: 8, SERVICE: 8)
+- **Module `packages`** (161 components — API_ROUTE: 144, MODULE: 8, SERVICE: 8)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `tests`** (1 components — SERVICE: 1)
 
@@ -88,6 +89,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **API_api_index** (`packages/core/src/api/api/index.ts`): API_ROUTE
 - **API_api_index** (`packages/core/src/api/index.ts`): API_ROUTE
 - **API_auth_index** (`packages/core/src/api/core/auth/index.ts`): API_ROUTE
+- **API_billableUnits_index** (`packages/core/src/api/api/resources/unstable/resources/billableUnits/index.ts`): API_ROUTE
 - **API_blobStorageIntegrations_index** (`packages/core/src/api/api/resources/blobStorageIntegrations/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/annotationQueues/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/blobStorageIntegrations/client/index.ts`): API_ROUTE
@@ -105,6 +107,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **API_client_index** (`packages/core/src/api/api/resources/models/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/observations/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/opentelemetry/client/index.ts`): API_ROUTE
+- **API_client_index** (`packages/core/src/api/api/resources/organizationModels/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/organizations/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/projects/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/promptVersion/client/index.ts`): API_ROUTE
@@ -115,6 +118,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **API_client_index** (`packages/core/src/api/api/resources/skills/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/trace/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/unstable/client/index.ts`): API_ROUTE
+- **API_client_index** (`packages/core/src/api/api/resources/unstable/resources/billableUnits/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/unstable/resources/dashboardWidgets/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/unstable/resources/dashboards/client/index.ts`): API_ROUTE
 - **API_client_index** (`packages/core/src/api/api/resources/unstable/resources/topics/client/index.ts`): API_ROUTE
@@ -129,32 +133,29 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **API_errors_index** (`packages/core/src/api/api/resources/evaluationErrors/errors/index.ts`): API_ROUTE
 - **API_errors_index** (`packages/core/src/api/api/resources/feedback/errors/index.ts`): API_ROUTE
 - **API_errors_index** (`packages/core/src/api/api/resources/health/errors/index.ts`): API_ROUTE
+- **API_errors_index** (`packages/core/src/api/api/resources/organizationModels/errors/index.ts`): API_ROUTE
 - **API_errors_index** (`packages/core/src/api/api/resources/unstable/resources/errors/errors/index.ts`): API_ROUTE
 - **API_errors_index** (`packages/core/src/api/api/resources/unstable/resources/errors/index.ts`): API_ROUTE
 - **API_errors_index** (`packages/core/src/api/errors/index.ts`): API_ROUTE
-- **API_evaluationCommons_index** (`packages/core/src/api/api/resources/evaluationCommons/index.ts`): API_ROUTE
-- **API_evaluationErrors_index** (`packages/core/src/api/api/resources/evaluationErrors/index.ts`): API_ROUTE
-- **API_evaluationRules_index** (`packages/core/src/api/api/resources/evaluationRules/index.ts`): API_ROUTE
-- **API_evaluators_index** (`packages/core/src/api/api/resources/evaluators/index.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.37/100)
-- **Technical Debt Score**: 48.63
-- **Estimated Remediation Effort**: 76.79h
+- **Overall Grade**: `F` (47.04/100)
+- **Technical Debt Score**: 52.96
+- **Estimated Remediation Effort**: 173.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.12 | 0.20 | avg_cc=3.47, max_cc=40, duplication=86.89%, dead_code=5 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=866, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.76, max_cognitive=126, fitness_violations=3, oversized_files=18 |
+| Code Quality | `F` | 38.16 | 0.20 | avg_cc=3.46, max_cc=40, duplication=87.10%, dead_code=5 |
+| Dependency Health | `A` | 97.69 | 0.15 | dependencies=866, outdated=0, vulnerable=40, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.73, max_cognitive=126, fitness_violations=3, oversized_files=18 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=7, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 20.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=96, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.89) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.1) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (126.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).
 
@@ -170,7 +171,49 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 866 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 866 | **Vulnerabilities**: 96 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3644-q5cj-c5c7`** `langsmith` `0.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5fpq-26gf-qwcr`** `happy-dom` `20.8.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5fpq-26gf-qwcr`** `happy-dom` `20.8.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5gmw-xhrv-c9v3`** `tinypool` `1.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5rq4-664w-9x2c`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v7q-wjvx-w8wg`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `@vitest/mocker` `3.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@ai-sdk/anthropic` `2` (npm, `package.json`)
@@ -209,6 +252,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -235,6 +279,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/langfuse-js
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

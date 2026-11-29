@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for bitwarden/mcp-server
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/mcp-server
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.11/100)
-- **Technical Debt Score**: 55.89
-- **Estimated Remediation Effort**: 71.93h
+- **Overall Grade**: `F` (37.38/100)
+- **Technical Debt Score**: 62.62
+- **Estimated Remediation Effort**: 173.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 35.44 | 0.20 | avg_cc=6.64, max_cc=148, duplication=92.30%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=724, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.79 | 0.15 | dependencies=724, outdated=0, vulnerable=32, has_lockfile=True |
 | Maintainability | `F` | 34.15 | 0.15 | avg_cognitive=5.95, max_cognitive=148, fitness_violations=3, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=13, parallel_branches=False |
-| Security | `F` | 32.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=5 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=101, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +78,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 724 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 724 | **Vulnerabilities**: 101 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/server` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5jgf-p345-68v8`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.15.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5r4p-p66f-jhc7`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/client` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6qxp-vccf-f47h`** `@modelcontextprotocol/client` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7p8r-x3mc-p8w7`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8r5x-fm3f-whwj`** `handlebars` `4.7.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f65p-4m7j-42xc`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@eslint/js` `10.0.1` (npm, `package-lock.json`)
@@ -116,12 +159,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_54960e2e_e75b_4870_a456_0a2bf24e2e65["54960e2e-e75b-4870-a456-0a2bf24e2e65"]:::atlasCategory
+        mod_62083fff_5613_462d_bc87_ef29a21ab078["62083fff-5613-462d-bc87-ef29a21ab078"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -141,14 +185,14 @@ flowchart LR
     end
     job_publish_yml_trigger -->|DEPLOYS_TO| env_mcp_server_publish
     job_release_yml_trigger -->|DEPLOYS_TO| env_mcp_server_release
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|BUILT_BY| job_build_yml_build
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|BUILT_BY| job_respond_yml_respond
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|BUILT_BY| job_review_code_yml_review
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|BUILT_BY| job_test_yml_testing
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|DEPLOYED_BY| job_publish_npm_yml_publish
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|DEPLOYED_BY| job_publish_yml_trigger
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|DEPLOYED_BY| job_release_yml_trigger
-    mod_54960e2e_e75b_4870_a456_0a2bf24e2e65 -->|PACKAGED_BY| art_Dockerfile
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_build_yml_build
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_respond_yml_respond
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_review_code_yml_review
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_test_yml_testing
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_publish_npm_yml_publish
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_publish_yml_trigger
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_release_yml_trigger
+    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_build_yml_build
     art_Dockerfile -->|DEPLOYED_BY| job_publish_npm_yml_publish
     art_Dockerfile -->|DEPLOYED_BY| job_publish_yml_trigger
@@ -157,14 +201,14 @@ flowchart LR
 
 - `publish.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-publish` (environment)
 - `release.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-release` (environment)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
-- `54960e2e-e75b-4870-a456-0a2bf24e2e65` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
+- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yml#build` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
@@ -175,6 +219,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/mcp-server
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

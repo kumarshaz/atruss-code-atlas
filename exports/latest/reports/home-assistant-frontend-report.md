@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/frontend
 # Repository Architecture Analysis: home-assistant/frontend
 
 ## Metadata
-- **SHA**: `e65584e7243d8cdfa2e6425adc063211324dfb2a`
+- **SHA**: `55b43df5b5ab4f8913f4d0111855f129afc7ffe3`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.11
-- **avg_cyclomatic_complexity**: 3.47
-- **component_count**: 75
-- **dead_code_count**: 1548
+- **avg_cognitive_complexity**: 3.06
+- **avg_cyclomatic_complexity**: 3.45
+- **component_count**: 96
+- **dead_code_count**: 1555
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 80.64
+- **duplication_pct**: 80.23
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3617
+- **files_analyzed**: 3703
 - **fitness_passed**: False
-- **fitness_violation_count**: 66
+- **fitness_violation_count**: 171
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 718669
+- **loc**: 741516
 - **max_cognitive_complexity**: 348
 - **max_cyclomatic_complexity**: 160
-- **sloc**: 632146
-- **test_file_count**: 502
+- **sloc**: 651992
+- **test_file_count**: 536
 
 # Architecture: home-assistant/frontend
 
 ## Context
 - **Repository**: `home-assistant/frontend`
-- **SHA**: `e65584e7243d8cdfa2e6425adc063211324dfb2a`
+- **SHA**: `55b43df5b5ab4f8913f4d0111855f129afc7ffe3`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for home-assistant/frontend
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/frontend
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,49 +49,63 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["home-assistant/frontend (75 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (64)"]
+    repo_root(["home-assistant/frontend (96 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (82)"]
       direction TB
-      dir_0_src["src (64)"]:::atlasCategory
+      dir_0_src["src (82)"]:::atlasCategory
       sub_0_0_fake_data["fake_data (22)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_fake_data
-      sub_0_1_common["common (16)"]:::atlasWorkflow
-      dir_0_src --> sub_0_1_common
-      sub_0_2_data["data (12)"]:::atlasWorkflow
-      dir_0_src --> sub_0_2_data
-      sub_0_more["+3 more submodules (14)"]:::atlasMore
+      sub_0_1_panels["panels (19)"]:::atlasWorkflow
+      dir_0_src --> sub_0_1_panels
+      sub_0_2_common["common (16)"]:::atlasWorkflow
+      dir_0_src --> sub_0_2_common
+      sub_0_more["+5 more submodules (25)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
     dir_1_gallery["gallery (9)"]:::atlasCategory
     repo_root --> dir_1_gallery
-    dir_2__root_["(root) (1)"]:::atlasCategory
-    repo_root --> dir_2__root_
-    dir_3_packages["packages (1)"]:::atlasCategory
-    repo_root --> dir_3_packages
-    sub_0_1_common -.->|"42 deps"| sub_0_0_fake_data
-    sub_0_more -.->|"42 deps"| sub_0_0_fake_data
-    sub_0_more -.->|"19 deps"| sub_0_1_common
+    dir_2_test["test (3)"]:::atlasCategory
+    repo_root --> dir_2_test
+    dir_3__root_["(root) (1)"]:::atlasCategory
+    repo_root --> dir_3__root_
+    dir_4_packages["packages (1)"]:::atlasCategory
+    repo_root --> dir_4_packages
+    sub_0_1_panels -.->|"84 deps"| sub_0_0_fake_data
+    sub_0_more -.->|"43 deps"| sub_0_0_fake_data
+    sub_0_2_common -.->|"42 deps"| sub_0_0_fake_data
+    sub_0_more -.->|"21 deps"| sub_0_2_common
+    sub_0_1_panels -.->|"12 deps"| sub_0_2_common
     dir_1_gallery -.->|"9 deps"| sub_0_0_fake_data
-    sub_0_2_data -.->|"8 deps"| sub_0_1_common
-    sub_0_2_data -.->|"1 dep"| sub_0_0_fake_data
-    linkStyle 8 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    dir_2_test -.->|"6 deps"| sub_0_2_common
+    sub_0_2_common -.->|"6 deps"| sub_0_1_panels
+    sub_0_more -.->|"6 deps"| sub_0_1_panels
     linkStyle 9 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 10 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 11 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 16 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 17 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 75 across 4 module group(s):
+Showing top 60 representative components out of 96 across 5 module group(s):
 
-- **Module `src`** (64 components — API_ROUTE: 24, DATA_ACCESS_LAYER: 21, UI_COMPONENT: 19)
+- **Module `src`** (82 components — API_ROUTE: 30, UI_COMPONENT: 27, DATA_ACCESS_LAYER: 25)
 - **Module `gallery`** (9 components — DATA_ACCESS_LAYER: 9)
+- **Module `test`** (3 components — API_ROUTE: 3)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `packages`** (1 components — MODULE: 1)
 
-- **MAP_CARD_MARKER_LABEL_MODES** (`src/components/map/ha-map.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity, MockClimateEntity (+17 more))
-- **TargetExclusionsController** (`src/components/target-picker/target-exclusions-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity, MockClimateEntity (+17 more))
-- **DOMAIN_OPTIONS_ATTRIBUTES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity, MockClimateEntity, MockCoverEntity, MockFanEntity (+15 more))
-- **FIXED_DOMAIN_STATES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity, MockClimateEntity, MockCoverEntity, MockFanEntity (+15 more))
+- **MAP_CARD_MARKER_LABEL_MODES** (`src/components/map/ha-map.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
+- **TargetExclusionsController** (`src/components/target-picker/target-exclusions-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
+- **DEFAULT_ASPECT_RATIO** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **DOMAIN_OPTIONS_ATTRIBUTES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **FIXED_DOMAIN_STATES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **SENSOR_ATTRIBUTE_SOURCES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **SUM_DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
+- **AutomationFieldErrorsController** (`src/panels/config/automation/automation-field-errors.ts`): API_ROUTE (deps: AutomationPathController, ContextController, ContextSubscriptionController)
 - **ConditionalListenerMixin** (`src/mixins/conditional-listener-mixin.ts`): UI_COMPONENT (deps: ConditionEvaluatorController, ContextController, ContextSubscriptionController)
 - **DEFAULT_CHART_WIDTH** (`src/components/chart/ha-chart-base.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, LegendFitController)
 - **MIN_TIME_BETWEEN_UPDATES** (`src/components/chart/ha-chart-base.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, LegendFitController)
@@ -98,9 +113,14 @@ Showing top 60 representative components out of 75 across 4 module group(s):
 - **AutomationPathController** (`src/panels/config/automation/automation-path.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **AutomationTriggerController** (`src/panels/config/automation/trigger/automation-trigger-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **ConnectionSubscriptionController** (`src/data/connection-subscription-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **DialogExposeEntity** (`src/panels/config/voice-assistants/dialog-expose-entity.ts`): DATA_ACCESS_LAYER (deps: ContextController, ContextSubscriptionController)
 - **ESPHomeSetupController** (`src/panels/config/devices/device-detail/integration-elements/esphome/esphome-setup-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **EnergyCollectionController** (`src/data/energy-collection-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **NavigationPathInfoController** (`src/data/navigation-path-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **TestConsumeController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **TestController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **TestTypedController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **UNKNOWN_ROW_ID** (`src/panels/config/storage/storage-database-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController)
 - **DataTableSettingsController** (`src/common/controllers/data-table-settings-controller.ts`): API_ROUTE (deps: QueryParamsController)
 - **DemoAlarmPanelEntity** (`gallery/src/pages/lovelace/alarm-panel-card.ts`): DATA_ACCESS_LAYER (deps: ENTITY_COMPONENT_ICONS)
 - **DemoButtonEntity** (`gallery/src/pages/lovelace/entity-button-card.ts`): DATA_ACCESS_LAYER (deps: ENTITY_COMPONENT_ICONS)
@@ -136,82 +156,165 @@ Showing top 60 representative components out of 75 across 4 module group(s):
 - **ConditionEvaluatorController** (`src/common/controllers/condition-evaluator-controller.ts`): API_ROUTE
 - **ContextController** (`src/common/decorators/consume.ts`): API_ROUTE
 - **ContextSubscriptionController** (`src/common/decorators/consume.ts`): API_ROUTE
-- **DOMAIN_DEVICE_CLASSES** (`src/data/device_classes.ts`): UI_COMPONENT
-- **DragScrollController** (`src/common/controllers/drag-scroll-controller.ts`): API_ROUTE
-- **ENTITIES_SECTION_GROUPS** (`src/panels/lovelace/strategies/entities/entities-section-strategy.ts`): UI_COMPONENT
-- **ENTITY_COMPONENT_ICONS** (`src/fake_data/entity_component_icons.ts`): UI_COMPONENT
-- **FilterPanelController** (`src/common/controllers/filter-panel-controller.ts`): API_ROUTE
-- **LegendFitController** (`src/common/controllers/legend-fit-controller.ts`): API_ROUTE
-- **MediaProgressController** (`src/common/controllers/media-progress-controller.ts`): API_ROUTE
-- **MockBaseEntity** (`src/fake_data/entities/base-entity.ts`): DATA_ACCESS_LAYER
-- **PickerMixin** (`src/mixins/picker-mixin.ts`): UI_COMPONENT
-- **PreserveScrollPositionController** (`src/common/controllers/preserve-scroll-position-controller.ts`): API_ROUTE
-- **ProvideHassLitMixin** (`src/mixins/provide-hass-lit-mixin.ts`): UI_COMPONENT
+- **CoverRequestController** (`src/state-control/cover/cover-request-controller.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.62/100)
-- **Technical Debt Score**: 44.38
-- **Estimated Remediation Effort**: 610.72h
+- **Overall Grade**: `F` (28.89/100)
+- **Technical Debt Score**: 71.11
+- **Estimated Remediation Effort**: 982.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.12 | 0.20 | avg_cc=3.47, max_cc=160, duplication=80.64%, dead_code=1548 |
-| Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.11, max_cognitive=348, fitness_violations=66, oversized_files=23 |
-| Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
-| Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
+| Code Quality | `F` | 28.20 | 0.20 | avg_cc=3.45, max_cc=160, duplication=80.23%, dead_code=1555 |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=183, outdated=0, vulnerable=0, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.06, max_cognitive=348, fitness_violations=171, oversized_files=23 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=49, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=42 |
+| Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockAlarmControlPanelEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockAutomationEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockBaseEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockClimateEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockCoverEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockFanEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockGenericEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockGroupEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockHumidifierEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockInputNumberEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockInputSelectEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockInputTextEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockLawnMowerEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockLightEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockLocationEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockLockEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockMediaPlayerEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockToggleEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockVacuumEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockValveEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> MockWaterHeaterEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockAlarmControlPanelEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockAutomationEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockBaseEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockClimateEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockCoverEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockFanEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockGenericEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockGroupEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockHumidifierEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockInputNumberEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockInputSelectEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockInputTextEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockLawnMowerEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockLightEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockLocationEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockLockEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockMediaPlayerEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockToggleEntity)
-- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> MockVacuumEntity)
-- ... (+26 more fitness violations)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> DialogExposeEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> HaCardConditionNumericStateNoEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> HaCardConditionStateNoEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockAlarmControlPanelEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockAutomationEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockBaseEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockClimateEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockCoverEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockFanEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockGenericEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockGroupEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockHumidifierEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockInputNumberEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockInputSelectEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockInputTextEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockLawnMowerEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockLightEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockLocationEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockLockEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockMediaPlayerEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockToggleEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockVacuumEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockValveEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> MockWaterHeaterEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> DialogExposeEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> HaCardConditionNumericStateNoEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> HaCardConditionStateNoEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockAlarmControlPanelEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockAutomationEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockBaseEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockClimateEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockCoverEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockFanEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockGenericEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockGroupEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockHumidifierEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockInputNumberEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockInputSelectEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockInputTextEntity)
+- **[HIGH] `ATRUSS-ARCH-002` (LAYER_VIOLATION)**: UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> MockLawnMowerEntity)
+- ... (+131 more fitness violations)
+
+### Workspace Packages
+- **@home-assistant/components** (`packages/components`, react_ts_js, pnpm)
+
+## Supply Chain Dependencies, Vulnerabilities & Secrets
+
+- **Dependencies Parsed**: 183 | **Vulnerabilities**: 0 | **Secrets**: 0
+
+### Inventory Sample
+- `@ampproject/remapping` `2.3.0` (npm, `package.json`)
+- `@babel/core` `8.1.3` (npm, `package.json`)
+- `@babel/helper-compilation-targets` `8.0.7` (npm, `package.json`)
+- `@babel/helper-define-polyfill-provider` `1.0.0` (npm, `package.json`)
+- `@babel/plugin-transform-class-properties` `8.0.1` (npm, `package.json`)
+- `@babel/plugin-transform-private-methods` `8.0.1` (npm, `package.json`)
+- `@babel/plugin-transform-runtime` `8.1.2` (npm, `package.json`)
+- `@babel/preset-env` `8.0.7` (npm, `package.json`)
+- `@babel/runtime` `8.1.3` (npm, `package.json`)
+- `@braintree/sanitize-url` `7.1.2` (npm, `package.json`)
+- `@bundle-stats/plugin-webpack-filter` `4.23.1` (npm, `package.json`)
+- `@codemirror/autocomplete` `6.20.4` (npm, `package.json`)
+- `@codemirror/commands` `6.11.2` (npm, `package.json`)
+- `@codemirror/lang-jinja` `6.0.1` (npm, `package.json`)
+- `@codemirror/lang-python` `6.2.1` (npm, `package.json`)
+- `@codemirror/lang-yaml` `6.1.3` (npm, `package.json`)
+- `@codemirror/language` `6.13.1` (npm, `package.json`)
+- `@codemirror/lint` `6.9.8` (npm, `package.json`)
+- `@codemirror/search` `6.7.3` (npm, `package.json`)
+- `@codemirror/state` `6.7.6` (npm, `package.json`)
+- `@codemirror/view` `6.44.1` (npm, `package.json`)
+- `@custom-elements-manifest/analyzer` `0.11.0` (npm, `packages/components/package.json`)
+- `@date-fns/tz` `1.5.0` (npm, `package.json`)
+- `@egjs/hammerjs` `2.0.17` (npm, `package.json`)
+- `@eslint/js` `10.0.1` (npm, `package.json`)
+- `@formatjs/intl-datetimeformat` `8.0.3` (npm, `package.json`)
+- `@formatjs/intl-displaynames` `8.0.3` (npm, `package.json`)
+- `@formatjs/intl-durationformat` `0.13.0` (npm, `package.json`)
+- `@formatjs/intl-getcanonicallocales` `3.4.0` (npm, `package.json`)
+- `@formatjs/intl-listformat` `9.1.0` (npm, `package.json`)
+- ... (+153 more dependencies)
+
+## Section 7: Code-to-Cloud Deployment Traceability
+
+```mermaid
+flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
+    classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
+    classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
+    classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
+    classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
+    subgraph code_modules["Code Modules"]
+        mod__devcontainer[".devcontainer"]:::atlasCategory
+        mod_test_e2e["test/e2e"]:::atlasCategory
+    end
+    subgraph build_artifacts["Build Artifacts / Containers"]
+        art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
+    end
+    subgraph ci_jobs["CI/CD Jobs"]
+        job_cast_deployment_yaml_deploy_dev["cast_deployment.yaml#deploy_dev"]:::atlasJob
+        job_cast_deployment_yaml_deploy_master["cast_deployment.yaml#deploy_master"]:::atlasJob
+        job_demo_deployment_yaml_deploy_dev["demo_deployment.yaml#deploy_dev"]:::atlasJob
+        job_demo_deployment_yaml_deploy_master["demo_deployment.yaml#deploy_master"]:::atlasJob
+        job_design_deployment_yaml_deploy["design_deployment.yaml#deploy"]:::atlasJob
+        job_e2e_yaml_report["e2e.yaml#report"]:::atlasJob
+        job_release_yaml_release["release.yaml#release"]:::atlasJob
+    end
+    subgraph runtime_envs["Runtime Environments"]
+        env_Cast_Development["Cast Development"]:::atlasTarget
+        env_Cast_Production["Cast Production"]:::atlasTarget
+        env_Demo_Development["Demo Development"]:::atlasTarget
+        env_Demo_Production["Demo Production"]:::atlasTarget
+        env_Design["Design"]:::atlasTarget
+        env_pypi["pypi"]:::atlasTarget
+    end
+    job_cast_deployment_yaml_deploy_dev -->|DEPLOYS_TO| env_Cast_Development
+    job_cast_deployment_yaml_deploy_master -->|DEPLOYS_TO| env_Cast_Production
+    job_demo_deployment_yaml_deploy_dev -->|DEPLOYS_TO| env_Demo_Development
+    job_demo_deployment_yaml_deploy_master -->|DEPLOYS_TO| env_Demo_Production
+    job_design_deployment_yaml_deploy -->|DEPLOYS_TO| env_Design
+    job_release_yaml_release -->|DEPLOYS_TO| env_pypi
+    mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
+    mod_test_e2e -->|BUILT_BY| job_e2e_yaml_report
+```
+
+- `cast_deployment.yaml#deploy_dev` (ci_job) --[DEPLOYS_TO]--> `Cast Development` (environment)
+- `cast_deployment.yaml#deploy_master` (ci_job) --[DEPLOYS_TO]--> `Cast Production` (environment)
+- `demo_deployment.yaml#deploy_dev` (ci_job) --[DEPLOYS_TO]--> `Demo Development` (environment)
+- `demo_deployment.yaml#deploy_master` (ci_job) --[DEPLOYS_TO]--> `Demo Production` (environment)
+- `design_deployment.yaml#deploy` (ci_job) --[DEPLOYS_TO]--> `Design` (environment)
+- `release.yaml#release` (ci_job) --[DEPLOYS_TO]--> `pypi` (environment)
+- `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
+- `test/e2e` (code_module) --[BUILT_BY]--> `e2e.yaml#report` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/frontend
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -219,5 +322,95 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  NoWorkflows[No Workflows Detected]:::atlasMore
+  pipeline_root(["home-assistant/frontend (23 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (8 workflows · 21 jobs)"]
+    direction TB
+    subgraph sg_wf_3_CI["CI (4 jobs)"]
+      direction TB
+      wf_3_CI(["Trigger: CI"]):::atlasWorkflow
+      job_3_prepare_dependencies["prepare-dependencies"]:::atlasJob
+      job_3_lint["lint"]:::atlasJob
+      job_3_test["test"]:::atlasJob
+      wf_3_CI --> job_3_prepare_dependencies
+      job_3_prepare_dependencies --> job_3_lint
+      job_3_prepare_dependencies --> job_3_test
+    end
+    pipeline_root --> wf_3_CI
+    subgraph sg_wf_7_Dependency_review["Dependency review (2 jobs)"]
+      direction TB
+      wf_7_Dependency_review(["Trigger: Dependency review"]):::atlasWorkflow
+      job_7_dependency_review["dependency-review"]:::atlasJob
+      job_7_npm_metadata["npm-metadata"]:::atlasJob
+      wf_7_Dependency_review --> job_7_dependency_review
+      wf_7_Dependency_review --> job_7_npm_metadata
+    end
+    pipeline_root --> wf_7_Dependency_review
+    subgraph sg_wf_10_E2E_Tests["E2E Tests (9 jobs)"]
+      direction TB
+      wf_10_E2E_Tests(["Trigger: E2E Tests"]):::atlasWorkflow
+      job_10_prepare_dependencies["prepare-dependencies"]:::atlasJob
+      job_10_prepare_container_dependencies["prepare-container-dependencies"]:::atlasJob
+      job_10_build_demo["build-demo"]:::atlasJob
+      wf_10_E2E_Tests --> job_10_prepare_dependencies
+      wf_10_E2E_Tests --> job_10_prepare_container_dependencies
+      job_10_prepare_dependencies --> job_10_build_demo
+    end
+    pipeline_root --> wf_10_E2E_Tests
+  end
+  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 6 jobs)"]
+    direction TB
+    subgraph sg_wf_9_Design_preview["Design preview (1 jobs)"]
+      direction TB
+      wf_9_Design_preview(["Trigger: Design preview"]):::atlasWorkflow
+      job_9_preview["preview"]:::atlasJob
+      wf_9_Design_preview --> job_9_preview
+    end
+    pipeline_root --> wf_9_Design_preview
+    subgraph sg_wf_15_RelativeCI["RelativeCI (2 jobs)"]
+      direction TB
+      wf_15_RelativeCI(["Trigger: RelativeCI"]):::atlasWorkflow
+      job_15_upload_frontend_modern["upload-frontend-modern"]:::atlasJob
+      job_15_upload_frontend_legacy["upload-frontend-legacy"]:::atlasJob
+      wf_15_RelativeCI --> job_15_upload_frontend_modern
+      wf_15_RelativeCI --> job_15_upload_frontend_legacy
+    end
+    pipeline_root --> wf_15_RelativeCI
+  end
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (5 workflows · 9 jobs)"]
+    direction TB
+    subgraph sg_wf_2_Cast_deployment["Cast deployment (2 jobs)"]
+      direction TB
+      wf_2_Cast_deployment(["Trigger: Cast deployment"]):::atlasWorkflow
+      job_2_deploy_dev["deploy_dev"]:::atlasJob
+      job_2_deploy_master["deploy_master"]:::atlasJob
+      wf_2_Cast_deployment --> job_2_deploy_dev
+      wf_2_Cast_deployment --> job_2_deploy_master
+    end
+    pipeline_root --> wf_2_Cast_deployment
+    subgraph sg_wf_17_Release["Release (3 jobs)"]
+      direction TB
+      wf_17_Release(["Trigger: Release"]):::atlasWorkflow
+      job_17_release["release"]:::atlasJob
+      job_17_wheels_init["wheels-init"]:::atlasJob
+      job_17_release_landing_page["release-landing-page"]:::atlasJob
+      wf_17_Release --> job_17_release
+      job_17_release --> job_17_wheels_init
+      wf_17_Release --> job_17_release_landing_page
+    end
+    pipeline_root --> wf_17_Release
+  end
+  subgraph sg_grp_3_Security___Governance["Security & Governance (4 workflows · 4 jobs)"]
+    direction TB
+    wf_4_CodeQL["CodeQL (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_4_CodeQL
+    wf_12_Lock["Lock (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_12_Lock
+  end
+  subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
+    direction TB
+    wf_18_Restrict_task_creation["Restrict task creation (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_18_Restrict_task_creation
+  end
+  wf_more["+13 more workflows"]:::atlasMore
+  pipeline_root --> wf_more
 ```

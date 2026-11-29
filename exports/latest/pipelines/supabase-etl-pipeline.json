@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "etl",
-  "sha": "8c27b92d378f66b5d79165b60e43dc4bc5eb01a8",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "c4fc565255605c6a81538e3c93e316f59d833be4",
+  "analyzed_at": "2026-11-29T16:13:07Z",
   "workflows": [
     {
       "id": "benchmark.yml",
@@ -24,7 +24,7 @@
           "id": "benchmark",
           "name": "Benchmark (${{ matrix.destination }})",
           "runner": "${{ needs.plan.outputs.runner }}",
-          "steps_count": 15,
+          "steps_count": 17,
           "needs": [
             "plan"
           ]
@@ -66,19 +66,19 @@
           "message": "Potential hardcoded credential in workflow env 'POSTGRES_PASSWORD'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/benchmark.yml",
-          "start_line": 97,
-          "end_line": 97,
+          "start_line": 105,
+          "end_line": 105,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'benchmark' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'benchmark' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/benchmark.yml",
-          "start_line": 219,
-          "end_line": 237,
+          "start_line": 255,
+          "end_line": 273,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
@@ -275,7 +275,7 @@
         },
         {
           "id": "coverage",
-          "name": "Tests (PostgreSQL 18, coverage)",
+          "name": "Tests (PostgreSQL 19, coverage)",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
@@ -440,30 +440,7 @@
         ],
         "max_blast_radius": 3
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 234,
-          "end_line": 262,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 264,
-          "end_line": 271,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "codeql.yml",
@@ -702,6 +679,48 @@
       "anti_patterns": []
     },
     {
+      "id": "kani.yml",
+      "path": ".github/workflows/kani.yml",
+      "name": "Kani proofs",
+      "triggers": [
+        "schedule",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "kani",
+          "name": "Kani proofs",
+          "runner": "blacksmith-4vcpu-ubuntu-2404",
+          "steps_count": 8,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "kani": 0.0
+        },
+        "pagerank": {
+          "kani": 1.0
+        },
+        "downstream_impact": {
+          "kani": []
+        },
+        "critical_nodes": [
+          "kani"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "prepare-release.yml",
       "path": ".github/workflows/prepare-release.yml",
       "name": "Prepare release",
@@ -771,7 +790,7 @@
         },
         {
           "id": "test",
-          "name": "Property tests (PostgreSQL 18)",
+          "name": "Property tests (PostgreSQL 19)",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
@@ -814,19 +833,7 @@
         ],
         "max_blast_radius": 1
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/property-tests.yml",
-          "start_line": 66,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "publish-image.yml",
@@ -942,28 +949,6 @@
           "start_line": 41,
           "end_line": 50,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'image' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-image.yml",
-          "start_line": 41,
-          "end_line": 50,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-image.yml",
-          "start_line": 52,
-          "end_line": 63,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -1088,17 +1073,6 @@
           "start_line": 23,
           "end_line": 89,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'image' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 90,
-          "end_line": 100,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 # Repository Architecture Analysis: nextcloud/notifications
 
 ## Metadata
-- **SHA**: `7c8497170145dd296e5303497cc7eeea49f1f41f`
+- **SHA**: `55db9e322be4a0a0ff48e4f94b9a8931ff8e7531`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 77
+- **component_count**: 79
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 77
+- **files_analyzed**: 79
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 12218
+- **loc**: 12391
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8976
-- **test_file_count**: 44
+- **sloc**: 9105
+- **test_file_count**: 45
 
 # Architecture: nextcloud/notifications
 
 ## Context
 - **Repository**: `nextcloud/notifications`
-- **SHA**: `7c8497170145dd296e5303497cc7eeea49f1f41f`
+- **SHA**: `55db9e322be4a0a0ff48e4f94b9a8931ff8e7531`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/notifications
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/notifications (77 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (48)"]
+    repo_root(["nextcloud/notifications (79 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (49)"]
       direction TB
-      dir_0_lib["lib (48)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (7)"]:::atlasWorkflow
+      dir_0_lib["lib (49)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0__module_root_
       sub_0_1_Controller["Controller (6)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Controller
@@ -62,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (24)"]
+    subgraph sg_dir_1_tests["tests (25)"]
       direction TB
-      dir_1_tests["tests (24)"]:::atlasCategory
-      sub_1_0_Unit["Unit (17)"]:::atlasWorkflow
+      dir_1_tests["tests (25)"]:::atlasCategory
+      sub_1_0_Unit["Unit (18)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_Unit
       sub_1_1_Integration["Integration (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_Integration
@@ -83,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 77 across 5 module group(s):
+Showing top 60 representative components out of 79 across 5 module group(s):
 
-- **Module `lib`** (48 components — module: 48)
-- **Module `tests`** (24 components — module: 24)
+- **Module `lib`** (49 components — module: 49)
+- **Module `tests`** (25 components — module: 25)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `templates`** (2 components — module: 2)
 - **Module `composer`** (1 components — module: 1)
@@ -147,29 +148,40 @@ Showing top 60 representative components out of 77 across 5 module group(s):
 - **SettingsMapper** (`lib/Model/SettingsMapper.php`): module
 - **SetupWarningOnRateLimitReached** (`lib/Settings/SetupWarningOnRateLimitReached.php`): module
 - **TestPush** (`lib/Command/TestPush.php`): module
+- **TokenScopeTest** (`tests/Unit/Controller/TokenScopeTest.php`): module
+- **TokenScopes** (`lib/TokenScopes.php`): module
 - **TokenValidation** (`lib/WebPush/TokenValidation.php`): module
 - **UserCreatedListener** (`lib/Listener/UserCreatedListener.php`): module
-- **UserDeletedListener** (`lib/Listener/UserDeletedListener.php`): module
-- **Version2004Date20190107135757** (`lib/Migration/Version2004Date20190107135757.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 57.38h
+- **Overall Grade**: `D` (60.39/100)
+- **Technical Debt Score**: 39.61
+- **Estimated Remediation Effort**: 66.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=928, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.25 | 0.15 | dependencies=928, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=50, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=4, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=4, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 928 | **Vulnerabilities**: 0 | **Secrets**: 4
+- **Dependencies Parsed**: 928 | **Vulnerabilities**: 9 | **Secrets**: 4
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/Unit/Controller/PushControllerTest.php:51` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -180,7 +192,7 @@ Showing top 60 representative components out of 77 across 5 module group(s):
 ### Inventory Sample
 - `bamarni/composer-bin-plugin` `1.9.1` (composer, `composer.json`)
 - `coenjacobs/mozart` `1.2.3` (composer, `vendor-bin/mozart/composer.json`)
-- `guzzlehttp/psr7` `3.2` (composer, `composer.json`)
+- `guzzlehttp/psr7` `3.4` (composer, `composer.json`)
 - `minishlink/web-push` `11.0` (composer, `composer.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package-lock.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package.json`)
@@ -215,6 +227,7 @@ Showing top 60 representative components out of 77 across 5 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/notifications
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

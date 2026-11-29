@@ -1,12 +1,12 @@
 {
   "repository": "chatwoot/charts",
-  "sha": "15d0e5842aa9d04a26b59dd856fe1b70c5e9a939",
+  "sha": "17ff08c8787bf45629f76eb1a9c9721badd36bbc",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
-    "files_analyzed": 11,
-    "loc": 542,
-    "sloc": 461,
-    "component_count": 11,
+    "files_analyzed": 15,
+    "loc": 890,
+    "sloc": 770,
+    "component_count": 15,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -44,9 +44,9 @@
             },
             {
               "name": "Set up Helm",
-              "uses": "azure/setup-helm@v1",
+              "uses": "azure/setup-helm@v4",
               "with": {
-                "version": "v3.4.0"
+                "version": "v3.14.0"
               }
             },
             {
@@ -56,7 +56,7 @@
             {
               "uses": "actions/setup-python@v2",
               "with": {
-                "python-version": 3.7
+                "python-version": 3.13
               }
             },
             {
@@ -93,7 +93,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'lint-test' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'lint-test' step 2 uses unpinned action 'azure/setup-helm@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'lint-test' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'lint-test' step 5 uses unpinned action 'helm/chart-testing-action@v2.1.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'lint-test' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -114,7 +114,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'lint-test' step 2 uses unpinned action 'azure/setup-helm@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'lint-test' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-test.yaml",
           "start_line": 19,
@@ -196,9 +196,9 @@
             },
             {
               "name": "Install Helm",
-              "uses": "azure/setup-helm@v1",
+              "uses": "azure/setup-helm@v4",
               "with": {
-                "version": "v3.4.0"
+                "version": "v3.14.0"
               }
             },
             {
@@ -207,7 +207,7 @@
             },
             {
               "name": "Run chart-releaser",
-              "uses": "helm/chart-releaser-action@v1.2.1",
+              "uses": "helm/chart-releaser-action@v1.7.0",
               "env": {
                 "CR_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               }
@@ -233,8 +233,8 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'release' step 3 uses unpinned action 'azure/setup-helm@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'release' step 5 uses unpinned action 'helm/chart-releaser-action@v1.2.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'release' step 3 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'release' step 5 uses unpinned action 'helm/chart-releaser-action@v1.7.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -254,7 +254,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'release' step 3 uses unpinned action 'azure/setup-helm@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'release' step 3 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 23,
@@ -265,7 +265,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'release' step 5 uses unpinned action 'helm/chart-releaser-action@v1.2.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'release' step 5 uses unpinned action 'helm/chart-releaser-action@v1.7.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 32,
@@ -327,15 +327,27 @@
       "line": 1
     },
     {
+      "name": "values.sentinel-test",
+      "type": "module",
+      "file": "charts/chatwoot/values.sentinel-test.yaml",
+      "line": 1
+    },
+    {
+      "name": "values.v4-upgrade",
+      "type": "module",
+      "file": "charts/chatwoot/values.v4-upgrade.yaml",
+      "line": 1
+    },
+    {
       "name": "values",
       "type": "module",
       "file": "charts/chatwoot/values.yaml",
       "line": 1
     },
     {
-      "name": "env-configmap",
+      "name": "env-secret",
       "type": "module",
-      "file": "charts/chatwoot/templates/env-configmap.yaml",
+      "file": "charts/chatwoot/templates/env-secret.yaml",
       "line": 1
     },
     {
@@ -363,6 +375,12 @@
       "line": 1
     },
     {
+      "name": "web-hpa",
+      "type": "module",
+      "file": "charts/chatwoot/templates/web-hpa.yaml",
+      "line": 1
+    },
+    {
       "name": "web-service",
       "type": "module",
       "file": "charts/chatwoot/templates/web-service.yaml",
@@ -372,6 +390,12 @@
       "name": "worker-deployment",
       "type": "module",
       "file": "charts/chatwoot/templates/worker-deployment.yaml",
+      "line": 1
+    },
+    {
+      "name": "worker-hpa",
+      "type": "module",
+      "file": "charts/chatwoot/templates/worker-hpa.yaml",
       "line": 1
     },
     {

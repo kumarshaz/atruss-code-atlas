@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:8ec9c297-ebc2-4ad4-ac33-4f579ca1b349",
+  "serialNumber": "urn:uuid:173d5a52-263a-41a9-8306-f4097ca88429",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/zulip/zulip-desktop@308ea3b248badd4664d533afe08427022563536e",
+      "bom-ref": "pkg:github/zulip/zulip-desktop@4a5471e967047fd30325a1f4c865710af7287629",
       "name": "zulip/zulip-desktop",
-      "version": "308ea3b248badd4664d533afe08427022563536e"
+      "version": "4a5471e967047fd30325a1f4c865710af7287629"
     }
   },
   "components": [
@@ -750,10 +750,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/stylelint-config-standard@40.0.0",
+      "bom-ref": "pkg:npm/stylelint-config-standard@41.1.0",
       "name": "stylelint-config-standard",
-      "version": "40.0.0",
-      "purl": "pkg:npm/stylelint-config-standard@40.0.0",
+      "version": "41.1.0",
+      "purl": "pkg:npm/stylelint-config-standard@41.1.0",
       "scope": "required",
       "properties": [
         {
@@ -772,10 +772,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/stylelint@17.13.0",
+      "bom-ref": "pkg:npm/stylelint@18.1.0",
       "name": "stylelint",
-      "version": "17.13.0",
-      "purl": "pkg:npm/stylelint@17.13.0",
+      "version": "18.1.0",
+      "purl": "pkg:npm/stylelint@18.1.0",
       "scope": "required",
       "properties": [
         {
@@ -905,7 +905,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/zulip/zulip-desktop@308ea3b248badd4664d533afe08427022563536e",
+      "ref": "pkg:github/zulip/zulip-desktop@4a5471e967047fd30325a1f4c865710af7287629",
       "dependsOn": [
         "pkg:npm/%40electron/remote@2.0.8",
         "pkg:npm/%40sentry/core@11.8.0",
@@ -940,8 +940,8 @@
         "pkg:npm/playwright-core@1.41.0-alpha-jan-9-2024",
         "pkg:npm/prettier@3.0.3",
         "pkg:npm/semver@7.3.5",
-        "pkg:npm/stylelint-config-standard@40.0.0",
-        "pkg:npm/stylelint@17.13.0",
+        "pkg:npm/stylelint-config-standard@41.1.0",
+        "pkg:npm/stylelint@18.1.0",
         "pkg:npm/tape@5.2.2",
         "pkg:npm/typescript@6.0.2",
         "pkg:npm/vite@8.1.0",
@@ -1082,11 +1082,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/stylelint-config-standard@40.0.0",
+      "ref": "pkg:npm/stylelint-config-standard@41.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/stylelint@17.13.0",
+      "ref": "pkg:npm/stylelint@18.1.0",
       "dependsOn": []
     },
     {
@@ -1110,5 +1110,270 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.1.0",
+          "versions": [
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.1.0",
+          "versions": [
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9jrq-w75r-8gcw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.1.0",
+          "versions": [
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c2qf-rxjj-qqgw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.3.5",
+          "versions": [
+            {
+              "version": "7.3.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/zod@4.1.5",
+          "versions": [
+            {
+              "version": "4.1.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pxpf-v376-7xx5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pxpf-v376-7xx5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40yaireo/tagify@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.1.0",
+          "versions": [
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rq7h-c2jc-7f22"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.1.0",
+          "versions": [
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    }
+  ]
 }

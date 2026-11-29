@@ -1,8 +1,8 @@
 {
   "org": "owncloud",
   "repository": "ocis",
-  "sha": "eff619182b6bcffd8731a0a7124cf09bab5e1df8",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "b50e131288b70ad0ed9fa466685843f2550f594a",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "acceptance-tests.yml",
@@ -166,6 +166,7 @@
           "steps_count": 1,
           "needs": [
             "detect-changes",
+            "build-and-test",
             "local-api-tests",
             "cli-tests",
             "ldap-pool-tests",
@@ -184,7 +185,7 @@
       ],
       "dag_metrics": {
         "node_count": 17,
-        "edge_count": 33,
+        "edge_count": 34,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -194,39 +195,39 @@
           "acceptance-coverage": 0.0,
           "all-acceptance-tests": 0.0,
           "build-and-test": 0.054167,
-          "cli-tests": 0.001362,
-          "core-api-tests": 0.001362,
-          "cs3api": 0.000321,
+          "cli-tests": 0.001042,
+          "core-api-tests": 0.001042,
+          "cs3api": 0.0,
           "detect-changes": 0.0,
-          "e2e-tests": 0.000321,
-          "external-ldap-distributed-tests": 0.000321,
-          "external-ldap-tests": 0.000321,
-          "ldap-pool-tests": 0.001362,
-          "litmus": 0.000321,
-          "local-api-tests": 0.001362,
-          "nats-jwt-startup-check": 0.000321,
-          "nats-jwt-tests": 0.000321,
-          "wopi-builtin": 0.000321,
-          "wopi-cs3": 0.000321
+          "e2e-tests": 0.0,
+          "external-ldap-distributed-tests": 0.0,
+          "external-ldap-tests": 0.0,
+          "ldap-pool-tests": 0.001042,
+          "litmus": 0.0,
+          "local-api-tests": 0.001042,
+          "nats-jwt-startup-check": 0.0,
+          "nats-jwt-tests": 0.0,
+          "wopi-builtin": 0.0,
+          "wopi-cs3": 0.0
         },
         "pagerank": {
-          "acceptance-coverage": 0.101105,
-          "all-acceptance-tests": 0.369293,
-          "build-and-test": 0.041508,
-          "cli-tests": 0.035058,
-          "core-api-tests": 0.035058,
-          "cs3api": 0.035058,
-          "detect-changes": 0.032344,
-          "e2e-tests": 0.035058,
-          "external-ldap-distributed-tests": 0.035058,
-          "external-ldap-tests": 0.035058,
-          "ldap-pool-tests": 0.035058,
-          "litmus": 0.035058,
-          "local-api-tests": 0.035058,
-          "nats-jwt-startup-check": 0.035058,
-          "nats-jwt-tests": 0.035058,
-          "wopi-builtin": 0.035058,
-          "wopi-cs3": 0.035058
+          "acceptance-coverage": 0.100992,
+          "all-acceptance-tests": 0.370795,
+          "build-and-test": 0.041597,
+          "cli-tests": 0.034939,
+          "core-api-tests": 0.034939,
+          "cs3api": 0.034939,
+          "detect-changes": 0.032413,
+          "e2e-tests": 0.034939,
+          "external-ldap-distributed-tests": 0.034939,
+          "external-ldap-tests": 0.034939,
+          "ldap-pool-tests": 0.034939,
+          "litmus": 0.034939,
+          "local-api-tests": 0.034939,
+          "nats-jwt-startup-check": 0.034939,
+          "nats-jwt-tests": 0.034939,
+          "wopi-builtin": 0.034939,
+          "wopi-cs3": 0.034939
         },
         "downstream_impact": {
           "acceptance-coverage": [],
@@ -498,19 +499,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/commit-message.yml",
-          "start_line": 11,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "deployment-test.yml",
@@ -525,7 +514,7 @@
           "id": "test",
           "name": "${{ matrix.example }}",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": []
         }
       ],
@@ -551,7 +540,19 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": []
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'test' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/deployment-test.yml",
+          "start_line": 50,
+          "end_line": 59,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        }
+      ]
     },
     {
       "id": "k6-load-test.yml",
@@ -567,7 +568,7 @@
           "id": "k6-load-test",
           "name": "k6-load-test",
           "runner": "self-hosted, loadtest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -1016,16 +1017,14 @@
           "name": "sync-web",
           "runner": "unspecified",
           "steps_count": 0,
-          "needs": [
-            "sync"
-          ]
+          "needs": []
         }
       ],
       "dag_metrics": {
         "node_count": 2,
-        "edge_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 0
       },
       "cross_workflow_edges": [
         {
@@ -1047,45 +1046,20 @@
           "sync-web": 0.0
         },
         "pagerank": {
-          "sync": 0.350877,
-          "sync-web": 0.649123
+          "sync": 0.5,
+          "sync-web": 0.5
         },
         "downstream_impact": {
-          "sync": [
-            "sync-web"
-          ],
+          "sync": [],
           "sync-web": []
         },
         "critical_nodes": [
-          "sync-web",
-          "sync"
+          "sync",
+          "sync-web"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/translation-sync.yml",
-          "start_line": 12,
-          "end_line": 22,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sync-web' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/translation-sync.yml",
-          "start_line": 30,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "web-tests.yml",
@@ -1284,19 +1258,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/zizmor.yml",
-          "start_line": 28,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     }
   ]
 }

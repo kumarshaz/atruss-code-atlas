@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for zulip/python-zulip-api
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — zulip/python-zulip-api
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -85,17 +86,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.90/100)
-- **Technical Debt Score**: 48.10
-- **Estimated Remediation Effort**: 56.92h
+- **Overall Grade**: `F` (47.52/100)
+- **Technical Debt Score**: 52.48
+- **Estimated Remediation Effort**: 174.01h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 32.00 | 0.20 | avg_cc=2.42, max_cc=84, duplication=70.71%, dead_code=9 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=38, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 77.11 | 0.15 | dependencies=38, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.31, max_cognitive=199, fitness_violations=3, oversized_files=8 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 16.00 | 0.20 | vulnerabilities=0, secrets=4, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=4, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -106,7 +107,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 38 | **Vulnerabilities**: 0 | **Secrets**: 4
+- **Dependencies Parsed**: 38 | **Vulnerabilities**: 116 | **Secrets**: 4
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27x4-j476-jp5f`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3cv6-jpf6-8222`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3mjj-mr4f-qxmx`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3v62-ww8w-758m`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3xr8-qfvj-9p9j`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46cm-pfwv-cgf8`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4g5m-c9r5-49xf`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4jcj-7x88-m979`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mr4-7vjv-9hm6`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4xpc-pv4p-pm3w`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-53gh-p8jc-7rg8`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-53mr-6c8q-9789`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5jmr-gcrj-2c9q`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg7-485q-xm76`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5rjg-fvgr-3xxf`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-69x8-hrgq-fjj8`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6qr3-3g89-m4jj`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v56-cpg6-3rpx`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-6wvf-77m9-58rm`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-72m8-9m7m-h278`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7488-6r32-c95q`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7ggm-4rjg-594w`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7hp6-4w63-5g45`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-879v-fggm-vxw2`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8j42-pcfm-3467`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9xv4-r2hf-26gh`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c693-x898-5g4h`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cx63-2mw6-8hw5`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fh2c-86xm-pm2x`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fjcf-3j3r-78rp`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g26j-5385-hhw3`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g5ff-637f-6q2m`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g5pg-73fc-hjwq`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gppg-gqw8-wh9g`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gw2q-qw9j-rgv7`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h35f-9h28-mq5c`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h6m6-jj8v-94jj`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hhww-mrg2-969h`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hx8v-g79f-8w5f`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `zulip_bots/zulip_bots/bots/twitpost/test_twitpost.py:13` (`"consumer_key": "abcd***REDACTED***",`)
@@ -151,6 +194,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -180,6 +224,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/python-zulip-api
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

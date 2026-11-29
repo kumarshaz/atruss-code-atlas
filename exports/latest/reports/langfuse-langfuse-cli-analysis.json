@@ -1,30 +1,30 @@
 {
   "repository": "langfuse/langfuse-cli",
-  "sha": "46d3bce82e695cdf1dc05c89f9f9822e4260d065",
+  "sha": "dcff1fa3bf32d4de9813a3632b82e8330f33c71a",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 60,
-    "loc": 11059,
-    "sloc": 10138,
+    "loc": 11147,
+    "sloc": 10223,
     "component_count": 1,
     "avg_cyclomatic_complexity": 6.05,
     "max_cyclomatic_complexity": 72,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.58,
+    "avg_cognitive_complexity": 6.59,
     "max_cognitive_complexity": 128,
-    "duplication_pct": 65.53,
+    "duplication_pct": 65.7,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "src/cli.ts",
-        "loc": 1278,
-        "cyclomatic": 334,
-        "cognitive": 477
+        "loc": 1313,
+        "cyclomatic": 341,
+        "cognitive": 485
       },
       {
         "file": "src/contracts/compiler.ts",
-        "loc": 670,
+        "loc": 671,
         "cyclomatic": 164,
         "cognitive": 194
       },
@@ -1521,31 +1521,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 41.65,
+    "overall_score": 40.81,
     "overall_grade": "F",
-    "technical_debt_score": 58.35,
-    "remediation_hours": 61.19,
+    "technical_debt_score": 59.19,
+    "remediation_hours": 62.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 37.8,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.05, max_cc=72, duplication=65.53%, dead_code=0"
+        "details": "avg_cc=6.05, max_cc=72, duplication=65.70%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=8"
+        "details": "vulnerabilities=1, secrets=0, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 37.26,
+        "score": 37.23,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.58, max_cognitive=128, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=6.59, max_cognitive=128, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1556,10 +1556,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 79.44,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1621,7 +1621,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g4f-4pwh-qvx6"
+      ]
     },
     {
       "name": "ajv-formats",
@@ -1689,14 +1691,28 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "package": "ajv",
+      "purl": "pkg:npm/ajv@8.17.1",
+      "installed_version": "8.17.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 48
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (65.53) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (65.7) exceeds policy threshold (15.0).",
       "source_component": "src/cli.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1748,42 +1764,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "beta-release.yml#beta-version",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "ci.yml#conformance",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "beta-release.yml#preparation",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "beta-release.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "348a47bb-7e01-46c8-8577-53d321087830",
+      "source": "22e3840a-2bfa-4da0-9792-05049b4c559d",
       "source_type": "code_module",
       "target": "release.yml#publish",
       "target_type": "ci_job",

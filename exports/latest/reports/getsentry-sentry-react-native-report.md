@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-react-native
 # Repository Architecture Analysis: getsentry/sentry-react-native
 
 ## Metadata
-- **SHA**: `ff724718ea1f3c05d41ac5db51739be421c46c2f`
+- **SHA**: `b1f97eefa37b2c5a40bb38956c1bab624c810944`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.71
-- **avg_cyclomatic_complexity**: 2.73
+- **avg_cognitive_complexity**: 1.73
+- **avg_cyclomatic_complexity**: 2.7
 - **component_count**: 133
 - **dead_code_count**: 22
 - **dead_code_symbols**: 22 entry(ies)
-- **duplication_pct**: 83.67
+- **duplication_pct**: 83.62
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 603
+- **files_analyzed**: 605
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 101599
+- **loc**: 103354
 - **max_cognitive_complexity**: 206
 - **max_cyclomatic_complexity**: 96
-- **sloc**: 78068
-- **test_file_count**: 241
+- **sloc**: 79396
+- **test_file_count**: 243
 
 # Architecture: getsentry/sentry-react-native
 
 ## Context
 - **Repository**: `getsentry/sentry-react-native`
-- **SHA**: `ff724718ea1f3c05d41ac5db51739be421c46c2f`
+- **SHA**: `b1f97eefa37b2c5a40bb38956c1bab624c810944`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-react-native
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/sentry-react-native
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -101,7 +102,8 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **DEFAULT_BREADCRUMB_CATEGORY** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
 - **DEFAULT_BREADCRUMB_TYPE** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
 - **GESTURE_POSTFIX_LENGTH** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
-- **SpyClient** (`packages/core/test/client.test.ts`): SERVICE (deps: HERMES_CHUNK_DURATION_MS, NATIVE, ReactNativeClient, SDK_NAME, SDK_PACKAGE_NAME, SDK_VERSION (+3 more))
+- **SpyClient** (`packages/core/test/client.test.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SDK_NAME (+8 more))
+- **ReactNativeClient** (`packages/core/src/js/client.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, MOBILE_REPLAY_INTEGRATION_NAME, NATIVE, ReactNativeLibraries, SCOPE_SPAN_FIELD (+5 more))
 - **MOBILE_REPLAY_INTEGRATION_NAME** (`packages/core/src/js/replay/mobilereplay.ts`): UI_COMPONENT (deps: BLOB_DECODE_FAILED, DEFAULT_NETWORK_HEADERS, MAX_UTF8_SEQUENCE_BYTES, NATIVE, NETWORK_BODY_MAX_SIZE, NETWORK_BODY_READ_TIMEOUT_MS (+1 more))
 - **DEFAULT_AGGREGATE_FLUSH_INTERVAL_MS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **DEFAULT_MAX_TOP_MODULES_PER_SPAN** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
@@ -111,7 +113,6 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **MAX_PENDING_CALL_WINDOWS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **MAX_PENDING_SPAN_ATTRIBUTES** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **NATIVE** (`packages/core/src/js/wrapper.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, MOBILE_REPLAY_INTEGRATION_NAME, ReactNativeLibraries, SDK_NAME, SDK_PACKAGE_NAME, SDK_VERSION)
-- **ReactNativeClient** (`packages/core/src/js/client.ts`): SERVICE (deps: HERMES_CHUNK_DURATION_MS, MOBILE_REPLAY_INTEGRATION_NAME, NATIVE, ReactNativeLibraries, TRACE_STOP_DELAY_MS, UI_PROFILING_INTEGRATION_NAME)
 - **TURBO_MODULE_BREADCRUMB_CATEGORY** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **REPLAY_RESOLVED_RESPONSE_BODY_HINT_KEY** (`packages/core/src/js/replay/xhrUtils.ts`): UI_COMPONENT (deps: BLOB_DECODE_FAILED, DEFAULT_NETWORK_HEADERS, MAX_UTF8_SEQUENCE_BYTES, NETWORK_BODY_MAX_SIZE, NETWORK_BODY_READ_TIMEOUT_MS)
 - **SENTRY_DISCARD_REASON_ATTRIBUTE** (`packages/core/src/js/tracing/onSpanEndUtils.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
@@ -150,17 +151,17 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (29.25/100)
-- **Technical Debt Score**: 70.75
-- **Estimated Remediation Effort**: 167.92h
+- **Overall Grade**: `F` (28.66/100)
+- **Technical Debt Score**: 71.34
+- **Estimated Remediation Effort**: 186.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.73, max_cc=96, duplication=83.67%, dead_code=22 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=295, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.71, max_cognitive=206, fitness_violations=12, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=74, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=35 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=96, duplication=83.62%, dead_code=22 |
+| Dependency Health | `B` | 81.09 | 0.15 | dependencies=294, outdated=0, vulnerable=23, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.73, max_cognitive=206, fitness_violations=12, oversized_files=9 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=51, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=35 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -174,7 +175,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.67) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.62) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (206.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (96.0) exceeds policy threshold (20.0).
 
@@ -192,7 +193,38 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 295 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 294 | **Vulnerabilities**: 29 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.22.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.25.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.25.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68c2-4mpx-qh95`** `@sentry/react-native` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8474-xrp6-wh69`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8474-xrp6-wh69`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8474-xrp6-wh69`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8474-xrp6-wh69`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89vf-4333-qx8v`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89vf-4333-qx8v`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89vf-4333-qx8v`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89vf-4333-qx8v`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.22.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.25.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.25.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.26.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg4j-q9v8-6v38`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg4j-q9v8-6v38`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg4j-q9v8-6v38`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg4j-q9v8-6v38`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r937-wjx7-w2jp`** `org.jetbrains.kotlin:kotlin-gradle-plugin` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r937-wjx7-w2jp`** `org.jetbrains.kotlin:kotlin-gradle-plugin` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `androidx.appcompat:appcompat` `1.4.1` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
@@ -211,11 +243,11 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `com.facebook.react:react-native-gradle-plugin` `*` (Maven, `samples/react-native/android/build.gradle`)
 - `com.google.android.material:material` `1.5.0` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `com.google.android:android` `4.1.1.4` (Maven, `packages/core/android/expo-stubs/build.gradle`)
-- `io.sentry:sentry` `8.64.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
-- `io.sentry:sentry-android` `8.64.0` (Maven, `packages/core/android/build.gradle`)
-- `io.sentry:sentry-android` `8.64.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
-- `io.sentry:sentry-android-gradle-plugin` `6.27.0` (Maven, `samples/react-native/android/build.gradle`)
-- `io.sentry:sentry-spotlight` `8.64.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry` `8.66.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
+- `io.sentry:sentry-android` `8.66.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-android` `8.66.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
+- `io.sentry:sentry-android-gradle-plugin` `6.28.0` (Maven, `samples/react-native/android/build.gradle`)
+- `io.sentry:sentry-spotlight` `8.66.0` (Maven, `packages/core/android/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/android/build.gradle`)
 - `org.jetbrains.kotlin:kotlin-gradle-plugin` `*` (Maven, `samples/react-native-tvos/android/build.gradle`)
@@ -225,12 +257,13 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `org.mockito:mockito-core` `5.12.0` (Maven, `packages/core/android/build.gradle`)
 - `org.robolectric:robolectric` `4.14.1` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `abbrev` `*` (gem, `samples/react-native-tvos/Gemfile`)
-- ... (+265 more dependencies)
+- ... (+264 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -264,9 +297,11 @@ flowchart LR
         job_sample_application_yml_build_visionos["sample-application.yml#build-visionos"]:::atlasJob
         job_spm_application_yml_build_ios["spm-application.yml#build-ios"]:::atlasJob
         job_testflight_yml_upload_to_testflight["testflight.yml#upload_to_testflight"]:::atlasJob
+        job_verify_pr_spike_yml_fetch["verify-pr-spike.yml#fetch"]:::atlasJob
     end
     mod_dev_packages_e2e_tests -->|BUILT_BY| job_e2e_v2_yml_react_native_build
     mod_dev_packages_e2e_tests -->|BUILT_BY| job_e2e_v2_yml_react_native_test
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_verify_pr_spike_yml_fetch
     mod_dev_packages_type_check -->|BUILT_BY| job_buildandtest_yml_job_type_check
     mod_packages_core -->|BUILT_BY| job_buildandtest_yml_job_api_report
     mod_packages_core -->|BUILT_BY| job_detect_changes_yml_changes
@@ -286,6 +321,7 @@ flowchart LR
 
 - `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `e2e-v2.yml#react-native-build` (ci_job)
 - `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `e2e-v2.yml#react-native-test` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `verify-pr-spike.yml#fetch` (ci_job)
 - `dev-packages/type-check` (code_module) --[BUILT_BY]--> `buildandtest.yml#job_type_check` (ci_job)
 - `packages/core` (code_module) --[BUILT_BY]--> `buildandtest.yml#job_api_report` (ci_job)
 - `packages/core` (code_module) --[BUILT_BY]--> `detect-changes.yml#changes` (ci_job)
@@ -307,6 +343,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/sentry-react-native
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -315,7 +352,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["getsentry/sentry-react-native (24 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 59 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 58 jobs)"]
     direction TB
     subgraph sg_wf_1_Build___Test["Build & Test (11 jobs)"]
       direction TB
@@ -351,7 +388,30 @@ graph TD;
     end
     pipeline_root --> wf_16_Sample_Application
   end
-  subgraph sg_grp_1_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 12 jobs)"]
+    direction TB
+    subgraph sg_wf_10_iOS_Crash_Screenshot_No_Freeze["iOS Crash Screenshot No-Freeze (2 jobs)"]
+      direction TB
+      wf_10_iOS_Crash_Screenshot_No_Freeze(["Trigger: iOS Crash Screenshot No-Freeze"]):::atlasWorkflow
+      job_10_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
+      job_10_verify["verify"]:::atlasJob
+      wf_10_iOS_Crash_Screenshot_No_Freeze --> job_10_ready_to_merge_gate
+      job_10_ready_to_merge_gate --> job_10_verify
+    end
+    pipeline_root --> wf_10_iOS_Crash_Screenshot_No_Freeze
+    subgraph sg_wf_22_Update_Dependencies["Update Dependencies (8 jobs)"]
+      direction TB
+      wf_22_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
+      job_22_android["android"]:::atlasJob
+      job_22_cocoa["cocoa"]:::atlasJob
+      job_22_javascript["javascript"]:::atlasJob
+      wf_22_Update_Dependencies --> job_22_android
+      wf_22_Update_Dependencies --> job_22_cocoa
+      wf_22_Update_Dependencies --> job_22_javascript
+    end
+    pipeline_root --> wf_22_Update_Dependencies
+  end
+  subgraph sg_grp_2_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_8_Detect_Changes["Detect Changes (1 jobs)"]
       direction TB
@@ -368,41 +428,12 @@ graph TD;
     end
     pipeline_root --> wf_12_Ready_to_Merge_Workflow
   end
-  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
+  subgraph sg_grp_3_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_13_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]
-      direction TB
-      wf_13_Automation__Notify_issues_for_release(["Trigger: Automation: Notify issues for release"]):::atlasWorkflow
-      job_13_release_comment_issues["release-comment-issues"]:::atlasJob
-      wf_13_Automation__Notify_issues_for_release --> job_13_release_comment_issues
-    end
+    wf_13_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_13_Automation__Notify_issues_for_release
-    subgraph sg_wf_14_Release["Release (1 jobs)"]
-      direction TB
-      wf_14_Release(["Trigger: Release"]):::atlasWorkflow
-      job_14_release["release"]:::atlasJob
-      wf_14_Release --> job_14_release
-    end
+    wf_14_Release["Release (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_14_Release
-  end
-  subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (2 workflows · 10 jobs)"]
-    direction TB
-    subgraph sg_wf_10_iOS_Crash_Screenshot_No_Freeze["iOS Crash Screenshot No-Freeze (2 jobs)"]
-      direction TB
-      wf_10_iOS_Crash_Screenshot_No_Freeze(["Trigger: iOS Crash Screenshot No-Freeze"]):::atlasWorkflow
-      job_10_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
-      job_10_verify["verify"]:::atlasJob
-      wf_10_iOS_Crash_Screenshot_No_Freeze --> job_10_ready_to_merge_gate
-      job_10_ready_to_merge_gate --> job_10_verify
-    end
-    pipeline_root --> wf_10_iOS_Crash_Screenshot_No_Freeze
-    subgraph sg_wf_22_Update_Dependencies["Update Dependencies (8 jobs)"]
-      direction TB
-      wf_22_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
-      job_22_android["android"]:::atlasJob
-      wf_22_Update_Dependencies --> job_22_android
-    end
-    pipeline_root --> wf_22_Update_Dependencies
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 2 jobs)"]
     direction TB

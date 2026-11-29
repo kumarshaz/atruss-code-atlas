@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-python
 # Repository Architecture Analysis: PostHog/posthog-python
 
 ## Metadata
-- **SHA**: `ec112a6201569e1cf5e9b8827a01793de523f643`
+- **SHA**: `8cfff02dc38b190075a8485887a4665542d93a0b`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.52
-- **avg_cyclomatic_complexity**: 2.08
+- **avg_cognitive_complexity**: 1.55
+- **avg_cyclomatic_complexity**: 2.09
 - **component_count**: 45
-- **dead_code_count**: 40
-- **dead_code_symbols**: 40 entry(ies)
+- **dead_code_count**: 31
+- **dead_code_symbols**: 31 entry(ies)
 - **duplication_pct**: 82.71
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 410
+- **files_analyzed**: 416
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: FastAPI
 - **import_edges**: 100 entry(ies)
-- **loc**: 164011
-- **max_cognitive_complexity**: 57
-- **max_cyclomatic_complexity**: 24
-- **sloc**: 134186
-- **test_file_count**: 192
+- **loc**: 172638
+- **max_cognitive_complexity**: 58
+- **max_cyclomatic_complexity**: 39
+- **sloc**: 141646
+- **test_file_count**: 198
 
 # Architecture: PostHog/posthog-python
 
 ## Context
 - **Repository**: `PostHog/posthog-python`
-- **SHA**: `ec112a6201569e1cf5e9b8827a01793de523f643`
+- **SHA**: `8cfff02dc38b190075a8485887a4665542d93a0b`
 - **Ecosystem**: Python
 - **Framework**: FastAPI
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/posthog-python
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/posthog-python
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -129,31 +130,73 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (39.35/100)
-- **Technical Debt Score**: 60.65
-- **Estimated Remediation Effort**: 115.70h
+- **Overall Grade**: `F` (37.44/100)
+- **Technical Debt Score**: 62.56
+- **Estimated Remediation Effort**: 614.93h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.50 | 0.20 | avg_cc=2.08, max_cc=24, duplication=82.71%, dead_code=40 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=2418, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.52, max_cognitive=57, fitness_violations=3, oversized_files=24 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=12, operational_antipatterns=30, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=6, pipeline_security_findings=2 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.09, max_cc=39, duplication=82.71%, dead_code=31 |
+| Dependency Health | `A` | 92.61 | 0.15 | dependencies=2416, outdated=0, vulnerable=357, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.55, max_cognitive=58, fitness_violations=3, oversized_files=24 |
+| Pipeline Health | `F` | 10.00 | 0.15 | workflows=12, operational_antipatterns=24, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=503, secrets=6, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.71) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (57.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (24.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (58.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (39.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **openfeature-provider-posthog** (`openfeature-provider`, python, uv)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2418 | **Vulnerabilities**: 0 | **Secrets**: 6
+- **Dependencies Parsed**: 2416 | **Vulnerabilities**: 503 | **Secrets**: 6
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-24rc-8hj2-v98c`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-24rc-8hj2-v98c`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-24rc-8hj2-v98c`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-24rc-8hj2-v98c`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-254f-3936-288h`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-254f-3936-288h`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-254f-3936-288h`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-254f-3936-288h`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27h8-gf7j-v5hc`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27h8-gf7j-v5hc`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27h8-gf7j-v5hc`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27h8-gf7j-v5hc`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27x4-j476-jp5f`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2c2j-9gv5-cj73`** `starlette` `0.46.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m8g-3cmr-wg3w`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wm9-hf6c-p5cr`** `chromadb` `1.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xpw-w6gg-jr37`** `urllib3` `2.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-332p-7hrc-92wf`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-332p-7hrc-92wf`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-332p-7hrc-92wf`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-332p-7hrc-92wf`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-33wh-fxxf-88vv`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3547-9m27-7rxg`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36p7-vc44-83pf`** `chromadb` `1.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38jv-5279-wg99`** `urllib3` `2.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3h9f-r86x-qvjx`** `django` `5.2.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3j72-p6qg-6xp7`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3j72-p6qg-6xp7`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3j72-p6qg-6xp7`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3j72-p6qg-6xp7`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4558-3h8r-v8xp`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4558-3h8r-v8xp`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4558-3h8r-v8xp`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4558-3h8r-v8xp`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45c3-73f7-pv4m`** `dnspython` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `posthog/test/mcp/test_error_properties.py:302` (`error=ValueError("auth failed for sk-p***REDACTED***"),`)
@@ -167,22 +210,20 @@ graph TD;
 - `anthropic` `0.72` (PyPI, `pyproject.toml`)
 - `anthropic` `0.80.0` (PyPI, `examples/example-ai-anthropic/pyproject.toml`)
 - `anthropic` `0.87.0` (PyPI, `examples/example-ai-anthropic/uv.lock`)
-- `anthropic` `1.13.0` (PyPI, `uv.lock`)
+- `anthropic` `2.9.0` (PyPI, `uv.lock`)
 - `autogen-agentchat` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
 - `autogen-agentchat` `0.7.5` (PyPI, `examples/example-ai-autogen/uv.lock`)
 - `autogen-ext` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
 - `autogen-ext` `0.7.5` (PyPI, `examples/example-ai-autogen/uv.lock`)
 - `azure-ai-agents` `1.2.0b6` (PyPI, `examples/example-ai-semantic-kernel/pyproject.toml`)
 - `azure-ai-agents` `1.2.0b6` (PyPI, `examples/example-ai-semantic-kernel/uv.lock`)
-- `backoff` `1.10.0` (PyPI, `pyproject.toml`)
-- `backoff` `2.2.1` (PyPI, `uv.lock`)
 - `boto3` `1.35.0` (PyPI, `examples/example-ai-aws-bedrock/pyproject.toml`)
 - `boto3` `1.42.76` (PyPI, `examples/example-ai-aws-bedrock/uv.lock`)
 - `celery` `5.3` (PyPI, `pyproject.toml`)
 - `celery` `5.6.3` (PyPI, `uv.lock`)
 - `claude-agent-sdk` `*` (PyPI, `examples/example-ai-claude-agent-sdk/requirements.txt`)
 - `claude-agent-sdk` `*` (PyPI, `pyproject.toml`)
-- `claude-agent-sdk` `0.2.121` (PyPI, `uv.lock`)
+- `claude-agent-sdk` `0.2.184` (PyPI, `uv.lock`)
 - `coverage` `*` (PyPI, `pyproject.toml`)
 - `coverage` `7.9.2` (PyPI, `uv.lock`)
 - `crewai` `0.80.0` (PyPI, `examples/example-ai-crewai/pyproject.toml`)
@@ -194,17 +235,21 @@ graph TD;
 - `django` `5.2.17` (PyPI, `integration_tests/django5/uv.lock`)
 - `django` `5.2.17` (PyPI, `uv.lock`)
 - `django-stubs` `*` (PyPI, `pyproject.toml`)
-- ... (+2388 more dependencies)
+- `django-stubs` `5.2.1` (PyPI, `uv.lock`)
+- `djangorestframework` `3.15` (PyPI, `pyproject.toml`)
+- ... (+2386 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_3ec1f94b_929a_4222_8a3a_05b9bb99cfc0["3ec1f94b-929a-4222-8a3a-05b9bb99cfc0"]:::atlasCategory
         mod_benchmarks["benchmarks"]:::atlasCategory
         mod_integration_tests_django5["integration_tests/django5"]:::atlasCategory
         mod_openfeature_provider["openfeature-provider"]:::atlasCategory
@@ -212,7 +257,6 @@ flowchart LR
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_sdk_compliance_adapter_Dockerfile["sdk_compliance_adapter/Dockerfile"]:::atlasWorkflow
-        art_sdk_compliance_adapter_Dockerfile_v1["sdk_compliance_adapter/Dockerfile.v1"]:::atlasWorkflow
         art_sdk_compliance_adapter_docker_compose_yml["sdk_compliance_adapter/docker-compose.yml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
@@ -222,44 +266,50 @@ flowchart LR
         job_release_yml_dry_run_testpypi["release.yml#dry-run-testpypi"]:::atlasJob
         job_release_yml_version_bump["release.yml#version-bump"]:::atlasJob
         job_sdk_compliance_yml_adapter_tests["sdk-compliance.yml#adapter-tests"]:::atlasJob
+        job_sdk_compliance_yml_compliance["sdk-compliance.yml#compliance"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_Release["Release"]:::atlasTarget
     end
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
+    mod_3ec1f94b_929a_4222_8a3a_05b9bb99cfc0 -->|BUILT_BY| job_sdk_compliance_yml_compliance
     mod_benchmarks -->|BUILT_BY| job_benchmarks_yml_benchmark
     mod_integration_tests_django5 -->|BUILT_BY| job_ci_yml_django5_integration
     mod_openfeature_provider -->|BUILT_BY| job_ci_yml_openfeature_provider
     mod_openfeature_provider -->|DEPLOYED_BY| job_release_yml_dry_run_testpypi
     mod_openfeature_provider -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_sdk_compliance_adapter -->|BUILT_BY| job_sdk_compliance_yml_adapter_tests
+    mod_sdk_compliance_adapter -->|BUILT_BY| job_sdk_compliance_yml_compliance
     mod_sdk_compliance_adapter -->|PACKAGED_BY| art_sdk_compliance_adapter_Dockerfile
-    mod_sdk_compliance_adapter -->|PACKAGED_BY| art_sdk_compliance_adapter_Dockerfile_v1
     mod_sdk_compliance_adapter -->|PACKAGED_BY| art_sdk_compliance_adapter_docker_compose_yml
     art_sdk_compliance_adapter_Dockerfile -->|BUILT_BY| job_sdk_compliance_yml_adapter_tests
-    art_sdk_compliance_adapter_Dockerfile_v1 -->|BUILT_BY| job_sdk_compliance_yml_adapter_tests
+    art_sdk_compliance_adapter_Dockerfile -->|BUILT_BY| job_sdk_compliance_yml_compliance
     art_sdk_compliance_adapter_docker_compose_yml -->|BUILT_BY| job_sdk_compliance_yml_adapter_tests
+    art_sdk_compliance_adapter_docker_compose_yml -->|BUILT_BY| job_sdk_compliance_yml_compliance
 ```
 
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
+- `3ec1f94b-929a-4222-8a3a-05b9bb99cfc0` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `benchmarks` (code_module) --[BUILT_BY]--> `benchmarks.yml#benchmark` (ci_job)
 - `integration_tests/django5` (code_module) --[BUILT_BY]--> `ci.yml#django5-integration` (ci_job)
 - `openfeature-provider` (code_module) --[BUILT_BY]--> `ci.yml#openfeature-provider` (ci_job)
 - `openfeature-provider` (code_module) --[DEPLOYED_BY]--> `release.yml#dry-run-testpypi` (ci_job)
 - `openfeature-provider` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `sdk_compliance_adapter` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#adapter-tests` (ci_job)
+- `sdk_compliance_adapter` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `sdk_compliance_adapter` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/Dockerfile` (container)
-- `sdk_compliance_adapter` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/Dockerfile.v1` (container)
 - `sdk_compliance_adapter` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/docker-compose.yml` (container)
 - `sdk_compliance_adapter/Dockerfile` (container) --[BUILT_BY]--> `sdk-compliance.yml#adapter-tests` (ci_job)
-- `sdk_compliance_adapter/Dockerfile.v1` (container) --[BUILT_BY]--> `sdk-compliance.yml#adapter-tests` (ci_job)
+- `sdk_compliance_adapter/Dockerfile` (container) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `sdk_compliance_adapter/docker-compose.yml` (container) --[BUILT_BY]--> `sdk-compliance.yml#adapter-tests` (ci_job)
+- `sdk_compliance_adapter/docker-compose.yml` (container) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/posthog-python
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -268,7 +318,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["PostHog/posthog-python (12 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 19 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 18 jobs)"]
     direction TB
     subgraph sg_wf_1_Python_SDK_benchmarks["Python SDK benchmarks (2 jobs)"]
       direction TB
@@ -290,15 +340,13 @@ graph TD;
       wf_3_CI --> job_3_mypy
     end
     pipeline_root --> wf_3_CI
-    subgraph sg_wf_10_SDK_Compliance_Tests["SDK Compliance Tests (3 jobs)"]
+    subgraph sg_wf_10_SDK_Compliance_Tests["SDK Compliance Tests (2 jobs)"]
       direction TB
       wf_10_SDK_Compliance_Tests(["Trigger: SDK Compliance Tests"]):::atlasWorkflow
       job_10_adapter_tests["adapter-tests"]:::atlasJob
       job_10_compliance["compliance"]:::atlasJob
-      job_10_compliance_v1["compliance-v1"]:::atlasJob
       wf_10_SDK_Compliance_Tests --> job_10_adapter_tests
       wf_10_SDK_Compliance_Tests --> job_10_compliance
-      wf_10_SDK_Compliance_Tests --> job_10_compliance_v1
     end
     pipeline_root --> wf_10_SDK_Compliance_Tests
   end
@@ -359,7 +407,12 @@ graph TD;
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    wf_0_Python_SDK_benchmark_report["Python SDK benchmark report (1 jobs)"]:::atlasWorkflow
+    subgraph sg_wf_0_Python_SDK_benchmark_report["Python SDK benchmark report (1 jobs)"]
+      direction TB
+      wf_0_Python_SDK_benchmark_report(["Trigger: Python SDK benchmark report"]):::atlasWorkflow
+      job_0_report["report"]:::atlasJob
+      wf_0_Python_SDK_benchmark_report --> job_0_report
+    end
     pipeline_root --> wf_0_Python_SDK_benchmark_report
   end
   wf_more["+2 more workflows"]:::atlasMore

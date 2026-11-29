@@ -1,8 +1,8 @@
 {
   "org": "TryGhost",
   "repository": "ActivityPub",
-  "sha": "6a28ff8930161f1b755d218766acbc340a9436cc",
-  "analyzed_at": "2026-11-15T05:22:54Z",
+  "sha": "b939a6aeb7a6e203844c95384766ba7dddfaff95",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -199,9 +199,7 @@
           "name": "test",
           "runner": "unspecified",
           "steps_count": 0,
-          "needs": [
-            "build"
-          ]
+          "needs": []
         },
         {
           "id": "push",
@@ -247,7 +245,7 @@
       ],
       "dag_metrics": {
         "node_count": 6,
-        "edge_count": 10,
+        "edge_count": 9,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -288,25 +286,24 @@
           "build": 0.0,
           "deploy": 0.0,
           "deploy-pr": 0.0,
-          "push": 0.05,
+          "push": 0.1,
           "slack-notify": 0.0,
-          "test": 0.05
+          "test": 0.0
         },
         "pagerank": {
-          "build": 0.09524,
-          "deploy": 0.164501,
-          "deploy-pr": 0.164501,
-          "push": 0.122224,
-          "slack-notify": 0.33131,
-          "test": 0.122224
+          "build": 0.096663,
+          "deploy": 0.163078,
+          "deploy-pr": 0.163078,
+          "push": 0.137744,
+          "slack-notify": 0.342775,
+          "test": 0.096663
         },
         "downstream_impact": {
           "build": [
             "deploy",
             "deploy-pr",
             "push",
-            "slack-notify",
-            "test"
+            "slack-notify"
           ],
           "deploy": [
             "slack-notify"
@@ -327,12 +324,12 @@
         "critical_nodes": [
           "slack-notify",
           "push",
-          "test",
           "deploy",
           "deploy-pr",
-          "build"
+          "build",
+          "test"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 4
       },
       "anti_patterns": [
         {
@@ -342,64 +339,9 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cicd.yml",
-          "start_line": 58,
-          "end_line": 65,
+          "start_line": 57,
+          "end_line": 64,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 26,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 34,
-          "end_line": 40,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 42,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 58,
-          "end_line": 65,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 67,
-          "end_line": 76,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -408,8 +350,8 @@
           "message": "Job 'slack-notify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cicd.yml",
-          "start_line": 78,
-          "end_line": 89,
+          "start_line": 77,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -890,42 +832,57 @@
           "id": "vitest",
           "name": "Vitest",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 4,
+          "needs": []
+        },
+        {
+          "id": "e2e-shard",
+          "name": "E2E (${{ matrix.shard }}/3)",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
           "needs": []
         },
         {
           "id": "e2e",
           "name": "E2E",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
-          "needs": []
+          "steps_count": 1,
+          "needs": [
+            "e2e-shard"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
+        "node_count": 3,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
           "e2e": 0.0,
+          "e2e-shard": 0.0,
           "vitest": 0.0
         },
         "pagerank": {
-          "e2e": 0.5,
-          "vitest": 0.5
+          "e2e": 0.48052,
+          "e2e-shard": 0.25974,
+          "vitest": 0.25974
         },
         "downstream_impact": {
           "e2e": [],
+          "e2e-shard": [
+            "e2e"
+          ],
           "vitest": []
         },
         "critical_nodes": [
           "e2e",
+          "e2e-shard",
           "vitest"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -947,7 +904,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 13,
-          "end_line": 42,
+          "end_line": 35,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'e2e-shard' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test.yml",
+          "start_line": 37,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -957,8 +925,8 @@
           "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 44,
-          "end_line": 73,
+          "start_line": 64,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

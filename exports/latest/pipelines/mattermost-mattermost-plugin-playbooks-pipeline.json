@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost-plugin-playbooks",
-  "sha": "e2ad0b6892c29001a03dda9f35bbe9a8363105b4",
-  "analyzed_at": "2026-11-15T05:22:56Z",
+  "sha": "e0717887a2f5fb4fedededcf9a1371d186fa4f48",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -899,19 +899,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'override' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis-override.yml",
-          "start_line": 13,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "pr-test-analysis.yml",
@@ -959,19 +947,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis.yml",
-          "start_line": 26,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     }
   ]
 }

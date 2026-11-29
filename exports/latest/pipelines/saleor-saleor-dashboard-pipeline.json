@@ -1,8 +1,8 @@
 {
   "org": "saleor",
   "repository": "saleor-dashboard",
-  "sha": "513686a75a0de29c4a6e01f8f518ef1251b5177b",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "3392f622ea194ad67c2e102e35bc7e28c732a2d8",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "app-smoke-tests.yml",
@@ -230,17 +230,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'run-tests-on-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/automation-tests-on-repository-dispatch.yml",
-          "start_line": 51,
-          "end_line": 61,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'add-comment-to-release-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/automation-tests-on-repository-dispatch.yml",
@@ -347,19 +336,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'default' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-licenses.yaml",
-          "start_line": 25,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "cleanup-after-release.yml",
@@ -614,17 +591,6 @@
           "start_line": 119,
           "end_line": 131,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/create-draft-release.yml",
-          "start_line": 133,
-          "end_line": 142,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -819,8 +785,8 @@
           "message": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 103,
-          "end_line": 204,
+          "start_line": 105,
+          "end_line": 206,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -830,8 +796,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 88,
-          "end_line": 90,
+          "start_line": 90,
+          "end_line": 92,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -841,8 +807,8 @@
           "message": "Job 'build' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 80,
-          "end_line": 85,
+          "start_line": 82,
+          "end_line": 87,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -864,7 +830,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
           "start_line": 30,
-          "end_line": 101,
+          "end_line": 103,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -874,19 +840,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 103,
-          "end_line": 204,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 205,
-          "end_line": 219,
+          "start_line": 105,
+          "end_line": 206,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -896,8 +851,8 @@
           "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-cloud.yaml",
-          "start_line": 65,
-          "end_line": 65,
+          "start_line": 67,
+          "end_line": 67,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1108,17 +1063,6 @@
           "file_source": ".github/workflows/deploy-master-staging.yaml",
           "start_line": 101,
           "end_line": 161,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-master-staging.yaml",
-          "start_line": 163,
-          "end_line": 177,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1377,28 +1321,6 @@
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-staging-and-prepare-release.yaml",
-          "start_line": 308,
-          "end_line": 322,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'run-tests-on-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-staging-and-prepare-release.yaml",
-          "start_line": 324,
-          "end_line": 335,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-013",
           "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
           "severity": "MEDIUM",
@@ -1489,19 +1411,7 @@
         ],
         "max_blast_radius": 2
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-local.yml",
-          "start_line": 132,
-          "end_line": 142,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "github-releases-to-discord.yml",
@@ -1972,17 +1882,6 @@
           "file_source": ".github/workflows/new-current-patch-release.yml",
           "start_line": 72,
           "end_line": 84,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/new-current-patch-release.yml",
-          "start_line": 86,
-          "end_line": 96,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2544,17 +2443,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build-push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-containers.yml",
-          "start_line": 77,
-          "end_line": 98,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-containers.yml",
@@ -2571,17 +2459,6 @@
           "file_source": ".github/workflows/publish-containers.yml",
           "start_line": 113,
           "end_line": 126,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-containers.yml",
-          "start_line": 128,
-          "end_line": 138,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

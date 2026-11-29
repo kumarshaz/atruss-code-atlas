@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for medusajs/medusa-agent-skills
 # Repository Architecture Analysis: medusajs/medusa-agent-skills
 
 ## Metadata
-- **SHA**: `c5a56b4646b2c39d49b1da10c8a5404236b6b4ba`
+- **SHA**: `91734f2d0f9e6add65161885e15aefacb2252f0a`
 - **Primary Ecosystem**: Unknown
 
 ## Quality Metrics
@@ -48,6 +48,7 @@ description: Arc42 and Pipeline report for medusajs/medusa-agent-skills
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/medusa-agent-skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

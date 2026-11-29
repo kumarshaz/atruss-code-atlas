@@ -671,10 +671,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 90.85,
-    "overall_grade": "A",
-    "technical_debt_score": 9.15,
-    "remediation_hours": 5.79,
+    "overall_score": 87.7,
+    "overall_grade": "B",
+    "technical_debt_score": 12.3,
+    "remediation_hours": 8.57,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -685,10 +685,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 86.0,
+        "grade": "B",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -706,10 +706,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 82.67,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=43, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=43, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -888,7 +888,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "futures-core",
@@ -1239,7 +1241,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0436"
+      ]
     },
     {
       "name": "pretty_assertions",
@@ -1281,7 +1285,34 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.26",
+      "installed_version": "0.4.26",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/grafana-plugin-sdk/Cargo.toml",
+      "line": 14
+    },
+    {
+      "id": "RUSTSEC-2024-0436",
+      "package": "paste",
+      "purl": "pkg:cargo/paste@1.0.12",
+      "installed_version": "1.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/grafana-plugin-sdk/Cargo.toml",
+      "line": 47
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [],

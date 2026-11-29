@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "fluss",
-  "sha": "0c022131f943ce9fc36cad5431bfc78b9c6a9556",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "60f8d54a15345afd96e768f87d7215b298b30964",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ci-spark.yaml",
@@ -50,19 +50,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-on-jdk11' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci-spark.yaml",
-          "start_line": 88,
-          "end_line": 93,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "ci-template.yaml",
@@ -183,7 +171,7 @@
         {
           "id": "build",
           "name": "Trino Connector",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 5,
           "needs": []
         }
@@ -218,8 +206,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-trino.yaml",
-          "start_line": 67,
-          "end_line": 96,
+          "start_line": 66,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -236,7 +224,7 @@
         {
           "id": "compile-on-jdk8",
           "name": "Compile Java 8",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 3,
           "needs": []
         },
@@ -289,8 +277,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 62,
-          "end_line": 64,
+          "start_line": 61,
+          "end_line": 63,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -312,18 +300,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
           "start_line": 48,
-          "end_line": 64,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-on-jdk11' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yaml",
-          "start_line": 65,
-          "end_line": 70,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -335,7 +312,8 @@
       "triggers": [
         "push",
         "pull_request",
-        "workflow_dispatch"
+        "workflow_dispatch",
+        "schedule"
       ],
       "jobs": [
         {
@@ -349,7 +327,7 @@
           "id": "build-server-image",
           "name": "build-server-image",
           "runner": "${{ needs.detect-changes.outputs.runner }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "detect-changes"
           ]
@@ -358,7 +336,7 @@
           "id": "rust-integration",
           "name": "rust-integration",
           "runner": "${{ needs.detect-changes.outputs.runner }}",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
             "detect-changes",
             "build-server-image"
@@ -486,8 +464,8 @@
           "message": "Job 'detect-changes' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 89,
-          "end_line": 120,
+          "start_line": 94,
+          "end_line": 125,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -498,7 +476,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
           "start_line": 26,
-          "end_line": 61,
+          "end_line": 66,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -508,8 +486,8 @@
           "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 75,
-          "end_line": 120,
+          "start_line": 80,
+          "end_line": 125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -519,8 +497,8 @@
           "message": "Job 'build-server-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 126,
-          "end_line": 167,
+          "start_line": 133,
+          "end_line": 182,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -530,8 +508,8 @@
           "message": "Job 'build-server-image' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 131,
-          "end_line": 131,
+          "start_line": 138,
+          "end_line": 138,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -541,8 +519,8 @@
           "message": "Job 'python-integration' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 262,
-          "end_line": 262,
+          "start_line": 283,
+          "end_line": 283,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -559,7 +537,7 @@
         {
           "id": "smoke",
           "name": "smoke",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 10,
           "needs": []
         }
@@ -594,8 +572,8 @@
           "message": "Job 'smoke' step 3 uses unpinned action 'taiki-e/install-action@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/devkit-smoke.yaml",
-          "start_line": 59,
-          "end_line": 59,
+          "start_line": 58,
+          "end_line": 58,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
@@ -612,7 +590,7 @@
         {
           "id": "test-deploy",
           "name": "test-deploy",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 6,
           "needs": []
         }
@@ -647,8 +625,8 @@
           "message": "CRITICAL: Job 'test-deploy' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-check.yaml",
-          "start_line": 36,
-          "end_line": 55,
+          "start_line": 35,
+          "end_line": 54,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -658,8 +636,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-check.yaml",
-          "start_line": 53,
-          "end_line": 53,
+          "start_line": 52,
+          "end_line": 52,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -669,8 +647,8 @@
           "message": "Job 'test-deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-check.yaml",
-          "start_line": 36,
-          "end_line": 55,
+          "start_line": 35,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -745,7 +723,8 @@
       "triggers": [
         "push",
         "pull_request",
-        "workflow_dispatch"
+        "workflow_dispatch",
+        "schedule"
       ],
       "jobs": [
         {
@@ -758,14 +737,14 @@
         {
           "id": "msrv",
           "name": "Gateway MSRV (1.88)",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ (github.event_name == 'schedule' || startsWith(github.ref, 'refs/heads/release-')) && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "check-license-and-formatting",
           "name": "Gateway License and Formatting Check",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ (github.event_name == 'schedule' || startsWith(github.ref, 'refs/heads/release-')) && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 12,
           "needs": []
         },
@@ -819,8 +798,8 @@
           "message": "Job 'check-license-and-formatting' step 3 uses unpinned action 'taiki-e/install-action@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/gateway-ci.yml",
-          "start_line": 140,
-          "end_line": 140,
+          "start_line": 144,
+          "end_line": 144,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -831,7 +810,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/gateway-ci.yml",
           "start_line": 22,
-          "end_line": 58,
+          "end_line": 60,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -841,8 +820,8 @@
           "message": "Job 'check-license-and-formatting' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/gateway-ci.yml",
-          "start_line": 128,
-          "end_line": 185,
+          "start_line": 132,
+          "end_line": 190,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -923,7 +902,7 @@
         {
           "id": "build",
           "name": "build",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 5,
           "needs": []
         }
@@ -958,8 +937,79 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/license-check.yml",
-          "start_line": 41,
-          "end_line": 79,
+          "start_line": 40,
+          "end_line": 78,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "nightly-failure-alert.yml",
+      "path": ".github/workflows/nightly-failure-alert.yml",
+      "name": "Nightly Failure Alert",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "open-issue",
+          "name": "open-issue",
+          "runner": "ubuntu-slim",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/client-integration.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/nightly-failure-alert.yml",
+          "edge_type": "workflow_run"
+        },
+        {
+          "source_workflow": ".github/workflows/gateway-ci.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/nightly-failure-alert.yml",
+          "edge_type": "workflow_run"
+        },
+        {
+          "source_workflow": ".github/workflows/rust-build-and-test.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/nightly-failure-alert.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "open-issue": 0.0
+        },
+        "pagerank": {
+          "open-issue": 1.0
+        },
+        "downstream_impact": {
+          "open-issue": []
+        },
+        "critical_nodes": [
+          "open-issue"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'open-issue' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nightly-failure-alert.yml",
+          "start_line": 32,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1021,17 +1071,6 @@
           "start_line": 19,
           "end_line": 23,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-on-jdk8' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nightly.yaml",
-          "start_line": 30,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -1337,7 +1376,8 @@
       "triggers": [
         "push",
         "pull_request",
-        "workflow_dispatch"
+        "workflow_dispatch",
+        "schedule"
       ],
       "jobs": [
         {
@@ -1349,15 +1389,15 @@
         },
         {
           "id": "lake-msrv",
-          "name": "Lake MSRV (1.91)",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "name": "Lake MSRV (1.95)",
+          "runner": "${{ github.event_name == 'schedule' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 6,
           "needs": []
         },
         {
           "id": "proto-up-to-date",
           "name": "proto-up-to-date",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "${{ github.event_name == 'schedule' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
           "steps_count": 6,
           "needs": []
         }
@@ -1401,7 +1441,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-build-and-test.yml",
           "start_line": 20,
-          "end_line": 43,
+          "end_line": 45,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1411,8 +1451,8 @@
           "message": "Job 'proto-up-to-date' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-build-and-test.yml",
-          "start_line": 119,
-          "end_line": 119,
+          "start_line": 123,
+          "end_line": 123,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1429,7 +1469,7 @@
         {
           "id": "check-documentation",
           "name": "check-documentation",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "ubuntu-24.04-arm",
           "steps_count": 4,
           "needs": []
         }
@@ -1464,8 +1504,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-docs-check.yml",
-          "start_line": 51,
-          "end_line": 51,
+          "start_line": 50,
+          "end_line": 50,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1475,8 +1515,8 @@
           "message": "Job 'check-documentation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-docs-check.yml",
-          "start_line": 38,
-          "end_line": 53,
+          "start_line": 37,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1494,7 +1534,7 @@
         {
           "id": "check-license-and-formatting",
           "name": "check-license-and-formatting",
-          "runner": "${{ github.event_name == 'pull_request' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "runner": "ubuntu-24.04-arm",
           "steps_count": 11,
           "needs": []
         }
@@ -1529,8 +1569,8 @@
           "message": "Job 'check-license-and-formatting' step 3 uses unpinned action 'taiki-e/install-action@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-license-and-format.yml",
-          "start_line": 83,
-          "end_line": 83,
+          "start_line": 82,
+          "end_line": 82,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1551,7 +1591,7 @@
           "message": "Job 'check-license-and-formatting' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-license-and-format.yml",
-          "start_line": 72,
+          "start_line": 71,
           "end_line": 129,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }

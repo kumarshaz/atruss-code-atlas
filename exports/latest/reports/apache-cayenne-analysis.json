@@ -1,24 +1,29 @@
 {
   "repository": "apache/cayenne",
-  "sha": "db4e883ee1caa7ab343b7f638f8c0b1ee923af8a",
+  "sha": "63a5b8b219500c9f5187d0483916998736459cf4",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3473,
-    "loc": 411095,
-    "sloc": 252739,
+    "files_analyzed": 3492,
+    "loc": 420519,
+    "sloc": 259853,
     "component_count": 25,
     "avg_cyclomatic_complexity": 1.91,
     "max_cyclomatic_complexity": 516,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.42,
     "max_cognitive_complexity": 1691,
-    "duplication_pct": 93.88,
-    "dead_code_count": 154,
+    "duplication_pct": 93.7,
+    "dead_code_count": 162,
     "dead_code_symbols": [
       {
         "name": "readResolve",
         "file": "cayenne/src/main/java/org/apache/cayenne/DataRowLayout.java",
         "line": 106
+      },
+      {
+        "name": "ContentKeyMap",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/ContentKeyMap.java",
+        "line": 37
       },
       {
         "name": "DataContextDeleteAction",
@@ -63,7 +68,7 @@
       {
         "name": "HierarchicalObjectResolver",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/HierarchicalObjectResolver.java",
-        "line": 52
+        "line": 54
       },
       {
         "name": "HierarchicalObjectResolverNode",
@@ -73,12 +78,12 @@
       {
         "name": "nextIndex",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/IncrementalFaultList.java",
-        "line": 861
+        "line": 867
       },
       {
         "name": "previousIndex",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/IncrementalFaultList.java",
-        "line": 873
+        "line": 879
       },
       {
         "name": "JoinedIdParentAttachmentStrategy",
@@ -113,7 +118,7 @@
       {
         "name": "PrefetchProcessorJointNode",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/PrefetchProcessorJointNode.java",
-        "line": 54
+        "line": 55
       },
       {
         "name": "PrefetchProcessorTreeBuilder",
@@ -133,7 +138,7 @@
       {
         "name": "ResultScanParentAttachmentStrategy",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/ResultScanParentAttachmentStrategy.java",
-        "line": 36
+        "line": 37
       },
       {
         "name": "ShallowMergeOperation",
@@ -143,7 +148,7 @@
       {
         "name": "SimpleIdIncrementalFaultList",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/SimpleIdIncrementalFaultList.java",
-        "line": 37
+        "line": 38
       },
       {
         "name": "StackLookupParentAttachmentStrategy",
@@ -158,7 +163,7 @@
       {
         "name": "ToManyMap",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/ToManyMap.java",
-        "line": 37
+        "line": 36
       },
       {
         "name": "TransactionResultIteratorDecorator",
@@ -221,16 +226,6 @@
         "line": 36
       },
       {
-        "name": "DbRowOpGraph",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/operation/DbRowOpGraph.java",
-        "line": 35
-      },
-      {
-        "name": "WeightedTableComparator",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/operation/WeightedTableComparator.java",
-        "line": 38
-      },
-      {
         "name": "CompoundRowReader",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/jdbc/reader/CompoundRowReader.java",
         "line": 28
@@ -264,6 +259,11 @@
         "name": "BatchTranslatorContext",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/batch/BatchTranslatorContext.java",
         "line": 35
+      },
+      {
+        "name": "BaseColumnExtractor",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/BaseColumnExtractor.java",
+        "line": 31
       }
     ],
     "file_complexities": [
@@ -299,21 +299,27 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/DataContextObjectStore.java",
-        "loc": 1086,
-        "cyclomatic": 96,
-        "cognitive": 188
+        "loc": 1093,
+        "cyclomatic": 97,
+        "cognitive": 189
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/project/upgrade/UpgradeHandler_V14.java",
-        "loc": 584,
-        "cyclomatic": 72,
-        "cognitive": 153
+        "loc": 622,
+        "cyclomatic": 81,
+        "cognitive": 169
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/DataMap.java",
-        "loc": 986,
-        "cyclomatic": 87,
-        "cognitive": 138
+        "loc": 1059,
+        "cyclomatic": 89,
+        "cognitive": 140
+      },
+      {
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/operation/DefaultDbRowOpPlanner.java",
+        "loc": 743,
+        "cyclomatic": 86,
+        "cognitive": 140
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/compiled/SchemaCompiler.java",
@@ -323,15 +329,15 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/DataDomainQueryAction.java",
-        "loc": 665,
+        "loc": 666,
         "cyclomatic": 81,
         "cognitive": 129
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/QualifierTranslator.java",
-        "loc": 755,
-        "cyclomatic": 91,
-        "cognitive": 124
+        "loc": 759,
+        "cyclomatic": 93,
+        "cognitive": 128
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/value/json/JsonTokenizer.java",
@@ -347,7 +353,7 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/DbEntity.java",
-        "loc": 568,
+        "loc": 569,
         "cyclomatic": 76,
         "cognitive": 121
       },
@@ -359,7 +365,7 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/ObjEntity.java",
-        "loc": 914,
+        "loc": 915,
         "cyclomatic": 82,
         "cognitive": 116
       },
@@ -383,9 +389,9 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/IncrementalFaultList.java",
-        "loc": 885,
-        "cyclomatic": 78,
-        "cognitive": 102
+        "loc": 891,
+        "cyclomatic": 79,
+        "cognitive": 103
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/ql/JavaCharStream.java",
@@ -410,15 +416,299 @@
         "loc": 670,
         "cyclomatic": 74,
         "cognitive": 90
-      },
-      {
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/operation/GraphDbRowOpSorter.java",
-        "loc": 491,
-        "cyclomatic": 59,
-        "cognitive": 90
       }
     ],
     "import_edges": [
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "ByteArrayInputStream",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "Document",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "DocumentBuilderFactory",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "Duration",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "Element",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "Files",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "HttpClient",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "HttpRequest",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "HttpResponse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "IOException",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "InvocationTargetException",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "JarFile",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "MessageDigest",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "NoSuchAlgorithmException",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "NodeList",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "ProxySelector",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "StandardCharsets",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "StandardCopyOption",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "URI",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "URL",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "URLClassLoader",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "append",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "b",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "build",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "child",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "endsWith",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "equals",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "factory",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "format",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getBytes",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getInstance",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getMessage",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getParent",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getProperty",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "getValue",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "isBlank",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "length",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "name",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "newBuilder",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "newInstance",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "nodes",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "of",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "parent",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "parse",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "println",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "resolve",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "setProperty",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "split",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "startsWith",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "target",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "text",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "toFile",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "toString",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "trim",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "value",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "version",
+        "confidence": 0.8
+      },
       {
         "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
         "target_symbol": "ArrayList",
@@ -628,299 +918,9 @@
         "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
         "target_symbol": "parameters",
         "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "prepareStatement",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "result",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "row",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "setAutoCommit",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "sql",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "table",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "toString",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "type",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "values",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "DbHelper",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "SQLBuilder",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "WhereBuilder",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "and",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "append",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "column",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "quote",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "value",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DeleteBuilder.java",
-        "target_symbol": "where",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "Connection",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "DbHelper",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "PreparedStatement",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "ResultSet",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "SQLException",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "TestSqlLogger",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "getConnection",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "log",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "parent",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "prepareStatement",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "readResultSet",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/ResultSetTemplate.java",
-        "target_symbol": "sql",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "DbHelper",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "ResultSet",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "ResultSetTemplate",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "SQLException",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "next",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "parent",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "readRow",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "row",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/RowTemplate.java",
-        "target_symbol": "sql",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "ArrayList",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "Collection",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "DbHelper",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "SQLException",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "UpdateTemplate",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "execute",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "toString",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "type",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLBuilder.java",
-        "target_symbol": "value",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "ArrayList",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "BufferedReader",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "Collection",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "InputStreamReader",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "URL",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "append",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "endsWith",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/SQLReader.java",
-        "target_symbol": "length",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 2079,
+    "test_file_count": 2134,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1319,8 +1319,7 @@
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'source' performs deployment without upstream test gates ('needs:' block is empty).",
         "[HIGH] NO_TEST_GATE: HIGH: Job 'bundle' performs deployment without an upstream test job in its 'needs:' chain.",
-        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
       ],
       "anti_patterns": [
         {
@@ -1355,17 +1354,6 @@
           "start_line": 98,
           "end_line": 114,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-dist.yml",
-          "start_line": 204,
-          "end_line": 212,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -1911,31 +1899,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 55.55,
+    "overall_score": 41.69,
     "overall_grade": "F",
-    "technical_debt_score": 44.45,
-    "remediation_hours": 117.89,
+    "technical_debt_score": 58.31,
+    "remediation_hours": 134.32,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.91, max_cc=516, duplication=93.88%, dead_code=154"
+        "details": "avg_cc=1.91, max_cc=516, duplication=93.70%, dead_code=162"
       },
       "security": {
         "name": "Security",
-        "score": 76.0,
-        "grade": "C",
+        "score": 6.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=2"
+        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.42, max_cognitive=1691, fitness_violations=3, oversized_files=22"
+        "details": "avg_cognitive=1.42, max_cognitive=1691, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1946,17 +1934,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 82.95,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=145, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=146, outdated=0, vulnerable=6, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 37.0,
+        "score": 40.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=9, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=8, parallel_branches=True"
       }
     }
   },
@@ -1998,7 +1986,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4p6w-m9wc-c9c9",
+        "GHSA-5v34-g2px-j4fw",
+        "GHSA-f62v-xpxf-3v68",
+        "GHSA-q5r4-cfpx-h6fh"
+      ]
     },
     {
       "name": "org.apache.cayenne:cayenne-cgen",
@@ -2362,7 +2355,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-j288-q9x7-2f5v"
+      ]
     },
     {
       "name": "org.apache.velocity.tools:velocity-tools-generic",
@@ -2765,7 +2760,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2f88-5hg8-9x2x"
+      ]
     },
     {
       "name": "org.apache.maven:maven-compat",
@@ -2778,7 +2775,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2f88-5hg8-9x2x"
+      ]
     },
     {
       "name": "org.apache.maven.plugin-tools:maven-plugin-annotations",
@@ -2937,12 +2936,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.apache.cayenne:cayenne-project-tools",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.cayenne/cayenne-project-tools",
+      "manifest_file": "cayenne-mcp-server/pom.xml",
+      "line": 52,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "org.apache.cayenne:cayenne-cgen",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.cayenne/cayenne-cgen",
       "manifest_file": "cayenne-mcp-server/pom.xml",
-      "line": 52,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2955,7 +2967,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.cayenne/cayenne-dbsync",
       "manifest_file": "cayenne-mcp-server/pom.xml",
-      "line": 58,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2968,7 +2980,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "cayenne-mcp-server/pom.xml",
-      "line": 64,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2981,12 +2993,15 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/ch.qos.logback/logback-classic",
       "manifest_file": "cayenne-mcp-server/pom.xml",
-      "line": 69,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-vmfg-rjjm-rjrj",
+        "GHSA-vmq6-5m68-f53m"
+      ]
     },
     {
       "name": "org.junit.jupiter:junit-jupiter",
@@ -2994,7 +3009,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter",
       "manifest_file": "cayenne-mcp-server/pom.xml",
-      "line": 75,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3298,7 +3313,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-j288-q9x7-2f5v"
+      ]
     },
     {
       "name": "org.junit.jupiter:junit-jupiter",
@@ -3847,14 +3864,145 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-4p6w-m9wc-c9c9",
+      "package": "org.apache.ant:ant",
+      "purl": "pkg:maven/org.apache.ant/ant",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-ant/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-5v34-g2px-j4fw",
+      "package": "org.apache.ant:ant",
+      "purl": "pkg:maven/org.apache.ant/ant",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-ant/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-f62v-xpxf-3v68",
+      "package": "org.apache.ant:ant",
+      "purl": "pkg:maven/org.apache.ant/ant",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-ant/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-q5r4-cfpx-h6fh",
+      "package": "org.apache.ant:ant",
+      "purl": "pkg:maven/org.apache.ant/ant",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-ant/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cayenne-cgen/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-2f88-5hg8-9x2x",
+      "package": "org.apache.maven:maven-core",
+      "purl": "pkg:maven/org.apache.maven/maven-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-maven-plugin/pom.xml",
+      "line": 60
+    },
+    {
+      "id": "GHSA-2f88-5hg8-9x2x",
+      "package": "org.apache.maven:maven-compat",
+      "purl": "pkg:maven/org.apache.maven/maven-compat",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-maven-plugin/pom.xml",
+      "line": 65
+    },
+    {
+      "id": "GHSA-vmfg-rjjm-rjrj",
+      "package": "ch.qos.logback:logback-classic",
+      "purl": "pkg:maven/ch.qos.logback/logback-classic",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-mcp-server/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-vmq6-5m68-f53m",
+      "package": "ch.qos.logback:logback-classic",
+      "purl": "pkg:maven/ch.qos.logback/logback-classic",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "cayenne-mcp-server/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-j288-q9x7-2f5v",
+      "package": "org.apache.commons:commons-lang3",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cayenne-velocity/pom.xml",
+      "line": 46
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (93.88) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (93.7) exceeds policy threshold (15.0).",
       "source_component": "cayenne/src/main/java/org/apache/cayenne/ql/QLParser.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

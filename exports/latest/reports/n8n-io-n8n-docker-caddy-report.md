@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for n8n-io/n8n-docker-caddy
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — n8n-io/n8n-docker-caddy
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -72,26 +73,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a9809ccf_304e_47b5_9eaf_88950db94721["a9809ccf-304e-47b5-9eaf-88950db94721"]:::atlasCategory
+        mod_10ef6c9b_a211_4539_9ef4_dbeb8f118213["10ef6c9b-a211-4539-9ef4-dbeb8f118213"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_a9809ccf_304e_47b5_9eaf_88950db94721 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_10ef6c9b_a211_4539_9ef4_dbeb8f118213 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `a9809ccf-304e-47b5-9eaf-88950db94721` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `10ef6c9b-a211-4539-9ef4-dbeb8f118213` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — n8n-io/n8n-docker-caddy
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

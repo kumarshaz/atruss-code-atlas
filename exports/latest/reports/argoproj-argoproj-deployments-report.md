@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 # Repository Architecture Analysis: argoproj/argoproj-deployments
 
 ## Metadata
-- **SHA**: `30594a0e81ec441963348a15f920077a3cbd5362`
+- **SHA**: `2316fe2a8847902d39d239bc4df6d9c9be16820e`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 
 ## Context
 - **Repository**: `argoproj/argoproj-deployments`
-- **SHA**: `30594a0e81ec441963348a15f920077a3cbd5362`
+- **SHA**: `2316fe2a8847902d39d239bc4df6d9c9be16820e`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argoproj-deployments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -184,6 +185,7 @@ Showing top 60 representative components out of 93 across 12 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -237,6 +239,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argoproj-deployments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 # Repository Architecture Analysis: nextcloud/files_mindmap
 
 ## Metadata
-- **SHA**: `46625e243af396fe29a2f99d618fbc121474804c`
+- **SHA**: `cc3249299f622c429eb2bb18f12834ff3d97db60`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 
 ## Context
 - **Repository**: `nextcloud/files_mindmap`
-- **SHA**: `46625e243af396fe29a2f99d618fbc121474804c`
+- **SHA**: `cc3249299f622c429eb2bb18f12834ff3d97db60`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/files_mindmap
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.05/100)
-- **Technical Debt Score**: 52.95
-- **Estimated Remediation Effort**: 56.85h
+- **Overall Grade**: `F` (42.67/100)
+- **Technical Debt Score**: 57.33
+- **Estimated Remediation Effort**: 168.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.17, max_cc=27, duplication=76.83%, dead_code=9 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1222, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.44 | 0.15 | dependencies=1213, outdated=0, vulnerable=62, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.76, max_cognitive=51, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 8.00 | 0.15 | workflows=7, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 20.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=111, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +78,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1222 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1213 | **Vulnerabilities**: 111 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `8.x` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `5.5.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `3.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-43f8-2h32-f4cj`** `hosted-git-info` `2.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.5.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xc9-xhrj-v574`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xc9-xhrj-v574`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xc9-xhrj-v574`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xc9-xhrj-v574`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52f5-9888-hmc6`** `tmp` `0.0.33` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6chw-6frg-f759`** `acorn` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6rw7-vpxm-498p`** `qs` `6.5.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `8.x` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.3.3` (npm, `vendor/jquery/package.json`)
@@ -110,18 +153,19 @@ graph TD;
 - `@nextcloud/sharing` `0.4.0` (npm, `package.json`)
 - `@nextcloud/viewer` `2.0.0-beta.20` (npm, `package.json`)
 - `@nextcloud/viewer` `2.0.0-beta.21` (npm, `package-lock.json`)
-- ... (+1192 more dependencies)
+- ... (+1183 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_78312536_d854_443a_a6ca_c44ef2d834c1["78312536-d854-443a-a6ca-c44ef2d834c1"]:::atlasCategory
+        mod_9ff91bf6_1721_40a9_b741_52bfd471a056["9ff91bf6-1721-40a9-b741-52bfd471a056"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ai_policy_yml_check_ai_trailers["ai-policy.yml#check-ai-trailers"]:::atlasJob
@@ -136,36 +180,37 @@ flowchart LR
         job_pr_feedback_yml_pr_feedback["pr-feedback.yml#pr-feedback"]:::atlasJob
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
     end
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_lint_eslint_yml_changes
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_lint_eslint_yml_lint
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_lint_eslint_yml_summary
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_node_test_yml_changes
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_node_test_yml_summary
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_node_test_yml_test
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_npm_audit_fix_yml_build
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_78312536_d854_443a_a6ca_c44ef2d834c1 -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_changes
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_lint
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_summary
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_changes
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_summary
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_test
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_npm_audit_fix_yml_build
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `78312536-d854-443a-a6ca-c44ef2d834c1` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/files_mindmap
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

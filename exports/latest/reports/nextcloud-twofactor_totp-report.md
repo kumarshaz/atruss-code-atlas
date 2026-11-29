@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 # Repository Architecture Analysis: nextcloud/twofactor_totp
 
 ## Metadata
-- **SHA**: `5db86a77b183884835a7d4a66e74dabae9438074`
+- **SHA**: `381256c289ed8764ec3bbefc1e6994779ed1e4d1`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 9.83
-- **avg_cyclomatic_complexity**: 6.22
+- **avg_cognitive_complexity**: 8.88
+- **avg_cyclomatic_complexity**: 6.12
 - **component_count**: 1
-- **dead_code_count**: 150
+- **dead_code_count**: 142
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.02
+- **duplication_pct**: 85.87
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 111
+- **files_analyzed**: 112
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 2696
-- **max_cognitive_complexity**: 771
-- **max_cyclomatic_complexity**: 391
-- **sloc**: 2282
+- **loc**: 2724
+- **max_cognitive_complexity**: 812
+- **max_cyclomatic_complexity**: 421
+- **sloc**: 2304
 - **test_file_count**: 23
 
 # Architecture: nextcloud/twofactor_totp
 
 ## Context
 - **Repository**: `nextcloud/twofactor_totp`
-- **SHA**: `5db86a77b183884835a7d4a66e74dabae9438074`
+- **SHA**: `381256c289ed8764ec3bbefc1e6994779ed1e4d1`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/twofactor_totp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,31 +57,40 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.30/100)
-- **Technical Debt Score**: 48.70
-- **Estimated Remediation Effort**: 95.58h
+- **Overall Grade**: `F` (41.95/100)
+- **Technical Debt Score**: 58.05
+- **Estimated Remediation Effort**: 103.69h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 17.12 | 0.20 | avg_cc=6.22, max_cc=391, duplication=87.02%, dead_code=150 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1614, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 42.51 | 0.15 | avg_cognitive=9.83, max_cognitive=771, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=36, parallel_branches=True |
-| Security | `B` | 80.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Code Quality | `F` | 17.52 | 0.20 | avg_cc=6.12, max_cc=421, duplication=85.87%, dead_code=142 |
+| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1337, outdated=0, vulnerable=10, has_lockfile=True |
+| Maintainability | `F` | 45.36 | 0.15 | avg_cognitive=8.88, max_cognitive=812, fitness_violations=3, oversized_files=0 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=38, parallel_branches=True |
+| Security | `F` | 31.00 | 0.20 | vulnerabilities=7, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.02) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (771.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (391.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.87) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (812.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (421.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1614 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1337 | **Vulnerabilities**: 7 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `christian-riesen/base32` `1.6.0` (composer, `composer.json`)
+- `christian-riesen/base32` `1.6.1` (composer, `composer.json`)
 - `rullzer/easytotp` `0.1.4` (composer, `composer.json`)
 - `@chenfengyuan/vue-qrcode` `2.0.0` (npm, `package-lock.json`)
 - `@chenfengyuan/vue-qrcode` `2.0.0` (npm, `package.json`)
@@ -98,25 +108,26 @@ graph TD;
 - `@nextcloud/initial-state` `3.0.0` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package.json`)
-- `@nextcloud/password-confirmation` `6.1.0` (npm, `package-lock.json`)
-- `@nextcloud/password-confirmation` `6.1.0` (npm, `package.json`)
-- `@nextcloud/router` `3.1.0` (npm, `package-lock.json`)
-- `@nextcloud/router` `3.1.0` (npm, `package.json`)
+- `@nextcloud/password-confirmation` `6.2.1` (npm, `package-lock.json`)
+- `@nextcloud/password-confirmation` `6.2.1` (npm, `package.json`)
+- `@nextcloud/router` `3.2.0` (npm, `package-lock.json`)
+- `@nextcloud/router` `3.2.0` (npm, `package.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- `@nextcloud/webpack-vue-config` `7.0.2` (npm, `package.json`)
-- `@nextcloud/webpack-vue-config` `7.0.4` (npm, `package-lock.json`)
-- `@playwright/test` `1.61.1` (npm, `package-lock.json`)
-- `@playwright/test` `1.61.1` (npm, `package.json`)
-- `@vue/test-utils` `2.4.11` (npm, `package-lock.json`)
-- `@vue/test-utils` `2.4.11` (npm, `package.json`)
-- ... (+1584 more dependencies)
+- `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package-lock.json`)
+- `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package.json`)
+- `@playwright/test` `1.65.1` (npm, `package-lock.json`)
+- `@playwright/test` `1.65.1` (npm, `package.json`)
+- `@vitejs/plugin-vue` `6.0.11` (npm, `package-lock.json`)
+- `@vitejs/plugin-vue` `6.0.11` (npm, `package.json`)
+- ... (+1307 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/twofactor_totp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -125,7 +136,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/twofactor_totp (18 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (11 workflows · 21 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (11 workflows · 23 jobs)"]
     direction TB
     subgraph sg_wf_3_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
@@ -139,17 +150,6 @@ graph TD;
       job_3_lint --> job_3_summary
     end
     pipeline_root --> wf_3_Lint_eslint
-    subgraph sg_wf_6_Lint_php["Lint php (3 jobs)"]
-      direction TB
-      wf_6_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
-      job_6_matrix["matrix"]:::atlasJob
-      job_6_php_lint["php-lint"]:::atlasJob
-      job_6_summary["summary"]:::atlasJob
-      wf_6_Lint_php --> job_6_matrix
-      job_6_matrix --> job_6_php_lint
-      job_6_php_lint --> job_6_summary
-    end
-    pipeline_root --> wf_6_Lint_php
     subgraph sg_wf_10_Build_Javascript["Build Javascript (3 jobs)"]
       direction TB
       wf_10_Build_Javascript(["Trigger: Build Javascript"]):::atlasWorkflow
@@ -162,6 +162,17 @@ graph TD;
       job_10_build --> job_10_summary
     end
     pipeline_root --> wf_10_Build_Javascript
+    subgraph sg_wf_11_Playwright_E2E_Tests["Playwright E2E Tests (5 jobs)"]
+      direction TB
+      wf_11_Playwright_E2E_Tests(["Trigger: Playwright E2E Tests"]):::atlasWorkflow
+      job_11_changes["changes"]:::atlasJob
+      job_11_node_version["node-version"]:::atlasJob
+      job_11_matrix["matrix"]:::atlasJob
+      wf_11_Playwright_E2E_Tests --> job_11_changes
+      wf_11_Playwright_E2E_Tests --> job_11_node_version
+      wf_11_Playwright_E2E_Tests --> job_11_matrix
+    end
+    pipeline_root --> wf_11_Playwright_E2E_Tests
   end
   subgraph sg_grp_1_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
     direction TB

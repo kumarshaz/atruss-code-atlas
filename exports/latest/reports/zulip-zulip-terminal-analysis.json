@@ -1,6 +1,6 @@
 {
   "repository": "zulip/zulip-terminal",
-  "sha": "dedc62d6b96a0302b3b084b0c60abc029e6066ae",
+  "sha": "da94be6c2ac3390391a1350516be9793961dbc80",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 69,
@@ -699,18 +699,18 @@
             "contents": "read",
             "security-events": "write"
           },
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "steps": [
             {
               "name": "Checkout repository",
-              "uses": "actions/checkout@v6",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Set up Python",
-              "uses": "actions/setup-python@v6",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "3.9"
               }
@@ -738,7 +738,7 @@
         {
           "id": "analyse",
           "name": "Analyse",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 5,
           "needs": [],
           "environment": null
@@ -830,7 +830,7 @@
       ],
       "jobs": {
         "mypy": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Type consistency (mypy)",
           "steps": [
             {
@@ -840,7 +840,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -858,7 +858,7 @@
           ]
         },
         "ruff": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - PEP8 & more (ruff)",
           "steps": [
             {
@@ -868,7 +868,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -886,7 +886,7 @@
           ]
         },
         "isort": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Import order (isort)",
           "steps": [
             {
@@ -896,7 +896,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -914,7 +914,7 @@
           ]
         },
         "black": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Code format (black)",
           "steps": [
             {
@@ -924,7 +924,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -942,7 +942,7 @@
           ]
         },
         "spellcheck": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Spellcheck (codespell, typos)",
           "steps": [
             {
@@ -952,7 +952,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -970,7 +970,7 @@
           ]
         },
         "hotkeys": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
           "steps": [
             {
@@ -980,7 +980,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -998,7 +998,7 @@
           ]
         },
         "docstrings": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
           "steps": [
             {
@@ -1008,7 +1008,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
                 "cache": "pip",
@@ -1026,7 +1026,7 @@
           ]
         },
         "gitlint": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Lint - Commit text format (gitlint)",
           "steps": [
             {
@@ -1045,7 +1045,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "if": "github.event_name == 'pull_request'",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
@@ -1077,7 +1077,7 @@
             },
             {
               "name": "Install Python version",
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": 3.7,
                 "cache": "pip",
@@ -1114,7 +1114,7 @@
           ]
         },
         "isolated-commits": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "ubuntu-24.04",
           "name": "Ensure isolated PR commits",
           "needs": [
             "mypy",
@@ -1138,7 +1138,7 @@
               }
             },
             {
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "if": "github.event_name == 'pull_request'",
               "with": {
                 "python-version": "${{ env.LINTING_PYTHON_VERSION }}",
@@ -1161,49 +1161,49 @@
               "env": [
                 {
                   "PYTHON": 3.8,
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "CPython 3.8 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": 3.9,
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "CPython 3.9 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "3.10",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "CPython 3.10 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "3.11",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "CPython 3.11 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "pypy-3.7",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "PyPy 3.7 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "pypy-3.8",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "PyPy 3.8 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "pypy-3.9",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "PyPy 3.9 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "pypy-3.10",
-                  "OS": "ubuntu-latest",
+                  "OS": "ubuntu-24.04",
                   "NAME": "PyPy 3.10 (ubuntu)",
                   "EXPECT": "Linux"
                 },
@@ -1231,7 +1231,7 @@
             },
             {
               "name": "Install Python version ${{ matrix.env.PYTHON }}",
-              "uses": "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+              "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
                 "python-version": "${{ matrix.env.PYTHON }}",
                 "cache": "pip",
@@ -1278,7 +1278,7 @@
         {
           "id": "mypy",
           "name": "Lint - Type consistency (mypy)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1286,7 +1286,7 @@
         {
           "id": "ruff",
           "name": "Lint - PEP8 & more (ruff)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1294,7 +1294,7 @@
         {
           "id": "isort",
           "name": "Lint - Import order (isort)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1302,7 +1302,7 @@
         {
           "id": "black",
           "name": "Lint - Code format (black)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1310,7 +1310,7 @@
         {
           "id": "spellcheck",
           "name": "Lint - Spellcheck (codespell, typos)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1318,7 +1318,7 @@
         {
           "id": "hotkeys",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1326,7 +1326,7 @@
         {
           "id": "docstrings",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1334,7 +1334,7 @@
         {
           "id": "gitlint",
           "name": "Lint - Commit text format (gitlint)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 5,
           "needs": [],
           "environment": null
@@ -1350,7 +1350,7 @@
         {
           "id": "isolated-commits",
           "name": "Ensure isolated PR commits",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 3,
           "needs": [
             "mypy",

@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/skills",
-  "sha": "7981e575a06f19bd216f1d8b0413605e393eebb4",
+  "sha": "bf9546b015866c24b1ee8ea53fd1a59947c7dfd1",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 28,
-    "loc": 4682,
-    "sloc": 3713,
+    "loc": 4988,
+    "sloc": 3975,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 6.12,
+    "avg_cyclomatic_complexity": 6.06,
     "max_cyclomatic_complexity": 31,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.46,
+    "avg_cognitive_complexity": 6.23,
     "max_cognitive_complexity": 44,
-    "duplication_pct": 57.81,
+    "duplication_pct": 56.99,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -33,6 +33,12 @@
         "loc": 350,
         "cyclomatic": 98,
         "cognitive": 101
+      },
+      {
+        "file": "skills/omnibus/signals-scout-business-metrics/scripts/lens.py",
+        "loc": 409,
+        "cyclomatic": 97,
+        "cognitive": 98
       },
       {
         "file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
@@ -63,12 +69,6 @@
         "loc": 168,
         "cyclomatic": 34,
         "cognitive": 40
-      },
-      {
-        "file": "skills/omnibus/exploring-llm-clusters/scripts/print_clusters.py",
-        "loc": 103,
-        "cyclomatic": 42,
-        "cognitive": 38
       },
       {
         "file": "skills/omnibus/signals-scout-anomaly-detection/scripts/ks2.py",
@@ -220,6 +220,11 @@
       },
       {
         "source_file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
+        "target_symbol": "decompose",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
         "target_symbol": "hashlib",
         "confidence": 0.5
       },
@@ -227,6 +232,11 @@
         "source_file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
         "target_symbol": "json",
         "confidence": 0.5
+      },
+      {
+        "source_file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
+        "target_symbol": "judge",
+        "confidence": 0.8
       },
       {
         "source_file": "skills/omnibus/debugging-experiments/scripts/srm_check.py",
@@ -494,21 +504,6 @@
         "confidence": 1.0
       },
       {
-        "source_file": "skills/omnibus/exploring-llm-clusters/scripts/print_clusters.py",
-        "target_symbol": "json",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/omnibus/exploring-llm-clusters/scripts/print_clusters.py",
-        "target_symbol": "load",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "skills/omnibus/exploring-llm-clusters/scripts/print_clusters.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
-      },
-      {
         "source_file": "skills/omnibus/exploring-llm-traces/scripts/extract_conversation.py",
         "target_symbol": "json",
         "confidence": 0.5
@@ -667,6 +662,11 @@
         "source_file": "skills/omnibus/exploring-llm-traces/scripts/show_structure.py",
         "target_symbol": "structure",
         "confidence": 0.8
+      },
+      {
+        "source_file": "skills/omnibus/exploring-llm-traces/scripts/show_structure.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
       }
     ],
     "framework": "Unknown",
@@ -942,17 +942,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.05,
+    "overall_score": 66.2,
     "overall_grade": "D",
-    "technical_debt_score": 33.95,
-    "remediation_hours": 28.55,
+    "technical_debt_score": 33.8,
+    "remediation_hours": 28.35,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 38.52,
+        "score": 38.76,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.12, max_cc=31, duplication=57.81%, dead_code=0"
+        "details": "avg_cc=6.06, max_cc=31, duplication=56.99%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -963,10 +963,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 47.62,
+        "score": 48.31,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.46, max_cognitive=44, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=6.23, max_cognitive=44, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -999,7 +999,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (57.81) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (56.99) exceeds policy threshold (15.0).",
       "source_component": "skills/omnibus/exploring-scouts/scripts/render_run_report.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

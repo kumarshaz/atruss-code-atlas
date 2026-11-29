@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for langfuse/langfuse-workshop
 # Repository Architecture Analysis: langfuse/langfuse-workshop
 
 ## Metadata
-- **SHA**: `042dda2ef978c2ec739c05b091260e7842e16c2b`
+- **SHA**: `df8f386dd6594074ca31227b811c8472d377d595`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.61
-- **avg_cyclomatic_complexity**: 4.08
+- **avg_cognitive_complexity**: 4.06
+- **avg_cyclomatic_complexity**: 4.46
 - **component_count**: 5
-- **dead_code_count**: 5
-- **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 49.53
-- **file_complexities**: 18 entry(ies)
-- **files_analyzed**: 18
+- **dead_code_count**: 1
+- **dead_code_symbols**: 1 entry(ies)
+- **duplication_pct**: 54.68
+- **file_complexities**: 19 entry(ies)
+- **files_analyzed**: 19
 - **fitness_passed**: False
-- **fitness_violation_count**: 2
+- **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 3780
-- **max_cognitive_complexity**: 36
-- **max_cyclomatic_complexity**: 20
-- **sloc**: 3183
+- **loc**: 4492
+- **max_cognitive_complexity**: 52
+- **max_cyclomatic_complexity**: 40
+- **sloc**: 3844
 
 # Architecture: langfuse/langfuse-workshop
 
 ## Context
 - **Repository**: `langfuse/langfuse-workshop`
-- **SHA**: `042dda2ef978c2ec739c05b091260e7842e16c2b`
+- **SHA**: `df8f386dd6594074ca31227b811c8472d377d595`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-workshop
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/langfuse-workshop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -69,27 +70,70 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.29/100)
-- **Technical Debt Score**: 25.71
-- **Estimated Remediation Effort**: 24.08h
+- **Overall Grade**: `F` (49.86/100)
+- **Technical Debt Score**: 50.14
+- **Estimated Remediation Effort**: 105.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 53.18 | 0.20 | avg_cc=4.08, max_cc=20, duplication=49.53%, dead_code=5 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=427, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 54.00 | 0.15 | avg_cognitive=3.61, max_cognitive=36, fitness_violations=2, oversized_files=2 |
+| Code Quality | `F` | 42.16 | 0.20 | avg_cc=4.46, max_cc=40, duplication=54.68%, dead_code=1 |
+| Dependency Health | `A` | 97.19 | 0.15 | dependencies=427, outdated=0, vulnerable=24, has_lockfile=True |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=4.06, max_cognitive=52, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=72, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (49.53) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (36.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.68) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (52.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 427 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 427 | **Vulnerabilities**: 72 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3mv9-4h5g-vhg3`** `tsup` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45rx-2jwx-cxfr`** `@opentelemetry/propagator-jaeger` `2.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8988-4f7v-96qf`** `@opentelemetry/core` `2.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8g5g-mxqh-grgj`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8jhw-289h-jh2g`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-92r3-m2mg-pj97`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-99f4-grh7-6pcq`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9cwx-2883-4wfx`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c24v-8rfc-w8vw`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c27g-q93r-2cwf`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cm5g-3pgc-8rg4`** `express` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f38q-mgvj-vph7`** `protobufjs` `7.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f596-whhp-79r4`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g53w-52xc-2j85`** `react` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g7r4-m6w7-qqqr`** `esbuild` `0.27.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@langfuse/client` `*` (npm, `package.json`)
@@ -128,26 +172,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_29107077_ffa9_4641_9d79_bca4abeae059["29107077-ffa9-4641-9d79-bca4abeae059"]:::atlasCategory
+        mod_f2a31da0_5b77_42dd_9b1e_764bcb56b472["f2a31da0-5b77-42dd-9b1e-764bcb56b472"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_sync_checkpoints_yml_sync["sync-checkpoints.yml#sync"]:::atlasJob
     end
-    mod_29107077_ffa9_4641_9d79_bca4abeae059 -->|BUILT_BY| job_sync_checkpoints_yml_sync
+    mod_f2a31da0_5b77_42dd_9b1e_764bcb56b472 -->|BUILT_BY| job_sync_checkpoints_yml_sync
 ```
 
-- `29107077-ffa9-4641-9d79-bca4abeae059` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
+- `f2a31da0-5b77-42dd-9b1e-764bcb56b472` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/langfuse-workshop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

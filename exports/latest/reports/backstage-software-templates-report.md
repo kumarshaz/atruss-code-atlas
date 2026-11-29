@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for backstage/software-templates
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — backstage/software-templates
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -73,22 +74,33 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.25/100)
-- **Technical Debt Score**: 15.75
-- **Estimated Remediation Effort**: 3.94h
+- **Overall Grade**: `C` (71.41/100)
+- **Technical Debt Score**: 28.59
+- **Estimated Remediation Effort**: 16.15h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=1.11, max_cc=3, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=31, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.39 | 0.15 | dependencies=31, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.33, max_cognitive=2, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 37.00 | 0.20 | vulnerabilities=9, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 31 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 31 | **Vulnerabilities**: 9 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-25mp-g6fv-mqxx`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4342-x723-ch2f`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c59h-r6p8-q9wc`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fq77-7p7r-83rj`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g5qg-72qw-gw5v`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pc58-hwjq-p385`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qpjv-v59x-3qc4`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-vxf5-wxwp-m7g9`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xv57-4mr9-wg8v`** `next` `9.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `io.github.lognet:grpc-spring-boot-starter` `3.5.1` (Maven, `scaffolder-templates/springboot-grpc-template/skeleton/pom.xml`)
@@ -127,6 +139,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -147,6 +160,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — backstage/software-templates
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 # Repository Architecture Analysis: woodpecker-ci/autoscaler
 
 ## Metadata
-- **SHA**: `54581e24aeb93076bd749d389e2b1066fed45c23`
+- **SHA**: `2501f5a108e081bc2e4eba07a013b618a8d0b3c3`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 92
+- **component_count**: 93
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 92
+- **files_analyzed**: 93
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 28703
+- **loc**: 28829
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 23034
+- **sloc**: 23141
 - **test_file_count**: 30
 
 # Architecture: woodpecker-ci/autoscaler
 
 ## Context
 - **Repository**: `woodpecker-ci/autoscaler`
-- **SHA**: `54581e24aeb93076bd749d389e2b1066fed45c23`
+- **SHA**: `2501f5a108e081bc2e4eba07a013b618a8d0b3c3`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — woodpecker-ci/autoscaler
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["woodpecker-ci/autoscaler (92 components)"]):::atlasRoot
-    subgraph sg_dir_0_providers["providers (53)"]
+    repo_root(["woodpecker-ci/autoscaler (93 components)"]):::atlasRoot
+    subgraph sg_dir_0_providers["providers (54)"]
       direction TB
-      dir_0_providers["providers (53)"]:::atlasCategory
+      dir_0_providers["providers (54)"]:::atlasCategory
       sub_0_0_hetznercloud["hetznercloud (14)"]:::atlasWorkflow
       dir_0_providers --> sub_0_0_hetznercloud
       sub_0_1_aws["aws (11)"]:::atlasWorkflow
       dir_0_providers --> sub_0_1_aws
       sub_0_2_oracle["oracle (11)"]:::atlasWorkflow
       dir_0_providers --> sub_0_2_oracle
-      sub_0_more["+5 more submodules (17)"]:::atlasMore
+      sub_0_more["+5 more submodules (18)"]:::atlasMore
       dir_0_providers --> sub_0_more
     end
     repo_root --> dir_0_providers
@@ -85,9 +86,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 92 across 8 module group(s):
+Showing top 60 representative components out of 93 across 8 module group(s):
 
-- **Module `providers`** (53 components — module: 53)
+- **Module `providers`** (54 components — module: 54)
 - **Module `engine`** (18 components — module: 18)
 - **Module `e2e`** (9 components — module: 9)
 - **Module `utils`** (6 components — module: 6)
@@ -129,6 +130,7 @@ Showing top 60 representative components out of 92 across 8 module group(s):
 - **helper** (`providers/aws/helper.go`): module
 - **helper** (`providers/hetznercloud/helper.go`): module
 - **helper** (`providers/linode/helper.go`): module
+- **helper** (`providers/openstack/helper.go`): module
 - **helper** (`providers/oracle/helper.go`): module
 - **helper** (`providers/scaleway/helper.go`): module
 - **helper** (`providers/vultr/helper.go`): module
@@ -155,7 +157,6 @@ Showing top 60 representative components out of 92 across 8 module group(s):
 - **mock_Provider** (`engine/types/mocks/mock_Provider.go`): module
 - **mock_SSHKeyClient** (`providers/hetznercloud/hcapi/mocks/mock_SSHKeyClient.go`): module
 - **mock_ServerClient** (`providers/hetznercloud/hcapi/mocks/mock_ServerClient.go`): module
-- **mock_ServerTypeClient** (`providers/hetznercloud/hcapi/mocks/mock_ServerTypeClient.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -180,42 +181,43 @@ Showing top 60 representative components out of 92 across 8 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `providers/oracle/helper_test.go:367` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `github.com/aws/aws-sdk-go-v2` `1.47.5` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.12` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.20.12` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.342.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.51.6` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.28.7` (golang, `go.mod`)
-- `github.com/digitalocean/godo` `1.233.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.48.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.23` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.5` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.350.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.2` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.28.11` (golang, `go.mod`)
+- `github.com/digitalocean/godo` `1.247.0` (golang, `go.mod`)
 - `github.com/docker/go-units` `0.5.0` (golang, `go.mod`)
-- `github.com/gophercloud/gophercloud/v2` `2.15.0` (golang, `go.mod`)
+- `github.com/gophercloud/gophercloud/v2` `2.16.0` (golang, `go.mod`)
 - `github.com/hetznercloud/hcloud-go/v2` `2.53.0` (golang, `go.mod`)
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
-- `github.com/linode/linodego/v2` `2.10.0` (golang, `go.mod`)
-- `github.com/oracle/oci-go-sdk/v65` `65.124.1` (golang, `go.mod`)
+- `github.com/linode/linodego/v2` `2.11.0` (golang, `go.mod`)
+- `github.com/oracle/oci-go-sdk/v65` `65.132.0` (golang, `go.mod`)
 - `github.com/rs/zerolog` `1.35.1` (golang, `go.mod`)
-- `github.com/scaleway/scaleway-sdk-go` `1.39.0` (golang, `go.mod`)
+- `github.com/scaleway/scaleway-sdk-go` `1.40.1` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/urfave/cli/v3` `3.14.0` (golang, `go.mod`)
-- `github.com/vultr/govultr/v3` `3.33.2` (golang, `go.mod`)
-- `go.woodpecker-ci.org/woodpecker/v3` `3.19.0` (golang, `go.mod`)
-- `golang.org/x/crypto` `0.58.0` (golang, `go.mod`)
-- `golang.org/x/net` `0.62.0` (golang, `go.mod`)
-- `golang.org/x/oauth2` `0.37.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.5` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.5.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.8.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.5.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.23` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.14.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/signin` `1.12.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sso` `1.39.0` (golang, `go.mod`)
+- `github.com/vultr/govultr/v3` `3.34.0` (golang, `go.mod`)
+- `go.woodpecker-ci.org/woodpecker/v3` `3.21.0` (golang, `go.mod`)
+- `golang.org/x/crypto` `0.59.0` (golang, `go.mod`)
+- `golang.org/x/net` `0.63.0` (golang, `go.mod`)
+- `golang.org/x/oauth2` `0.38.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.11` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.5.14` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.8.14` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.5.14` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.27` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.14.14` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/signin` `1.14.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sso` `1.39.7` (golang, `go.mod`)
 - ... (+24 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -239,6 +241,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — woodpecker-ci/autoscaler
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

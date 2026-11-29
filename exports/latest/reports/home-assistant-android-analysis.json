@@ -1,26 +1,26 @@
 {
   "repository": "home-assistant/android",
-  "sha": "6f48337910158c5ca1a3965e499143114bd6a3d3",
+  "sha": "1c209fd329427c9b8b84feff06cad9f732cb83ed",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 1341,
-    "loc": 195015,
-    "sloc": 156508,
+    "files_analyzed": 1358,
+    "loc": 201614,
+    "sloc": 161624,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 11.56,
-    "max_cyclomatic_complexity": 339,
+    "avg_cyclomatic_complexity": 11.79,
+    "max_cyclomatic_complexity": 373,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.56,
-    "max_cognitive_complexity": 526,
-    "duplication_pct": 85.47,
+    "avg_cognitive_complexity": 6.62,
+    "max_cognitive_complexity": 568,
+    "duplication_pct": 85.7,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt",
-        "loc": 2294,
-        "cyclomatic": 339,
-        "cognitive": 526
+        "loc": 2538,
+        "cyclomatic": 373,
+        "cognitive": 568
       },
       {
         "file": "app/src/full/kotlin/io/homeassistant/companion/android/sensors/LocationSensorManager.kt",
@@ -30,9 +30,9 @@
       },
       {
         "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/data/websocket/impl/WebSocketCoreImpl.kt",
-        "loc": 1465,
-        "cyclomatic": 246,
-        "cognitive": 169
+        "loc": 1468,
+        "cyclomatic": 250,
+        "cognitive": 175
       },
       {
         "file": "app/src/main/kotlin/io/homeassistant/companion/android/sensors/HealthConnectSensorManager.kt",
@@ -54,7 +54,7 @@
       },
       {
         "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/data/integration/Entity.kt",
-        "loc": 1669,
+        "loc": 1665,
         "cyclomatic": 325,
         "cognitive": 118
       },
@@ -78,8 +78,8 @@
       },
       {
         "file": "app/src/main/kotlin/io/homeassistant/companion/android/frontend/FrontendViewModel.kt",
-        "loc": 1370,
-        "cyclomatic": 126,
+        "loc": 1432,
+        "cyclomatic": 127,
         "cognitive": 108
       },
       {
@@ -119,22 +119,28 @@
         "cognitive": 87
       },
       {
-        "file": "app/src/main/kotlin/io/homeassistant/companion/android/qs/TileExtensions.kt",
-        "loc": 356,
-        "cyclomatic": 81,
-        "cognitive": 82
-      },
-      {
         "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/sensors/SensorUpdater.kt",
         "loc": 437,
         "cyclomatic": 92,
         "cognitive": 79
       },
       {
+        "file": "app/src/main/kotlin/io/homeassistant/companion/android/qs/TileExtensions.kt",
+        "loc": 371,
+        "cyclomatic": 79,
+        "cognitive": 75
+      },
+      {
         "file": "app/src/main/kotlin/io/homeassistant/companion/android/websocket/WebsocketManager.kt",
-        "loc": 327,
-        "cyclomatic": 50,
-        "cognitive": 78
+        "loc": 362,
+        "cyclomatic": 55,
+        "cognitive": 73
+      },
+      {
+        "file": "app/src/full/kotlin/io/homeassistant/companion/android/thread/ThreadManagerImpl.kt",
+        "loc": 484,
+        "cyclomatic": 118,
+        "cognitive": 70
       },
       {
         "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/sensors/BluetoothSensorManager.kt",
@@ -149,22 +155,16 @@
         "cognitive": 65
       },
       {
-        "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/data/integration/impl/IntegrationRepositoryImpl.kt",
-        "loc": 751,
-        "cyclomatic": 125,
-        "cognitive": 63
-      },
-      {
         "file": "app/src/main/kotlin/io/homeassistant/companion/android/util/OnSwipeListener.kt",
         "loc": 177,
         "cyclomatic": 49,
         "cognitive": 63
       },
       {
-        "file": "app/src/full/kotlin/io/homeassistant/companion/android/thread/ThreadManagerImpl.kt",
-        "loc": 353,
-        "cyclomatic": 95,
-        "cognitive": 61
+        "file": "common/src/main/kotlin/io/homeassistant/companion/android/common/data/integration/impl/IntegrationRepositoryImpl.kt",
+        "loc": 779,
+        "cyclomatic": 129,
+        "cognitive": 62
       }
     ],
     "import_edges": [
@@ -380,6 +380,11 @@
       },
       {
         "source_file": "app/src/main/kotlin/io/homeassistant/companion/android/sensors/CarSensorManager.kt",
+        "target_symbol": "Build",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "app/src/main/kotlin/io/homeassistant/companion/android/sensors/FoldableSensorManager.kt",
         "target_symbol": "Build",
         "confidence": 0.8
       },
@@ -662,14 +667,9 @@
         "source_file": "app/src/test/kotlin/io/homeassistant/companion/android/frontend/improv/ImprovRepositoryImplTest.kt",
         "target_symbol": "Build",
         "confidence": 0.8
-      },
-      {
-        "source_file": "app/src/test/kotlin/io/homeassistant/companion/android/frontend/permissions/PermissionManagerTest.kt",
-        "target_symbol": "Build",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 296,
+    "test_file_count": 302,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1276,7 +1276,7 @@
             },
             {
               "name": "Download container images",
-              "run": "bash \"${RUNNER_TEMP}/gh-aw/actions/download_docker_images.sh\" ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847 ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311 ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"
+              "run": "bash \"${RUNNER_TEMP}/gh-aw/actions/download_docker_images.sh\" ghcr.io/github/gh-aw-firewall/agent:0.29.11@sha256:8774a73c351395b41d2ad0af4ddb4689007c67de3cd08bd9f43bb8a0e300690e ghcr.io/github/gh-aw-firewall/api-proxy:0.29.11@sha256:88d2d0e315a504d93fd4fb8847fd0f6b7f4469f41a6fc6047b3dc9654c56ab2c ghcr.io/github/gh-aw-firewall/squid:0.29.11@sha256:861739ecf924dd2db5e5fb652db2ad82aaafd1615623297ddabc8f41a36b2847 ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311 ghcr.io/github/gh-aw-node@sha256:1fe145873f46e4dded511319d2a91dbaed5bb4d9c43d93fdc383198d1bf02b7f ghcr.io/github/github-mcp-server:v2.1.0@sha256:f6056fc10bfffcc8c81a6417a2e9ca12808647e8dd6049642a4feaadee0e0f8a"
             },
             {
               "name": "Prepare Safe Outputs Directories",
@@ -1324,7 +1324,7 @@
                 "GITHUB_MCP_SERVER_TOKEN": "${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN || secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}",
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
-              "run": "set -eo pipefail\nmkdir -p \"${RUNNER_TEMP}/gh-aw/mcp-config\"\nif [ -n \"${GITHUB_EVENT_PATH:-}\" ] && [ -r \"${GITHUB_EVENT_PATH}\" ]; then\n  GH_AW_SAFEOUTPUTS_EVENT_PATH=\"${RUNNER_TEMP}/gh-aw/safeoutputs/github_event.json\"\n  cp \"${GITHUB_EVENT_PATH}\" \"${GH_AW_SAFEOUTPUTS_EVENT_PATH}\"\n  export GITHUB_EVENT_PATH=\"${GH_AW_SAFEOUTPUTS_EVENT_PATH}\"\nfi\n\n# Export gateway environment variables for MCP config and gateway script\nexport MCP_GATEWAY_PORT=\"8080\"\nexport MCP_GATEWAY_DOMAIN=\"awmg-mcpg\"\nexport MCP_GATEWAY_HOST_DOMAIN=\"localhost\"\nMCP_GATEWAY_AGENT_ID=$(openssl rand -base64 45 | tr -d '/+=')\necho \"::add-mask::${MCP_GATEWAY_AGENT_ID}\"\nexport MCP_GATEWAY_AGENT_ID\nexport MCP_GATEWAY_PAYLOAD_DIR=\"/tmp/gh-aw/mcp-payloads\"\nmkdir -p \"${MCP_GATEWAY_PAYLOAD_DIR}\"\nexport MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD=\"524288\"\nexport MCP_GATEWAY_ALLOWED_MOUNT_ROOTS=\"${GITHUB_WORKSPACE}:rw,${RUNNER_TEMP}/gh-aw:ro,${RUNNER_TEMP}/gh-aw/safeoutputs:rw,/opt:ro,/tmp:rw,/usr/bin/gh:ro\"\nexport GH_AW_PR_HEAD_BASE_BRANCH=\"${GH_AW_PR_HEAD_BASE_BRANCH:-}\"\nexport GH_AW_PR_HEAD_BASE_SHA=\"${GH_AW_PR_HEAD_BASE_SHA:-}\"\nexport GH_AW_PR_HEAD_BASE_REPO=\"${GH_AW_PR_HEAD_BASE_REPO:-}\"\nexport GH_AW_PR_HEAD_BASE_PR_NUMBER=\"${GH_AW_PR_HEAD_BASE_PR_NUMBER:-}\"\nexport GH_AW_PR_HEAD_BASE_REF=\"${GH_AW_PR_HEAD_BASE_REF:-}\"\nexport GH_AW_PR_HEAD_REPO=\"${GH_AW_PR_HEAD_REPO:-}\"\nexport GH_AW_TARGET_REPO_SLUG=\"${GH_AW_TARGET_REPO_SLUG:-}\"\nexport GH_AW_ENGINE=\"copilot\"\nMCP_GATEWAY_UID=$(id -u 2>/dev/null || echo '0')\nMCP_GATEWAY_GID=$(id -g 2>/dev/null || echo '0')\nsource \"${RUNNER_TEMP}/gh-aw/actions/resolve_docker_socket_gid.sh\"\nexport MCP_GATEWAY_DOCKER_COMMAND='docker run -i --rm --network bridge -p 127.0.0.1:'\"${MCP_GATEWAY_PORT}\"':'\"${MCP_GATEWAY_PORT}\"' --name awmg-mcpg --add-host host.docker.internal:host-gateway --user '\"${MCP_GATEWAY_UID}\"':'\"${MCP_GATEWAY_GID}\"' --group-add '\"${DOCKER_SOCK_GID}\"' -v '\"${DOCKER_SOCK_PATH}\"':/var/run/docker.sock -e MCP_GATEWAY_PORT -e MCP_GATEWAY_DOMAIN -e MCP_GATEWAY_AGENT_ID -e MCP_GATEWAY_PAYLOAD_DIR -e MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD -e DOCKER_HOST=unix:///var/run/docker.sock -e DEBUG -e MCP_GATEWAY_LOG_DIR -e GH_AW_MCP_LOG_DIR -e GH_AW_SAFE_OUTPUTS -e GH_AW_SAFE_OUTPUTS_CONFIG_PATH -e GH_AW_SAFE_OUTPUTS_TOOLS_PATH -e GH_AW_TARGET_REPO_SLUG -e GH_AW_PR_HEAD_BASE_BRANCH -e GH_AW_PR_HEAD_BASE_SHA -e GH_AW_PR_HEAD_BASE_REPO -e GH_AW_PR_HEAD_BASE_PR_NUMBER -e GH_AW_PR_HEAD_BASE_REF -e GH_AW_PR_HEAD_REPO -e GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST -e GH_AW_OBJECT_PACK_MAX_BYTES -e GH_AW_OBJECT_PACK_MAX_OBJECTS -e GH_AW_OBJECT_PACK_TIMEOUT_MS -e GH_AW_OBJECT_PACK_FETCH_DEPTHS -e GH_AW_ASSETS_BRANCH -e GH_AW_ASSETS_MAX_SIZE_KB -e GH_AW_ASSETS_ALLOWED_EXTS -e DEFAULT_BRANCH -e GITHUB_MCP_SERVER_TOKEN -e GITHUB_MCP_GUARD_MIN_INTEGRITY -e GITHUB_MCP_GUARD_REPOS -e GH_AW_SINK_VISIBILITY -e GITHUB_REPOSITORY -e GITHUB_SERVER_URL -e GITHUB_SHA -e GITHUB_WORKSPACE -e GITHUB_TOKEN -e GITHUB_RUN_ID -e GITHUB_RUN_NUMBER -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_ACTION -e GITHUB_EVENT_NAME -e GITHUB_EVENT_PATH -e GITHUB_ACTOR -e GITHUB_ACTOR_ID -e GITHUB_TRIGGERING_ACTOR -e GITHUB_WORKFLOW -e GITHUB_WORKFLOW_REF -e GITHUB_WORKFLOW_SHA -e GITHUB_REF -e GITHUB_REF_NAME -e GITHUB_REF_TYPE -e GITHUB_HEAD_REF -e GITHUB_BASE_REF -e RUNNER_TEMP -e RUNNER_TOOL_CACHE -e MCP_GATEWAY_ALLOWED_MOUNT_ROOTS -e GITHUB_AW_OTEL_TRACE_ID -e GITHUB_AW_OTEL_PARENT_SPAN_ID -e OTEL_EXPORTER_OTLP_HEADERS -v /tmp/gh-aw/mcp-payloads:/tmp/gh-aw/mcp-payloads:rw -v /opt:/opt:ro -v /tmp:/tmp:rw -v '\"${GITHUB_WORKSPACE}\"':'\"${GITHUB_WORKSPACE}\"':rw -v '\"${RUNNER_TEMP}\"'/gh-aw/safeoutputs:'\"${RUNNER_TEMP}\"'/gh-aw/safeoutputs:rw ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311'\n\nmkdir -p \"$HOME/.copilot\"\nGH_AW_NODE=$(which node 2>/dev/null || command -v node 2>/dev/null || echo node)\ncat << GH_AW_MCP_CONFIG_1ae519d8e7e90f7c_EOF | \"$GH_AW_NODE\" \"${RUNNER_TEMP}/gh-aw/actions/start_mcp_gateway.cjs\"\n{\n  \"mcpServers\": {\n    \"github\": {\n      \"type\": \"stdio\",\n      \"container\": \"ghcr.io/github/github-mcp-server:v2.1.0\",\n      \"env\": {\n        \"GITHUB_FEATURES\": \"fields_param\",\n        \"GITHUB_HOST\": \"${GITHUB_SERVER_URL}\",\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"${GITHUB_MCP_SERVER_TOKEN}\",\n        \"GITHUB_READ_ONLY\": \"1\",\n        \"GITHUB_TOOLSETS\": \"actions,issues,repos\"\n      },\n      \"guard-policies\": {\n        \"allow-only\": {\n          \"min-integrity\": \"$GITHUB_MCP_GUARD_MIN_INTEGRITY\",\n          \"repos\": \"$GITHUB_MCP_GUARD_REPOS\"\n        }\n      }\n    },\n    \"safeoutputs\": {\n      \"type\": \"stdio\",\n      \"container\": \"ghcr.io/github/gh-aw-node@sha256:8735428c2d4e602f90781ba0c571c400e8ff93c7ee1508a75d71f87e34e415cc\",\n      \"mounts\": [\"\\${GITHUB_WORKSPACE}:\\${GITHUB_WORKSPACE}:rw\", \"${RUNNER_TEMP}/gh-aw/safeoutputs:${RUNNER_TEMP}/gh-aw/safeoutputs:rw\", \"/tmp/gh-aw:/tmp/gh-aw:rw\"],\n      \"args\": [\"-w\", \"\\${GITHUB_WORKSPACE}\"],\n      \"entrypoint\": \"sh\",\n      \"entrypointArgs\": [\"-c\", \"sh ${RUNNER_TEMP}/gh-aw/safeoutputs/start_safe_outputs_mcp.sh\"],\n      \"env\": {\n        \"DEBUG\": \"\\${DEBUG}\",\n        \"DEFAULT_BRANCH\": \"\\${DEFAULT_BRANCH}\",\n        \"GH_AW_ASSETS_ALLOWED_EXTS\": \"\\${GH_AW_ASSETS_ALLOWED_EXTS}\",\n        \"GH_AW_ASSETS_BRANCH\": \"\\${GH_AW_ASSETS_BRANCH}\",\n        \"GH_AW_ASSETS_MAX_SIZE_KB\": \"\\${GH_AW_ASSETS_MAX_SIZE_KB}\",\n        \"GH_AW_MCP_LOG_DIR\": \"\\${GH_AW_MCP_LOG_DIR}\",\n        \"GH_AW_SAFE_OUTPUTS\": \"\\${GH_AW_SAFE_OUTPUTS}\",\n        \"GH_AW_SAFE_OUTPUTS_CONFIG_PATH\": \"\\${GH_AW_SAFE_OUTPUTS_CONFIG_PATH}\",\n        \"GH_AW_SAFE_OUTPUTS_TOOLS_PATH\": \"\\${GH_AW_SAFE_OUTPUTS_TOOLS_PATH}\",\n        \"GH_AW_TARGET_REPO_SLUG\": \"\\${GH_AW_TARGET_REPO_SLUG}\",\n        \"GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST\": \"\\${GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST}\",\n        \"GH_AW_PR_HEAD_BASE_BRANCH\": \"\\${GH_AW_PR_HEAD_BASE_BRANCH}\",\n        \"GH_AW_PR_HEAD_BASE_SHA\": \"\\${GH_AW_PR_HEAD_BASE_SHA}\",\n        \"GH_AW_PR_HEAD_BASE_REPO\": \"\\${GH_AW_PR_HEAD_BASE_REPO}\",\n        \"GH_AW_PR_HEAD_BASE_PR_NUMBER\": \"\\${GH_AW_PR_HEAD_BASE_PR_NUMBER}\",\n        \"GH_AW_PR_HEAD_BASE_REF\": \"\\${GH_AW_PR_HEAD_BASE_REF}\",\n        \"GH_AW_PR_HEAD_REPO\": \"\\${GH_AW_PR_HEAD_REPO}\",\n        \"GITHUB_EVENT_NAME\": \"\\${GITHUB_EVENT_NAME}\",\n        \"GITHUB_EVENT_PATH\": \"\\${GITHUB_EVENT_PATH}\",\n        \"GITHUB_REPOSITORY\": \"\\${GITHUB_REPOSITORY}\",\n        \"GITHUB_SHA\": \"\\${GITHUB_SHA}\",\n        \"GITHUB_TOKEN\": \"\\${GITHUB_TOKEN}\",\n        \"GITHUB_WORKSPACE\": \"\\${GITHUB_WORKSPACE}\",\n        \"RUNNER_TEMP\": \"\\${RUNNER_TEMP}\",\n        \"GH_AW_OBJECT_PACK_MAX_BYTES\": \"\\${GH_AW_OBJECT_PACK_MAX_BYTES}\",\n        \"GH_AW_OBJECT_PACK_MAX_OBJECTS\": \"\\${GH_AW_OBJECT_PACK_MAX_OBJECTS}\",\n        \"GH_AW_OBJECT_PACK_TIMEOUT_MS\": \"\\${GH_AW_OBJECT_PACK_TIMEOUT_MS}\",\n        \"GH_AW_OBJECT_PACK_FETCH_DEPTHS\": \"\\${GH_AW_OBJECT_PACK_FETCH_DEPTHS}\"\n      },\n      \"guard-policies\": {\n        \"write-sink\": {\n          \"accept\": [\n            \"*\"\n          ],\n          \"sink-visibility\": \"${GH_AW_SINK_VISIBILITY}\"\n        }\n      }\n    }\n  },\n  \"gateway\": {\n    \"port\": $MCP_GATEWAY_PORT,\n    \"domain\": \"${MCP_GATEWAY_DOMAIN}\",\n    \"agentId\": \"${MCP_GATEWAY_AGENT_ID}\",\n    \"payloadDir\": \"${MCP_GATEWAY_PAYLOAD_DIR}\",\n    \"startupTimeout\": 120,\n    \"opentelemetry\": {\n      \"endpoint\": \"${OTEL_EXPORTER_OTLP_ENDPOINT}\",\n      \"traceId\": \"${GITHUB_AW_OTEL_TRACE_ID}\",\n      \"spanId\": \"${GITHUB_AW_OTEL_PARENT_SPAN_ID}\"\n    }\n  }\n}\nGH_AW_MCP_CONFIG_1ae519d8e7e90f7c_EOF\n"
+              "run": "set -eo pipefail\nmkdir -p \"${RUNNER_TEMP}/gh-aw/mcp-config\"\nif [ -n \"${GITHUB_EVENT_PATH:-}\" ] && [ -r \"${GITHUB_EVENT_PATH}\" ]; then\n  GH_AW_SAFEOUTPUTS_EVENT_PATH=\"${RUNNER_TEMP}/gh-aw/safeoutputs/github_event.json\"\n  cp \"${GITHUB_EVENT_PATH}\" \"${GH_AW_SAFEOUTPUTS_EVENT_PATH}\"\n  export GITHUB_EVENT_PATH=\"${GH_AW_SAFEOUTPUTS_EVENT_PATH}\"\nfi\n\n# Export gateway environment variables for MCP config and gateway script\nexport MCP_GATEWAY_PORT=\"8080\"\nexport MCP_GATEWAY_DOMAIN=\"awmg-mcpg\"\nexport MCP_GATEWAY_HOST_DOMAIN=\"localhost\"\nMCP_GATEWAY_AGENT_ID=$(openssl rand -base64 45 | tr -d '/+=')\necho \"::add-mask::${MCP_GATEWAY_AGENT_ID}\"\nexport MCP_GATEWAY_AGENT_ID\nexport MCP_GATEWAY_PAYLOAD_DIR=\"/tmp/gh-aw/mcp-payloads\"\nmkdir -p \"${MCP_GATEWAY_PAYLOAD_DIR}\"\nexport MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD=\"524288\"\nexport MCP_GATEWAY_ALLOWED_MOUNT_ROOTS=\"${GITHUB_WORKSPACE}:rw,${RUNNER_TEMP}/gh-aw:ro,${RUNNER_TEMP}/gh-aw/safeoutputs:rw,/opt:ro,/tmp:rw,/usr/bin/gh:ro\"\nexport GH_AW_PR_HEAD_BASE_BRANCH=\"${GH_AW_PR_HEAD_BASE_BRANCH:-}\"\nexport GH_AW_PR_HEAD_BASE_SHA=\"${GH_AW_PR_HEAD_BASE_SHA:-}\"\nexport GH_AW_PR_HEAD_BASE_REPO=\"${GH_AW_PR_HEAD_BASE_REPO:-}\"\nexport GH_AW_PR_HEAD_BASE_PR_NUMBER=\"${GH_AW_PR_HEAD_BASE_PR_NUMBER:-}\"\nexport GH_AW_PR_HEAD_BASE_REF=\"${GH_AW_PR_HEAD_BASE_REF:-}\"\nexport GH_AW_PR_HEAD_REPO=\"${GH_AW_PR_HEAD_REPO:-}\"\nexport GH_AW_TARGET_REPO_SLUG=\"${GH_AW_TARGET_REPO_SLUG:-}\"\nexport GH_AW_ENGINE=\"copilot\"\nMCP_GATEWAY_UID=$(id -u 2>/dev/null || echo '0')\nMCP_GATEWAY_GID=$(id -g 2>/dev/null || echo '0')\nsource \"${RUNNER_TEMP}/gh-aw/actions/resolve_docker_socket_gid.sh\"\nexport MCP_GATEWAY_DOCKER_COMMAND='docker run -i --rm --network bridge -p 127.0.0.1:'\"${MCP_GATEWAY_PORT}\"':'\"${MCP_GATEWAY_PORT}\"' --name awmg-mcpg --add-host host.docker.internal:host-gateway --user '\"${MCP_GATEWAY_UID}\"':'\"${MCP_GATEWAY_GID}\"' --group-add '\"${DOCKER_SOCK_GID}\"' -v '\"${DOCKER_SOCK_PATH}\"':/var/run/docker.sock -e MCP_GATEWAY_PORT -e MCP_GATEWAY_DOMAIN -e MCP_GATEWAY_AGENT_ID -e MCP_GATEWAY_PAYLOAD_DIR -e MCP_GATEWAY_PAYLOAD_SIZE_THRESHOLD -e DOCKER_HOST=unix:///var/run/docker.sock -e DEBUG -e MCP_GATEWAY_LOG_DIR -e GH_AW_MCP_LOG_DIR -e GH_AW_SAFE_OUTPUTS -e GH_AW_SAFE_OUTPUTS_CONFIG_PATH -e GH_AW_SAFE_OUTPUTS_TOOLS_PATH -e GH_AW_TARGET_REPO_SLUG -e GH_AW_PR_HEAD_BASE_BRANCH -e GH_AW_PR_HEAD_BASE_SHA -e GH_AW_PR_HEAD_BASE_REPO -e GH_AW_PR_HEAD_BASE_PR_NUMBER -e GH_AW_PR_HEAD_BASE_REF -e GH_AW_PR_HEAD_REPO -e GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST -e GH_AW_OBJECT_PACK_MAX_BYTES -e GH_AW_OBJECT_PACK_MAX_OBJECTS -e GH_AW_OBJECT_PACK_TIMEOUT_MS -e GH_AW_OBJECT_PACK_FETCH_DEPTHS -e GH_AW_ASSETS_BRANCH -e GH_AW_ASSETS_MAX_SIZE_KB -e GH_AW_ASSETS_ALLOWED_EXTS -e DEFAULT_BRANCH -e GITHUB_MCP_SERVER_TOKEN -e GITHUB_MCP_GUARD_MIN_INTEGRITY -e GITHUB_MCP_GUARD_REPOS -e GH_AW_SINK_VISIBILITY -e GITHUB_REPOSITORY -e GITHUB_SERVER_URL -e GITHUB_SHA -e GITHUB_WORKSPACE -e GITHUB_TOKEN -e GITHUB_RUN_ID -e GITHUB_RUN_NUMBER -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_ACTION -e GITHUB_EVENT_NAME -e GITHUB_EVENT_PATH -e GITHUB_ACTOR -e GITHUB_ACTOR_ID -e GITHUB_TRIGGERING_ACTOR -e GITHUB_WORKFLOW -e GITHUB_WORKFLOW_REF -e GITHUB_WORKFLOW_SHA -e GITHUB_REF -e GITHUB_REF_NAME -e GITHUB_REF_TYPE -e GITHUB_HEAD_REF -e GITHUB_BASE_REF -e RUNNER_TEMP -e RUNNER_TOOL_CACHE -e MCP_GATEWAY_ALLOWED_MOUNT_ROOTS -e GITHUB_AW_OTEL_TRACE_ID -e GITHUB_AW_OTEL_PARENT_SPAN_ID -e OTEL_EXPORTER_OTLP_HEADERS -v /tmp/gh-aw/mcp-payloads:/tmp/gh-aw/mcp-payloads:rw -v /opt:/opt:ro -v /tmp:/tmp:rw -v '\"${GITHUB_WORKSPACE}\"':'\"${GITHUB_WORKSPACE}\"':rw -v '\"${RUNNER_TEMP}\"'/gh-aw/safeoutputs:'\"${RUNNER_TEMP}\"'/gh-aw/safeoutputs:rw ghcr.io/github/gh-aw-mcpg:v0.5.6@sha256:342cd624e1f179d91be2de7a146fc4f387092e62e6c8a47506d7932e113d2311'\n\nmkdir -p \"$HOME/.copilot\"\nGH_AW_NODE=$(which node 2>/dev/null || command -v node 2>/dev/null || echo node)\ncat << GH_AW_MCP_CONFIG_02233c03da53b964_EOF | \"$GH_AW_NODE\" \"${RUNNER_TEMP}/gh-aw/actions/start_mcp_gateway.cjs\"\n{\n  \"mcpServers\": {\n    \"github\": {\n      \"type\": \"stdio\",\n      \"container\": \"ghcr.io/github/github-mcp-server:v2.1.0\",\n      \"env\": {\n        \"GITHUB_FEATURES\": \"fields_param\",\n        \"GITHUB_HOST\": \"${GITHUB_SERVER_URL}\",\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"${GITHUB_MCP_SERVER_TOKEN}\",\n        \"GITHUB_READ_ONLY\": \"1\",\n        \"GITHUB_TOOLSETS\": \"actions,issues,repos\"\n      },\n      \"guard-policies\": {\n        \"allow-only\": {\n          \"min-integrity\": \"$GITHUB_MCP_GUARD_MIN_INTEGRITY\",\n          \"repos\": \"$GITHUB_MCP_GUARD_REPOS\"\n        }\n      }\n    },\n    \"safeoutputs\": {\n      \"type\": \"stdio\",\n      \"container\": \"ghcr.io/github/gh-aw-node@sha256:1fe145873f46e4dded511319d2a91dbaed5bb4d9c43d93fdc383198d1bf02b7f\",\n      \"mounts\": [\"\\${GITHUB_WORKSPACE}:\\${GITHUB_WORKSPACE}:rw\", \"${RUNNER_TEMP}/gh-aw/safeoutputs:${RUNNER_TEMP}/gh-aw/safeoutputs:rw\", \"/tmp/gh-aw:/tmp/gh-aw:rw\"],\n      \"args\": [\"-w\", \"\\${GITHUB_WORKSPACE}\"],\n      \"entrypoint\": \"sh\",\n      \"entrypointArgs\": [\"-c\", \"sh ${RUNNER_TEMP}/gh-aw/safeoutputs/start_safe_outputs_mcp.sh\"],\n      \"env\": {\n        \"DEBUG\": \"\\${DEBUG}\",\n        \"DEFAULT_BRANCH\": \"\\${DEFAULT_BRANCH}\",\n        \"GH_AW_ASSETS_ALLOWED_EXTS\": \"\\${GH_AW_ASSETS_ALLOWED_EXTS}\",\n        \"GH_AW_ASSETS_BRANCH\": \"\\${GH_AW_ASSETS_BRANCH}\",\n        \"GH_AW_ASSETS_MAX_SIZE_KB\": \"\\${GH_AW_ASSETS_MAX_SIZE_KB}\",\n        \"GH_AW_MCP_LOG_DIR\": \"\\${GH_AW_MCP_LOG_DIR}\",\n        \"GH_AW_SAFE_OUTPUTS\": \"\\${GH_AW_SAFE_OUTPUTS}\",\n        \"GH_AW_SAFE_OUTPUTS_CONFIG_PATH\": \"\\${GH_AW_SAFE_OUTPUTS_CONFIG_PATH}\",\n        \"GH_AW_SAFE_OUTPUTS_TOOLS_PATH\": \"\\${GH_AW_SAFE_OUTPUTS_TOOLS_PATH}\",\n        \"GH_AW_TARGET_REPO_SLUG\": \"\\${GH_AW_TARGET_REPO_SLUG}\",\n        \"GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST\": \"\\${GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST}\",\n        \"GH_AW_PR_HEAD_BASE_BRANCH\": \"\\${GH_AW_PR_HEAD_BASE_BRANCH}\",\n        \"GH_AW_PR_HEAD_BASE_SHA\": \"\\${GH_AW_PR_HEAD_BASE_SHA}\",\n        \"GH_AW_PR_HEAD_BASE_REPO\": \"\\${GH_AW_PR_HEAD_BASE_REPO}\",\n        \"GH_AW_PR_HEAD_BASE_PR_NUMBER\": \"\\${GH_AW_PR_HEAD_BASE_PR_NUMBER}\",\n        \"GH_AW_PR_HEAD_BASE_REF\": \"\\${GH_AW_PR_HEAD_BASE_REF}\",\n        \"GH_AW_PR_HEAD_REPO\": \"\\${GH_AW_PR_HEAD_REPO}\",\n        \"GITHUB_EVENT_NAME\": \"\\${GITHUB_EVENT_NAME}\",\n        \"GITHUB_EVENT_PATH\": \"\\${GITHUB_EVENT_PATH}\",\n        \"GITHUB_REPOSITORY\": \"\\${GITHUB_REPOSITORY}\",\n        \"GITHUB_SHA\": \"\\${GITHUB_SHA}\",\n        \"GITHUB_TOKEN\": \"\\${GITHUB_TOKEN}\",\n        \"GITHUB_WORKSPACE\": \"\\${GITHUB_WORKSPACE}\",\n        \"RUNNER_TEMP\": \"\\${RUNNER_TEMP}\",\n        \"GH_AW_OBJECT_PACK_MAX_BYTES\": \"\\${GH_AW_OBJECT_PACK_MAX_BYTES}\",\n        \"GH_AW_OBJECT_PACK_MAX_OBJECTS\": \"\\${GH_AW_OBJECT_PACK_MAX_OBJECTS}\",\n        \"GH_AW_OBJECT_PACK_TIMEOUT_MS\": \"\\${GH_AW_OBJECT_PACK_TIMEOUT_MS}\",\n        \"GH_AW_OBJECT_PACK_FETCH_DEPTHS\": \"\\${GH_AW_OBJECT_PACK_FETCH_DEPTHS}\"\n      },\n      \"guard-policies\": {\n        \"write-sink\": {\n          \"accept\": [\n            \"*\"\n          ],\n          \"sink-visibility\": \"${GH_AW_SINK_VISIBILITY}\"\n        }\n      }\n    }\n  },\n  \"gateway\": {\n    \"port\": $MCP_GATEWAY_PORT,\n    \"domain\": \"${MCP_GATEWAY_DOMAIN}\",\n    \"agentId\": \"${MCP_GATEWAY_AGENT_ID}\",\n    \"payloadDir\": \"${MCP_GATEWAY_PAYLOAD_DIR}\",\n    \"startupTimeout\": 120,\n    \"opentelemetry\": {\n      \"endpoint\": \"${OTEL_EXPORTER_OTLP_ENDPOINT}\",\n      \"traceId\": \"${GITHUB_AW_OTEL_TRACE_ID}\",\n      \"spanId\": \"${GITHUB_AW_OTEL_PARENT_SPAN_ID}\"\n    }\n  }\n}\nGH_AW_MCP_CONFIG_02233c03da53b964_EOF\n"
             },
             {
               "name": "Mount MCP servers as CLIs",
@@ -3128,9 +3128,9 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@78c62f2208e480ce3d5ae4dfd9b9e181acf48b63",
               "with": {
-                "ruby-version": "4.0.9",
+                "ruby-version": "4.0.10",
                 "bundler-cache": false
               }
             },
@@ -3267,9 +3267,9 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@78c62f2208e480ce3d5ae4dfd9b9e181acf48b63",
               "with": {
-                "ruby-version": "4.0.9",
+                "ruby-version": "4.0.10",
                 "bundler-cache": false
               }
             },
@@ -5217,9 +5217,9 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@78c62f2208e480ce3d5ae4dfd9b9e181acf48b63",
               "with": {
-                "ruby-version": "4.0.9",
+                "ruby-version": "4.0.10",
                 "bundler-cache": false
               }
             },
@@ -5788,7 +5788,7 @@
             },
             {
               "name": "Set up uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "${{ env.UV_VERSION }}",
                 "enable-cache": false
@@ -5846,7 +5846,7 @@
             },
             {
               "name": "Upload SARIF to Code Scanning",
-              "uses": "github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "sarif_file": "zizmor.sarif",
                 "category": "zizmor",
@@ -5954,17 +5954,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 34.35,
+    "overall_score": 34.32,
     "overall_grade": "F",
-    "technical_debt_score": 65.65,
-    "remediation_hours": 172.51,
+    "technical_debt_score": 65.68,
+    "remediation_hours": 172.56,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 20.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=11.56, max_cc=339, duplication=85.47%, dead_code=0"
+        "details": "avg_cc=11.79, max_cc=373, duplication=85.70%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -5975,10 +5975,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 32.32,
+        "score": 32.14,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.56, max_cognitive=526, fitness_violations=3, oversized_files=15"
+        "details": "avg_cognitive=6.62, max_cognitive=568, fitness_violations=3, oversized_files=15"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -6050,7 +6050,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.47) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.7) exceeds policy threshold (15.0).",
       "source_component": "app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -6063,7 +6063,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (526.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (568.0) exceeds policy threshold (25.0).",
       "source_component": "app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -6076,7 +6076,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (339.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (373.0) exceeds policy threshold (20.0).",
       "source_component": "app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "tempo-operator",
-  "sha": "91735ba8e45764590161f68ab7c32a3b55233472",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "bad950f12d123ddfb25f650e78b864adf2301527",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -337,189 +337,6 @@
       ]
     },
     {
-      "id": "olm.yaml",
-      "path": ".github/workflows/olm.yaml",
-      "name": "Publish to operatorHUB",
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "operator-hub-prod-release",
-          "name": "operator-hub-prod-release",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "operator-hub-community-release",
-          "name": "operator-hub-community-release",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/olm.yaml",
-          "source_job": "operator-hub-community-release",
-          "target_workflow": ".github/workflows/reusable-operator-hub-release.yaml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/olm.yaml",
-          "source_job": "operator-hub-prod-release",
-          "target_workflow": ".github/workflows/reusable-operator-hub-release.yaml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "operator-hub-community-release": 0.0,
-          "operator-hub-prod-release": 0.0
-        },
-        "pagerank": {
-          "operator-hub-community-release": 0.5,
-          "operator-hub-prod-release": 0.5
-        },
-        "downstream_impact": {
-          "operator-hub-community-release": [],
-          "operator-hub-prod-release": []
-        },
-        "critical_nodes": [
-          "operator-hub-community-release",
-          "operator-hub-prod-release"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'operator-hub-prod-release' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/olm.yaml",
-          "start_line": 12,
-          "end_line": 21,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'operator-hub-community-release' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/olm.yaml",
-          "start_line": 23,
-          "end_line": 32,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-003",
-          "type": "NO_ARTIFACT_HANDOFF",
-          "severity": "MEDIUM",
-          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/olm.yaml",
-          "start_line": 12,
-          "end_line": 21,
-          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'operator-hub-prod-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/olm.yaml",
-          "start_line": 12,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'operator-hub-community-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/olm.yaml",
-          "start_line": 23,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "prepare-release.yaml",
-      "path": ".github/workflows/prepare-release.yaml",
-      "name": "Prepare the release",
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "prepare-release",
-          "name": "prepare-release",
-          "runner": "ubuntu-22.04",
-          "steps_count": 7,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "prepare-release": 0.0
-        },
-        "pagerank": {
-          "prepare-release": 1.0
-        },
-        "downstream_impact": {
-          "prepare-release": []
-        },
-        "critical_nodes": [
-          "prepare-release"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'prepare-release' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/prepare-release.yaml",
-          "start_line": 14,
-          "end_line": 75,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'prepare-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/prepare-release.yaml",
-          "start_line": 14,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "publish-images.yaml",
       "path": ".github/workflows/publish-images.yaml",
       "name": "Publish operator",
@@ -576,17 +393,6 @@
           "start_line": 14,
           "end_line": 21,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-images' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-images.yaml",
-          "start_line": 14,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -666,7 +472,7 @@
           "id": "release",
           "name": "release",
           "runner": "ubuntu-22.04",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -677,45 +483,15 @@
           "needs": [
             "release"
           ]
-        },
-        {
-          "id": "operator-hub-prod-release",
-          "name": "operator-hub-prod-release",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "publish-images"
-          ]
-        },
-        {
-          "id": "operator-hub-community-release",
-          "name": "operator-hub-community-release",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "publish-images"
-          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 3,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/release.yaml",
-          "source_job": "operator-hub-community-release",
-          "target_workflow": ".github/workflows/reusable-operator-hub-release.yaml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/release.yaml",
-          "source_job": "operator-hub-prod-release",
-          "target_workflow": ".github/workflows/reusable-operator-hub-release.yaml",
-          "edge_type": "workflow_call"
-        },
         {
           "source_workflow": ".github/workflows/release.yaml",
           "source_job": "publish-images",
@@ -725,37 +501,24 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "operator-hub-community-release": 0.0,
-          "operator-hub-prod-release": 0.0,
-          "publish-images": 0.333333,
+          "publish-images": 0.0,
           "release": 0.0
         },
         "pagerank": {
-          "operator-hub-community-release": 0.278124,
-          "operator-hub-prod-release": 0.278124,
-          "publish-images": 0.28805,
-          "release": 0.155703
+          "publish-images": 0.649123,
+          "release": 0.350877
         },
         "downstream_impact": {
-          "operator-hub-community-release": [],
-          "operator-hub-prod-release": [],
-          "publish-images": [
-            "operator-hub-community-release",
-            "operator-hub-prod-release"
-          ],
+          "publish-images": [],
           "release": [
-            "operator-hub-community-release",
-            "operator-hub-prod-release",
             "publish-images"
           ]
         },
         "critical_nodes": [
           "publish-images",
-          "operator-hub-community-release",
-          "operator-hub-prod-release",
           "release"
         ],
-        "max_blast_radius": 3
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -766,7 +529,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 12,
-          "end_line": 51,
+          "end_line": 78,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -776,30 +539,8 @@
           "message": "HIGH: Job 'publish-images' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 52,
-          "end_line": 60,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'operator-hub-prod-release' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yaml",
-          "start_line": 63,
-          "end_line": 73,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'operator-hub-community-release' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yaml",
-          "start_line": 75,
-          "end_line": 85,
+          "start_line": 79,
+          "end_line": 88,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -810,7 +551,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 12,
-          "end_line": 51,
+          "end_line": 78,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -821,92 +562,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 12,
-          "end_line": 51,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-images' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yaml",
-          "start_line": 52,
-          "end_line": 60,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'operator-hub-prod-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yaml",
-          "start_line": 63,
-          "end_line": 73,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'operator-hub-community-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yaml",
-          "start_line": 75,
-          "end_line": 85,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "reusable-operator-hub-release.yaml",
-      "path": ".github/workflows/reusable-operator-hub-release.yaml",
-      "name": "Reusable - Create operator hub pull request",
-      "triggers": [
-        "workflow_call"
-      ],
-      "jobs": [
-        {
-          "id": "create-operator-pull-request",
-          "name": "create-operator-pull-request",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "create-operator-pull-request": 0.0
-        },
-        "pagerank": {
-          "create-operator-pull-request": 1.0
-        },
-        "downstream_impact": {
-          "create-operator-pull-request": []
-        },
-        "critical_nodes": [
-          "create-operator-pull-request"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'create-operator-pull-request' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/reusable-operator-hub-release.yaml",
-          "start_line": 28,
-          "end_line": 100,
+          "end_line": 78,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

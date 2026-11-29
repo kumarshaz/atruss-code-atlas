@@ -1,6 +1,6 @@
 {
   "repository": "TryGhost/action-deploy-theme",
-  "sha": "89f9b471c2f4fd894363a9af01d9f92a84ca79c0",
+  "sha": "3b4d68df8ae6b749b8c24a728a78ee836bf923ab",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 8,
@@ -372,7 +372,7 @@
             {
               "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
               "with": {
-                "node-version": 26,
+                "node-version": 24,
                 "cache": "pnpm",
                 "cache-dependency-path": "pnpm-lock.yaml"
               }
@@ -505,7 +505,7 @@
             {
               "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
               "with": {
-                "node-version": 26,
+                "node-version": 24,
                 "cache": "pnpm",
                 "cache-dependency-path": "pnpm-lock.yaml"
               }
@@ -525,9 +525,18 @@
           ]
         },
         "test": {
-          "name": "Tests and coverage",
+          "name": "Tests and coverage / Node ${{ matrix.node-version }}",
           "runs-on": "ubuntu-26.04",
           "timeout-minutes": 10,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "node-version": [
+                24,
+                26
+              ]
+            }
+          },
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -541,7 +550,7 @@
             {
               "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
               "with": {
-                "node-version": 26,
+                "node-version": "${{ matrix.node-version }}",
                 "cache": "pnpm",
                 "cache-dependency-path": "pnpm-lock.yaml"
               }
@@ -571,7 +580,7 @@
             {
               "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
               "with": {
-                "node-version": 26,
+                "node-version": 24,
                 "cache": "pnpm",
                 "cache-dependency-path": "pnpm-lock.yaml"
               }
@@ -627,7 +636,7 @@
         },
         {
           "id": "test",
-          "name": "Tests and coverage",
+          "name": "Tests and coverage / Node ${{ matrix.node-version }}",
           "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": [],
@@ -786,9 +795,9 @@
     },
     {
       "name": "@tryghost/admin-api",
-      "version": "1.14.14",
+      "version": "1.14.16",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/admin-api@1.14.14",
+      "purl": "pkg:npm/%40tryghost/admin-api@1.14.16",
       "manifest_file": "package.json",
       "line": 26,
       "is_direct": true,
@@ -825,9 +834,9 @@
     },
     {
       "name": "@tryghost/pro-ship",
-      "version": "2.0.1",
+      "version": "2.0.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/pro-ship@2.0.1",
+      "purl": "pkg:npm/%40tryghost/pro-ship@2.0.4",
       "manifest_file": "package.json",
       "line": 31,
       "is_direct": true,
@@ -838,9 +847,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "package.json",
       "line": 32,
       "is_direct": true,
@@ -864,9 +873,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
       "line": 34,
       "is_direct": true,
@@ -877,9 +886,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.78.0",
+      "version": "0.80.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.78.0",
+      "purl": "pkg:npm/oxfmt@0.80.0",
       "manifest_file": "package.json",
       "line": 35,
       "is_direct": true,
@@ -890,9 +899,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.93.0",
+      "version": "1.95.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.93.0",
+      "purl": "pkg:npm/oxlint@1.95.0",
       "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
@@ -916,9 +925,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
       "line": 38,
       "is_direct": true,
@@ -947,49 +956,49 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "major.yml#update-major",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "sync-dist.yml#rebuild-dist",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "sync-dist.yml#sync-dist",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "test.yml#check-dist",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "test.yml#required-checks-pass",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "test.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "fb8332e4-82f3-43fa-8d5b-310cc9c56f69",
+      "source": "a772c24d-7095-4a8e-a05c-8203b32eab22",
       "source_type": "code_module",
       "target": "test.yml#validate",
       "target_type": "ci_job",

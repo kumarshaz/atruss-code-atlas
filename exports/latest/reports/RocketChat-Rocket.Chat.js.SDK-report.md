@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.js.SDK
 # Repository Architecture Analysis: RocketChat/Rocket.Chat.js.SDK
 
 ## Metadata
-- **SHA**: `ecf4fedcf8ab6121e62a6b95bb48823afd805afd`
+- **SHA**: `e90a19ffff954c4f86a337940de19cc6b29d0be8`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.39
-- **avg_cyclomatic_complexity**: 1.39
+- **avg_cognitive_complexity**: 0.38
+- **avg_cyclomatic_complexity**: 1.38
 - **component_count**: 4
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 77.25
+- **duplication_pct**: 77.23
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 63
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 9312
+- **loc**: 9347
 - **max_cognitive_complexity**: 7
 - **max_cyclomatic_complexity**: 9
-- **sloc**: 6804
+- **sloc**: 6855
 - **test_file_count**: 44
 
 # Architecture: RocketChat/Rocket.Chat.js.SDK
 
 ## Context
 - **Repository**: `RocketChat/Rocket.Chat.js.SDK`
-- **SHA**: `ecf4fedcf8ab6121e62a6b95bb48823afd805afd`
+- **SHA**: `e90a19ffff954c4f86a337940de19cc6b29d0be8`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.js.SDK
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — RocketChat/Rocket.Chat.js.SDK
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -63,26 +64,37 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (83.35/100)
-- **Technical Debt Score**: 16.65
-- **Estimated Remediation Effort**: 30.86h
+- **Overall Grade**: `C` (70.66/100)
+- **Technical Debt Score**: 29.34
+- **Estimated Remediation Effort**: 43.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.39, max_cc=9, duplication=77.25%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=568, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `C` | 74.00 | 0.15 | avg_cognitive=0.39, max_cognitive=7, fitness_violations=1, oversized_files=5 |
+| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=9, duplication=77.23%, dead_code=1 |
+| Dependency Health | `A` | 99.38 | 0.15 | dependencies=568, outdated=0, vulnerable=7, has_lockfile=True |
+| Maintainability | `C` | 74.00 | 0.15 | avg_cognitive=0.38, max_cognitive=7, fitness_violations=1, oversized_files=5 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 25.00 | 0.20 | vulnerabilities=9, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.25) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.23) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 568 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 568 | **Vulnerabilities**: 9 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `8.0.1` (npm, `package-lock.json`)
@@ -121,26 +133,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8827baeb_7c68_4d85_a843_c01c0114dce3["8827baeb-7c68-4d85-a843-c01c0114dce3"]:::atlasCategory
+        mod_c4e0af51_a0c4_4ebd_b5cd_a0617b2ce0d6["c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_checks["ci.yml#checks"]:::atlasJob
     end
-    mod_8827baeb_7c68_4d85_a843_c01c0114dce3 -->|BUILT_BY| job_ci_yml_checks
+    mod_c4e0af51_a0c4_4ebd_b5cd_a0617b2ce0d6 -->|BUILT_BY| job_ci_yml_checks
 ```
 
-- `8827baeb-7c68-4d85-a843-c01c0114dce3` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
+- `c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — RocketChat/Rocket.Chat.js.SDK
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

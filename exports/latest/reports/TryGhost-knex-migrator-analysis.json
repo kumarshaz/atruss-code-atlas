@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/knex-migrator",
-  "sha": "cb6c132ff7645f6b57b2e7e376a591e32570ddc5",
+  "sha": "88ddd111491896569a2223a3a13f4f2399a7865e",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 80,
-    "loc": 8052,
-    "sloc": 6339,
+    "loc": 8107,
+    "sloc": 6376,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 2.39,
+    "avg_cyclomatic_complexity": 2.41,
     "max_cyclomatic_complexity": 33,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.73,
+    "avg_cognitive_complexity": 1.75,
     "max_cognitive_complexity": 39,
-    "duplication_pct": 85.26,
+    "duplication_pct": 85.03,
     "dead_code_count": 11,
     "dead_code_symbols": [
       {
@@ -85,16 +85,22 @@
         "cognitive": 23
       },
       {
+        "file": "scripts/ghost-consumer-smoke.js",
+        "loc": 231,
+        "cyclomatic": 21,
+        "cognitive": 17
+      },
+      {
         "file": "lib/index.js",
         "loc": 1220,
         "cyclomatic": 146,
         "cognitive": 14
       },
       {
-        "file": "scripts/ghost-consumer-smoke.js",
-        "loc": 200,
-        "cyclomatic": 18,
-        "cognitive": 14
+        "file": "lib/utils.js",
+        "loc": 336,
+        "cyclomatic": 35,
+        "cognitive": 13
       },
       {
         "file": "test/functional/rollback_1_spec.js",
@@ -107,12 +113,6 @@
         "loc": 127,
         "cyclomatic": 11,
         "cognitive": 13
-      },
-      {
-        "file": "lib/utils.js",
-        "loc": 328,
-        "cyclomatic": 34,
-        "cognitive": 12
       },
       {
         "file": "test/functional/implicit_commits_spec.js",
@@ -152,7 +152,7 @@
       },
       {
         "file": "test/unit/utils_spec.js",
-        "loc": 435,
+        "loc": 451,
         "cyclomatic": 5,
         "cognitive": 4
       },
@@ -535,6 +535,16 @@
         "confidence": 0.5
       },
       {
+        "source_file": "scripts/ghost-consumer-smoke.js",
+        "target_symbol": "url",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/ghost-consumer-smoke.js",
+        "target_symbol": "utils",
+        "confidence": 1.0
+      },
+      {
         "source_file": "test/assets/migrations/init/1-create-tables.js",
         "target_symbol": "down",
         "confidence": 0.8
@@ -713,19 +723,9 @@
         "source_file": "test/assets/migrations_5/init/2-seed.js",
         "target_symbol": "up",
         "confidence": 0.8
-      },
-      {
-        "source_file": "test/assets/migrations_5/versions/1.1/1-test.js",
-        "target_symbol": "up",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "test/assets/migrations_5/versions/1.1/2-me.js",
-        "target_symbol": "up",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 79,
+    "test_file_count": 81,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -922,7 +922,8 @@
             "matrix": {
               "node": [
                 "22.18.0",
-                "24.14.1"
+                "24.14.1",
+                "26.x"
               ],
               "knex": [
                 "2",
@@ -1230,14 +1231,14 @@
     "overall_score": 60.25,
     "overall_grade": "D",
     "technical_debt_score": 39.75,
-    "remediation_hours": 47.24,
+    "remediation_hours": 47.19,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.39, max_cc=33, duplication=85.26%, dead_code=11"
+        "details": "avg_cc=2.41, max_cc=33, duplication=85.03%, dead_code=11"
       },
       "security": {
         "name": "Security",
@@ -1251,7 +1252,7 @@
         "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.73, max_cognitive=39, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=1.75, max_cognitive=39, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1279,9 +1280,9 @@
   "dependencies": [
     {
       "name": "@tryghost/database-info",
-      "version": "2.3.19",
+      "version": "2.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/database-info@2.3.19",
+      "purl": "pkg:npm/%40tryghost/database-info@2.4.0",
       "manifest_file": "package.json",
       "line": 57,
       "is_direct": true,
@@ -1292,9 +1293,9 @@
     },
     {
       "name": "@tryghost/errors",
-      "version": "3.4.5",
+      "version": "3.4.8",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/errors@3.4.5",
+      "purl": "pkg:npm/%40tryghost/errors@3.4.8",
       "manifest_file": "package.json",
       "line": 58,
       "is_direct": true,
@@ -1305,9 +1306,9 @@
     },
     {
       "name": "@tryghost/logging",
-      "version": "5.4.8",
+      "version": "6.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/logging@5.4.8",
+      "purl": "pkg:npm/%40tryghost/logging@6.1.0",
       "manifest_file": "package.json",
       "line": 59,
       "is_direct": true,
@@ -1370,9 +1371,9 @@
     },
     {
       "name": "@tryghost/pro-ship",
-      "version": "1.1.9",
+      "version": "2.0.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/pro-ship@1.1.9",
+      "purl": "pkg:npm/%40tryghost/pro-ship@2.0.4",
       "manifest_file": "package.json",
       "line": 75,
       "is_direct": true,
@@ -1383,9 +1384,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "package.json",
       "line": 76,
       "is_direct": true,
@@ -1396,9 +1397,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
       "line": 77,
       "is_direct": true,
@@ -1448,9 +1449,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.78.0",
+      "version": "0.80.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.78.0",
+      "purl": "pkg:npm/oxfmt@0.80.0",
       "manifest_file": "package.json",
       "line": 81,
       "is_direct": true,
@@ -1461,9 +1462,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.93.0",
+      "version": "1.95.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.93.0",
+      "purl": "pkg:npm/oxlint@1.95.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -1513,9 +1514,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,
@@ -1532,7 +1533,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.26) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.03) exceeds policy threshold (15.0).",
       "source_component": "test/functional/functional_spec.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

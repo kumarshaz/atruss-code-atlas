@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/photos
 # Repository Architecture Analysis: nextcloud/photos
 
 ## Metadata
-- **SHA**: `fb6721820486169409559d14df300167e51010c9`
+- **SHA**: `eaf46256ae6ab6f65060ecfc926222747c8f3c0b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 12.29
-- **avg_cyclomatic_complexity**: 4.04
+- **avg_cognitive_complexity**: 12.63
+- **avg_cyclomatic_complexity**: 4.1
 - **component_count**: 1
-- **dead_code_count**: 723
-- **dead_code_symbols**: 27 entry(ies)
-- **duplication_pct**: 83.8
+- **dead_code_count**: 721
+- **dead_code_symbols**: 28 entry(ies)
+- **duplication_pct**: 83.87
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 506
+- **files_analyzed**: 511
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 30501
+- **loc**: 31426
 - **max_cognitive_complexity**: 49778
 - **max_cyclomatic_complexity**: 1363
-- **sloc**: 23240
-- **test_file_count**: 149
+- **sloc**: 23960
+- **test_file_count**: 154
 
 # Architecture: nextcloud/photos
 
 ## Context
 - **Repository**: `nextcloud/photos`
-- **SHA**: `fb6721820486169409559d14df300167e51010c9`
+- **SHA**: `eaf46256ae6ab6f65060ecfc926222747c8f3c0b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/photos
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/photos
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,28 +57,45 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.94/100)
-- **Technical Debt Score**: 64.06
-- **Estimated Remediation Effort**: 255.52h
+- **Overall Grade**: `F` (35.62/100)
+- **Technical Debt Score**: 64.38
+- **Estimated Remediation Effort**: 269.62h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 25.84 | 0.20 | avg_cc=4.04, max_cc=1363, duplication=83.80%, dead_code=723 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1415, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 35.13 | 0.15 | avg_cognitive=12.29, max_cognitive=49778, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=50, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=5 |
+| Code Quality | `F` | 25.60 | 0.20 | avg_cc=4.10, max_cc=1363, duplication=83.87%, dead_code=721 |
+| Dependency Health | `A` | 99.25 | 0.15 | dependencies=1409, outdated=0, vulnerable=21, has_lockfile=True |
+| Maintainability | `F` | 34.11 | 0.15 | avg_cognitive=12.63, max_cognitive=49778, fitness_violations=3, oversized_files=0 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=49, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.8) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.87) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (49778.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1363.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1415 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1409 | **Vulnerabilities**: 15 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `11.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `hexogen/kdtree` `0.2.5` (composer, `composer.json`)
@@ -110,12 +128,13 @@ graph TD;
 - `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.2` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
-- ... (+1385 more dependencies)
+- ... (+1379 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -136,6 +155,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/photos
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -144,32 +164,43 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/photos (26 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (15 workflows · 34 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 35 jobs)"]
     direction TB
-    subgraph sg_wf_6_Lint_eslint["Lint eslint (3 jobs)"]
+    subgraph sg_wf_5_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
-      wf_6_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
-      job_6_changes["changes"]:::atlasJob
-      job_6_lint["lint"]:::atlasJob
-      job_6_summary["summary"]:::atlasJob
-      wf_6_Lint_eslint --> job_6_changes
-      job_6_changes --> job_6_lint
-      job_6_changes --> job_6_summary
-      job_6_lint --> job_6_summary
+      wf_5_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
+      job_5_changes["changes"]:::atlasJob
+      job_5_lint["lint"]:::atlasJob
+      job_5_summary["summary"]:::atlasJob
+      wf_5_Lint_eslint --> job_5_changes
+      job_5_changes --> job_5_lint
+      job_5_changes --> job_5_summary
+      job_5_lint --> job_5_summary
     end
-    pipeline_root --> wf_6_Lint_eslint
-    subgraph sg_wf_13_Build_Javascript["Build Javascript (3 jobs)"]
+    pipeline_root --> wf_5_Lint_eslint
+    subgraph sg_wf_8_Lint_php["Lint php (3 jobs)"]
       direction TB
-      wf_13_Build_Javascript(["Trigger: Build Javascript"]):::atlasWorkflow
-      job_13_changes["changes"]:::atlasJob
-      job_13_build["build"]:::atlasJob
-      job_13_summary["summary"]:::atlasJob
-      wf_13_Build_Javascript --> job_13_changes
-      job_13_changes --> job_13_build
-      job_13_changes --> job_13_summary
-      job_13_build --> job_13_summary
+      wf_8_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
+      job_8_matrix["matrix"]:::atlasJob
+      job_8_php_lint["php-lint"]:::atlasJob
+      job_8_summary["summary"]:::atlasJob
+      wf_8_Lint_php --> job_8_matrix
+      job_8_matrix --> job_8_php_lint
+      job_8_php_lint --> job_8_summary
     end
-    pipeline_root --> wf_13_Build_Javascript
+    pipeline_root --> wf_8_Lint_php
+    subgraph sg_wf_10_Build_Javascript["Build Javascript (3 jobs)"]
+      direction TB
+      wf_10_Build_Javascript(["Trigger: Build Javascript"]):::atlasWorkflow
+      job_10_changes["changes"]:::atlasJob
+      job_10_build["build"]:::atlasJob
+      job_10_summary["summary"]:::atlasJob
+      wf_10_Build_Javascript --> job_10_changes
+      job_10_changes --> job_10_build
+      job_10_changes --> job_10_summary
+      job_10_build --> job_10_summary
+    end
+    pipeline_root --> wf_10_Build_Javascript
     subgraph sg_wf_18_Playwright_Tests["Playwright Tests (4 jobs)"]
       direction TB
       wf_18_Playwright_Tests(["Trigger: Playwright Tests"]):::atlasWorkflow
@@ -191,20 +222,20 @@ graph TD;
       wf_1_Block_merges_during_freezes --> job_1_block_merges_during_freeze
     end
     pipeline_root --> wf_1_Block_merges_during_freezes
-    subgraph sg_wf_4_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (1 jobs)"]
+    subgraph sg_wf_3_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (1 jobs)"]
       direction TB
-      wf_4_Auto_approve_Dependabot_PRs(["Trigger: Auto approve Dependabot PRs"]):::atlasWorkflow
-      job_4_auto_approve_merge["auto-approve-merge"]:::atlasJob
-      wf_4_Auto_approve_Dependabot_PRs --> job_4_auto_approve_merge
+      wf_3_Auto_approve_Dependabot_PRs(["Trigger: Auto approve Dependabot PRs"]):::atlasWorkflow
+      job_3_auto_approve_merge["auto-approve-merge"]:::atlasJob
+      wf_3_Auto_approve_Dependabot_PRs --> job_3_auto_approve_merge
     end
-    pipeline_root --> wf_4_Auto_approve_Dependabot_PRs
-    subgraph sg_wf_5_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]
+    pipeline_root --> wf_3_Auto_approve_Dependabot_PRs
+    subgraph sg_wf_4_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]
       direction TB
-      wf_5_Block_fixup_and_squash_commits(["Trigger: Block fixup and squash commits"]):::atlasWorkflow
-      job_5_commit_message_check["commit-message-check"]:::atlasJob
-      wf_5_Block_fixup_and_squash_commits --> job_5_commit_message_check
+      wf_4_Block_fixup_and_squash_commits(["Trigger: Block fixup and squash commits"]):::atlasWorkflow
+      job_4_commit_message_check["commit-message-check"]:::atlasJob
+      wf_4_Block_fixup_and_squash_commits --> job_4_commit_message_check
     end
-    pipeline_root --> wf_5_Block_fixup_and_squash_commits
+    pipeline_root --> wf_4_Block_fixup_and_squash_commits
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (4 workflows · 4 jobs)"]
     direction TB
@@ -215,30 +246,10 @@ graph TD;
       wf_19_Ask_for_feedback_on_PRs --> job_19_pr_feedback
     end
     pipeline_root --> wf_19_Ask_for_feedback_on_PRs
-    subgraph sg_wf_21_Apply_rector_changes["Apply rector changes (1 jobs)"]
-      direction TB
-      wf_21_Apply_rector_changes(["Trigger: Apply rector changes"]):::atlasWorkflow
-      job_21_build["build"]:::atlasJob
-      wf_21_Apply_rector_changes --> job_21_build
-    end
+    wf_21_Apply_rector_changes["Apply rector changes (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_21_Apply_rector_changes
-    subgraph sg_wf_24_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]
-      direction TB
-      wf_24_Update_nextcloud_ocp(["Trigger: Update nextcloud/ocp"]):::atlasWorkflow
-      job_24_update_nextcloud_ocp["update-nextcloud-ocp"]:::atlasJob
-      wf_24_Update_nextcloud_ocp --> job_24_update_nextcloud_ocp
-    end
+    wf_24_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_24_Update_nextcloud_ocp
-  end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
-    direction TB
-    subgraph sg_wf_3_Compile_Command["Compile Command (2 jobs)"]
-      direction TB
-      wf_3_Compile_Command(["Trigger: Compile Command"]):::atlasWorkflow
-      job_3_init["init"]:::atlasJob
-      wf_3_Compile_Command --> job_3_init
-    end
-    pipeline_root --> wf_3_Compile_Command
   end
   wf_more["+16 more workflows"]:::atlasMore
   pipeline_root --> wf_more

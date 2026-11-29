@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "helm-charts",
-  "sha": "89a1e8bb7dcd6307d1cc927008c1cafb10aecceb",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "ad2fee9aacc7dff1933959939c1d548c736ec88f",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "check-codeowners.yaml",
@@ -146,41 +146,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-check-codeowners' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 8,
-          "end_line": 9,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 10,
-          "end_line": 11,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-lint-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 12,
-          "end_line": 13,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "lint-test.yaml",
@@ -595,8 +561,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -606,8 +572,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -617,8 +583,8 @@
           "message": "Job 'release' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 153,
-          "end_line": 161,
+          "start_line": 156,
+          "end_line": 164,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -629,7 +595,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
           "start_line": 55,
-          "end_line": 102,
+          "end_line": 105,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -640,7 +606,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
           "start_line": 55,
-          "end_line": 102,
+          "end_line": 105,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -650,8 +616,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

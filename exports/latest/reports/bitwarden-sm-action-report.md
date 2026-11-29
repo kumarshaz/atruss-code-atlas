@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for bitwarden/sm-action
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/sm-action
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -59,22 +60,50 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.15/100)
-- **Technical Debt Score**: 25.85
-- **Estimated Remediation Effort**: 21.46h
+- **Overall Grade**: `C` (73.85/100)
+- **Technical Debt Score**: 26.15
+- **Estimated Remediation Effort**: 47.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=374, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.99 | 0.15 | dependencies=374, outdated=0, vulnerable=15, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=3, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 374 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 374 | **Vulnerabilities**: 26 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w44r-93j7-qv28`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2023-0071`** `rsa` `0.10.0-rc.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.102` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.102` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0285`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0338`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0340`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0343`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0346`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0348`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0349`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0382`** `rustls-webpki` `0.103.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0383`** `webpki-root-certs` `1.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0385`** `ctutils` `0.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0386`** `tokio` `1.50.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0386`** `tokio` `1.50.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0387`** `crypto-bigint` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0459`** `libsqlite3-sys` `0.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0523`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0524`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0538`** `quinn-udp` `0.5.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0592`** `url` `2.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `anyhow` `1.0.102` (cargo, `Cargo.toml`)
@@ -113,32 +142,34 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_37955e16_dfa3_4091_9da1_f38bb5b3e420["37955e16-dfa3-4091-9da1-f38bb5b3e420"]:::atlasCategory
+        mod_caca7388_0531_4e79_a6db_0f67348b253d["caca7388-0531-4e79-a6db-0f67348b253d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_version_bump_yml_bump_version["version-bump.yml#bump_version"]:::atlasJob
     end
-    mod_37955e16_dfa3_4091_9da1_f38bb5b3e420 -->|BUILT_BY| job_build_test_yml_build
-    mod_37955e16_dfa3_4091_9da1_f38bb5b3e420 -->|BUILT_BY| job_lint_yml_lint
-    mod_37955e16_dfa3_4091_9da1_f38bb5b3e420 -->|BUILT_BY| job_version_bump_yml_bump_version
+    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_build_test_yml_build
+    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_lint_yml_lint
+    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_version_bump_yml_bump_version
 ```
 
-- `37955e16-dfa3-4091-9da1-f38bb5b3e420` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
-- `37955e16-dfa3-4091-9da1-f38bb5b3e420` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `37955e16-dfa3-4091-9da1-f38bb5b3e420` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
+- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
+- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/sm-action
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

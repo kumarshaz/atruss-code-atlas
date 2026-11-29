@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 # Repository Architecture Analysis: argoproj/argo-cd
 
 ## Metadata
-- **SHA**: `0aac46d98401a642d60bca91ddda8cc7873fc916`
+- **SHA**: `6e3e6ad264e27b0cc6587899b44f7992bea93ebd`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1126
+- **files_analyzed**: 1143
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 549091
+- **loc**: 560333
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 477110
-- **test_file_count**: 1226
+- **sloc**: 486756
+- **test_file_count**: 1260
 
 # Architecture: argoproj/argo-cd
 
 ## Context
 - **Repository**: `argoproj/argo-cd`
-- **SHA**: `0aac46d98401a642d60bca91ddda8cc7873fc916`
+- **SHA**: `6e3e6ad264e27b0cc6587899b44f7992bea93ebd`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argo-cd
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -65,9 +66,9 @@ graph TD;
     subgraph sg_dir_1_cmd["cmd (117)"]
       direction TB
       dir_1_cmd["cmd (117)"]:::atlasCategory
-      sub_1_0_argocd["argocd (78)"]:::atlasWorkflow
+      sub_1_0_argocd["argocd (80)"]:::atlasWorkflow
       dir_1_cmd --> sub_1_0_argocd
-      sub_1_1_util["util (13)"]:::atlasWorkflow
+      sub_1_1_util["util (11)"]:::atlasWorkflow
       dir_1_cmd --> sub_1_1_util
       sub_1_2_argocd_k8s_auth["argocd-k8s-auth (9)"]:::atlasWorkflow
       dir_1_cmd --> sub_1_2_argocd_k8s_auth
@@ -102,6 +103,8 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **Renderer** (`applicationset/utils/mocks/Renderer.go`): module
 - **Repos** (`applicationset/services/mocks/Repos.go`): module
 - **account** (`cmd/argocd/commands/account.go`): module
+- **actions** (`cmd/util/actions.go`): module
+- **actions_test** (`cmd/util/actions_test.go`): module
 - **admin** (`cmd/argocd/commands/admin/admin.go`): module
 - **admin_test** (`cmd/argocd/commands/admin/admin_test.go`): module
 - **app** (`cmd/argocd/commands/admin/app.go`): module
@@ -110,6 +113,8 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **app_actions** (`cmd/argocd/commands/app_actions.go`): module
 - **app_diff** (`cmd/argocd/commands/app_diff.go`): module
 - **app_diff_test** (`cmd/argocd/commands/app_diff_test.go`): module
+- **app_events** (`cmd/argocd/commands/app_events.go`): module
+- **app_events_test** (`cmd/argocd/commands/app_events_test.go`): module
 - **app_resource_test** (`cmd/argocd/commands/app_resource_test.go`): module
 - **app_resources** (`cmd/argocd/commands/app_resources.go`): module
 - **app_test** (`cmd/argocd/commands/admin/app_test.go`): module
@@ -146,29 +151,67 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **azure_cgo** (`cmd/argocd-k8s-auth/commands/azure_cgo.go`): module
 - **azure_cgo_test** (`cmd/argocd-k8s-auth/commands/azure_cgo_test.go`): module
 - **azure_devops** (`applicationset/services/pull_request/azure_devops.go`): module
-- **azure_devops** (`applicationset/services/scm_provider/azure_devops.go`): module
-- **azure_devops_test** (`applicationset/services/pull_request/azure_devops_test.go`): module
-- **azure_devops_test** (`applicationset/services/scm_provider/azure_devops_test.go`): module
-- **azure_no_cgo** (`cmd/argocd-k8s-auth/commands/azure_no_cgo.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 102.38h
+- **Overall Grade**: `D` (60.36/100)
+- **Technical Debt Score**: 39.64
+- **Estimated Remediation Effort**: 144.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1870, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.06 | 0.15 | dependencies=1871, outdated=0, vulnerable=35, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=58, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=13, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=50, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=12, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1870 | **Vulnerabilities**: 0 | **Secrets**: 13
+- **Dependencies Parsed**: 1871 | **Vulnerabilities**: 48 | **Secrets**: 12
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g84c-rxfj-3j2c`** `webpack-dev-middleware` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mgcc-cww5-fp2q`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.25.76` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v245-v573-v5vm`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvm8-gf78-28g4`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `8.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `9.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x5fp-wj9c-mxmx`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x5fp-wj9c-mxmx`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3521`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3521`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3547`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3547`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6179`** `golang.org/x/mod` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6180`** `golang.org/x/mod` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `cmd/util/testdata/test.key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -178,22 +221,21 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repo-creds.yaml:43` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repo-creds.yaml:61` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repositories.yaml:31` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:223` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:244` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:262` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:284` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:224` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:245` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:263` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:285` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/notifications/services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `pkg/apis/application/v1alpha1/repository_types_test.go:147` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `jinja2` `3.1.6` (PyPI, `docs/requirements.txt`)
-- `markdown` `3.11.3` (PyPI, `docs/requirements.txt`)
+- `markdown` `3.11.4` (PyPI, `docs/requirements.txt`)
 - `markdown_include` `0.8.1` (PyPI, `docs/requirements.txt`)
 - `mkdocs` `1.6.1` (PyPI, `docs/requirements.txt`)
 - `mkdocs-github-admonitions-plugin` `0.1.2` (PyPI, `docs/requirements.txt`)
 - `mkdocs-material` `7.1.8` (PyPI, `docs/requirements.txt`)
 - `pygments` `2.21.0` (PyPI, `docs/requirements.txt`)
-- `pymdown-extensions` `13.1` (PyPI, `docs/requirements.txt`)
+- `pymdown-extensions` `13.1.2` (PyPI, `docs/requirements.txt`)
 - `code.gitea.io/sdk/gitea` `0.25.1` (golang, `go.mod`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
@@ -206,28 +248,29 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - `github.com/argoproj/argo-cd/gitops-engine/v3` `3.0.0-00010101000000-000000000000` (golang, `go.mod`)
 - `github.com/argoproj/notifications-engine` `0.5.1-0.20260923204536-04b5e2683e70` (golang, `go.mod`)
 - `github.com/argoproj/pkg/v2` `2.0.1` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.47.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.17` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.20.17` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.44.6` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.41.11` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.51.9` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.48.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.21` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.44.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.42.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.0` (golang, `go.mod`)
 - `github.com/aws/smithy-go` `1.28.9` (golang, `go.mod`)
-- `github.com/bmatcuk/doublestar/v4` `4.10.4` (golang, `go.mod`)
+- `github.com/bmatcuk/doublestar/v4` `4.10.7` (golang, `go.mod`)
 - `github.com/bombsimon/logrusr/v4` `4.2.0` (golang, `go.mod`)
 - `github.com/bradleyfalzon/ghinstallation/v2` `2.19.0` (golang, `go.mod`)
-- ... (+1840 more dependencies)
+- ... (+1841 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a15d4c0b_612f_4ca3_8444_1ae36914a530["a15d4c0b-612f-4ca3-8444-1ae36914a530"]:::atlasCategory
+        mod_252295af_b0af_46b9_88ba_e5d7c338ffbe["252295af-b0af-46b9-88ba-e5d7c338ffbe"]:::atlasCategory
         mod_applicationset_examples_template_override_default["applicationset/examples/template-override/default"]:::atlasCategory
         mod_cmpserver_plugin_testdata_kustomize["cmpserver/plugin/testdata/kustomize"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
@@ -308,11 +351,11 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_ci_build_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_a15d4c0b_612f_4ca3_8444_1ae36914a530 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_a15d4c0b_612f_4ca3_8444_1ae36914a530 -->|PACKAGED_BY| art_Dockerfile
-    mod_a15d4c0b_612f_4ca3_8444_1ae36914a530 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_a15d4c0b_612f_4ca3_8444_1ae36914a530 -->|PACKAGED_BY| art_Dockerfile_tilt
-    mod_a15d4c0b_612f_4ca3_8444_1ae36914a530 -->|PACKAGED_BY| art_Dockerfile_ui_tilt
+    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile
+    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_tilt
+    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_ui_tilt
     mod_applicationset_examples_template_override_default -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile_tilt
@@ -477,11 +520,11 @@ flowchart LR
 ```
 
 - `ci-build.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `a15d4c0b-612f-4ca3-8444-1ae36914a530` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `a15d4c0b-612f-4ca3-8444-1ae36914a530` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `a15d4c0b-612f-4ca3-8444-1ae36914a530` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `a15d4c0b-612f-4ca3-8444-1ae36914a530` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
-- `a15d4c0b-612f-4ca3-8444-1ae36914a530` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
+- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
+- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
 - `applicationset/examples/template-override/default` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
@@ -522,6 +565,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argo-cd
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

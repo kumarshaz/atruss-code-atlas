@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5643b81e-e524-4a67-b82a-37866d365b57",
+  "serialNumber": "urn:uuid:7ae531c6-78b6-49ed-a863-044caf7d769e",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/sentry-dotnet@2ea3796b744657726c6cbe369e6f4e8e9d8f7130",
+      "bom-ref": "pkg:github/getsentry/sentry-dotnet@a00b02587b41a5145f0a7523ce8ab1b6174a2d80",
       "name": "getsentry/sentry-dotnet",
-      "version": "2ea3796b744657726c6cbe369e6f4e8e9d8f7130"
+      "version": "a00b02587b41a5145f0a7523ce8ab1b6174a2d80"
     }
   },
   "components": [
@@ -4026,7 +4026,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/sentry-dotnet@2ea3796b744657726c6cbe369e6f4e8e9d8f7130",
+      "ref": "pkg:github/getsentry/sentry-dotnet@a00b02587b41a5145f0a7523ce8ab1b6174a2d80",
       "dependsOn": [
         "pkg:nuget/AWSSDK.Extensions.NETCore.Setup@3.7.7",
         "pkg:nuget/Amazon.Lambda.AspNetCoreServer@7.3.0",
@@ -4941,5 +4941,105 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-4625-4j76-fww9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4625-4j76-fww9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol@1.12.0",
+          "versions": [
+            {
+              "version": "1.12.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/Sentry.OpenTelemetry.Exporter/Sentry.OpenTelemetry.Exporter.csproj"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4f7c-pmjv-c25w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4f7c-pmjv-c25w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:nuget/log4net@2.0.12",
+          "versions": [
+            {
+              "version": "2.0.12",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/Sentry.Log4Net/Sentry.Log4Net.csproj"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4f7c-pmjv-c25w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4f7c-pmjv-c25w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:nuget/log4net@2.0.15",
+          "versions": [
+            {
+              "version": "2.0.15",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj"
+        }
+      ]
+    }
+  ]
 }

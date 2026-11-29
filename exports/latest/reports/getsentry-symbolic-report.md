@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 # Repository Architecture Analysis: getsentry/symbolic
 
 ## Metadata
-- **SHA**: `3ed4b8ac7850ad5c781ddfa95743e96d81786b5b`
+- **SHA**: `f82ff64957fa225611a488771b9727276d8ba061`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.93
 - **avg_cyclomatic_complexity**: 1.52
-- **component_count**: 131
+- **component_count**: 134
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 3.39
+- **duplication_pct**: 3.26
 - **file_complexities**: 21 entry(ies)
-- **files_analyzed**: 150
+- **files_analyzed**: 153
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 100 entry(ies)
-- **loc**: 49913
+- **loc**: 51971
 - **max_cognitive_complexity**: 15
 - **max_cyclomatic_complexity**: 8
-- **sloc**: 33986
+- **sloc**: 35596
 - **test_file_count**: 371
 
 # Architecture: getsentry/symbolic
 
 ## Context
 - **Repository**: `getsentry/symbolic`
-- **SHA**: `3ed4b8ac7850ad5c781ddfa95743e96d81786b5b`
+- **SHA**: `f82ff64957fa225611a488771b9727276d8ba061`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/symbolic
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/symbolic (131 components)"]):::atlasRoot
-    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (28)"]
+    repo_root(["getsentry/symbolic (134 components)"]):::atlasRoot
+    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (31)"]
       direction TB
-      dir_0_symbolic_debuginfo["symbolic-debuginfo (28)"]:::atlasCategory
-      sub_0_0_src["src (23)"]:::atlasWorkflow
+      dir_0_symbolic_debuginfo["symbolic-debuginfo (31)"]:::atlasCategory
+      sub_0_0_src["src (26)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_0_src
       sub_0_1_tests["tests (3)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_1_tests
@@ -107,9 +108,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 131 across 14 module group(s):
+Showing top 60 representative components out of 134 across 14 module group(s):
 
-- **Module `symbolic-debuginfo`** (28 components — module: 28)
+- **Module `symbolic-debuginfo`** (31 components — module: 31)
 - **Module `symbolic-symcache`** (20 components — module: 20)
 - **Module `symbolic-ppdb`** (15 components — module: 15)
 - **Module `examples`** (9 components — module: 9)
@@ -146,7 +147,7 @@ Showing top 60 representative components out of 131 across 14 module group(s):
 - **error** (`symbolic-unreal/src/error.rs`): module
 - **from_object** (`symbolic-il2cpp/src/line_mapping/from_object.rs`): module
 - **function_builder** (`symbolic-debuginfo/src/function_builder.rs`): module
-- **function_stack** (`symbolic-debuginfo/src/function_stack.rs`): module
+- **function_stack** (`symbolic-debuginfo/src/pdb/function_stack.rs`): module
 - **fuzz_demangle** (`symbolic-demangle/fuzz/fuzz_targets/fuzz_demangle.rs`): module
 - **fuzz_objects** (`symbolic-debuginfo/fuzz/fuzz_targets/fuzz_objects.rs`): module
 - **fuzz_ppdb** (`symbolic-ppdb/fuzz/fuzz_targets/fuzz_ppdb.rs`): module
@@ -185,17 +186,17 @@ Showing top 60 representative components out of 131 across 14 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (61.38/100)
-- **Technical Debt Score**: 38.62
-- **Estimated Remediation Effort**: 38.83h
+- **Overall Grade**: `F` (57.64/100)
+- **Technical Debt Score**: 42.36
+- **Estimated Remediation Effort**: 131.74h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 86.91 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.39%, dead_code=4 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=541, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `B` | 87.11 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.26%, dead_code=4 |
+| Dependency Health | `A` | 96.13 | 0.15 | dependencies=543, outdated=0, vulnerable=42, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=0.93, max_cognitive=15, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 7.00 | 0.15 | workflows=6, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 16.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -226,7 +227,49 @@ Showing top 60 representative components out of 131 across 14 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 541 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 543 | **Vulnerabilities**: 92 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-43w2-9j62-hq99`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55m5-whcv-c49c`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-66p5-j55p-32r9`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69gw-hgj3-45m7`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8f24-6m29-wm2r`** `tracing` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8f24-6m29-wm2r`** `tracing` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8f24-6m29-wm2r`** `tracing` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8hxf-qr8p-62x4`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-94vh-gphv-8pm8`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9hj8-73fh-9963`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hjqx-j4rw-g7xv`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m665-v7pm-7grj`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mm7v-vpv8-xfc3`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7v9-x93c-xqv3`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r6v5-fh4h-64xc`** `time` `0.3.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r6v5-fh4h-64xc`** `time` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rr8g-9fpq-6wmg`** `tokio` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rr8g-9fpq-6wmg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rxr4-x558-x7hw`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wcg3-cvx6-7396`** `time` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wwq9-3cpr-mm53`** `hashbrown` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wwq9-3cpr-mm53`** `hashbrown` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xwfj-jgwm-7wp5`** `tracing-subscriber` `0.3.19` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xwfj-jgwm-7wp5`** `tracing-subscriber` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xwfj-jgwm-7wp5`** `tracing-subscriber` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2018-0003`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2018-0018`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2019-0009`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2019-0012`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2020-0071`** `time` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `Microsoft.SourceLink.GitHub` `1.1.1` (NuGet, `symbolic-testutils/fixtures/ppdb-sourcelink-sample/src/ppdb-sourcelink-sample.csproj`)
@@ -237,6 +280,7 @@ Showing top 60 representative components out of 131 across 14 module group(s):
 - `anyhow` `*` (cargo, `examples/symcache_debug/Cargo.toml`)
 - `anylog` `*` (cargo, `symbolic-unreal/Cargo.toml`)
 - `async-trait` `*` (cargo, `examples/minidump_stackwalk/Cargo.toml`)
+- `bitflags` `*` (cargo, `symbolic-debuginfo/Cargo.toml`)
 - `bitflags` `2` (cargo, `symbolic-demangle/Cargo.toml`)
 - `bytes` `*` (cargo, `symbolic-unreal/Cargo.toml`)
 - `chrono` `*` (cargo, `symbolic-unreal/Cargo.toml`)
@@ -258,13 +302,13 @@ Showing top 60 representative components out of 131 across 14 module group(s):
 - `flate2` `*` (cargo, `symbolic-debuginfo/Cargo.toml`)
 - `flate2` `*` (cargo, `symbolic-ppdb/Cargo.toml`)
 - `flate2` `*` (cargo, `symbolic-unreal/Cargo.toml`)
-- `gimli` `*` (cargo, `symbolic-debuginfo/Cargo.toml`)
-- ... (+511 more dependencies)
+- ... (+513 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -310,6 +354,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/symbolic
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

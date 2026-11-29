@@ -721,10 +721,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 87.4,
-    "overall_grade": "B",
-    "technical_debt_score": 12.6,
-    "remediation_hours": 8.65,
+    "overall_score": 73.28,
+    "overall_grade": "C",
+    "technical_debt_score": 26.72,
+    "remediation_hours": 23.18,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -735,10 +735,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=11, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -756,10 +756,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 91.18,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=17, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=17, outdated=0, vulnerable=3, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -808,7 +808,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2j26-frm8-cmj9",
+        "GHSA-8474-xrp6-wh69",
+        "GHSA-89vf-4333-qx8v",
+        "GHSA-cg4j-q9v8-6v38"
+      ]
     },
     {
       "name": "marcel",
@@ -925,7 +930,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4xjh-m3qx-49wc"
+      ]
     },
     {
       "name": "just-the-docs",
@@ -951,7 +958,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-369m-2gv6-mw28",
+        "GHSA-6f62-3596-g6w7",
+        "GHSA-6mq2-37j5-w6r6",
+        "GHSA-gwfg-cqmg-cf8f",
+        "GHSA-r995-q44h-hr64",
+        "GHSA-wfrc-r6c6-7j9r"
+      ]
     },
     {
       "name": "jekyll-remote-theme",
@@ -993,7 +1007,151 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2j26-frm8-cmj9",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@7.2",
+      "installed_version": "7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 11
+    },
+    {
+      "id": "GHSA-8474-xrp6-wh69",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@7.2",
+      "installed_version": "7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 11
+    },
+    {
+      "id": "GHSA-89vf-4333-qx8v",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@7.2",
+      "installed_version": "7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 11
+    },
+    {
+      "id": "GHSA-cg4j-q9v8-6v38",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@7.2",
+      "installed_version": "7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 11
+    },
+    {
+      "id": "GHSA-4xjh-m3qx-49wc",
+      "package": "jekyll",
+      "purl": "pkg:gem/jekyll",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-369m-2gv6-mw28",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-6f62-3596-g6w7",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-6mq2-37j5-w6r6",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-gwfg-cqmg-cf8f",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-r995-q44h-hr64",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-wfrc-r6c6-7j9r",
+      "package": "webrick",
+      "purl": "pkg:gem/webrick",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/Gemfile",
+      "line": 7
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [],

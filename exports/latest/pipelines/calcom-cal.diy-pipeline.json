@@ -1,8 +1,8 @@
 {
   "org": "calcom",
   "repository": "cal.diy",
-  "sha": "27fc24c9063bec9442552139dd37bdc2e4a82ca8",
-  "analyzed_at": "2026-11-15T05:22:49Z",
+  "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+  "analyzed_at": "2026-11-29T16:13:05Z",
   "workflows": [
     {
       "id": "all-checks.yml",
@@ -35,8 +35,8 @@
           "needs": []
         },
         {
-          "id": "build-api-v1",
-          "name": "Production builds",
+          "id": "api-v2-unit-test",
+          "name": "Tests",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
@@ -70,7 +70,6 @@
           "needs": [
             "lint",
             "build",
-            "build-api-v1",
             "build-api-v2"
           ]
         },
@@ -82,7 +81,6 @@
           "needs": [
             "lint",
             "build",
-            "build-api-v1",
             "build-api-v2"
           ]
         },
@@ -94,7 +92,6 @@
           "needs": [
             "lint",
             "build",
-            "build-api-v1",
             "build-api-v2"
           ]
         },
@@ -106,7 +103,6 @@
           "needs": [
             "lint",
             "build",
-            "build-api-v1",
             "build-api-v2"
           ]
         },
@@ -118,22 +114,21 @@
           "needs": [
             "lint",
             "build",
-            "build-api-v1",
             "build-api-v2"
           ]
         },
         {
           "id": "required",
           "name": "required",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 1,
           "needs": [
             "lint",
             "type-check",
             "unit-test",
+            "api-v2-unit-test",
             "integration-test",
             "build",
-            "build-api-v1",
             "build-api-v2",
             "e2e",
             "e2e-embed",
@@ -144,21 +139,21 @@
       ],
       "dag_metrics": {
         "node_count": 13,
-        "edge_count": 31,
+        "edge_count": 26,
         "is_valid_dag": true,
         "max_depth": 2
       },
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/all-checks.yml",
-          "source_job": "build",
-          "target_workflow": ".github/workflows/production-build-without-database.yml",
+          "source_job": "api-v2-unit-test",
+          "target_workflow": ".github/workflows/api-v2-unit-tests.yml",
           "edge_type": "workflow_call"
         },
         {
           "source_workflow": ".github/workflows/all-checks.yml",
-          "source_job": "build-api-v1",
-          "target_workflow": ".github/workflows/api-v1-production-build.yml",
+          "source_job": "build",
+          "target_workflow": ".github/workflows/production-build-without-database.yml",
           "edge_type": "workflow_call"
         },
         {
@@ -224,8 +219,8 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "api-v2-unit-test": 0.0,
           "build": 0.0,
-          "build-api-v1": 0.0,
           "build-api-v2": 0.0,
           "build-atoms": 0.0,
           "e2e": 0.0,
@@ -239,30 +234,25 @@
           "unit-test": 0.0
         },
         "pagerank": {
-          "build": 0.040391,
-          "build-api-v1": 0.040391,
-          "build-api-v2": 0.040391,
-          "build-atoms": 0.040391,
-          "e2e": 0.063278,
-          "e2e-app-store": 0.063278,
-          "e2e-embed": 0.063278,
-          "e2e-embed-react": 0.063278,
-          "integration-test": 0.063278,
-          "lint": 0.040391,
-          "required": 0.400876,
-          "type-check": 0.040391,
-          "unit-test": 0.040391
+          "api-v2-unit-test": 0.041397,
+          "build": 0.041397,
+          "build-api-v2": 0.041397,
+          "build-atoms": 0.041397,
+          "e2e": 0.058991,
+          "e2e-app-store": 0.058991,
+          "e2e-embed": 0.058991,
+          "e2e-embed-react": 0.058991,
+          "integration-test": 0.058991,
+          "lint": 0.041397,
+          "required": 0.415264,
+          "type-check": 0.041397,
+          "unit-test": 0.041397
         },
         "downstream_impact": {
-          "build": [
-            "e2e",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
+          "api-v2-unit-test": [
             "required"
           ],
-          "build-api-v1": [
+          "build": [
             "e2e",
             "e2e-app-store",
             "e2e-embed",
@@ -318,9 +308,9 @@
           "e2e-embed-react",
           "integration-test",
           "build",
-          "build-api-v1",
           "build-api-v2",
           "lint",
+          "api-v2-unit-test",
           "type-check",
           "unit-test",
           "build-atoms"
@@ -343,196 +333,12 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'type-check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 12,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 17,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'unit-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 22,
-          "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-api-v1' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 27,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-api-v2' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 32,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-atoms' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 37,
-          "end_line": 40,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 42,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 47,
-          "end_line": 51,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 53,
-          "end_line": 57,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-app-store' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 59,
-          "end_line": 63,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-embed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 65,
-          "end_line": 69,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-embed-react' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/all-checks.yml",
-          "start_line": 71,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'required' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/all-checks.yml",
           "start_line": 77,
           "end_line": 84,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "api-v1-production-build.yml",
-      "path": ".github/workflows/api-v1-production-build.yml",
-      "name": "Production Builds",
-      "triggers": [
-        "workflow_call"
-      ],
-      "jobs": [
-        {
-          "id": "build",
-          "name": "Build API v1",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 7,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build": 0.0
-        },
-        "pagerank": {
-          "build": 1.0
-        },
-        "downstream_impact": {
-          "build": []
-        },
-        "critical_nodes": [
-          "build"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 5 uses unpinned action 'buildjet/cache@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/api-v1-production-build.yml",
-          "start_line": 71,
-          "end_line": 71,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
     },
@@ -547,8 +353,8 @@
         {
           "id": "build",
           "name": "Build API v2",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 6,
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -574,30 +380,47 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
+      "anti_patterns": []
+    },
+    {
+      "id": "api-v2-unit-tests.yml",
+      "path": ".github/workflows/api-v2-unit-tests.yml",
+      "name": "API v2 Unit",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
         {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/api-v2-production-build.yml",
-          "start_line": 57,
-          "end_line": 62,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 4 uses unpinned action 'buildjet/cache@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/api-v2-production-build.yml",
-          "start_line": 39,
-          "end_line": 39,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          "id": "test",
+          "name": "API v2 Unit",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
         }
-      ]
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "test": 0.0
+        },
+        "pagerank": {
+          "test": 1.0
+        },
+        "downstream_impact": {
+          "test": []
+        },
+        "critical_nodes": [
+          "test"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "atoms-production-build.yml",
@@ -610,8 +433,8 @@
         {
           "id": "build",
           "name": "Build Atoms",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 6,
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -637,30 +460,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/atoms-production-build.yml",
-          "start_line": 36,
-          "end_line": 40,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 4 uses unpinned action 'buildjet/cache@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/atoms-production-build.yml",
-          "start_line": 18,
-          "end_line": 18,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "cache-clean.yml",
@@ -673,7 +473,7 @@
         {
           "id": "cleanup",
           "name": "cleanup",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         }
@@ -747,8 +547,8 @@
         {
           "id": "release",
           "name": "Release",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 3,
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -782,19 +582,30 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/changesets.yml",
-          "start_line": 11,
-          "end_line": 37,
+          "start_line": 15,
+          "end_line": 47,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/changesets.yml",
+          "start_line": 33,
+          "end_line": 33,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'release' step 3 uses unpinned action 'changesets/action@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'release' step 5 uses unpinned action 'changesets/action@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/changesets.yml",
-          "start_line": 28,
-          "end_line": 28,
+          "start_line": 36,
+          "end_line": 36,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -804,8 +615,71 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/changesets.yml",
-          "start_line": 11,
-          "end_line": 37,
+          "start_line": 15,
+          "end_line": 47,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "check-prisma-migrations.yml",
+      "path": ".github/workflows/check-prisma-migrations.yml",
+      "name": "Check Prisma Migrations",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "check-prisma-migrations",
+          "name": "Check migrations match schema",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check-prisma-migrations": 0.0
+        },
+        "pagerank": {
+          "check-prisma-migrations": 1.0
+        },
+        "downstream_impact": {
+          "check-prisma-migrations": []
+        },
+        "critical_nodes": [
+          "check-prisma-migrations"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-prisma-migrations.yml",
+          "start_line": 2,
+          "end_line": 3,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-prisma-migrations' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-prisma-migrations.yml",
+          "start_line": 9,
+          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -821,7 +695,7 @@
         {
           "id": "check-types",
           "name": "check-types",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 6,
           "needs": []
         }
@@ -856,8 +730,8 @@
           "message": "Job 'check-types' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-types.yml",
-          "start_line": 9,
-          "end_line": 21,
+          "start_line": 11,
+          "end_line": 25,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -875,7 +749,7 @@
           "id": "cleanup-report",
           "name": "cleanup-report",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -903,17 +777,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'cleanup-report' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cleanup-report.yml",
-          "start_line": 29,
-          "end_line": 37,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -921,7 +784,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup-report.yml",
           "start_line": 11,
-          "end_line": 37,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -938,7 +801,7 @@
           "id": "delete_reports",
           "name": "Delete Reports",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -973,7 +836,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup.yml",
           "start_line": 18,
-          "end_line": 65,
+          "end_line": 73,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1369,7 +1232,7 @@
           "id": "cron-scheduleSMSReminders",
           "name": "cron-scheduleSMSReminders",
           "runner": "ubuntu-latest",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -1415,7 +1278,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cron-scheduleSMSReminders.yml",
           "start_line": 10,
-          "end_line": 23,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1432,7 +1295,7 @@
           "id": "cron-scheduleWhatsappReminders",
           "name": "cron-scheduleWhatsappReminders",
           "runner": "ubuntu-latest",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -1478,7 +1341,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cron-scheduleWhatsappReminders.yml",
           "start_line": 10,
-          "end_line": 23,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1612,7 +1475,7 @@
           "id": "cron-webhookTriggers",
           "name": "cron-webhookTriggers",
           "runner": "ubuntu-latest",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -1658,155 +1521,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cron-webhooks-triggers.yml",
           "start_line": 10,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "delete-buildjet-cache.yml",
-      "path": ".github/workflows/delete-buildjet-cache.yml",
-      "name": "Manually Delete BuildJet Cache",
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "manually-delete-buildjet-cache",
-          "name": "manually-delete-buildjet-cache",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 2,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "manually-delete-buildjet-cache": 0.0
-        },
-        "pagerank": {
-          "manually-delete-buildjet-cache": 1.0
-        },
-        "downstream_impact": {
-          "manually-delete-buildjet-cache": []
-        },
-        "critical_nodes": [
-          "manually-delete-buildjet-cache"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'manually-delete-buildjet-cache' step 2 uses unpinned action 'buildjet/cache-delete@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/delete-buildjet-cache.yml",
-          "start_line": 15,
-          "end_line": 15,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/delete-buildjet-cache.yml",
-          "start_line": 2,
-          "end_line": 8,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'manually-delete-buildjet-cache' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/delete-buildjet-cache.yml",
-          "start_line": 10,
-          "end_line": 17,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "docs-build.yml",
-      "path": ".github/workflows/docs-build.yml",
-      "name": "Build",
-      "triggers": [
-        "workflow_call"
-      ],
-      "jobs": [
-        {
-          "id": "build",
-          "name": "Build Docs",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 5,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build": 0.0
-        },
-        "pagerank": {
-          "build": 1.0
-        },
-        "downstream_impact": {
-          "build": []
-        },
-        "critical_nodes": [
-          "build"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 36,
-          "end_line": 41,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 3 uses unpinned action 'buildjet/cache@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 17,
-          "end_line": 17,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 8,
-          "end_line": 42,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1823,7 +1538,7 @@
           "id": "draft_release",
           "name": "draft_release",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -1858,7 +1573,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
           "start_line": 16,
-          "end_line": 66,
+          "end_line": 113,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1869,7 +1584,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
           "start_line": 16,
-          "end_line": 66,
+          "end_line": 113,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1877,16 +1592,16 @@
     {
       "id": "e2e-api-v2.yml",
       "path": ".github/workflows/e2e-api-v2.yml",
-      "name": "E2E",
+      "name": "Check breaking changes and run E2E",
       "triggers": [
         "workflow_call"
       ],
       "jobs": [
         {
           "id": "e2e",
-          "name": "E2E API v2",
-          "runner": "buildjet-16vcpu-ubuntu-2204",
-          "steps_count": 7,
+          "name": "E2E API v2 (${{ matrix.shard }}/${{ strategy.job-total }})",
+          "runner": "ubuntu-latest",
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -1920,8 +1635,8 @@
           "message": "Job 'e2e' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-api-v2.yml",
-          "start_line": 62,
-          "end_line": 62,
+          "start_line": 72,
+          "end_line": 72,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1942,8 +1657,8 @@
           "message": "Job 'e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-api-v2.yml",
-          "start_line": 66,
-          "end_line": 66,
+          "start_line": 76,
+          "end_line": 76,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1959,8 +1674,8 @@
         {
           "id": "e2e-app-store",
           "name": "E2E App Store",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 9,
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -1994,8 +1709,8 @@
           "message": "Job 'e2e-app-store' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-app-store.yml",
-          "start_line": 78,
-          "end_line": 78,
+          "start_line": 79,
+          "end_line": 79,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2005,8 +1720,71 @@
           "message": "Job 'e2e-app-store' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-app-store.yml",
-          "start_line": 82,
-          "end_line": 82,
+          "start_line": 83,
+          "end_line": 83,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "e2e-atoms.yml",
+      "path": ".github/workflows/e2e-atoms.yml",
+      "name": "E2E Atoms",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "e2e-atoms",
+          "name": "E2E Atoms",
+          "runner": "ubuntu-latest",
+          "steps_count": 8,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "e2e-atoms": 0.0
+        },
+        "pagerank": {
+          "e2e-atoms": 1.0
+        },
+        "downstream_impact": {
+          "e2e-atoms": []
+        },
+        "critical_nodes": [
+          "e2e-atoms"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'e2e-atoms' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-atoms.yml",
+          "start_line": 27,
+          "end_line": 27,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'e2e-atoms' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-atoms.yml",
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2022,8 +1800,8 @@
         {
           "id": "e2e-embed",
           "name": "E2E Embed React",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 9,
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -2057,8 +1835,8 @@
           "message": "Job 'e2e-embed' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-embed-react.yml",
-          "start_line": 70,
-          "end_line": 70,
+          "start_line": 71,
+          "end_line": 71,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2068,8 +1846,8 @@
           "message": "Job 'e2e-embed' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-embed-react.yml",
-          "start_line": 74,
-          "end_line": 74,
+          "start_line": 75,
+          "end_line": 75,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2085,8 +1863,8 @@
         {
           "id": "e2e-embed",
           "name": "E2E Embed Core",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 9,
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -2120,8 +1898,8 @@
           "message": "Job 'e2e-embed' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-embed.yml",
-          "start_line": 78,
-          "end_line": 78,
+          "start_line": 79,
+          "end_line": 79,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2131,9 +1909,157 @@
           "message": "Job 'e2e-embed' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-embed.yml",
-          "start_line": 82,
-          "end_line": 82,
+          "start_line": 83,
+          "end_line": 83,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "e2e-report.yml",
+      "path": ".github/workflows/e2e-report.yml",
+      "name": "E2E Report",
+      "triggers": [
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "get-pr-info",
+          "name": "Get PR Info",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "merge-reports",
+          "name": "Merge reports",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "get-pr-info"
+          ]
+        },
+        {
+          "id": "publish-report",
+          "name": "Publish HTML report",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "get-pr-info",
+            "merge-reports"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 3,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/e2e-report.yml",
+          "source_job": "merge-reports",
+          "target_workflow": ".github/workflows/merge-reports.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/e2e-report.yml",
+          "source_job": "publish-report",
+          "target_workflow": ".github/workflows/publish-report.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/pr.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/e2e-report.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "get-pr-info": 0.0,
+          "merge-reports": 0.0,
+          "publish-report": 0.0
+        },
+        "pagerank": {
+          "get-pr-info": 0.19758,
+          "merge-reports": 0.281551,
+          "publish-report": 0.520869
+        },
+        "downstream_impact": {
+          "get-pr-info": [
+            "merge-reports",
+            "publish-report"
+          ],
+          "merge-reports": [
+            "publish-report"
+          ],
+          "publish-report": []
+        },
+        "critical_nodes": [
+          "publish-report",
+          "merge-reports",
+          "get-pr-info"
+        ],
+        "max_blast_radius": 2
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish-report' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-report.yml",
+          "start_line": 201,
+          "end_line": 212,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-report.yml",
+          "start_line": 201,
+          "end_line": 212,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'merge-reports' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-report.yml",
+          "start_line": 189,
+          "end_line": 198,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'publish-report' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-report.yml",
+          "start_line": 201,
+          "end_line": 212,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'get-pr-info' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-report.yml",
+          "start_line": 16,
+          "end_line": 188,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -2148,8 +2074,8 @@
         {
           "id": "e2e",
           "name": "E2E (${{ matrix.shard }}/${{ strategy.job-total }})",
-          "runner": "buildjet-8vcpu-ubuntu-2204",
-          "steps_count": 9,
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -2183,8 +2109,8 @@
           "message": "Job 'e2e' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 79,
-          "end_line": 79,
+          "start_line": 80,
+          "end_line": 80,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2194,8 +2120,8 @@
           "message": "Job 'e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 83,
-          "end_line": 83,
+          "start_line": 84,
+          "end_line": 84,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2211,8 +2137,8 @@
         {
           "id": "i18n",
           "name": "Run i18n",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 3,
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -2240,17 +2166,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'i18n' step 3 uses unpinned action 'lingodotdev/lingo.dev@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/i18n.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2258,7 +2173,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n.yml",
           "start_line": 11,
-          "end_line": 29,
+          "end_line": 39,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2274,8 +2189,8 @@
         {
           "id": "integration",
           "name": "Integration",
-          "runner": "buildjet-8vcpu-ubuntu-2204",
-          "steps_count": 6,
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
           "needs": []
         }
       ],
@@ -2309,8 +2224,8 @@
           "message": "Job 'integration' step 1 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-tests.yml",
-          "start_line": 76,
-          "end_line": 76,
+          "start_line": 77,
+          "end_line": 77,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
@@ -2332,13 +2247,6 @@
           "needs": []
         },
         {
-          "id": "team-labels",
-          "name": "team-labels",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
           "id": "apply-labels-from-issue",
           "name": "apply-labels-from-issue",
           "runner": "ubuntu-latest",
@@ -2347,7 +2255,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -2356,38 +2264,23 @@
       "blast_radius": {
         "betweenness_centrality": {
           "apply-labels-from-issue": 0.0,
-          "labeler": 0.0,
-          "team-labels": 0.0
+          "labeler": 0.0
         },
         "pagerank": {
-          "apply-labels-from-issue": 0.333333,
-          "labeler": 0.333333,
-          "team-labels": 0.333333
+          "apply-labels-from-issue": 0.5,
+          "labeler": 0.5
         },
         "downstream_impact": {
           "apply-labels-from-issue": [],
-          "labeler": [],
-          "team-labels": []
+          "labeler": []
         },
         "critical_nodes": [
           "apply-labels-from-issue",
-          "labeler",
-          "team-labels"
+          "labeler"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'team-labels' step 2 uses unpinned action 'equitybee/team-label-action@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/labeler.yml",
-          "start_line": 25,
-          "end_line": 25,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -2403,22 +2296,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'team-labels' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/labeler.yml",
-          "start_line": 18,
-          "end_line": 29,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'apply-labels-from-issue' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/labeler.yml",
-          "start_line": 30,
-          "end_line": 95,
+          "start_line": 18,
+          "end_line": 83,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2434,7 +2316,7 @@
         {
           "id": "lint",
           "name": "lint",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         }
@@ -2470,7 +2352,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
           "start_line": 8,
-          "end_line": 17,
+          "end_line": 18,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2487,7 +2369,7 @@
           "id": "merge-reports",
           "name": "merge-reports",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -2522,7 +2404,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/merge-reports.yml",
           "start_line": 2,
-          "end_line": 3,
+          "end_line": 20,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2532,8 +2414,8 @@
           "message": "Job 'merge-reports' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/merge-reports.yml",
-          "start_line": 5,
-          "end_line": 25,
+          "start_line": 22,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2543,8 +2425,8 @@
           "message": "Job 'merge-reports' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/merge-reports.yml",
-          "start_line": 8,
-          "end_line": 8,
+          "start_line": 25,
+          "end_line": 25,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2561,7 +2443,7 @@
         {
           "id": "annotate",
           "name": "annotate",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 9,
           "needs": []
         }
@@ -2593,7 +2475,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'annotate' step 4 uses unpinned action 'dawidd6/action-download-artifact@v2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'annotate' step 4 uses unpinned action 'dawidd6/action-download-artifact@v6'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nextjs-bundle-analysis-annotation.yml",
           "start_line": 21,
@@ -2659,8 +2541,8 @@
         {
           "id": "analyze",
           "name": "analyze",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 6,
+          "runner": "ubuntu-latest",
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -2694,8 +2576,8 @@
           "message": "Job 'analyze' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nextjs-bundle-analysis.yml",
-          "start_line": 56,
-          "end_line": 56,
+          "start_line": 55,
+          "end_line": 55,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2775,6 +2657,125 @@
       ]
     },
     {
+      "id": "performance-tests.yml",
+      "path": ".github/workflows/performance-tests.yml",
+      "name": "Performance Tests",
+      "triggers": [
+        "release",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "performance-tests",
+          "name": "performance-tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "performance-tests": 0.0
+        },
+        "pagerank": {
+          "performance-tests": 1.0
+        },
+        "downstream_impact": {
+          "performance-tests": []
+        },
+        "critical_nodes": [
+          "performance-tests"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'performance-tests' step 2 uses unpinned action 'grafana/setup-k6-action@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 23,
+          "end_line": 23,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'performance-tests' step 3 uses unpinned action 'grafana/run-k6-action@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 28,
+          "end_line": 28,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'performance-tests' step 4 uses unpinned action 'grafana/run-k6-action@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 38,
+          "end_line": 38,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'performance-tests' step 5 uses unpinned action 'grafana/run-k6-action@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 48,
+          "end_line": 48,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'performance-tests' step 6 uses unpinned action 'grafana/run-k6-action@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 58,
+          "end_line": 58,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 3,
+          "end_line": 11,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'performance-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/performance-tests.yml",
+          "start_line": 14,
+          "end_line": 65,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "post-release.yml",
       "path": ".github/workflows/post-release.yml",
       "name": "Post release",
@@ -2787,7 +2788,7 @@
           "id": "release",
           "name": "release",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -2821,20 +2822,9 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/post-release.yml",
-          "start_line": 10,
-          "end_line": 25,
+          "start_line": 13,
+          "end_line": 36,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/post-release.yml",
-          "start_line": 2,
-          "end_line": 7,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2843,8 +2833,60 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/post-release.yml",
-          "start_line": 10,
-          "end_line": 25,
+          "start_line": 13,
+          "end_line": 36,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "pr-welcome-bot.yml",
+      "path": ".github/workflows/pr-welcome-bot.yml",
+      "name": "PR Welcome Bot",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "welcome",
+          "name": "Welcome new contributors",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "welcome": 0.0
+        },
+        "pagerank": {
+          "welcome": 1.0
+        },
+        "downstream_impact": {
+          "welcome": []
+        },
+        "critical_nodes": [
+          "welcome"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'welcome' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-welcome-bot.yml",
+          "start_line": 12,
+          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2859,40 +2901,28 @@
       ],
       "jobs": [
         {
-          "id": "changes",
-          "name": "Detect changes",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 4,
+          "id": "trust-check",
+          "name": "Trust Check",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
           "needs": []
         },
         {
-          "id": "check-label",
-          "name": "Check for E2E label",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 1,
+          "id": "prepare",
+          "name": "Prepare",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": [
-            "changes"
-          ]
-        },
-        {
-          "id": "deps",
-          "name": "Install dependencies",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "changes",
-            "check-label"
+            "trust-check"
           ]
         },
         {
           "id": "type-check",
-          "name": "Type check",
+          "name": "Type Checks",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
@@ -2901,9 +2931,7 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
@@ -2912,20 +2940,43 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
-          "id": "build-api-v1",
-          "name": "Production builds",
+          "id": "api-v2-unit-test",
+          "name": "Tests",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
+          ]
+        },
+        {
+          "id": "security-audit",
+          "name": "Security Audit",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "prepare"
+          ]
+        },
+        {
+          "id": "check-prisma-migrations",
+          "name": "Check Prisma Migrations",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "prepare"
+          ]
+        },
+        {
+          "id": "setup-db",
+          "name": "Setup Database",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "prepare"
           ]
         },
         {
@@ -2934,9 +2985,7 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
@@ -2945,20 +2994,7 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
-          ]
-        },
-        {
-          "id": "build-docs",
-          "name": "Production builds",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
@@ -2967,9 +3003,7 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "deps"
+            "prepare"
           ]
         },
         {
@@ -2978,11 +3012,9 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
+            "prepare",
             "build",
-            "build-api-v1",
-            "build-api-v2"
+            "setup-db"
           ]
         },
         {
@@ -2991,11 +3023,9 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
+            "prepare",
             "build",
-            "build-api-v1",
-            "build-api-v2"
+            "setup-db"
           ]
         },
         {
@@ -3004,11 +3034,8 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
-            "build",
-            "build-api-v1",
-            "build-api-v2"
+            "prepare",
+            "setup-db"
           ]
         },
         {
@@ -3017,11 +3044,9 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
+            "prepare",
             "build",
-            "build-api-v1",
-            "build-api-v2"
+            "setup-db"
           ]
         },
         {
@@ -3030,11 +3055,9 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
+            "prepare",
             "build",
-            "build-api-v1",
-            "build-api-v2"
+            "setup-db"
           ]
         },
         {
@@ -3043,11 +3066,9 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "changes",
-            "check-label",
+            "prepare",
             "build",
-            "build-api-v1",
-            "build-api-v2"
+            "setup-db"
           ]
         },
         {
@@ -3060,58 +3081,24 @@
           ]
         },
         {
-          "id": "merge-reports",
-          "name": "Merge reports",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "changes",
-            "check-label",
-            "e2e",
-            "e2e-embed",
-            "e2e-embed-react",
-            "e2e-app-store"
-          ]
-        },
-        {
-          "id": "publish-report",
-          "name": "Publish HTML report",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "changes",
-            "check-label",
-            "merge-reports"
-          ]
-        },
-        {
-          "id": "cleanup-report",
-          "name": "Cleanup HTML report",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "changes",
-            "check-label",
-            "publish-report"
-          ]
-        },
-        {
           "id": "required",
           "name": "required",
-          "runner": "buildjet-2vcpu-ubuntu-2204",
-          "steps_count": 1,
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
           "needs": [
-            "changes",
+            "trust-check",
+            "prepare",
             "lint",
             "type-check",
             "unit-test",
+            "api-v2-unit-test",
+            "security-audit",
+            "check-prisma-migrations",
             "integration-test",
-            "check-label",
             "build",
-            "build-api-v1",
             "build-api-v2",
             "build-atoms",
-            "build-docs",
+            "setup-db",
             "e2e",
             "e2e-api-v2",
             "e2e-embed",
@@ -3121,10 +3108,10 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 22,
-        "edge_count": 86,
+        "node_count": 20,
+        "edge_count": 47,
         "is_valid_dag": true,
-        "max_depth": 7
+        "max_depth": 4
       },
       "cross_workflow_edges": [
         {
@@ -3135,14 +3122,14 @@
         },
         {
           "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "build",
-          "target_workflow": ".github/workflows/production-build-without-database.yml",
+          "source_job": "api-v2-unit-test",
+          "target_workflow": ".github/workflows/api-v2-unit-tests.yml",
           "edge_type": "workflow_call"
         },
         {
           "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "build-api-v1",
-          "target_workflow": ".github/workflows/api-v1-production-build.yml",
+          "source_job": "build",
+          "target_workflow": ".github/workflows/production-build-without-database.yml",
           "edge_type": "workflow_call"
         },
         {
@@ -3159,20 +3146,8 @@
         },
         {
           "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "build-docs",
-          "target_workflow": ".github/workflows/docs-build.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "cleanup-report",
-          "target_workflow": ".github/workflows/cleanup-report.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "deps",
-          "target_workflow": ".github/workflows/yarn-install.yml",
+          "source_job": "check-prisma-migrations",
+          "target_workflow": ".github/workflows/check-prisma-migrations.yml",
           "edge_type": "workflow_call"
         },
         {
@@ -3219,14 +3194,14 @@
         },
         {
           "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "merge-reports",
-          "target_workflow": ".github/workflows/merge-reports.yml",
+          "source_job": "security-audit",
+          "target_workflow": ".github/workflows/security-audit.yml",
           "edge_type": "workflow_call"
         },
         {
           "source_workflow": ".github/workflows/pr.yml",
-          "source_job": "publish-report",
-          "target_workflow": ".github/workflows/publish-report.yml",
+          "source_job": "setup-db",
+          "target_workflow": ".github/workflows/setup-db.yml",
           "edge_type": "workflow_call"
         },
         {
@@ -3245,189 +3220,84 @@
       "blast_radius": {
         "betweenness_centrality": {
           "analyze": 0.0,
-          "build": 0.014583,
-          "build-api-v1": 0.00744,
-          "build-api-v2": 0.00744,
-          "build-atoms": 0.000298,
-          "build-docs": 0.000298,
-          "changes": 0.0,
-          "check-label": 0.0,
-          "cleanup-report": 0.0,
-          "deps": 0.0,
-          "e2e": 0.007143,
+          "api-v2-unit-test": 0.0,
+          "build": 0.005848,
+          "build-api-v2": 0.0,
+          "build-atoms": 0.0,
+          "check-prisma-migrations": 0.0,
+          "e2e": 0.0,
           "e2e-api-v2": 0.0,
-          "e2e-app-store": 0.007143,
-          "e2e-embed": 0.007143,
-          "e2e-embed-react": 0.007143,
+          "e2e-app-store": 0.0,
+          "e2e-embed": 0.0,
+          "e2e-embed-react": 0.0,
           "integration-test": 0.0,
-          "lint": 0.000298,
-          "merge-reports": 0.038095,
-          "publish-report": 0.021429,
+          "lint": 0.0,
+          "prepare": 0.049708,
           "required": 0.0,
-          "type-check": 0.000298,
-          "unit-test": 0.000298
+          "security-audit": 0.0,
+          "setup-db": 0.0,
+          "trust-check": 0.0,
+          "type-check": 0.0,
+          "unit-test": 0.0
         },
         "pagerank": {
-          "analyze": 0.023884,
-          "build": 0.025511,
-          "build-api-v1": 0.025511,
-          "build-api-v2": 0.025511,
-          "build-atoms": 0.025511,
-          "build-docs": 0.025511,
-          "changes": 0.021173,
-          "check-label": 0.022073,
-          "cleanup-report": 0.098588,
-          "deps": 0.023061,
-          "e2e": 0.031967,
-          "e2e-api-v2": 0.031967,
-          "e2e-app-store": 0.031967,
-          "e2e-embed": 0.031967,
-          "e2e-embed-react": 0.031967,
-          "integration-test": 0.031967,
-          "lint": 0.025511,
-          "merge-reports": 0.077404,
-          "publish-report": 0.088854,
-          "required": 0.249076,
-          "type-check": 0.025511,
-          "unit-test": 0.025511
+          "analyze": 0.029859,
+          "api-v2-unit-test": 0.028305,
+          "build": 0.028305,
+          "build-api-v2": 0.028305,
+          "build-atoms": 0.028305,
+          "check-prisma-migrations": 0.028305,
+          "e2e": 0.035179,
+          "e2e-api-v2": 0.031742,
+          "e2e-app-store": 0.035179,
+          "e2e-embed": 0.035179,
+          "e2e-embed-react": 0.035179,
+          "integration-test": 0.035179,
+          "lint": 0.028305,
+          "prepare": 0.037652,
+          "required": 0.41538,
+          "security-audit": 0.028305,
+          "setup-db": 0.028305,
+          "trust-check": 0.026422,
+          "type-check": 0.028305,
+          "unit-test": 0.028305
         },
         "downstream_impact": {
           "analyze": [],
-          "build": [
-            "analyze",
-            "cleanup-report",
-            "e2e",
-            "e2e-api-v2",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
-            "merge-reports",
-            "publish-report",
+          "api-v2-unit-test": [
             "required"
           ],
-          "build-api-v1": [
-            "cleanup-report",
+          "build": [
+            "analyze",
             "e2e",
-            "e2e-api-v2",
             "e2e-app-store",
             "e2e-embed",
             "e2e-embed-react",
             "integration-test",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "build-api-v2": [
-            "cleanup-report",
-            "e2e",
-            "e2e-api-v2",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "build-atoms": [
             "required"
           ],
-          "build-docs": [
+          "check-prisma-migrations": [
             "required"
           ],
-          "changes": [
-            "analyze",
-            "build",
-            "build-api-v1",
-            "build-api-v2",
-            "build-atoms",
-            "build-docs",
-            "check-label",
-            "cleanup-report",
-            "deps",
-            "e2e",
-            "e2e-api-v2",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
-            "lint",
-            "merge-reports",
-            "publish-report",
-            "required",
-            "type-check",
-            "unit-test"
-          ],
-          "check-label": [
-            "analyze",
-            "build",
-            "build-api-v1",
-            "build-api-v2",
-            "build-atoms",
-            "build-docs",
-            "cleanup-report",
-            "deps",
-            "e2e",
-            "e2e-api-v2",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
-            "lint",
-            "merge-reports",
-            "publish-report",
-            "required",
-            "type-check",
-            "unit-test"
-          ],
-          "cleanup-report": [],
-          "deps": [
-            "analyze",
-            "build",
-            "build-api-v1",
-            "build-api-v2",
-            "build-atoms",
-            "build-docs",
-            "cleanup-report",
-            "e2e",
-            "e2e-api-v2",
-            "e2e-app-store",
-            "e2e-embed",
-            "e2e-embed-react",
-            "integration-test",
-            "lint",
-            "merge-reports",
-            "publish-report",
-            "required",
-            "type-check",
-            "unit-test"
-          ],
           "e2e": [
-            "cleanup-report",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "e2e-api-v2": [
             "required"
           ],
           "e2e-app-store": [
-            "cleanup-report",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "e2e-embed": [
-            "cleanup-report",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "e2e-embed-react": [
-            "cleanup-report",
-            "merge-reports",
-            "publish-report",
             "required"
           ],
           "integration-test": [
@@ -3436,14 +3306,60 @@
           "lint": [
             "required"
           ],
-          "merge-reports": [
-            "cleanup-report",
-            "publish-report"
-          ],
-          "publish-report": [
-            "cleanup-report"
+          "prepare": [
+            "analyze",
+            "api-v2-unit-test",
+            "build",
+            "build-api-v2",
+            "build-atoms",
+            "check-prisma-migrations",
+            "e2e",
+            "e2e-api-v2",
+            "e2e-app-store",
+            "e2e-embed",
+            "e2e-embed-react",
+            "integration-test",
+            "lint",
+            "required",
+            "security-audit",
+            "setup-db",
+            "type-check",
+            "unit-test"
           ],
           "required": [],
+          "security-audit": [
+            "required"
+          ],
+          "setup-db": [
+            "e2e",
+            "e2e-api-v2",
+            "e2e-app-store",
+            "e2e-embed",
+            "e2e-embed-react",
+            "integration-test",
+            "required"
+          ],
+          "trust-check": [
+            "analyze",
+            "api-v2-unit-test",
+            "build",
+            "build-api-v2",
+            "build-atoms",
+            "check-prisma-migrations",
+            "e2e",
+            "e2e-api-v2",
+            "e2e-app-store",
+            "e2e-embed",
+            "e2e-embed-react",
+            "integration-test",
+            "lint",
+            "prepare",
+            "required",
+            "security-audit",
+            "setup-db",
+            "type-check",
+            "unit-test"
+          ],
           "type-check": [
             "required"
           ],
@@ -3453,282 +3369,71 @@
         },
         "critical_nodes": [
           "required",
-          "merge-reports",
-          "publish-report",
-          "cleanup-report",
-          "build",
+          "prepare",
           "e2e",
           "e2e-app-store",
           "e2e-embed",
           "e2e-embed-react",
-          "build-api-v1",
-          "build-api-v2",
-          "e2e-api-v2",
           "integration-test",
+          "build",
+          "e2e-api-v2",
+          "analyze",
+          "setup-db",
+          "api-v2-unit-test",
+          "build-api-v2",
           "build-atoms",
-          "build-docs",
+          "check-prisma-migrations",
           "lint",
+          "security-audit",
           "type-check",
           "unit-test",
-          "analyze",
-          "deps",
-          "check-label",
-          "changes"
+          "trust-check"
         ],
-        "max_blast_radius": 21
+        "max_blast_radius": 19
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-003",
-          "type": "NO_ARTIFACT_HANDOFF",
-          "severity": "MEDIUM",
-          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'prepare' step 5 uses unpinned action 'dorny/paths-filter@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 211,
-          "end_line": 220,
-          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          "start_line": 191,
+          "end_line": 191,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'changes' step 3 uses unpinned action 'dorny/paths-filter@v3'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 6 uses unpinned action 'dorny/paths-filter@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 207,
+          "end_line": 207,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'trust-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 20,
-          "end_line": 41,
+          "start_line": 24,
+          "end_line": 160,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'check-label' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 42,
-          "end_line": 93,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deps' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 94,
-          "end_line": 98,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'type-check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 100,
-          "end_line": 105,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 107,
-          "end_line": 112,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'unit-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 114,
-          "end_line": 119,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-api-v1' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 121,
-          "end_line": 126,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-api-v2' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 128,
-          "end_line": 133,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-atoms' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 135,
-          "end_line": 140,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-docs' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 142,
-          "end_line": 147,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 149,
-          "end_line": 154,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 156,
-          "end_line": 161,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 163,
-          "end_line": 168,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-api-v2' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 170,
-          "end_line": 175,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-app-store' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 177,
-          "end_line": 182,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-embed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 184,
-          "end_line": 189,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-embed-react' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 191,
-          "end_line": 196,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 198,
-          "end_line": 202,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'merge-reports' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 204,
-          "end_line": 209,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-report' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 211,
-          "end_line": 220,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'cleanup-report' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr.yml",
-          "start_line": 222,
-          "end_line": 231,
+          "start_line": 161,
+          "end_line": 294,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3738,8 +3443,8 @@
           "message": "Job 'required' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 233,
-          "end_line": 258,
+          "start_line": 416,
+          "end_line": 475,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3755,8 +3460,8 @@
         {
           "id": "build",
           "name": "Build Web App",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 4,
+          "runner": "ubuntu-latest",
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -3782,7 +3487,19 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": []
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/production-build-without-database.yml",
+          "start_line": 70,
+          "end_line": 74,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        }
+      ]
     },
     {
       "id": "publish-report.yml",
@@ -3796,7 +3513,7 @@
           "id": "publish-report",
           "name": "publish-report",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": []
         }
       ],
@@ -3830,30 +3547,19 @@
           "message": "CRITICAL: Job 'publish-report' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 8,
-          "end_line": 98,
+          "start_line": 29,
+          "end_line": 132,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-report' step 8 uses unpinned action 'peter-evans/find-comment@v2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-report' step 9 uses unpinned action 'peter-evans/find-comment@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 74,
-          "end_line": 74,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'publish-report' step 9 uses unpinned action 'peter-evans/create-or-update-comment@v3'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 82,
-          "end_line": 82,
+          "start_line": 108,
+          "end_line": 108,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3863,20 +3569,20 @@
           "message": "Job 'publish-report' step 10 uses unpinned action 'peter-evans/create-or-update-comment@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 116,
+          "end_line": 116,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'publish-report' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-report' step 11 uses unpinned action 'peter-evans/create-or-update-comment@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 37,
-          "end_line": 40,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          "start_line": 125,
+          "end_line": 125,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3885,8 +3591,8 @@
           "message": "Job 'publish-report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-report.yml",
-          "start_line": 8,
-          "end_line": 98,
+          "start_line": 29,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3981,15 +3687,217 @@
       "path": ".github/workflows/release-docker.yaml",
       "name": "Release Docker",
       "triggers": [
-        "release",
+        "push",
         "workflow_dispatch"
       ],
       "jobs": [
         {
-          "id": "release",
-          "name": "Remote Release",
+          "id": "prepare",
+          "name": "Prepare Release",
           "runner": "ubuntu-latest",
           "steps_count": 3,
+          "needs": []
+        },
+        {
+          "id": "release-amd64",
+          "name": "Release AMD64",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "prepare"
+          ]
+        },
+        {
+          "id": "release-arm",
+          "name": "Release ARM",
+          "runner": "ubuntu-24.04-arm",
+          "steps_count": 4,
+          "needs": [
+            "prepare"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 2,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "prepare": 0.0,
+          "release-amd64": 0.0,
+          "release-arm": 0.0
+        },
+        "pagerank": {
+          "prepare": 0.259741,
+          "release-amd64": 0.37013,
+          "release-arm": 0.37013
+        },
+        "downstream_impact": {
+          "prepare": [
+            "release-amd64",
+            "release-arm"
+          ],
+          "release-amd64": [],
+          "release-arm": []
+        },
+        "critical_nodes": [
+          "release-amd64",
+          "release-arm",
+          "prepare"
+        ],
+        "max_blast_radius": 2
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'prepare' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 33,
+          "end_line": 80,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'release-amd64' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 81,
+          "end_line": 128,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'release-arm' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 130,
+          "end_line": 176,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 33,
+          "end_line": 80,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in workflow env 'POSTGRES_PASSWORD'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 9,
+          "end_line": 9,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-amd64' step 3 uses unpinned action 'slackapi/slack-github-action@v1.24.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 110,
+          "end_line": 110,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-amd64' step 4 uses unpinned action 'slackapi/slack-github-action@v1.24.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 121,
+          "end_line": 121,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-arm' step 3 uses unpinned action 'slackapi/slack-github-action@v1.24.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 158,
+          "end_line": 158,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-arm' step 4 uses unpinned action 'slackapi/slack-github-action@v1.24.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 169,
+          "end_line": 169,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 33,
+          "end_line": 80,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'release-amd64' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 81,
+          "end_line": 128,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'release-arm' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-docker.yaml",
+          "start_line": 130,
+          "end_line": 176,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "run-ci.yml",
+      "path": ".github/workflows/run-ci.yml",
+      "name": "Run CI",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "trigger",
+          "name": "Trigger CI",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
           "needs": []
         }
       ],
@@ -4002,62 +3910,81 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "release": 0.0
+          "trigger": 0.0
         },
         "pagerank": {
-          "release": 1.0
+          "trigger": 1.0
         },
         "downstream_impact": {
-          "release": []
+          "trigger": []
         },
         "critical_nodes": [
-          "release"
+          "trigger"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'trigger' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-docker.yaml",
-          "start_line": 15,
-          "end_line": 48,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
+          "file_source": ".github/workflows/run-ci.yml",
+          "start_line": 12,
+          "end_line": 140,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "security-audit.yml",
+      "path": ".github/workflows/security-audit.yml",
+      "name": "Security Audit",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
         {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'release' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-docker.yaml",
-          "start_line": 25,
-          "end_line": 25,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          "id": "audit",
+          "name": "audit",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "audit": 0.0
         },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-docker.yaml",
-          "start_line": 3,
-          "end_line": 12,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        "pagerank": {
+          "audit": 1.0
         },
+        "downstream_impact": {
+          "audit": []
+        },
+        "critical_nodes": [
+          "audit"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'audit' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-docker.yaml",
-          "start_line": 15,
-          "end_line": 48,
+          "file_source": ".github/workflows/security-audit.yml",
+          "start_line": 8,
+          "end_line": 19,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -4137,6 +4064,46 @@
       ]
     },
     {
+      "id": "setup-db.yml",
+      "path": ".github/workflows/setup-db.yml",
+      "name": "Setup Database",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "setup-db",
+          "name": "Setup Database",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "setup-db": 0.0
+        },
+        "pagerank": {
+          "setup-db": 1.0
+        },
+        "downstream_impact": {
+          "setup-db": []
+        },
+        "critical_nodes": [
+          "setup-db"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "unit-tests.yml",
       "path": ".github/workflows/unit-tests.yml",
       "name": "Unit",
@@ -4147,7 +4114,7 @@
         {
           "id": "test",
           "name": "Unit",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
+          "runner": "ubuntu-latest",
           "steps_count": 6,
           "needs": []
         }
@@ -4171,46 +4138,6 @@
         },
         "critical_nodes": [
           "test"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": []
-    },
-    {
-      "id": "yarn-install.yml",
-      "path": ".github/workflows/yarn-install.yml",
-      "name": "Yarn install",
-      "triggers": [
-        "workflow_call"
-      ],
-      "jobs": [
-        {
-          "id": "setup",
-          "name": "Yarn install & cache",
-          "runner": "buildjet-4vcpu-ubuntu-2204",
-          "steps_count": 4,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "setup": 0.0
-        },
-        "pagerank": {
-          "setup": 1.0
-        },
-        "downstream_impact": {
-          "setup": []
-        },
-        "critical_nodes": [
-          "setup"
         ],
         "max_blast_radius": 0
       },

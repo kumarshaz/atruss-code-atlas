@@ -103,6 +103,54 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-3988-h75v-hwf6",
+              "name": "VULNERABILITY_GHSA-3988-h75v-hwf6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3988-h75v-hwf6 affecting squizlabs/php_codesniffer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-hmqg-cxww-wqhq",
+              "name": "VULNERABILITY_GHSA-hmqg-cxww-wqhq",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-hmqg-cxww-wqhq affecting squizlabs/php_codesniffer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-mhfv-8rc9-w38c",
+              "name": "VULNERABILITY_GHSA-mhfv-8rc9-w38c",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mhfv-8rc9-w38c affecting squizlabs/php_codesniffer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -538,6 +586,84 @@
             "category": "pipeline",
             "repository": "discourse/wp-discourse",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "GHSA-3988-h75v-hwf6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3988-h75v-hwf6] squizlabs/php_codesniffer : Vulnerable package squizlabs/php_codesniffer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "discourse/wp-discourse"
+          }
+        },
+        {
+          "ruleId": "GHSA-hmqg-cxww-wqhq",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-hmqg-cxww-wqhq] squizlabs/php_codesniffer : Vulnerable package squizlabs/php_codesniffer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "discourse/wp-discourse"
+          }
+        },
+        {
+          "ruleId": "GHSA-mhfv-8rc9-w38c",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mhfv-8rc9-w38c] squizlabs/php_codesniffer : Vulnerable package squizlabs/php_codesniffer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "discourse/wp-discourse"
           }
         }
       ]

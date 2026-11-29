@@ -67,6 +67,44 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-013",
+              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+              "shortDescription": {
+                "text": "actions/checkout persists git credentials in job that uploads artifacts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+              }
+            },
+            {
+              "id": "ATRUSS-SEC-001",
+              "name": "AWS_ACCESS_KEY",
+              "shortDescription": {
+                "text": "Potential hardcoded AWS Access Key ID detected."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "secret"
+                ]
+              },
+              "help": {
+                "text": "Remove hardcoded credential and use secret management."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-002",
               "name": "GITHUB_TOKEN",
               "shortDescription": {
@@ -83,6 +121,553 @@
               },
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
+              }
+            },
+            {
+              "id": "ATRUSS-SEC-003",
+              "name": "API_SECRET_KEY",
+              "shortDescription": {
+                "text": "Potential hardcoded API secret key detected."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "secret"
+                ]
+              },
+              "help": {
+                "text": "Remove hardcoded credential and use secret management."
+              }
+            },
+            {
+              "id": "GHSA-2grh-hm3w-w7hv",
+              "name": "VULNERABILITY_GHSA-2grh-hm3w-w7hv",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2grh-hm3w-w7hv affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4q83-7cq4-p6wg",
+              "name": "VULNERABILITY_GHSA-4q83-7cq4-p6wg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4q83-7cq4-p6wg affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5r9g-j7jj-hw6c",
+              "name": "VULNERABILITY_GHSA-5r9g-j7jj-hw6c",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5r9g-j7jj-hw6c affecting futures-util."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6g7w-8wpp-frhj",
+              "name": "VULNERABILITY_GHSA-6g7w-8wpp-frhj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6g7w-8wpp-frhj affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-c8m5-c952-6cm4",
+              "name": "VULNERABILITY_GHSA-c8m5-c952-6cm4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c8m5-c952-6cm4 affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-fg7r-2g4j-5cgr",
+              "name": "VULNERABILITY_GHSA-fg7r-2g4j-5cgr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fg7r-2g4j-5cgr affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-h2v8-394m-p7vv",
+              "name": "VULNERABILITY_GHSA-h2v8-394m-p7vv",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-h2v8-394m-p7vv affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rr8g-9fpq-6wmg",
+              "name": "VULNERABILITY_GHSA-rr8g-9fpq-6wmg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rr8g-9fpq-6wmg affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-w44r-93j7-qv28",
+              "name": "VULNERABILITY_GHSA-w44r-93j7-qv28",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-w44r-93j7-qv28 affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xwfj-jgwm-7wp5",
+              "name": "VULNERABILITY_GHSA-xwfj-jgwm-7wp5",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xwfj-jgwm-7wp5 affecting tracing-subscriber."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2020-0062",
+              "name": "VULNERABILITY_RUSTSEC-2020-0062",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2020-0062 affecting futures-util."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2020-0159",
+              "name": "VULNERABILITY_RUSTSEC-2020-0159",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2020-0159 affecting chrono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2021-0072",
+              "name": "VULNERABILITY_RUSTSEC-2021-0072",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2021-0072 affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2021-0124",
+              "name": "VULNERABILITY_RUSTSEC-2021-0124",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2021-0124 affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2021-0141",
+              "name": "VULNERABILITY_RUSTSEC-2021-0141",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2021-0141 affecting dotenv."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2023-0005",
+              "name": "VULNERABILITY_RUSTSEC-2023-0005",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2023-0005 affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2024-0336",
+              "name": "VULNERABILITY_RUSTSEC-2024-0336",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2024-0336 affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2025-0023",
+              "name": "VULNERABILITY_RUSTSEC-2025-0023",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2025-0023 affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2025-0055",
+              "name": "VULNERABILITY_RUSTSEC-2025-0055",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2025-0055 affecting tracing-subscriber."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0338",
+              "name": "VULNERABILITY_RUSTSEC-2026-0338",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0338 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0339",
+              "name": "VULNERABILITY_RUSTSEC-2026-0339",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0339 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0340",
+              "name": "VULNERABILITY_RUSTSEC-2026-0340",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0340 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0341",
+              "name": "VULNERABILITY_RUSTSEC-2026-0341",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0341 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0342",
+              "name": "VULNERABILITY_RUSTSEC-2026-0342",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0342 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0346",
+              "name": "VULNERABILITY_RUSTSEC-2026-0346",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0346 affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0349",
+              "name": "VULNERABILITY_RUSTSEC-2026-0349",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0349 affecting rustls."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0386",
+              "name": "VULNERABILITY_RUSTSEC-2026-0386",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0386 affecting tokio."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0391",
+              "name": "VULNERABILITY_RUSTSEC-2026-0391",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0391 affecting zstd."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0462",
+              "name": "VULNERABILITY_RUSTSEC-2026-0462",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0462 affecting rmcp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0523",
+              "name": "VULNERABILITY_RUSTSEC-2026-0523",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0523 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0524",
+              "name": "VULNERABILITY_RUSTSEC-2026-0524",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0524 affecting quinn-proto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0543",
+              "name": "VULNERABILITY_RUSTSEC-2026-0543",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0543 affecting chrono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0592",
+              "name": "VULNERABILITY_RUSTSEC-2026-0592",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0592 affecting url."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
               }
             }
           ]
@@ -131,7 +716,7 @@
                 },
                 "region": {
                   "startLine": 32,
-                  "endLine": 60
+                  "endLine": 63
                 }
               }
             }
@@ -157,8 +742,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 76
+                  "startLine": 65,
+                  "endLine": 79
                 }
               }
             }
@@ -184,8 +769,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 78,
-                  "endLine": 134
+                  "startLine": 81,
+                  "endLine": 151
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'ffi' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "endLine": 195
                 }
               }
             }
@@ -201,7 +813,7 @@
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
-            "text": "CRITICAL: Job 'package' performs deployment without upstream test gates ('needs:' block is empty)."
+            "text": "CRITICAL: Job 'ffi-release-version' performs deployment without upstream test gates ('needs:' block is empty)."
           },
           "locations": [
             {
@@ -211,8 +823,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 160
+                  "startLine": 196,
+                  "endLine": 210
                 }
               }
             }
@@ -238,8 +850,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 160
+                  "startLine": 196,
+                  "endLine": 210
                 }
               }
             }
@@ -249,6 +861,114 @@
             "category": "pipeline",
             "repository": "PostHog/posthog-rs",
             "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'ffi-release-version' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "endLine": 210
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'ffi-release-dry-run' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 212,
+                  "endLine": 218
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'ffi-msrv' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 220,
+                  "endLine": 233
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'package' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 235,
+                  "endLine": 259
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
@@ -265,8 +985,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 160
+                  "startLine": 235,
+                  "endLine": 259
                 }
               }
             }
@@ -292,8 +1012,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 162,
-                  "endLine": 222
+                  "startLine": 261,
+                  "endLine": 342
                 }
               }
             }
@@ -321,6 +1041,33 @@
                 "region": {
                   "startLine": 12,
                   "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ffi-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 214
                 }
               }
             }
@@ -400,35 +1147,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 43
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/posthog-rs",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 44,
-                  "endLine": 54
+                  "startLine": 28,
+                  "endLine": 51
                 }
               }
             }
@@ -454,8 +1174,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 76,
-                  "endLine": 250
+                  "startLine": 84,
+                  "endLine": 457
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'ffi-publish' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 469,
+                  "endLine": 570
                 }
               }
             }
@@ -481,8 +1228,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 251,
-                  "endLine": 267
+                  "startLine": 571,
+                  "endLine": 590
                 }
               }
             }
@@ -495,21 +1242,48 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
           "message": {
-            "text": "Job 'test-rust-sdk-v0' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "CRITICAL: Job 'test-rust-sdk' performs deployment without upstream test gates ('needs:' block is empty)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/sdk-compliance-tests-v0.yml",
+                  "uri": ".github/workflows/sdk-compliance-tests.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 28,
-                  "endLine": 35
+                  "startLine": 27,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'test-rust-sdk' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/sdk-compliance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 105
                 }
               }
             }
@@ -522,30 +1296,30 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'test-rust-sdk-v1' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'test-rust-sdk' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/sdk-compliance-tests-v1.yml",
+                  "uri": ".github/workflows/sdk-compliance-tests.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 28,
-                  "endLine": 35
+                  "startLine": 40,
+                  "endLine": 40
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "PostHog/posthog-rs",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -576,6 +1350,1333 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0141",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0141] dotenv 0.15.0: Vulnerable package dotenv"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "endLine": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0338",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0338] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0339",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0339] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0340",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0340] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0341",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0341] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0342",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0342] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0523",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0523] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0524",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0524] quinn-proto 0.11.15: Vulnerable package quinn-proto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "endLine": 175
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0592",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0592] url 2.5.8: Vulnerable package url"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 267,
+                  "endLine": 267
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2020-0159",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2020-0159] chrono 0.4.19: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.19: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-2grh-hm3w-w7hv",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2grh-hm3w-w7hv] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-4q83-7cq4-p6wg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4q83-7cq4-p6wg] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-fg7r-2g4j-5cgr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fg7r-2g4j-5cgr] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-rr8g-9fpq-6wmg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rr8g-9fpq-6wmg] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0072",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0072] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0124",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0124] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2023-0005",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2023-0005] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2025-0023",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2025-0023] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0386",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0386] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0391",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0391] zstd 0.14: Vulnerable package zstd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0462",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0462] rmcp 3.7: Vulnerable package rmcp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0592",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0592] url 2.5: Vulnerable package url"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-5r9g-j7jj-hw6c",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5r9g-j7jj-hw6c] futures-util 0.3: Vulnerable package futures-util"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2020-0062",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2020-0062] futures-util 0.3: Vulnerable package futures-util"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0141",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0141] dotenv 0.15.0: Vulnerable package dotenv"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-6g7w-8wpp-frhj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6g7w-8wpp-frhj] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-c8m5-c952-6cm4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c8m5-c952-6cm4] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-h2v8-394m-p7vv",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-h2v8-394m-p7vv] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-w44r-93j7-qv28",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-w44r-93j7-qv28] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2024-0336",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2024-0336] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0346",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0346] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0349",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0349] rustls 0.23: Vulnerable package rustls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-xwfj-jgwm-7wp5",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xwfj-jgwm-7wp5] tracing-subscriber 0.3: Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 66,
+                  "endLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2025-0055",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2025-0055] tracing-subscriber 0.3: Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 66,
+                  "endLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-2grh-hm3w-w7hv",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2grh-hm3w-w7hv] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-4q83-7cq4-p6wg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4q83-7cq4-p6wg] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-fg7r-2g4j-5cgr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fg7r-2g4j-5cgr] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-rr8g-9fpq-6wmg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rr8g-9fpq-6wmg] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0072",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0072] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2021-0124",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2021-0124] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2023-0005",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2023-0005] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2025-0023",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2025-0023] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0386",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0386] tokio 1: Vulnerable package tokio"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2020-0159",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2020-0159] chrono 0.4: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "GHSA-xwfj-jgwm-7wp5",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xwfj-jgwm-7wp5] tracing-subscriber 0.3: Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2025-0055",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2025-0055] tracing-subscriber 0.3: Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "compliance/adapter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.35: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/posthog-rs-ffi/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-rs"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: \"last_error\": \"github said 401 for ghp_***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp/capture/outgoing.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 222,
+                  "endLine": 222
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
           "ruleId": "ATRUSS-SEC-002",
           "level": "error",
           "message": {
@@ -589,8 +2690,116 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 196,
-                  "endLine": 196
+                  "startLine": 210,
+                  "endLine": 210
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: \"github said 401 for ghp_***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp/privacy/secrets.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 221,
+                  "endLine": 221
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-001",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded AWS Access Key ID detected. Snippet: (\"key AKIA***REDACTED***\", \"key [redacted]\"),"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp/privacy/secrets.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 225,
+                  "endLine": 225
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-003",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded API secret key (`sk-...`) detected. Snippet: (\"key=sk-a***REDACTED***\", \"[redacted]\"),"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp/privacy/secrets.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 238,
+                  "endLine": 238
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: r#\"{\"message\":\"\"ghp_***REDACTED***\"}\"#,"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/mcp/privacy/secrets.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 257,
+                  "endLine": 257
                 }
               }
             }

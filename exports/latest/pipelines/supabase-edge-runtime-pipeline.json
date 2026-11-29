@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "edge-runtime",
-  "sha": "ccb19667180acc15f4aab69980822cf077ab4422",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "279f91658eef8f7fbe96065a8b2bdec9959ff6cc",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -242,77 +242,61 @@
           "needs": []
         },
         {
+          "id": "attest",
+          "name": "Checksums & Provenance",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "build"
+          ]
+        },
+        {
           "id": "release",
           "name": "Create Release",
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": [
-            "build"
+            "build",
+            "attest"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 3,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "attest": 0.0,
           "build": 0.0,
           "release": 0.0
         },
         "pagerank": {
-          "build": 0.350877,
-          "release": 0.649123
+          "attest": 0.281551,
+          "build": 0.19758,
+          "release": 0.520869
         },
         "downstream_impact": {
+          "attest": [
+            "release"
+          ],
           "build": [
+            "attest",
             "release"
           ],
           "release": []
         },
         "critical_nodes": [
           "release",
+          "attest",
           "build"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-native.yml",
-          "start_line": 55,
-          "end_line": 77,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'DeterminateSystems/nix-installer-action@v13'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-native.yml",
-          "start_line": 27,
-          "end_line": 27,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'release' step 3 uses unpinned action 'softprops/action-gh-release@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-native.yml",
-          "start_line": 71,
-          "end_line": 71,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -321,7 +305,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-native.yml",
           "start_line": 10,
-          "end_line": 53,
+          "end_line": 57,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'attest' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-native.yml",
+          "start_line": 59,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -331,20 +326,9 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-native.yml",
-          "start_line": 55,
-          "end_line": 77,
+          "start_line": 92,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-013",
-          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
-          "severity": "MEDIUM",
-          "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-native.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -463,8 +447,8 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 15,
-          "end_line": 35,
+          "start_line": 14,
+          "end_line": 36,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -474,8 +458,8 @@
           "message": "HIGH: Job 'publish_x86' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 37,
-          "end_line": 78,
+          "start_line": 38,
+          "end_line": 81,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -485,8 +469,8 @@
           "message": "HIGH: Job 'publish_arm' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 79,
-          "end_line": 125,
+          "start_line": 82,
+          "end_line": 130,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -496,8 +480,8 @@
           "message": "HIGH: Job 'merge_manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 126,
-          "end_line": 171,
+          "start_line": 131,
+          "end_line": 176,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -507,8 +491,8 @@
           "message": "HIGH: Job 'trigger_native_release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 172,
-          "end_line": 187,
+          "start_line": 177,
+          "end_line": 194,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -518,8 +502,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 15,
-          "end_line": 35,
+          "start_line": 14,
+          "end_line": 36,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -529,8 +513,8 @@
           "message": "Job 'publish_x86' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 37,
-          "end_line": 78,
+          "start_line": 38,
+          "end_line": 81,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -540,8 +524,8 @@
           "message": "Job 'publish_arm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 79,
-          "end_line": 125,
+          "start_line": 82,
+          "end_line": 130,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -551,8 +535,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 126,
-          "end_line": 171,
+          "start_line": 131,
+          "end_line": 176,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -562,8 +546,8 @@
           "message": "Job 'trigger_native_release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 172,
-          "end_line": 187,
+          "start_line": 177,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

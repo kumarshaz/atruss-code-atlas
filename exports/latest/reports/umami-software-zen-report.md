@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for umami-software/zen
 # Repository Architecture Analysis: umami-software/zen
 
 ## Metadata
-- **SHA**: `e984734f77dcd90c9eadbfc17e4865346f1f3f3f`
+- **SHA**: `05a14e0ab56865bbdb625f7fd20fe578733f17e7`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.7
-- **avg_cyclomatic_complexity**: 3.3
-- **component_count**: 293
+- **avg_cognitive_complexity**: 1.97
+- **avg_cyclomatic_complexity**: 2.58
+- **component_count**: 154
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 79.93
+- **duplication_pct**: 76.51
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 168
+- **files_analyzed**: 189
 - **fitness_passed**: False
-- **fitness_violation_count**: 53
+- **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 19856
-- **max_cognitive_complexity**: 44
-- **max_cyclomatic_complexity**: 38
-- **sloc**: 17754
+- **loc**: 21073
+- **max_cognitive_complexity**: 88
+- **max_cyclomatic_complexity**: 50
+- **sloc**: 18921
 
 # Architecture: umami-software/zen
 
 ## Context
 - **Repository**: `umami-software/zen`
-- **SHA**: `e984734f77dcd90c9eadbfc17e4865346f1f3f3f`
+- **SHA**: `05a14e0ab56865bbdb625f7fd20fe578733f17e7`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for umami-software/zen
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — umami-software/zen
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -47,20 +48,22 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["umami-software/zen (293 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (252)"]
+    repo_root(["umami-software/zen (154 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (91)"]
       direction TB
-      dir_0_packages["packages (252)"]:::atlasCategory
-      sub_0_0_react_zen_src["react-zen/src (251)"]:::atlasWorkflow
+      dir_0_packages["packages (91)"]:::atlasCategory
+      sub_0_0_react_zen_src["react-zen/src (62)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_react_zen_src
-      sub_0_1_react_zen["react-zen (1)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_1_react_zen
+      sub_0_1_react_zen_codemods["react-zen/codemods (28)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_1_react_zen_codemods
+      sub_0_2_react_zen["react-zen (1)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_2_react_zen
     end
     repo_root --> dir_0_packages
-    subgraph sg_dir_1_apps["apps (40)"]
+    subgraph sg_dir_1_apps["apps (62)"]
       direction TB
-      dir_1_apps["apps (40)"]:::atlasCategory
-      sub_1_0_docs_app["docs/app (37)"]:::atlasWorkflow
+      dir_1_apps["apps (62)"]:::atlasCategory
+      sub_1_0_docs_app["docs/app (59)"]:::atlasWorkflow
       dir_1_apps --> sub_1_0_docs_app
       sub_1_1_docs_content["docs/content (2)"]:::atlasWorkflow
       dir_1_apps --> sub_1_1_docs_content
@@ -70,137 +73,100 @@ graph TD;
     repo_root --> dir_1_apps
     dir_2__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_2__root_
-    sub_0_0_react_zen_src -.->|"14 deps"| sub_1_0_docs_app
+    sub_0_0_react_zen_src -.->|"4 deps"| sub_1_0_docs_app
+    sub_0_1_react_zen_codemods -.->|"2 deps"| sub_0_0_react_zen_src
     sub_1_1_docs_content -.->|"1 dep"| sub_1_0_docs_app
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 293 across 3 module group(s):
+Showing top 60 representative components out of 154 across 3 module group(s):
 
-- **Module `packages`** (252 components — UI_COMPONENT: 251, MODULE: 1)
-- **Module `apps`** (40 components — UI_COMPONENT: 39, MODULE: 1)
+- **Module `packages`** (91 components — UI_COMPONENT: 90, MODULE: 1)
+- **Module `apps`** (62 components — UI_COMPONENT: 61, MODULE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
-- **TextField** (`packages/react-zen/src/components/TextField.tsx`): UI_COMPONENT (deps: CopyButton, Field, FieldContent, FieldControl, FieldDescription, FieldError (+19 more))
-- **AlertDialog** (`packages/react-zen/src/components/AlertDialog.tsx`): UI_COMPONENT (deps: Button, Column, ConfirmationDialog, CopyButton, Dialog, DialogTrigger (+17 more))
-- **AlertDialogAction** (`packages/react-zen/src/components/AlertDialog.tsx`): UI_COMPONENT (deps: Button, Column, ConfirmationDialog, CopyButton, Dialog, DialogTrigger (+17 more))
-- **AlertDialogCancel** (`packages/react-zen/src/components/AlertDialog.tsx`): UI_COMPONENT (deps: Button, Column, ConfirmationDialog, CopyButton, Dialog, DialogTrigger (+17 more))
-- **AlertDialogDescription** (`packages/react-zen/src/components/AlertDialog.tsx`): UI_COMPONENT (deps: Button, Column, ConfirmationDialog, CopyButton, Dialog, DialogTrigger (+17 more))
-- **AlertDialogTitle** (`packages/react-zen/src/components/AlertDialog.tsx`): UI_COMPONENT (deps: Button, Column, ConfirmationDialog, CopyButton, Dialog, DialogTrigger (+17 more))
-- **Modal** (`packages/react-zen/src/components/Modal.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **ModalClose** (`packages/react-zen/src/components/Modal.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **ModalDescription** (`packages/react-zen/src/components/Modal.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **ModalTitle** (`packages/react-zen/src/components/Modal.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **ModalTrigger** (`packages/react-zen/src/components/Modal.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **Sheet** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **SheetClose** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **SheetDescription** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **SheetHeader** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **SheetTitle** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **SheetTrigger** (`packages/react-zen/src/components/Sheet.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+14 more))
-- **ContextMenu** (`packages/react-zen/src/components/ContextMenu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Menu, MenuItem, MenuPrimitiveContext (+12 more))
-- **ContextMenuContent** (`packages/react-zen/src/components/ContextMenu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Menu, MenuItem, MenuPrimitiveContext (+12 more))
-- **ContextMenuRoot** (`packages/react-zen/src/components/ContextMenu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Menu, MenuItem, MenuPrimitiveContext (+12 more))
-- **ContextMenuTrigger** (`packages/react-zen/src/components/ContextMenu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Menu, MenuItem, MenuPrimitiveContext (+12 more))
-- **Menubar** (`packages/react-zen/src/components/Menubar.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+11 more))
-- **MenubarMenu** (`packages/react-zen/src/components/Menubar.tsx`): UI_COMPONENT (deps: Button, CopyButton, DialogTrigger, FileTrigger, Focusable, FormResetButton (+11 more))
-- **Menu** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **MenuItem** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **MenuSection** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **MenuSeparator** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **MenuShortcut** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **MenuVariantContext** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **SubMenuTrigger** (`packages/react-zen/src/components/Menu.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Icon, MenuPrimitiveContext, MenuTrigger (+9 more))
-- **Dialog** (`packages/react-zen/src/components/Dialog.tsx`): UI_COMPONENT (deps: Column, DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext (+8 more))
-- **Popover** (`packages/react-zen/src/components/Popover.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext, MenuTrigger (+7 more))
-- **PopoverClose** (`packages/react-zen/src/components/Popover.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext, MenuTrigger (+7 more))
-- **PopoverDescription** (`packages/react-zen/src/components/Popover.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext, MenuTrigger (+7 more))
-- **PopoverTitle** (`packages/react-zen/src/components/Popover.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext, MenuTrigger (+7 more))
-- **PopoverTrigger** (`packages/react-zen/src/components/Popover.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, Heading, MenuPrimitiveContext, MenuTrigger (+7 more))
-- **Navbar** (`packages/react-zen/src/components/Navbar.tsx`): UI_COMPONENT (deps: ContextMenu, ContextMenuContent, ContextMenuRoot, ContextMenuTrigger, Menu, MenuItem (+6 more))
-- **NavbarItem** (`packages/react-zen/src/components/Navbar.tsx`): UI_COMPONENT (deps: ContextMenu, ContextMenuContent, ContextMenuRoot, ContextMenuTrigger, Menu, MenuItem (+6 more))
-- **NavbarLink** (`packages/react-zen/src/components/Navbar.tsx`): UI_COMPONENT (deps: ContextMenu, ContextMenuContent, ContextMenuRoot, ContextMenuTrigger, Menu, MenuItem (+6 more))
-- **DataColumn** (`packages/react-zen/src/components/DataTable.tsx`): UI_COMPONENT (deps: Table, TableBody, TableCaption, TableCell, TableColumn, TableContainer (+5 more))
-- **DataTable** (`packages/react-zen/src/components/DataTable.tsx`): UI_COMPONENT (deps: Table, TableBody, TableCaption, TableCell, TableColumn, TableContainer (+5 more))
-- **HoverTrigger** (`packages/react-zen/src/components/HoverTrigger.tsx`): UI_COMPONENT (deps: DialogTrigger, FileTrigger, Focusable, MenuPrimitiveContext, MenuTrigger, MenubarContext (+5 more))
-- **ConfirmationDialog** (`packages/react-zen/src/components/ConfirmationDialog.tsx`): UI_COMPONENT (deps: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescription, AlertDialogTitle, Box (+4 more))
-- **Select** (`packages/react-zen/src/components/Select.tsx`): UI_COMPONENT (deps: Icon, Label, List, ListItem, ListPrimitiveProvider, ListSection (+4 more))
-- **Autocomplete** (`packages/react-zen/src/components/Autocomplete.tsx`): UI_COMPONENT (deps: Icon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText (+2 more))
-- **ComboBox** (`packages/react-zen/src/components/ComboBox.tsx`): UI_COMPONENT (deps: InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea (+2 more))
-- **InputGroup** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **InputGroupAddon** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **InputGroupButton** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **InputGroupInput** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **InputGroupText** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **InputGroupTextarea** (`packages/react-zen/src/components/InputGroup.tsx`): UI_COMPONENT (deps: Button, CopyButton, FormResetButton, FormSubmitButton, Input, LoadingButton (+2 more))
-- **PasswordField** (`packages/react-zen/src/components/PasswordField.tsx`): UI_COMPONENT (deps: Icon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText (+2 more))
-- **SearchField** (`packages/react-zen/src/components/SearchField.tsx`): UI_COMPONENT (deps: Icon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText (+2 more))
-- **Command** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
-- **CommandDialog** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
-- **CommandEmpty** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
-- **CommandGroup** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
-- **CommandInput** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
-- **CommandItem** (`packages/react-zen/src/components/Command.tsx`): UI_COMPONENT (deps: Icon, Modal, ModalClose, ModalDescription, ModalTitle, ModalTrigger (+1 more))
+- **Dots** (`packages/react-zen/src/components/Dots.tsx`): UI_COMPONENT (deps: Box, ExampleBox, Row)
+- **Container** (`packages/react-zen/src/components/Container.tsx`): UI_COMPONENT (deps: Box, ExampleBox)
+- **Flexbox** (`packages/react-zen/src/components/Flexbox.tsx`): UI_COMPONENT (deps: Box, ExampleBox)
+- **Grid** (`packages/react-zen/src/components/Grid.tsx`): UI_COMPONENT (deps: Box, ExampleBox)
+- **Blockquote** (`packages/react-zen/src/components/Blockquote.tsx`): UI_COMPONENT (deps: Text)
+- **Code** (`packages/react-zen/src/components/Code.tsx`): UI_COMPONENT (deps: Text)
+- **Column** (`packages/react-zen/src/components/Column.tsx`): UI_COMPONENT (deps: Flexbox)
+- **Example** (`apps/docs/app/examples/Example.tsx`): UI_COMPONENT (deps: ExampleCode)
+- **Heading** (`packages/react-zen/src/components/Heading.tsx`): UI_COMPONENT (deps: Text)
+- **Layout** (`packages/react-zen/codemods/__fixtures__/layout-colors.input.tsx`): UI_COMPONENT (deps: Text)
+- **Layout** (`packages/react-zen/codemods/__fixtures__/layout-colors.output.tsx`): UI_COMPONENT (deps: Text)
+- **PlaygroundPage** (`apps/docs/content/pages/playground.tsx`): UI_COMPONENT (deps: PaletteSwitcher)
+- **Row** (`packages/react-zen/src/components/Row.tsx`): UI_COMPONENT (deps: Flexbox)
+- **@umami/react-zen** (`packages/react-zen/package.json`): MODULE
+- **AccentColorsExample** (`apps/docs/app/examples/AccentColorsExample.tsx`): UI_COMPONENT
+- **ActionSelect** (`packages/react-zen/codemods/__fixtures__/structural.input.tsx`): UI_COMPONENT
+- **ActionSelect** (`packages/react-zen/codemods/__fixtures__/structural.output.tsx`): UI_COMPONENT
+- **AlertDialogExample** (`apps/docs/app/examples/AlertDialogExample.tsx`): UI_COMPONENT
+- **Autocomplete** (`packages/react-zen/src/components/Autocomplete.tsx`): UI_COMPONENT
+- **Box** (`packages/react-zen/src/components/Box.tsx`): UI_COMPONENT
+- **BreakpointExample** (`apps/docs/app/examples/BreakpointExample.tsx`): UI_COMPONENT
+- **Buttons** (`packages/react-zen/codemods/__fixtures__/button.input.tsx`): UI_COMPONENT
+- **Buttons** (`packages/react-zen/codemods/__fixtures__/button.output.tsx`): UI_COMPONENT
+- **CalendarExample** (`apps/docs/app/examples/CalendarExample.tsx`): UI_COMPONENT
+- **CarouselApiExample** (`apps/docs/app/examples/CarouselExample.tsx`): UI_COMPONENT
+- **CarouselSizesExample** (`apps/docs/app/examples/CarouselExample.tsx`): UI_COMPONENT
+- **ChartAreaExample** (`apps/docs/app/examples/ChartExample.tsx`): UI_COMPONENT
+- **ChartBarExample** (`apps/docs/app/examples/ChartExample.tsx`): UI_COMPONENT
+- **ChartLineExample** (`apps/docs/app/examples/ChartExample.tsx`): UI_COMPONENT
+- **CheckboxGroup** (`packages/react-zen/src/components/CheckboxGroup.tsx`): UI_COMPONENT
+- **CheckboxGroupExample** (`apps/docs/app/examples/CheckboxGroupExample.tsx`): UI_COMPONENT
+- **CodeBlockDiffExample** (`apps/docs/app/examples/CodeBlockExample.tsx`): UI_COMPONENT
+- **CodeBlockExample** (`apps/docs/app/examples/CodeBlockExample.tsx`): UI_COMPONENT
+- **CodeBlockFloatingActionsExample** (`apps/docs/app/examples/CodeBlockExample.tsx`): UI_COMPONENT
+- **CodeBlockLineNumbersExample** (`apps/docs/app/examples/CodeBlockExample.tsx`): UI_COMPONENT
+- **ColorSwatchesExample** (`apps/docs/app/examples/ColorSwatchesExample.tsx`): UI_COMPONENT
+- **ComboBoxEmptyExample** (`apps/docs/app/examples/ComboBoxEmptyExample.tsx`): UI_COMPONENT
+- **ComboboxMultipleExample** (`apps/docs/app/examples/ComboboxExample.tsx`): UI_COMPONENT
+- **CommandDialogExample** (`apps/docs/app/examples/CommandExample.tsx`): UI_COMPONENT
+- **CommandExample** (`apps/docs/app/examples/CommandExample.tsx`): UI_COMPONENT
+- **ConfirmationDialog** (`packages/react-zen/src/components/ConfirmationDialog.tsx`): UI_COMPONENT
+- **ConfirmationDialogExample** (`apps/docs/app/examples/ConfirmationDialogExample.tsx`): UI_COMPONENT
+- **ControlledTabs** (`packages/react-zen/codemods/__fixtures__/tabs.input.tsx`): UI_COMPONENT
+- **ControlledTabs** (`packages/react-zen/codemods/__fixtures__/tabs.output.tsx`): UI_COMPONENT
+- **Controls** (`packages/react-zen/codemods/__fixtures__/form-controls.input.tsx`): UI_COMPONENT
+- **Controls** (`packages/react-zen/codemods/__fixtures__/form-controls.output.tsx`): UI_COMPONENT
+- **CopyButton** (`packages/react-zen/src/components/CopyButton.tsx`): UI_COMPONENT
+- **DataCard** (`packages/react-zen/src/components/DataCard.tsx`): UI_COMPONENT
+- **DataColumn** (`packages/react-zen/src/components/DataTable.tsx`): UI_COMPONENT
+- **DataTable** (`packages/react-zen/src/components/DataTable.tsx`): UI_COMPONENT
+- **DataTableCustomCardExample** (`apps/docs/app/examples/DataTableExample.tsx`): UI_COMPONENT
+- **DataTableFilterExample** (`apps/docs/app/examples/DataTableExample.tsx`): UI_COMPONENT
+- **DataTablePaginationExample** (`apps/docs/app/examples/DataTableExample.tsx`): UI_COMPONENT
+- **DataTableSortingExample** (`apps/docs/app/examples/DataTableExample.tsx`): UI_COMPONENT
+- **DatePicker** (`packages/react-zen/src/components/DatePicker.tsx`): UI_COMPONENT
+- **DatePickerExample** (`apps/docs/app/examples/DatePickerExample.tsx`): UI_COMPONENT
+- **DefaultTabs** (`packages/react-zen/codemods/__fixtures__/tabs.input.tsx`): UI_COMPONENT
+- **DefaultTabs** (`packages/react-zen/codemods/__fixtures__/tabs.output.tsx`): UI_COMPONENT
+- **DialogExample** (`apps/docs/app/examples/DialogExample.tsx`): UI_COMPONENT
+- **ExampleBox** (`apps/docs/app/examples/ExampleBox.tsx`): UI_COMPONENT
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.76/100)
-- **Technical Debt Score**: 43.24
-- **Estimated Remediation Effort**: 160.80h
+- **Overall Grade**: `F` (42.27/100)
+- **Technical Debt Score**: 57.73
+- **Estimated Remediation Effort**: 114.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 48.80 | 0.20 | avg_cc=3.30, max_cc=38, duplication=79.93%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=824, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.70, max_cognitive=44, fitness_violations=53, oversized_files=3 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.58, max_cc=50, duplication=76.51%, dead_code=0 |
+| Dependency Health | `A` | 98.12 | 0.15 | dependencies=1009, outdated=0, vulnerable=38, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.97, max_cognitive=88, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (AlertDialog -> ConfirmationDialog -> AlertDialog)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (AlertDialogAction -> ConfirmationDialog -> AlertDialogAction)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (AlertDialogCancel -> ConfirmationDialog -> AlertDialogCancel)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (AlertDialogDescription -> ConfirmationDialog -> AlertDialogDescription)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (AlertDialogTitle -> ConfirmationDialog -> AlertDialogTitle)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> FormResetButton -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> FormResetButton -> ThemeButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> ThemeButton -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> ThemeButton -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> CopyButton -> ThemeButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> CopyButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> CopyButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> CopyButton -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> CopyButton -> ThemeButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> ThemeButton -> CopyButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> ThemeButton -> CopyButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormResetButton -> ThemeButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> CopyButton -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> CopyButton -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> CopyButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> CopyButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> FormResetButton -> CopyButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> FormResetButton -> CopyButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroup -> ThemeButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroupAddon -> CopyButton -> FormResetButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroupAddon -> CopyButton -> FormResetButton -> LoadingButton -> Spinner -> ComboBox)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ComboBox -> InputGroupAddon -> CopyButton -> FormResetButton -> ThemeButton -> FormSubmitButton -> LoadingButton -> Spinner -> ComboBox)
-- ... (+13 more fitness violations)
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.51) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (88.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (50.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **react-zen-docs** (`apps/docs`, react_ts_js, pnpm) -> internal deps: `@umami/react-zen`
@@ -208,12 +174,54 @@ Showing top 60 representative components out of 293 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 824 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1009 | **Vulnerabilities**: 73 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.47` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `3.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `10.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qx8-w7c3-pj3p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `3.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `10.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82x6-q7mm-w9cf`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j65-hcg3-gc64`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9qmh-m7c6-f92p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash-es` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `@base-ui/react` `1.7.0` (npm, `pnpm-lock.yaml`)
 - `@base-ui/react` `1.8.0` (npm, `packages/react-zen/package.json`)
 - `@base-ui/react` `1.8.0` (npm, `pnpm-lock.yaml`)
+- `@base-ui/react` `1.9.0` (npm, `pnpm-lock.yaml`)
 - `@biomejs/biome` `2.3.14` (npm, `pnpm-lock.yaml`)
 - `@biomejs/biome` `2.3.7` (npm, `package.json`)
 - `@biomejs/biome` `2.3.7` (npm, `packages/react-zen/package.json`)
@@ -227,6 +235,8 @@ Showing top 60 representative components out of 293 across 3 module group(s):
 - `@tailwindcss/cli` `4.1.18` (npm, `pnpm-lock.yaml`)
 - `@tailwindcss/postcss` `4.1.18` (npm, `packages/react-zen/package.json`)
 - `@tailwindcss/postcss` `4.1.18` (npm, `pnpm-lock.yaml`)
+- `@tanstack/react-table` `9.3.1` (npm, `packages/react-zen/package.json`)
+- `@tanstack/react-table` `9.3.1` (npm, `pnpm-lock.yaml`)
 - `@types/node` `22.19.1` (npm, `packages/react-zen/package.json`)
 - `@types/node` `22.19.8` (npm, `pnpm-lock.yaml`)
 - `@types/node` `8.0.0` (npm, `pnpm-lock.yaml`)
@@ -237,17 +247,16 @@ Showing top 60 representative components out of 293 across 3 module group(s):
 - `@umami/esbuild-plugin-css-modules` `0.4.0` (npm, `packages/react-zen/package.json`)
 - `@umami/esbuild-plugin-css-modules` `0.4.0` (npm, `pnpm-lock.yaml`)
 - `@umami/react-zen` `*` (npm, `apps/docs/package.json`)
-- `@umami/shiso` `1.12.0` (npm, `apps/docs/package.json`)
-- `@umami/shiso` `1.12.0` (npm, `pnpm-lock.yaml`)
-- `autoprefixer` `10.4.23` (npm, `packages/react-zen/package.json`)
-- `autoprefixer` `10.4.24` (npm, `pnpm-lock.yaml`)
-- ... (+794 more dependencies)
+- `@umami/shiso` `1.20.0` (npm, `apps/docs/package.json`)
+- `@umami/shiso` `1.20.0` (npm, `pnpm-lock.yaml`)
+- ... (+979 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — umami-software/zen
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

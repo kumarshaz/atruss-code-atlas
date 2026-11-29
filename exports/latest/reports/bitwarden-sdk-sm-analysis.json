@@ -2096,33 +2096,9 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'generate-schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate-schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-cpp.yml",
-          "start_line": 17,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-cpp.yml",
-          "start_line": 21,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -2350,8 +2326,6 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_dotnet' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -2366,28 +2340,6 @@
           "start_line": 97,
           "end_line": 100,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-dotnet.yml",
-          "start_line": 16,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-dotnet.yml",
-          "start_line": 20,
-          "end_line": 22,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2724,8 +2676,6 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_java' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -2739,28 +2689,6 @@
           "start_line": 72,
           "end_line": 72,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-java.yml",
-          "start_line": 14,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build_rust' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-java.yml",
-          "start_line": 18,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2948,21 +2876,9 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-napi.yml",
-          "start_line": 21,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -3077,7 +2993,6 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'trigger-publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'trigger-publish' step 1 uses unpinned action 'bitwarden/gh-actions/trigger-actions@main'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'build-dev' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'trigger-publish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -3113,17 +3028,6 @@
           "start_line": 34,
           "end_line": 34,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-dev' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-python-wheels-dev.yml",
-          "start_line": 17,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3391,22 +3295,10 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate_schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-python-wheels.yml",
-          "start_line": 40,
-          "end_line": 42,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -3607,33 +3499,9 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'generate-schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build-rust' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'generate-schemas' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-ruby.yml",
-          "start_line": 14,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-rust' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-ruby.yml",
-          "start_line": 18,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -10209,22 +10077,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/respond.yml",
-          "start_line": 16,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/respond.yml",
@@ -10289,22 +10143,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'review' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/review-code.yml",
@@ -11745,10 +11585,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.8,
+    "overall_score": 46.48,
     "overall_grade": "F",
-    "technical_debt_score": 53.2,
-    "remediation_hours": 263.47,
+    "technical_debt_score": 53.52,
+    "remediation_hours": 346.05,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -11762,7 +11602,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=8, pipeline_security_findings=78"
+        "details": "vulnerabilities=89, secrets=8, pipeline_security_findings=78"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -11780,17 +11620,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 97.84,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=740, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=740, outdated=0, vulnerable=32, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=46, operational_antipatterns=138, parallel_branches=True"
+        "details": "workflows=46, operational_antipatterns=125, parallel_branches=True"
       }
     }
   },
@@ -12170,7 +12010,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0141"
+      ]
     },
     {
       "name": "bit-set",
@@ -12911,7 +12753,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "ciborium",
@@ -13418,7 +13262,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0387"
+      ]
     },
     {
       "name": "crypto-common",
@@ -13496,7 +13342,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0385"
+      ]
     },
     {
       "name": "curve25519-dalek",
@@ -14250,7 +14098,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0057"
+      ]
     },
     {
       "name": "generic-array",
@@ -15147,7 +14997,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0459"
+      ]
     },
     {
       "name": "linux-raw-sys",
@@ -16382,7 +16234,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2023-0071"
+      ]
     },
     {
       "name": "rsqlite-vfs",
@@ -16447,7 +16301,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0486"
+      ]
     },
     {
       "name": "rustls",
@@ -16460,7 +16316,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2mjx-qc3c-rqvc",
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0285",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0348",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "rustls-native-certs",
@@ -16525,7 +16390,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0382"
+      ]
     },
     {
       "name": "rustversion",
@@ -17461,7 +17328,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-macros",
@@ -17864,7 +17733,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0449"
+      ]
     },
     {
       "name": "untrusted",
@@ -17890,7 +17761,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "utf8_iter",
@@ -18176,7 +18049,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0383"
+      ]
     },
     {
       "name": "which",
@@ -19437,7 +19312,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "clap",
@@ -19658,7 +19535,21 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2grh-hm3w-w7hv",
+        "GHSA-4q83-7cq4-p6wg",
+        "GHSA-5wjr-9356-4wc8",
+        "GHSA-7rrj-xr53-82p7",
+        "GHSA-fg7r-2g4j-5cgr",
+        "GHSA-rr8g-9fpq-6wmg",
+        "RUSTSEC-2021-0072",
+        "RUSTSEC-2021-0124",
+        "RUSTSEC-2023-0001",
+        "RUSTSEC-2023-0005",
+        "RUSTSEC-2025-0023",
+        "RUSTSEC-2026-0384",
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "toml",
@@ -19749,7 +19640,21 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2grh-hm3w-w7hv",
+        "GHSA-4q83-7cq4-p6wg",
+        "GHSA-5wjr-9356-4wc8",
+        "GHSA-7rrj-xr53-82p7",
+        "GHSA-fg7r-2g4j-5cgr",
+        "GHSA-rr8g-9fpq-6wmg",
+        "RUSTSEC-2021-0072",
+        "RUSTSEC-2021-0124",
+        "RUSTSEC-2023-0001",
+        "RUSTSEC-2023-0005",
+        "RUSTSEC-2025-0023",
+        "RUSTSEC-2026-0384",
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "serde",
@@ -19840,7 +19745,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xwfj-jgwm-7wp5",
+        "RUSTSEC-2025-0055"
+      ]
     },
     {
       "name": "anyhow",
@@ -19853,7 +19761,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "chrono",
@@ -19866,7 +19776,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "uuid",
@@ -19892,7 +19804,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "bitwarden",
@@ -20074,7 +19988,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7hhh-6rmp-j9qf",
+        "GHSA-h46c-h94j-95f3",
+        "GHSA-r7wm-3cxj-wff9",
+        "GHSA-wf8f-6423-gfxg"
+      ]
     },
     {
       "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
@@ -20191,7 +20110,16 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-jxxr-4gwj-5jf2",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "glob",
@@ -20204,7 +20132,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "lru-cache",
@@ -20230,7 +20160,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minipass",
@@ -20386,7 +20318,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4gg8-gxpx-9rph",
+        "GHSA-8qf3-x8v5-2pj8",
+        "GHSA-hq85-5cpj-mr62",
+        "GHSA-pjjw-68hj-v9mw",
+        "GHSA-pqhf-p39g-3x64",
+        "GHSA-w476-p2h3-79g9",
+        "PYSEC-2026-2001",
+        "PYSEC-2026-2295",
+        "PYSEC-2026-4321"
+      ]
     },
     {
       "name": "patchelf",
@@ -20685,7 +20627,14 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "browser-or-node",
@@ -20815,7 +20764,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "ieee754",
@@ -20906,7 +20857,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minipass",
@@ -21101,7 +21054,13 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-23hp-3jrh-7fpw",
+        "GHSA-8x88-c5mf-7j5w",
+        "GHSA-gvwx-54wh-qm9j",
+        "GHSA-r292-9mhp-454m",
+        "GHSA-w8wr-v893-vjvp"
+      ]
     },
     {
       "name": "tiny-inflate",
@@ -21416,7 +21375,1165 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2025-0141",
+      "package": "bincode",
+      "purl": "pkg:cargo/bincode@1.3.3",
+      "installed_version": "1.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 29
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.45",
+      "installed_version": "0.4.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 86
+    },
+    {
+      "id": "RUSTSEC-2026-0387",
+      "package": "crypto-bigint",
+      "purl": "pkg:cargo/crypto-bigint@0.7.5",
+      "installed_version": "0.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 125
+    },
+    {
+      "id": "RUSTSEC-2026-0385",
+      "package": "ctutils",
+      "purl": "pkg:cargo/ctutils@0.4.2",
+      "installed_version": "0.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 131
+    },
+    {
+      "id": "RUSTSEC-2025-0057",
+      "package": "fxhash",
+      "purl": "pkg:cargo/fxhash@0.2.1",
+      "installed_version": "0.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 189
+    },
+    {
+      "id": "RUSTSEC-2026-0459",
+      "package": "libsqlite3-sys",
+      "purl": "pkg:cargo/libsqlite3-sys@0.37.0",
+      "installed_version": "0.37.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 258
+    },
+    {
+      "id": "RUSTSEC-2023-0071",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.10.0-rc.18",
+      "installed_version": "0.10.0-rc.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "package": "rustix",
+      "purl": "pkg:cargo/rustix@1.1.4",
+      "installed_version": "1.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 358
+    },
+    {
+      "id": "GHSA-2mjx-qc3c-rqvc",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 359
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.14",
+      "installed_version": "0.103.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 364
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.53.1",
+      "installed_version": "1.53.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 436
+    },
+    {
+      "id": "RUSTSEC-2024-0449",
+      "package": "unsafe-libyaml",
+      "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "installed_version": "0.2.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 467
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.5.8",
+      "installed_version": "2.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "Cargo.lock",
+      "line": 469
+    },
+    {
+      "id": "RUSTSEC-2026-0383",
+      "package": "webpki-root-certs",
+      "purl": "pkg:cargo/webpki-root-certs@1.0.9",
+      "installed_version": "1.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 491
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.38",
+      "installed_version": "0.4.38",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 21
+    },
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-5wjr-9356-4wc8",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-7rrj-xr53-82p7",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2023-0001",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2026-0384",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 42
+    },
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-5wjr-9356-4wc8",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-7rrj-xr53-82p7",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2023-0001",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2026-0384",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-xwfj-jgwm-7wp5",
+      "package": "tracing-subscriber",
+      "purl": "pkg:cargo/tracing-subscriber@0.3.19",
+      "installed_version": "0.3.19",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 19
+    },
+    {
+      "id": "RUSTSEC-2025-0055",
+      "package": "tracing-subscriber",
+      "purl": "pkg:cargo/tracing-subscriber@0.3.19",
+      "installed_version": "0.3.19",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 19
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.98",
+      "installed_version": "1.0.98",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 20
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.41",
+      "installed_version": "0.4.41",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 21
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.82",
+      "installed_version": "1.0.82",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/sdk-schemas/Cargo.toml",
+      "line": 17
+    },
+    {
+      "id": "GHSA-7hhh-6rmp-j9qf",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.9.10",
+      "installed_version": "2.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/java/build.gradle",
+      "line": 17
+    },
+    {
+      "id": "GHSA-h46c-h94j-95f3",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.9.10",
+      "installed_version": "2.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/java/build.gradle",
+      "line": 17
+    },
+    {
+      "id": "GHSA-r7wm-3cxj-wff9",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.9.10",
+      "installed_version": "2.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/java/build.gradle",
+      "line": 17
+    },
+    {
+      "id": "GHSA-wf8f-6423-gfxg",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.9.10",
+      "installed_version": "2.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/java/build.gradle",
+      "line": 17
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-jxxr-4gwj-5jf2",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.3",
+      "installed_version": "5.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.4",
+      "installed_version": "10.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "languages/js/sdk-client/package-lock.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-4gg8-gxpx-9rph",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-8qf3-x8v5-2pj8",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-hq85-5cpj-mr62",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-pjjw-68hj-v9mw",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-pqhf-p39g-3x64",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-w476-p2h3-79g9",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "PYSEC-2026-2001",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "PYSEC-2026-2295",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "PYSEC-2026-4321",
+      "package": "uv",
+      "purl": "pkg:pypi/uv@0.6",
+      "installed_version": "0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "languages/python/pyproject.toml",
+      "line": 25
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 216
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 325
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.4",
+      "installed_version": "10.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 402
+    },
+    {
+      "id": "GHSA-23hp-3jrh-7fpw",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
+      "id": "GHSA-8x88-c5mf-7j5w",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
+      "id": "GHSA-gvwx-54wh-qm9j",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
+      "id": "GHSA-r292-9mhp-454m",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
+      "id": "GHSA-w8wr-v893-vjvp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -21572,14 +22689,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "12bcc6ad-73c3-4e17-bd41-9bdf69554ccd",
+      "source": "3dbe6f66-cd91-491e-8943-26c537ab6f36",
       "source_type": "code_module",
       "target": "build-cli-docker.yml#build-docker",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "12bcc6ad-73c3-4e17-bd41-9bdf69554ccd",
+      "source": "3dbe6f66-cd91-491e-8943-26c537ab6f36",
       "source_type": "code_module",
       "target": "publish-bws.yml#publish-docker",
       "target_type": "ci_job",

@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "android",
-  "sha": "d173d6837108f92e192f5ecf944aa250d72a0861",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "2461e3bc9b0f77778ff963bb011d83e59aff8f31",
+  "analyzed_at": "2026-11-29T16:13:07Z",
   "workflows": [
     {
       "id": "_version.yml",
@@ -88,7 +88,7 @@
           "id": "publish_playstore",
           "name": "Publish Authenticator Play Store artifacts",
           "runner": "ubuntu-24.04",
-          "steps_count": 22,
+          "steps_count": 24,
           "needs": [
             "version"
           ]
@@ -138,7 +138,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-authenticator.yml",
           "start_line": 52,
-          "end_line": 239,
+          "end_line": 263,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -178,22 +178,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-authenticator.yml",
-          "start_line": 42,
-          "end_line": 50,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'publish_playstore' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-authenticator.yml",
           "start_line": 52,
-          "end_line": 239,
+          "end_line": 263,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -218,7 +207,7 @@
           "id": "build",
           "name": "Build Test Harness",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 16,
           "needs": [
             "version"
           ]
@@ -261,37 +250,48 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-testharness.yml",
-          "start_line": 65,
-          "end_line": 65,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
           "message": "Job 'build' step 1 uses unpinned action 'bitwarden/android/.github/actions/log-inputs@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-testharness.yml",
-          "start_line": 46,
-          "end_line": 46,
+          "start_line": 58,
+          "end_line": 58,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 3 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-testharness.yml",
-          "start_line": 29,
-          "end_line": 37,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 68,
+          "end_line": 68,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 4 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-testharness.yml",
+          "start_line": 76,
+          "end_line": 76,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 7 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-testharness.yml",
+          "start_line": 103,
+          "end_line": 103,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -300,8 +300,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-testharness.yml",
-          "start_line": 39,
-          "end_line": 84,
+          "start_line": 49,
+          "end_line": 158,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -326,7 +326,7 @@
           "id": "publish_playstore",
           "name": "Publish Play Store artifacts",
           "runner": "ubuntu-24.04",
-          "steps_count": 34,
+          "steps_count": 36,
           "needs": [
             "version"
           ]
@@ -335,7 +335,7 @@
           "id": "publish_fdroid",
           "name": "Publish F-Droid artifacts",
           "runner": "ubuntu-24.04",
-          "steps_count": 19,
+          "steps_count": 20,
           "needs": [
             "version"
           ]
@@ -390,7 +390,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 54,
-          "end_line": 336,
+          "end_line": 361,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -400,8 +400,8 @@
           "message": "HIGH: Job 'publish_fdroid' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 337,
-          "end_line": 475,
+          "start_line": 362,
+          "end_line": 503,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -444,8 +444,8 @@
           "message": "Job 'publish_fdroid' step 2 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 351,
-          "end_line": 351,
+          "start_line": 376,
+          "end_line": 376,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -455,8 +455,8 @@
           "message": "Job 'publish_fdroid' step 3 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 359,
-          "end_line": 359,
+          "start_line": 384,
+          "end_line": 384,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -466,20 +466,9 @@
           "message": "Job 'publish_fdroid' step 6 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 386,
-          "end_line": 386,
+          "start_line": 411,
+          "end_line": 411,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build.yml",
-          "start_line": 43,
-          "end_line": 52,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -489,7 +478,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 54,
-          "end_line": 336,
+          "end_line": 361,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -499,8 +488,94 @@
           "message": "Job 'publish_fdroid' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 337,
-          "end_line": 475,
+          "start_line": 362,
+          "end_line": 503,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "cron-stale-issue-cleanup.yml",
+      "path": ".github/workflows/cron-stale-issue-cleanup.yml",
+      "name": "Cron / Stale Issue Cleanup",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "stale-issue-cleanup",
+          "name": "Stale Issue Cleanup",
+          "runner": "ubuntu-24.04",
+          "steps_count": 8,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "stale-issue-cleanup": 0.0
+        },
+        "pagerank": {
+          "stale-issue-cleanup": 1.0
+        },
+        "downstream_impact": {
+          "stale-issue-cleanup": []
+        },
+        "critical_nodes": [
+          "stale-issue-cleanup"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'stale-issue-cleanup' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-stale-issue-cleanup.yml",
+          "start_line": 284,
+          "end_line": 284,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'stale-issue-cleanup' step 6 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-stale-issue-cleanup.yml",
+          "start_line": 293,
+          "end_line": 293,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'stale-issue-cleanup' step 7 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-stale-issue-cleanup.yml",
+          "start_line": 300,
+          "end_line": 300,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'stale-issue-cleanup' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-stale-issue-cleanup.yml",
+          "start_line": 35,
+          "end_line": 308,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -764,7 +839,7 @@
           "id": "create-release",
           "name": "Create GitHub Release",
           "runner": "ubuntu-24.04",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": []
         }
       ],
@@ -798,41 +873,41 @@
           "message": "CRITICAL: Job 'create-release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/github-release.yml",
-          "start_line": 19,
-          "end_line": 294,
+          "start_line": 24,
+          "end_line": 349,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'create-release' step 6 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'create-release' step 7 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/github-release.yml",
-          "start_line": 160,
-          "end_line": 160,
+          "start_line": 206,
+          "end_line": 206,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'create-release' step 7 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'create-release' step 8 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/github-release.yml",
-          "start_line": 168,
-          "end_line": 168,
+          "start_line": 214,
+          "end_line": 214,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'create-release' step 8 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'create-release' step 9 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/github-release.yml",
-          "start_line": 174,
-          "end_line": 174,
+          "start_line": 220,
+          "end_line": 220,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -842,8 +917,8 @@
           "message": "Job 'create-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/github-release.yml",
-          "start_line": 19,
-          "end_line": 294,
+          "start_line": 24,
+          "end_line": 349,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -959,19 +1034,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/respond.yml",
-          "start_line": 16,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "review-code.yml",
@@ -1018,121 +1081,21 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "scan-ci.yml",
-      "path": ".github/workflows/scan-ci.yml",
-      "name": "Scan Protected Branches On Push",
-      "triggers": [
-        "workflow_dispatch",
-        "push"
-      ],
-      "jobs": [
-        {
-          "id": "sast",
-          "name": "Checkmarx",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "quality",
-          "name": "Sonar",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/scan-ci.yml",
-          "source_job": "quality",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/_sonar.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/scan-ci.yml",
-          "source_job": "sast",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/_checkmarx.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "quality": 0.0,
-          "sast": 0.0
-        },
-        "pagerank": {
-          "quality": 0.5,
-          "sast": 0.5
-        },
-        "downstream_impact": {
-          "quality": [],
-          "sast": []
-        },
-        "critical_nodes": [
-          "quality",
-          "sast"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sast' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/scan-ci.yml",
-          "start_line": 12,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'quality' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/scan-ci.yml",
-          "start_line": 25,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "sdlc-enforce-labels.yml",
       "path": ".github/workflows/sdlc-enforce-labels.yml",
       "name": "SDLC / Enforce PR labels",
       "triggers": [
-        "pull_request"
+        "workflow_call"
       ],
       "jobs": [
         {
           "id": "enforce-label",
-          "name": "Enforce Label",
+          "name": "Enforce",
           "runner": "ubuntu-24.04",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": []
         }
       ],
@@ -1166,8 +1129,8 @@
           "message": "Job 'enforce-label' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdlc-enforce-labels.yml",
-          "start_line": 11,
-          "end_line": 64,
+          "start_line": 21,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1228,7 +1191,7 @@
     {
       "id": "sdlc-label-pr.yml",
       "path": ".github/workflows/sdlc-label-pr.yml",
-      "name": "SDLC / Label PR",
+      "name": "SDLC / Labeler",
       "triggers": [
         "pull_request",
         "workflow_dispatch"
@@ -1239,6 +1202,80 @@
           "name": "Label PR by Changed Files",
           "runner": "ubuntu-24.04",
           "steps_count": 3,
+          "needs": []
+        },
+        {
+          "id": "enforce-labels",
+          "name": "Enforce PR labels",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "label-pr"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/sdlc-label-pr.yml",
+          "source_job": "enforce-labels",
+          "target_workflow": ".github/workflows/sdlc-enforce-labels.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "enforce-labels": 0.0,
+          "label-pr": 0.0
+        },
+        "pagerank": {
+          "enforce-labels": 0.649123,
+          "label-pr": 0.350877
+        },
+        "downstream_impact": {
+          "enforce-labels": [],
+          "label-pr": [
+            "enforce-labels"
+          ]
+        },
+        "critical_nodes": [
+          "enforce-labels",
+          "label-pr"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'label-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdlc-label-pr.yml",
+          "start_line": 37,
+          "end_line": 101,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "sdlc-sdk-update-evaluate.yml",
+      "path": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+      "name": "SDLC / SDK Update Evaluation",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "evaluate",
+          "name": "Evaluate SDK Update",
+          "runner": "ubuntu-24.04",
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -1251,29 +1288,73 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "label-pr": 0.0
+          "evaluate": 0.0
         },
         "pagerank": {
-          "label-pr": 1.0
+          "evaluate": 1.0
         },
         "downstream_impact": {
-          "label-pr": []
+          "evaluate": []
         },
         "critical_nodes": [
-          "label-pr"
+          "evaluate"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+          "start_line": 98,
+          "end_line": 98,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'evaluate' step 2 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+          "start_line": 43,
+          "end_line": 43,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'evaluate' step 3 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+          "start_line": 52,
+          "end_line": 52,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'evaluate' step 4 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+          "start_line": 59,
+          "end_line": 59,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'label-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'evaluate' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdlc-label-pr.yml",
-          "start_line": 28,
-          "end_line": 90,
+          "file_source": ".github/workflows/sdlc-sdk-update-evaluate.yml",
+          "start_line": 14,
+          "end_line": 189,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1380,7 +1461,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdlc-sdk-update.yml",
           "start_line": 30,
-          "end_line": 196,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1390,8 +1471,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdlc-sdk-update.yml",
-          "start_line": 197,
-          "end_line": 230,
+          "start_line": 195,
+          "end_line": 228,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1399,7 +1480,7 @@
     {
       "id": "send_slack_notification.yml",
       "path": ".github/workflows/send_slack_notification.yml",
-      "name": "Send Slack Notification",
+      "name": "SDLC / Send Slack Notification On Merge",
       "triggers": [
         "workflow_dispatch",
         "push"
@@ -1477,7 +1558,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/send_slack_notification.yml",
           "start_line": 19,
-          "end_line": 88,
+          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1487,6 +1568,7 @@
       "path": ".github/workflows/test-device.yml",
       "name": "Test Device",
       "triggers": [
+        "schedule",
         "workflow_dispatch"
       ],
       "jobs": [
@@ -1494,7 +1576,7 @@
           "id": "test",
           "name": "Test Device",
           "runner": "ubuntu-24.04",
-          "steps_count": 1,
+          "steps_count": 11,
           "needs": []
         }
       ],
@@ -1522,15 +1604,59 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-device.yml",
-          "start_line": 10,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 74,
+          "end_line": 74,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'test' step 2 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-device.yml",
+          "start_line": 36,
+          "end_line": 36,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'test' step 3 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-device.yml",
+          "start_line": 44,
+          "end_line": 44,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'test' step 4 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-device.yml",
+          "start_line": 50,
+          "end_line": 50,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'test' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-device.yml",
+          "start_line": 57,
+          "end_line": 67,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
     },
@@ -1636,6 +1762,58 @@
           "file_source": ".github/workflows/test.yml",
           "start_line": 143,
           "end_line": 158,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "workflow-placeholder.yml",
+      "path": ".github/workflows/workflow-placeholder.yml",
+      "name": "Workflow Placeholder",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "placeholder",
+          "name": "Placeholder",
+          "runner": "ubuntu-22.04",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "placeholder": 0.0
+        },
+        "pagerank": {
+          "placeholder": 1.0
+        },
+        "downstream_impact": {
+          "placeholder": []
+        },
+        "critical_nodes": [
+          "placeholder"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'placeholder' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/workflow-placeholder.yml",
+          "start_line": 14,
+          "end_line": 21,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

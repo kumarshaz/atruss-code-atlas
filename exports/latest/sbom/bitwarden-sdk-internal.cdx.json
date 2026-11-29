@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:aaa05603-b9ee-42a9-aeef-cae0a1882806",
+  "serialNumber": "urn:uuid:6fcf462b-3108-4305-950b-dd031240f6b7",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/sdk-internal@6238472451e4fa7b5c592b4b24a84e950a258957",
+      "bom-ref": "pkg:github/bitwarden/sdk-internal@3dd0ef5c866cae13775848e3fde58720d6ad16ec",
       "name": "bitwarden/sdk-internal",
-      "version": "6238472451e4fa7b5c592b4b24a84e950a258957"
+      "version": "3dd0ef5c866cae13775848e3fde58720d6ad16ec"
     }
   },
   "components": [
@@ -149,7 +149,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -170,7 +170,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -631,7 +631,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,crates/bitwarden-crypto/Cargo.toml"
+          "value": "Cargo.lock,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml"
         }
       ]
     },
@@ -2006,6 +2006,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/bitwarden-crypto-primitives@4.0.0",
+      "name": "bitwarden-crypto-primitives",
+      "version": "4.0.0",
+      "purl": "pkg:cargo/bitwarden-crypto-primitives@4.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/bitwarden-crypto-sync-handler",
       "name": "bitwarden-crypto-sync-handler",
       "purl": "pkg:cargo/bitwarden-crypto-sync-handler",
@@ -2129,7 +2151,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam-sealed/Cargo.toml,crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-access-token/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam-sealed/Cargo.toml,crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-access-token/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -2215,7 +2237,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -2344,7 +2366,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-commercial-vault/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-cipher-suite/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sensitive-value/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-uuid/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-commercial-vault/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-cipher-suite/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sensitive-value/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-uuid/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -2559,7 +2581,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
         }
       ]
     },
@@ -3226,7 +3248,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -3635,7 +3657,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-auth/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bw/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bw/Cargo.toml"
         }
       ]
     },
@@ -3721,7 +3743,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
         }
       ]
     },
@@ -4033,6 +4055,49 @@
       "name": "bitwarden-wasm-internal",
       "version": "0.1.0",
       "purl": "pkg:cargo/bitwarden-wasm-internal@0.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bitwarden-web-connector",
+      "name": "bitwarden-web-connector",
+      "purl": "pkg:cargo/bitwarden-web-connector",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "crates/bitwarden-wasm-internal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bitwarden-web-connector@4.0.0",
+      "name": "bitwarden-web-connector",
+      "version": "4.0.0",
+      "purl": "pkg:cargo/bitwarden-web-connector@4.0.0",
       "scope": "optional",
       "properties": [
         {
@@ -4852,7 +4917,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -5028,7 +5093,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml"
         }
       ]
     },
@@ -6540,7 +6605,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -7658,7 +7723,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-ssh/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-ssh/Cargo.toml"
         }
       ]
     },
@@ -9329,7 +9394,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml"
         }
       ]
     },
@@ -9372,7 +9437,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -9437,7 +9502,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
         }
       ]
     },
@@ -11434,7 +11499,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml"
         }
       ]
     },
@@ -12071,7 +12136,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,crates/bitwarden-importers/Cargo.toml"
+          "value": "Cargo.lock,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -12551,7 +12616,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml"
         }
       ]
     },
@@ -13735,7 +13800,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -14325,7 +14390,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
         }
       ]
     },
@@ -15855,7 +15920,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
         }
       ]
     },
@@ -15920,7 +15985,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
         }
       ]
     },
@@ -16338,7 +16403,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-random/Cargo.toml"
+          "value": "Cargo.lock,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -16711,7 +16776,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-vault/Cargo.toml"
         }
       ]
     },
@@ -17193,7 +17258,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam-sealed/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-access-token/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-error-macro/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bw/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam-sealed/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-access-token/Cargo.toml,crates/bitwarden-api-base/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-error-macro/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml,crates/bw/Cargo.toml"
         }
       ]
     },
@@ -17522,7 +17587,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-api-key-connector/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bw/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-api-key-connector/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bw/Cargo.toml"
         }
       ]
     },
@@ -17983,7 +18048,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bw/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,bitwarden_license/bitwarden-sm/Cargo.toml,crates/bitwarden-api-base/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-fido/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-sync/Cargo.toml,crates/bitwarden-test/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-uniffi/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bw/Cargo.toml"
         }
       ]
     },
@@ -18991,7 +19056,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bw/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml,crates/bw/Cargo.toml"
         }
       ]
     },
@@ -19450,7 +19515,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bitwarden_license/bitwarden-commercial-vault/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-cipher-suite/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-error-macro/Cargo.toml,crates/bitwarden-error/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sensitive-value/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml"
+          "value": "bitwarden_license/bitwarden-commercial-vault/Cargo.toml,bitwarden_license/bitwarden-pam/Cargo.toml,crates/bitwarden-auth/Cargo.toml,crates/bitwarden-autotype/Cargo.toml,crates/bitwarden-collections/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-cipher-suite/Cargo.toml,crates/bitwarden-crypto-sync-handler/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-emergency-access/Cargo.toml,crates/bitwarden-encoding/Cargo.toml,crates/bitwarden-encrypted-migrator/Cargo.toml,crates/bitwarden-error-macro/Cargo.toml,crates/bitwarden-error/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-ffi/Cargo.toml,crates/bitwarden-generators/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-logging/Cargo.toml,crates/bitwarden-managed-settings-types/Cargo.toml,crates/bitwarden-managed-settings/Cargo.toml,crates/bitwarden-member-administration/Cargo.toml,crates/bitwarden-organization-crypto-management/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-organization-domains/Cargo.toml,crates/bitwarden-organization-invite-link/Cargo.toml,crates/bitwarden-organizations/Cargo.toml,crates/bitwarden-pm/Cargo.toml,crates/bitwarden-policies/Cargo.toml,crates/bitwarden-random/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bitwarden-sensitive-value/Cargo.toml,crates/bitwarden-server-communication-config/Cargo.toml,crates/bitwarden-shared-unlock/Cargo.toml,crates/bitwarden-ssh/Cargo.toml,crates/bitwarden-state/Cargo.toml,crates/bitwarden-threading/Cargo.toml,crates/bitwarden-unlock/Cargo.toml,crates/bitwarden-user-crypto-management/Cargo.toml,crates/bitwarden-vault/Cargo.toml,crates/bitwarden-wasm-internal/Cargo.toml,crates/bitwarden-web-connector/Cargo.toml"
         }
       ]
     },
@@ -20766,7 +20831,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,crates/bitwarden-crypto/Cargo.toml"
+          "value": "Cargo.lock,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml"
         }
       ]
     },
@@ -20963,7 +21028,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bw/Cargo.toml,crates/memory-testing/Cargo.toml"
+          "value": "crates/bitwarden-access-token-crypto/Cargo.toml,crates/bitwarden-core/Cargo.toml,crates/bitwarden-crypto-primitives/Cargo.toml,crates/bitwarden-crypto/Cargo.toml,crates/bitwarden-exporters/Cargo.toml,crates/bitwarden-importers/Cargo.toml,crates/bitwarden-ipc/Cargo.toml,crates/bitwarden-organization-crypto/Cargo.toml,crates/bitwarden-send/Cargo.toml,crates/bw/Cargo.toml,crates/memory-testing/Cargo.toml"
         }
       ]
     },
@@ -21232,10 +21297,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/androidx.activity/activity-compose@1.10.1",
+      "bom-ref": "pkg:maven/androidx.activity/activity-compose@1.13.0",
       "name": "androidx.activity:activity-compose",
-      "version": "1.10.1",
-      "purl": "pkg:maven/androidx.activity/activity-compose@1.10.1",
+      "version": "1.13.0",
+      "purl": "pkg:maven/androidx.activity/activity-compose@1.13.0",
       "scope": "required",
       "properties": [
         {
@@ -21402,10 +21467,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/androidx.core/core-ktx@1.15.0",
+      "bom-ref": "pkg:maven/androidx.core/core-ktx@1.19.1",
       "name": "androidx.core:core-ktx",
-      "version": "1.15.0",
-      "purl": "pkg:maven/androidx.core/core-ktx@1.15.0",
+      "version": "1.19.1",
+      "purl": "pkg:maven/androidx.core/core-ktx@1.19.1",
       "scope": "required",
       "properties": [
         {
@@ -21424,10 +21489,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.8.7",
+      "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.11.0",
       "name": "androidx.lifecycle:lifecycle-runtime-ktx",
-      "version": "2.8.7",
-      "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.8.7",
+      "version": "2.11.0",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.11.0",
       "scope": "required",
       "properties": [
         {
@@ -21446,10 +21511,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.ktor/ktor-client-cio@2.3.3",
+      "bom-ref": "pkg:maven/io.ktor/ktor-client-cio@3.6.1",
       "name": "io.ktor:ktor-client-cio",
-      "version": "2.3.3",
-      "purl": "pkg:maven/io.ktor/ktor-client-cio@2.3.3",
+      "version": "3.6.1",
+      "purl": "pkg:maven/io.ktor/ktor-client-cio@3.6.1",
       "scope": "required",
       "properties": [
         {
@@ -21468,10 +21533,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.ktor/ktor-client-content-negotiation@2.3.3",
+      "bom-ref": "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.1",
       "name": "io.ktor:ktor-client-content-negotiation",
-      "version": "2.3.3",
-      "purl": "pkg:maven/io.ktor/ktor-client-content-negotiation@2.3.3",
+      "version": "3.6.1",
+      "purl": "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.1",
       "scope": "required",
       "properties": [
         {
@@ -21490,10 +21555,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.ktor/ktor-client-core@2.3.3",
+      "bom-ref": "pkg:maven/io.ktor/ktor-client-core@3.6.1",
       "name": "io.ktor:ktor-client-core",
-      "version": "2.3.3",
-      "purl": "pkg:maven/io.ktor/ktor-client-core@2.3.3",
+      "version": "3.6.1",
+      "purl": "pkg:maven/io.ktor/ktor-client-core@3.6.1",
       "scope": "required",
       "properties": [
         {
@@ -21512,10 +21577,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@2.3.3",
+      "bom-ref": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@3.6.1",
       "name": "io.ktor:ktor-serialization-kotlinx-json",
-      "version": "2.3.3",
-      "purl": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@2.3.3",
+      "version": "3.6.1",
+      "purl": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@3.6.1",
       "scope": "required",
       "properties": [
         {
@@ -21577,10 +21642,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/net.java.dev.jna/jna@5.17.0",
+      "bom-ref": "pkg:maven/net.java.dev.jna/jna@5.19.1",
       "name": "net.java.dev.jna:jna",
-      "version": "5.17.0",
-      "purl": "pkg:maven/net.java.dev.jna/jna@5.17.0",
+      "version": "5.19.1",
+      "purl": "pkg:maven/net.java.dev.jna/jna@5.19.1",
       "scope": "required",
       "properties": [
         {
@@ -21599,10 +21664,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.1",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.11.0",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
-      "version": "1.10.1",
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.1",
+      "version": "1.11.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.11.0",
       "scope": "required",
       "properties": [
         {
@@ -21621,10 +21686,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.1",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
-      "version": "1.10.1",
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.1",
+      "version": "1.11.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
       "scope": "required",
       "properties": [
         {
@@ -28828,7 +28893,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/sdk-internal@6238472451e4fa7b5c592b4b24a84e950a258957",
+      "ref": "pkg:github/bitwarden/sdk-internal@3dd0ef5c866cae13775848e3fde58720d6ad16ec",
       "dependsOn": [
         "pkg:cargo/aes",
         "pkg:cargo/aes-gcm",
@@ -28899,6 +28964,7 @@
         "pkg:cargo/bitwarden-uuid",
         "pkg:cargo/bitwarden-uuid-macro",
         "pkg:cargo/bitwarden-vault",
+        "pkg:cargo/bitwarden-web-connector",
         "pkg:cargo/bitwarden_error_enum",
         "pkg:cargo/bitwarden_error_suffix",
         "pkg:cargo/bitwarden_repr_with_tsify",
@@ -29024,7 +29090,7 @@
         "pkg:cargo/zeroize@1.8.2",
         "pkg:cargo/zeroizing-alloc@0.1.0",
         "pkg:cargo/zxcvbn",
-        "pkg:maven/androidx.activity/activity-compose@1.10.1",
+        "pkg:maven/androidx.activity/activity-compose@1.13.0",
         "pkg:maven/androidx.biometric/biometric@1.1.0",
         "pkg:maven/androidx.compose.material3/material3",
         "pkg:maven/androidx.compose.ui/ui",
@@ -29032,17 +29098,17 @@
         "pkg:maven/androidx.compose.ui/ui-test-manifest",
         "pkg:maven/androidx.compose.ui/ui-tooling",
         "pkg:maven/androidx.compose.ui/ui-tooling-preview",
-        "pkg:maven/androidx.core/core-ktx@1.15.0",
-        "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.8.7",
-        "pkg:maven/io.ktor/ktor-client-cio@2.3.3",
-        "pkg:maven/io.ktor/ktor-client-content-negotiation@2.3.3",
-        "pkg:maven/io.ktor/ktor-client-core@2.3.3",
-        "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@2.3.3",
+        "pkg:maven/androidx.core/core-ktx@1.19.1",
+        "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.11.0",
+        "pkg:maven/io.ktor/ktor-client-cio@3.6.1",
+        "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.1",
+        "pkg:maven/io.ktor/ktor-client-core@3.6.1",
+        "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@3.6.1",
         "pkg:maven/junit/junit@4.13.2",
         "pkg:maven/net.java.dev.jna/jna",
-        "pkg:maven/net.java.dev.jna/jna@5.17.0",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.1",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.1",
+        "pkg:maven/net.java.dev.jna/jna@5.19.1",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.11.0",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
         "pkg:npm/%40bitwarden/sdk-internal",
         "pkg:npm/%40openapitools/openapi-generator-cli@2.42.0",
         "pkg:npm/%40types/node@26.0.0",
@@ -29426,6 +29492,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/bitwarden-crypto-primitives@4.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/bitwarden-crypto-sync-handler",
       "dependsOn": []
     },
@@ -29803,6 +29873,14 @@
     },
     {
       "ref": "pkg:cargo/bitwarden-wasm-internal@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bitwarden-web-connector",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bitwarden-web-connector@4.0.0",
       "dependsOn": []
     },
     {
@@ -32942,7 +33020,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/androidx.activity/activity-compose@1.10.1",
+      "ref": "pkg:maven/androidx.activity/activity-compose@1.13.0",
       "dependsOn": []
     },
     {
@@ -32974,27 +33052,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/androidx.core/core-ktx@1.15.0",
+      "ref": "pkg:maven/androidx.core/core-ktx@1.19.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.8.7",
+      "ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.11.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.ktor/ktor-client-cio@2.3.3",
+      "ref": "pkg:maven/io.ktor/ktor-client-cio@3.6.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.ktor/ktor-client-content-negotiation@2.3.3",
+      "ref": "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.ktor/ktor-client-core@2.3.3",
+      "ref": "pkg:maven/io.ktor/ktor-client-core@3.6.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@2.3.3",
+      "ref": "pkg:maven/io.ktor/ktor-serialization-kotlinx-json@3.6.1",
       "dependsOn": []
     },
     {
@@ -33006,15 +33084,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/net.java.dev.jna/jna@5.17.0",
+      "ref": "pkg:maven/net.java.dev.jna/jna@5.19.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.1",
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.11.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.1",
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
       "dependsOn": []
     },
     {
@@ -34010,5 +34088,2238 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2grh-hm3w-w7hv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2mjx-qc3c-rqvc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2mjx-qc3c-rqvc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@13.0.6",
+          "versions": [
+            {
+              "version": "13.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-423w-p2w9-r7vq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-423w-p2w9-r7vq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/aes-gcm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4grx-2x9w-596c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4grx-2x9w-596c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4q83-7cq4-p6wg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5pm8-86m8-9m6r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/basic-ftp@5.3.1",
+          "versions": [
+            {
+              "version": "5.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5wjr-9356-4wc8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5wjr-9356-4wc8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6g7w-8wpp-frhj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6g7w-8wpp-frhj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6rhx-hqxm-8p36",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6rhx-hqxm-8p36"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/http"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7gcf-g7xr-8hxj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7gcf-g7xr-8hxj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_with@3.8",
+          "versions": [
+            {
+              "version": "3.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-api-api/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7rrj-xr53-82p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7rrj-xr53-82p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8f24-6m29-wm2r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f24-6m29-wm2r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9c48-w39g-hm26",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9c48-w39g-hm26"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c38w-74pg-36hr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c38w-74pg-36hr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c475-qrg2-pj4r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/basic-ftp@5.3.1",
+          "versions": [
+            {
+              "version": "5.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c8m5-c952-6cm4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rand"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-access-token-crypto/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fc7x-2cmc-8j2g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fc7x-2cmc-8j2g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/sha2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fg7r-2g4j-5cgr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.6",
+          "versions": [
+            {
+              "version": "10.2.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gv73-9mwv-fwgq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gv73-9mwv-fwgq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/prost"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-importers/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h2v8-394m-p7vv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qg5g-gv98-5ffh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qg5g-gv98-5ffh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r4jh-29pc-gfqr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/basic-ftp@5.3.1",
+          "versions": [
+            {
+              "version": "5.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr8g-9fpq-6wmg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vp88-798v-h67f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vp88-798v-h67f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w44r-93j7-qv28"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w5vr-6qhr-36cc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w5vr-6qhr-36cc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/ed25519-dalek"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x4gp-pqpj-f43q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x4gp-pqpj-f43q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/curve25519-dalek"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x7vr-c387-8w57",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x7vr-c387-8w57"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/http"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xpww-g9jx-hp8r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xpww-g9jx-hp8r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/sha2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xwfj-jgwm-7wp5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xwfj-jgwm-7wp5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2019-0033",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2019-0033"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/http"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2019-0034",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2019-0034"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/http"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2020-0002",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2020-0002"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/prost"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-importers/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2020-0159",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2020-0159"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0072"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0100",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0100"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/sha2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0124"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0146",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0146"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/twoway@0.1.8",
+          "versions": [
+            {
+              "version": "0.1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2022-0093",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2022-0093"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/ed25519-dalek"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0001",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0001"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0005"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0028",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0028"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/buf_redux@0.8.4",
+          "versions": [
+            {
+              "version": "0.8.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0050",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0050"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/multipart@0.18.0",
+          "versions": [
+            {
+              "version": "0.18.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0071",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0071"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0071",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0071"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa@0.10.0-rc.19",
+          "versions": [
+            {
+              "version": "0.10.0-rc.19",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0078",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0078"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0081",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0081"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/safemem@0.3.3",
+          "versions": [
+            {
+              "version": "0.3.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0096",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0096"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/aes-gcm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0336",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0336"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0344",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0344"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/curve25519-dalek"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-crypto-primitives/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0399",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0399"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0436",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0436"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/paste@1.0.15",
+          "versions": [
+            {
+              "version": "1.0.15",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "support/lints/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0449",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0449"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/unsafe-libyaml@0.2.11",
+          "versions": [
+            {
+              "version": "0.2.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0023"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0055",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0055"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0141",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0141"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/bincode@1.3.3",
+          "versions": [
+            {
+              "version": "1.3.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0097"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rand"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-access-token-crypto/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/anyhow"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/anyhow@1.0",
+          "versions": [
+            {
+              "version": "1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-uniffi-error/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0285"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0346"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0347",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0347"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0348"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0349"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rustls"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0374",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0374"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/basic-toml@0.1.10",
+          "versions": [
+            {
+              "version": "0.1.10",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0384",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0384"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0386"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0387",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0387"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/crypto-bigint"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-importers/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0387",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0387"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/crypto-bigint@0.5.5",
+          "versions": [
+            {
+              "version": "0.5.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono@0.4.45",
+          "versions": [
+            {
+              "version": "0.4.45",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0544",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0544"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/libz-sys@1.1.31",
+          "versions": [
+            {
+              "version": "1.1.31",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "support/lints/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0592"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/url"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bitwarden_license/bitwarden-access-connector/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0592"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/url@2.5",
+          "versions": [
+            {
+              "version": "2.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/bitwarden-api-api/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0592"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/url@2.5.8",
+          "versions": [
+            {
+              "version": "2.5.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    }
+  ]
 }

@@ -157,6 +157,38 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-7589-6fvf-x4pw",
+              "name": "VULNERABILITY_GHSA-7589-6fvf-x4pw",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-7589-6fvf-x4pw affecting effect."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vp56-6g26-6827",
+              "name": "VULNERABILITY_GHSA-vp56-6g26-6827",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vp56-6g26-6827 affecting node-fetch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -646,6 +678,58 @@
             "category": "pipeline",
             "repository": "umami-software/umami",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GHSA-vp56-6g26-6827",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vp56-6g26-6827] node-fetch 3.2.8: Vulnerable package node-fetch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 117,
+                  "endLine": 117
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "umami-software/umami"
+          }
+        },
+        {
+          "ruleId": "GHSA-7589-6fvf-x4pw",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-7589-6fvf-x4pw] effect 3.20.0: Vulnerable package effect"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3403,
+                  "endLine": 3403
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "umami-software/umami"
           }
         },
         {

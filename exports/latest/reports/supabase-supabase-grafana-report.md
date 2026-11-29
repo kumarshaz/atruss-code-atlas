@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for supabase/supabase-grafana
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/supabase-grafana
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -86,29 +87,31 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4e43a12c_56f9_4f58_8d59_77a473b0ecce["4e43a12c-56f9-4f58-8d59-77a473b0ecce"]:::atlasCategory
+        mod_e53eff96_e396_4f03_a8ca_7f504936221f["e53eff96-e396-4f03-a8ca-7f504936221f"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_4e43a12c_56f9_4f58_8d59_77a473b0ecce -->|PACKAGED_BY| art_Dockerfile
-    mod_4e43a12c_56f9_4f58_8d59_77a473b0ecce -->|PACKAGED_BY| art_docker_compose_yml
+    mod_e53eff96_e396_4f03_a8ca_7f504936221f -->|PACKAGED_BY| art_Dockerfile
+    mod_e53eff96_e396_4f03_a8ca_7f504936221f -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `4e43a12c-56f9-4f58-8d59-77a473b0ecce` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `4e43a12c-56f9-4f58-8d59-77a473b0ecce` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `e53eff96-e396-4f03-a8ca-7f504936221f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e53eff96-e396-4f03-a8ca-7f504936221f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/supabase-grafana
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

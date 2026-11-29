@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/website
 # Repository Architecture Analysis: plausible/website
 
 ## Metadata
-- **SHA**: `f9eaf9adc468b6369882977021cd9860a1b816d6`
+- **SHA**: `7467b19d589067f318d7ef8a823c92c466474f2f`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ## Context
 - **Repository**: `plausible/website`
-- **SHA**: `f9eaf9adc468b6369882977021cd9860a1b816d6`
+- **SHA**: `7467b19d589067f318d7ef8a823c92c466474f2f`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — plausible/website
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -55,22 +56,64 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (78.55/100)
-- **Technical Debt Score**: 21.45
-- **Estimated Remediation Effort**: 13.36h
+- **Overall Grade**: `D` (68.56/100)
+- **Technical Debt Score**: 31.44
+- **Estimated Remediation Effort**: 69.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=211, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 95.73 | 0.15 | dependencies=211, outdated=0, vulnerable=18, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 40.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=5 |
+| Pipeline Health | `B` | 88.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=60, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 211 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 211 | **Vulnerabilities**: 60 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xjh-m3qx-49wc`** `jekyll` `3.5` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `6.0.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6f62-3596-g6w7`** `webrick` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `6.0.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.20.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `6.0.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `4.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.20.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f8q6-p94x-37v3`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `6.0.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-grv7-fg5c-xmjg`** `braces` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hwj9-h5mp-3pm3`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hwj9-h5mp-3pm3`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh29-5h37-fv8m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `jekyll` `3.5` (gem, `Gemfile`)
@@ -109,12 +152,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fc5b4c8d_5b3d_4445_b7b8_71a590e38b47["fc5b4c8d-5b3d-4445-b7b8-71a590e38b47"]:::atlasCategory
+        mod_f97ebb53_c15f_431e_a173_b6b90ec495f7["f97ebb53-c15f-431e-a173-b6b90ec495f7"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -122,25 +166,34 @@ flowchart LR
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_jekyll_yml_build["jekyll.yml#build"]:::atlasJob
+        job_jekyll_yml_deploy["jekyll.yml#deploy"]:::atlasJob
     end
-    mod_fc5b4c8d_5b3d_4445_b7b8_71a590e38b47 -->|DEPLOYED_BY| job_jekyll_yml_build
-    mod_fc5b4c8d_5b3d_4445_b7b8_71a590e38b47 -->|PACKAGED_BY| art_Dockerfile
-    mod_fc5b4c8d_5b3d_4445_b7b8_71a590e38b47 -->|PACKAGED_BY| art_docker_compose_yml
-    art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_build
-    art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_build
+    subgraph runtime_envs["Runtime Environments"]
+        env_production["production"]:::atlasTarget
+    end
+    job_jekyll_yml_deploy -->|DEPLOYS_TO| env_production
+    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|BUILT_BY| job_jekyll_yml_build
+    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|PACKAGED_BY| art_Dockerfile
+    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|PACKAGED_BY| art_docker_compose_yml
+    art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_deploy
 ```
 
-- `fc5b4c8d-5b3d-4445-b7b8-71a590e38b47` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#build` (ci_job)
-- `fc5b4c8d-5b3d-4445-b7b8-71a590e38b47` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `fc5b4c8d-5b3d-4445-b7b8-71a590e38b47` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
-- `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#build` (ci_job)
-- `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#build` (ci_job)
+- `jekyll.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
+- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
+- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — plausible/website
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -151,5 +204,7 @@ graph TD;
   subgraph Jekyll_site_CI_0["Jekyll site CI"]
     direction TB
     0_build["build"]:::atlasJob
+    0_deploy["deploy"]:::atlasJob
+    0_build --> 0_deploy
   end
 ```

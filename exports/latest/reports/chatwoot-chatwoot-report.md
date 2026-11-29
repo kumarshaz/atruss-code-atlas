@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for chatwoot/chatwoot
 # Repository Architecture Analysis: chatwoot/chatwoot
 
 ## Metadata
-- **SHA**: `1ef1d2b45ae0a17a35c5f1bd055e4ddf04dadabf`
+- **SHA**: `06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for chatwoot/chatwoot
 - **component_count**: 253
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.19
+- **duplication_pct**: 0.18
 - **file_complexities**: 14 entry(ies)
-- **files_analyzed**: 3147
+- **files_analyzed**: 3239
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Ruby on Rails
 - **import_edges**: 81 entry(ies)
-- **loc**: 287822
+- **loc**: 297041
 - **max_cognitive_complexity**: 10
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 226163
-- **test_file_count**: 581
+- **sloc**: 233555
+- **test_file_count**: 609
 
 # Architecture: chatwoot/chatwoot
 
 ## Context
 - **Repository**: `chatwoot/chatwoot`
-- **SHA**: `1ef1d2b45ae0a17a35c5f1bd055e4ddf04dadabf`
+- **SHA**: `06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for chatwoot/chatwoot
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — chatwoot/chatwoot
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -139,22 +140,64 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.44/100)
-- **Technical Debt Score**: 39.56
-- **Estimated Remediation Effort**: 91.93h
+- **Overall Grade**: `D` (60.01/100)
+- **Technical Debt Score**: 39.99
+- **Estimated Remediation Effort**: 296.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 99.72 | 0.20 | avg_cc=1.23, max_cc=11, duplication=0.19%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1558, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `A` | 99.73 | 0.20 | avg_cc=1.23, max_cc=11, duplication=0.18%, dead_code=0 |
+| Dependency Health | `A` | 97.08 | 0.15 | dependencies=1558, outdated=0, vulnerable=91, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.23, max_cognitive=10, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=29, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=39 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=204, secrets=0, pipeline_security_findings=39 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1558 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1558 | **Vulnerabilities**: 204 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `12.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27p8-2357-5qqv`** `@xmldom/xmldom` `0.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vqw-3mp8-cgmx`** `puma` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xgq-q749-89fq`** `aws-sdk-s3` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333g-rpr4-7hxq`** `rest-client` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34r7-q49f-h37c`** `uglifier` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35j2-p8fh-x966`** `elastic-apm` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3fhf-6939-qg8p`** `rest-client` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.5.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48wp-p9qv-4j64`** `commonmarker` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-496j-2rq6-j6cc`** `grpc` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qw4-jpp4-8gvp`** `commonmarker` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w3w-2rp5-g8jm`** `@xmldom/xmldom` `0.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-57hq-95w6-v4fc`** `devise` `4.9.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `6.4.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `6.4.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `active_record_query_trace` `*` (gem, `Gemfile`)
@@ -193,14 +236,15 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
+        mod_555e1d79_a161_4e67_9c51_b1390f1aeccc["555e1d79-a161-4e67-9c51-b1390f1aeccc"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
-        mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1["f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -225,6 +269,12 @@ flowchart LR
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile_base
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_base_yml
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_yml
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|BUILT_BY| job_publish_ee_docker_yml_build
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|BUILT_BY| job_publish_foss_docker_yml_build
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|BUILT_BY| job_test_docker_build_yml_test_build
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|PACKAGED_BY| art_docker_compose_production_yaml
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|PACKAGED_BY| art_docker_compose_test_yaml
+    mod_555e1d79_a161_4e67_9c51_b1390f1aeccc -->|PACKAGED_BY| art_docker_compose_yaml
     mod_docker -->|BUILT_BY| job_publish_ee_docker_yml_build
     mod_docker -->|BUILT_BY| job_publish_ee_docker_yml_merge
     mod_docker -->|BUILT_BY| job_publish_foss_docker_yml_build
@@ -237,12 +287,6 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_docker_compose_test_yaml
     mod_docker -->|PACKAGED_BY| art_docker_compose_yaml
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|BUILT_BY| job_publish_ee_docker_yml_build
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|BUILT_BY| job_publish_foss_docker_yml_build
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|BUILT_BY| job_test_docker_build_yml_test_build
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|PACKAGED_BY| art_docker_compose_production_yaml
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|PACKAGED_BY| art_docker_compose_test_yaml
-    mod_f5e6f6f3_e2e6_4ee7_9b46_2bee843660d1 -->|PACKAGED_BY| art_docker_compose_yaml
     art__devcontainer_Dockerfile -->|DEPLOYED_BY| job_publish_codespace_image_yml_publish_code_space_image
     art__devcontainer_Dockerfile_base -->|DEPLOYED_BY| job_publish_codespace_image_yml_publish_code_space_image
     art__devcontainer_docker_compose_base_yml -->|DEPLOYED_BY| job_publish_codespace_image_yml_publish_code_space_image
@@ -257,6 +301,12 @@ flowchart LR
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile.base` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.base.yml` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yml` (container)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[BUILT_BY]--> `test_docker_build.yml#test-build` (ci_job)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[PACKAGED_BY]--> `docker-compose.production.yaml` (container)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yaml` (container)
+- `555e1d79-a161-4e67-9c51-b1390f1aeccc` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#merge` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)
@@ -269,12 +319,6 @@ flowchart LR
 - `docker` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile` (container)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[BUILT_BY]--> `test_docker_build.yml#test-build` (ci_job)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[PACKAGED_BY]--> `docker-compose.production.yaml` (container)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yaml` (container)
-- `f5e6f6f3-e2e6-4ee7-9b46-2bee843660d1` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 - `.devcontainer/Dockerfile` (container) --[DEPLOYED_BY]--> `publish_codespace_image.yml#publish-code-space-image` (ci_job)
 - `.devcontainer/Dockerfile.base` (container) --[DEPLOYED_BY]--> `publish_codespace_image.yml#publish-code-space-image` (ci_job)
 - `.devcontainer/docker-compose.base.yml` (container) --[DEPLOYED_BY]--> `publish_codespace_image.yml#publish-code-space-image` (ci_job)
@@ -288,6 +332,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — chatwoot/chatwoot
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

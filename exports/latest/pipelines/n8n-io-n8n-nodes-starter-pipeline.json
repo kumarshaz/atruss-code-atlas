@@ -1,8 +1,8 @@
 {
   "org": "n8n-io",
   "repository": "n8n-nodes-starter",
-  "sha": "6240cb49c06c41b6bc0b2c4c6fc28924ad3a4fbd",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "633911090caa873a097c4d4fcf857a3d2b709829",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ci-cla-check.yml",
@@ -156,8 +156,8 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 67,
-          "end_line": 101,
+          "start_line": 65,
+          "end_line": 99,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -167,8 +167,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 67,
-          "end_line": 101,
+          "start_line": 65,
+          "end_line": 99,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

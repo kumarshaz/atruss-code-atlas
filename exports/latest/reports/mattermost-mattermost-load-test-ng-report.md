@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-load-test-ng
 # Repository Architecture Analysis: mattermost/mattermost-load-test-ng
 
 ## Metadata
-- **SHA**: `8a03489640f4bf4c752ca37bd992f0e38c06411d`
+- **SHA**: `2fb43e59cb9edddbeda00854167026c7932e1c88`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.54
 - **avg_cyclomatic_complexity**: 3.35
-- **component_count**: 218
+- **component_count**: 220
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 5.47
+- **duplication_pct**: 5.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 256
+- **files_analyzed**: 258
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 47549
+- **loc**: 47717
 - **max_cognitive_complexity**: 18
 - **max_cyclomatic_complexity**: 19
-- **sloc**: 37153
-- **test_file_count**: 76
+- **sloc**: 37271
+- **test_file_count**: 78
 
 # Architecture: mattermost/mattermost-load-test-ng
 
 ## Context
 - **Repository**: `mattermost/mattermost-load-test-ng`
-- **SHA**: `8a03489640f4bf4c752ca37bd992f0e38c06411d`
+- **SHA**: `2fb43e59cb9edddbeda00854167026c7932e1c88`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-load-test-ng
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/mattermost-load-test-ng
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,15 +49,15 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost-load-test-ng (218 components)"]):::atlasRoot
-    subgraph sg_dir_0_loadtest["loadtest (86)"]
+    repo_root(["mattermost/mattermost-load-test-ng (220 components)"]):::atlasRoot
+    subgraph sg_dir_0_loadtest["loadtest (88)"]
       direction TB
-      dir_0_loadtest["loadtest (86)"]:::atlasCategory
-      sub_0_0_control["control (44)"]:::atlasWorkflow
+      dir_0_loadtest["loadtest (88)"]:::atlasCategory
+      sub_0_0_control["control (45)"]:::atlasWorkflow
       dir_0_loadtest --> sub_0_0_control
       sub_0_1_user["user (17)"]:::atlasWorkflow
       dir_0_loadtest --> sub_0_1_user
-      sub_0_2_store["store (9)"]:::atlasWorkflow
+      sub_0_2_store["store (10)"]:::atlasWorkflow
       dir_0_loadtest --> sub_0_2_store
       sub_0_more["+3 more submodules (16)"]:::atlasMore
       dir_0_loadtest --> sub_0_more
@@ -112,9 +113,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 218 across 16 module group(s):
+Showing top 60 representative components out of 220 across 16 module group(s):
 
-- **Module `loadtest`** (86 components — module: 86)
+- **Module `loadtest`** (88 components — module: 88)
 - **Module `deployment`** (39 components — module: 39)
 - **Module `cmd`** (30 components — module: 30)
 - **Module `coordinator`** (22 components — module: 22)
@@ -190,22 +191,64 @@ Showing top 60 representative components out of 218 across 16 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (79.98/100)
-- **Technical Debt Score**: 20.02
-- **Estimated Remediation Effort**: 14.10h
+- **Overall Grade**: `C` (70.62/100)
+- **Technical Debt Score**: 29.38
+- **Estimated Remediation Effort**: 335.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 84.39 | 0.20 | avg_cc=3.35, max_cc=19, duplication=5.47%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=991, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `B` | 84.42 | 0.20 | avg_cc=3.35, max_cc=19, duplication=5.45%, dead_code=0 |
+| Dependency Health | `A` | 96.22 | 0.15 | dependencies=991, outdated=0, vulnerable=75, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=2.54, max_cognitive=18, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 44.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=319, secrets=2, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 991 | **Vulnerabilities**: 0 | **Secrets**: 2
+- **Dependencies Parsed**: 991 | **Vulnerabilities**: 319 | **Secrets**: 2
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-247c-9743-5963`** `fastify` `5.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-247c-9743-5963`** `fastify` `5.6.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.31.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.30.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-444r-cwp2-x5xf`** `fastify` `5.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-444r-cwp2-x5xf`** `fastify` `5.6.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4ghx-8jw8-p76q`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mh8-r7rc-xpvc`** `fastify` `5.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `deployment/terraform/assets/mattermost-realm.json:958` (`"secret": "qbdU***REDACTED***",`)
@@ -248,12 +291,13 @@ Showing top 60 representative components out of 218 across 16 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_adea8e19_16be_4c29_8f7e_6935882dd429["adea8e19-16be-4c29-8f7e-6935882dd429"]:::atlasCategory
+        mod_49ed5508_6a64_47ee_ad01_1c0592cbbf32["49ed5508-6a64-47ee-ad01-1c0592cbbf32"]:::atlasCategory
         mod_browser["browser"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -262,13 +306,13 @@ flowchart LR
         art_deployment_terraform_assets_outputs_tf["deployment/terraform/assets/outputs.tf"]:::atlasWorkflow
         art_deployment_terraform_assets_variables_tf["deployment/terraform/assets/variables.tf"]:::atlasWorkflow
     end
-    mod_adea8e19_16be_4c29_8f7e_6935882dd429 -->|PACKAGED_BY| art_Dockerfile
+    mod_49ed5508_6a64_47ee_ad01_1c0592cbbf32 -->|PACKAGED_BY| art_Dockerfile
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_cluster_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_outputs_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_variables_tf
 ```
 
-- `adea8e19-16be-4c29-8f7e-6935882dd429` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `49ed5508-6a64-47ee-ad01-1c0592cbbf32` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/cluster.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/outputs.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/variables.tf` (iac)
@@ -278,6 +322,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/mattermost-load-test-ng
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

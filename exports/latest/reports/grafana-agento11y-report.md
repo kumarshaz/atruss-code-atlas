@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/agento11y
 # Repository Architecture Analysis: grafana/agento11y
 
 ## Metadata
-- **SHA**: `fad86a9f2cc3b8a05baffb800f49096fbc2b0218`
+- **SHA**: `54ecda932a93c6f553d25c890fff4fb77e5f7fe2`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.11
-- **avg_cyclomatic_complexity**: 3.21
+- **avg_cognitive_complexity**: 2.89
+- **avg_cyclomatic_complexity**: 3.0
 - **component_count**: 281
-- **dead_code_count**: 13
-- **dead_code_symbols**: 13 entry(ies)
-- **duplication_pct**: 8.22
+- **dead_code_count**: 14
+- **dead_code_symbols**: 14 entry(ies)
+- **duplication_pct**: 8.31
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 758
+- **files_analyzed**: 765
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 261132
+- **loc**: 262651
 - **max_cognitive_complexity**: 53
 - **max_cyclomatic_complexity**: 46
-- **sloc**: 221723
-- **test_file_count**: 630
+- **sloc**: 222994
+- **test_file_count**: 645
 
 # Architecture: grafana/agento11y
 
 ## Context
 - **Repository**: `grafana/agento11y`
-- **SHA**: `fad86a9f2cc3b8a05baffb800f49096fbc2b0218`
+- **SHA**: `54ecda932a93c6f553d25c890fff4fb77e5f7fe2`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/agento11y
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/agento11y
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -184,17 +185,17 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.32/100)
-- **Technical Debt Score**: 59.68
-- **Estimated Remediation Effort**: 300.81h
+- **Overall Grade**: `F` (39.98/100)
+- **Technical Debt Score**: 60.02
+- **Estimated Remediation Effort**: 775.67h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.83 | 0.20 | avg_cc=3.21, max_cc=46, duplication=8.22%, dead_code=13 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=2828, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=3.11, max_cognitive=53, fitness_violations=2, oversized_files=12 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=51, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=107, pipeline_security_findings=2 |
+| Code Quality | `F` | 42.53 | 0.20 | avg_cc=3.00, max_cc=46, duplication=8.31%, dead_code=14 |
+| Dependency Health | `A` | 96.83 | 0.15 | dependencies=2839, outdated=0, vulnerable=180, has_lockfile=True |
+| Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.89, max_cognitive=53, fitness_violations=2, oversized_files=12 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=52, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=470, secrets=109, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -219,7 +220,49 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2828 | **Vulnerabilities**: 0 | **Secrets**: 107
+- **Dependencies Parsed**: 2839 | **Vulnerabilities**: 470 | **Secrets**: 109
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-24c4-3p7v-29cm`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28qf-cpwq-vmc2`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `0.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `0.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g87-pp6c-29x5`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g95-wg33-c5x2`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jrp-274c-jhv3`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.29.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cv6-jpf6-8222`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.5` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gh4-cghq-f8v4`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gh4-cghq-f8v4`** `pydantic-ai` `1.86.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3rp8-rxj8-mvjw`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.36.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42r5-vhpq-m858`** `mariadb` `3.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.11.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `dotnet/tests/Grafana.Agento11y.Tests/RedactionTests.cs:12` (`var secretToken = "glc_***REDACTED***";`)
@@ -294,12 +337,13 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.OpenAI.Tests/Grafana.Agento11y.OpenAI.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Tests/Grafana.Agento11y.Tests.csproj`)
 - `xunit.v3` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
-- ... (+2798 more dependencies)
+- ... (+2809 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -338,6 +382,7 @@ flowchart LR
         art_python_frameworks_litellm_example_docker_compose_yaml["python-frameworks/litellm/example/docker-compose.yaml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
+        job_ci_yml_changes["ci.yml#changes"]:::atlasJob
         job_ci_yml_conformance["ci.yml#conformance"]:::atlasJob
         job_ci_yml_dotnet["ci.yml#dotnet"]:::atlasJob
         job_ci_yml_go["ci.yml#go"]:::atlasJob
@@ -345,6 +390,8 @@ flowchart LR
         job_ci_yml_go_plugin_windows["ci.yml#go-plugin-windows"]:::atlasJob
         job_ci_yml_hermes_test["ci.yml#hermes-test"]:::atlasJob
         job_ci_yml_java["ci.yml#java"]:::atlasJob
+        job_ci_yml_python["ci.yml#python"]:::atlasJob
+        job_ci_yml_scripts["ci.yml#scripts"]:::atlasJob
         job_ci_yml_typescript["ci.yml#typescript"]:::atlasJob
         job_dotnet_publish_yml_build["dotnet-publish.yml#build"]:::atlasJob
         job_dotnet_publish_yml_publish["dotnet-publish.yml#publish"]:::atlasJob
@@ -423,7 +470,10 @@ flowchart LR
     mod_plugins_agento11y -->|DEPLOYED_BY| job_release_agento11y_yml_release
     mod_plugins_agento11y -->|DEPLOYED_BY| job_sdk_github_releases_yml_release
     mod_plugins_hermes -->|BUILT_BY| job_python_sdks_publish_yml_build
+    mod_python -->|BUILT_BY| job_ci_yml_changes
     mod_python -->|BUILT_BY| job_ci_yml_hermes_test
+    mod_python -->|BUILT_BY| job_ci_yml_python
+    mod_python -->|BUILT_BY| job_ci_yml_scripts
     mod_python -->|BUILT_BY| job_python_sdks_publish_yml_build
     mod_python -->|PACKAGED_BY| art_python_frameworks_litellm_example_Dockerfile
     mod_python -->|PACKAGED_BY| art_python_frameworks_litellm_example_Dockerfile_dockerignore
@@ -496,6 +546,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/agento11y
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -582,9 +633,9 @@ graph TD;
     wf_10_Publish_SDK_release_notes["Publish SDK release notes (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_10_Publish_SDK_release_notes
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 14 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 15 jobs)"]
     direction TB
-    wf_0_CI["CI (14 jobs)"]:::atlasWorkflow
+    wf_0_CI["CI (15 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_0_CI
   end
   wf_more["+3 more workflows"]:::atlasMore

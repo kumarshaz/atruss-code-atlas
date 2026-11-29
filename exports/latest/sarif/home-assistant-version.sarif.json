@@ -10,25 +10,6 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
-              "id": "ATRUSS-PIPE-008",
-              "name": "UNPINNED_ACTION",
-              "shortDescription": {
-                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-011",
               "name": "EXCESSIVE_PERMISSIONS",
               "shortDescription": {
@@ -141,33 +122,6 @@
             "category": "pipeline",
             "repository": "home-assistant/version",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'lint' step 2 uses unpinned action 'home-assistant/actions/helpers/jq@master'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/version.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "home-assistant/version",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {

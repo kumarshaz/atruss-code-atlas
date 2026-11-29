@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "agento11y",
-  "sha": "fad86a9f2cc3b8a05baffb800f49096fbc2b0218",
-  "analyzed_at": "2026-11-15T05:22:56Z",
+  "sha": "54ecda932a93c6f553d25c890fff4fb77e5f7fe2",
+  "analyzed_at": "2026-11-29T16:13:11Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -14,10 +14,17 @@
       ],
       "jobs": [
         {
+          "id": "changes",
+          "name": "Select CI suites",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
           "id": "scripts",
           "name": "Workflow scripts",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": []
         },
         {
@@ -25,28 +32,36 @@
           "name": "Protobuf drift",
           "runner": "ubuntu-latest",
           "steps_count": 10,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "conformance",
           "name": "Cross-SDK conformance",
           "runner": "ubuntu-latest",
           "steps_count": 15,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "go-module",
           "name": "Go module",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": []
+          "steps_count": 8,
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "go-plugin-windows",
           "name": "Go plugin (Windows)",
           "runner": "windows-latest",
           "steps_count": 3,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "go",
@@ -54,6 +69,8 @@
           "runner": "ubuntu-latest",
           "steps_count": 1,
           "needs": [
+            "changes",
+            "scripts",
             "go-module",
             "go-plugin-windows"
           ]
@@ -63,67 +80,84 @@
           "name": "TypeScript SDK",
           "runner": "ubuntu-latest",
           "steps_count": 19,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "hermes-checks",
           "name": "Hermes lint, types, and artifacts",
           "runner": "ubuntu-latest",
           "steps_count": 6,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "hermes-test",
           "name": "Hermes Python ${{ matrix.python-version }}",
           "runner": "ubuntu-latest",
           "steps_count": 4,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "python-lint",
           "name": "Python Lint",
           "runner": "ubuntu-latest",
           "steps_count": 3,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "python",
           "name": "Python SDK",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
-          "needs": []
+          "steps_count": 5,
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "python-core",
           "name": "Python SDK core / ${{ matrix.python-version }}",
           "runner": "ubuntu-latest",
           "steps_count": 5,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "dotnet",
           "name": ".NET SDK",
           "runner": "ubuntu-latest",
           "steps_count": 8,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "java",
           "name": "Java SDK",
           "runner": "ubuntu-latest",
           "steps_count": 3,
-          "needs": []
+          "needs": [
+            "changes"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 14,
-        "edge_count": 2,
+        "node_count": 15,
+        "edge_count": 16,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "changes": 0.0,
           "conformance": 0.0,
           "dotnet": 0.0,
           "go": 0.0,
@@ -140,22 +174,38 @@
           "typescript": 0.0
         },
         "pagerank": {
-          "conformance": 0.063694,
-          "dotnet": 0.063694,
-          "go": 0.171974,
-          "go-module": 0.063694,
-          "go-plugin-windows": 0.063694,
-          "hermes-checks": 0.063694,
-          "hermes-test": 0.063694,
-          "java": 0.063694,
-          "proto": 0.063694,
-          "python": 0.063694,
-          "python-core": 0.063694,
-          "python-lint": 0.063694,
-          "scripts": 0.063694,
-          "typescript": 0.063694
+          "changes": 0.054021,
+          "conformance": 0.057554,
+          "dotnet": 0.057554,
+          "go": 0.201314,
+          "go-module": 0.057554,
+          "go-plugin-windows": 0.057554,
+          "hermes-checks": 0.057554,
+          "hermes-test": 0.057554,
+          "java": 0.057554,
+          "proto": 0.057554,
+          "python": 0.057554,
+          "python-core": 0.057554,
+          "python-lint": 0.057554,
+          "scripts": 0.054021,
+          "typescript": 0.057554
         },
         "downstream_impact": {
+          "changes": [
+            "conformance",
+            "dotnet",
+            "go",
+            "go-module",
+            "go-plugin-windows",
+            "hermes-checks",
+            "hermes-test",
+            "java",
+            "proto",
+            "python",
+            "python-core",
+            "python-lint",
+            "typescript"
+          ],
           "conformance": [],
           "dotnet": [],
           "go": [],
@@ -172,7 +222,9 @@
           "python": [],
           "python-core": [],
           "python-lint": [],
-          "scripts": [],
+          "scripts": [
+            "go"
+          ],
           "typescript": []
         },
         "critical_nodes": [
@@ -188,10 +240,11 @@
           "python",
           "python-core",
           "python-lint",
-          "scripts",
-          "typescript"
+          "typescript",
+          "changes",
+          "scripts"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 13
       },
       "anti_patterns": [
         {
@@ -201,9 +254,20 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 63,
-          "end_line": 63,
+          "start_line": 85,
+          "end_line": 85,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 12,
+          "end_line": 27,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -212,8 +276,8 @@
           "message": "Job 'scripts' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 12,
-          "end_line": 33,
+          "start_line": 29,
+          "end_line": 53,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -223,8 +287,8 @@
           "message": "Job 'proto' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 35,
-          "end_line": 72,
+          "start_line": 55,
+          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -234,8 +298,8 @@
           "message": "Job 'conformance' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 74,
-          "end_line": 134,
+          "start_line": 96,
+          "end_line": 158,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -245,8 +309,8 @@
           "message": "Job 'go-module' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 136,
-          "end_line": 204,
+          "start_line": 160,
+          "end_line": 237,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -256,8 +320,8 @@
           "message": "Job 'go-plugin-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 205,
-          "end_line": 221,
+          "start_line": 238,
+          "end_line": 256,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -267,8 +331,8 @@
           "message": "Job 'go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 223,
-          "end_line": 239,
+          "start_line": 258,
+          "end_line": 278,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -278,8 +342,8 @@
           "message": "Job 'typescript' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 240,
-          "end_line": 304,
+          "start_line": 279,
+          "end_line": 345,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -289,8 +353,8 @@
           "message": "Job 'python-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 344,
-          "end_line": 360,
+          "start_line": 389,
+          "end_line": 407,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -300,8 +364,8 @@
           "message": "Job 'python' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 362,
-          "end_line": 396,
+          "start_line": 409,
+          "end_line": 453,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -311,8 +375,8 @@
           "message": "Job 'python-core' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 398,
-          "end_line": 425,
+          "start_line": 455,
+          "end_line": 484,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -322,8 +386,8 @@
           "message": "Job 'dotnet' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 427,
-          "end_line": 468,
+          "start_line": 486,
+          "end_line": 529,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -333,8 +397,8 @@
           "message": "Job 'java' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 470,
-          "end_line": 485,
+          "start_line": 531,
+          "end_line": 548,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

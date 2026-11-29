@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 # Repository Architecture Analysis: argoproj/argo-events
 
 ## Metadata
-- **SHA**: `3b39ad67cca77a6b9988d2b763eabdd7141b2655`
+- **SHA**: `727b3155400a9b6d6659d385a3be64ee837ad7a4`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 489
+- **files_analyzed**: 490
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 135519
+- **loc**: 136192
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 121176
-- **test_file_count**: 232
+- **sloc**: 121770
+- **test_file_count**: 233
 
 # Architecture: argoproj/argo-events
 
 ## Context
 - **Repository**: `argoproj/argo-events`
-- **SHA**: `3b39ad67cca77a6b9988d2b763eabdd7141b2655`
+- **SHA**: `727b3155400a9b6d6659d385a3be64ee837ad7a4`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argo-events
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -159,22 +160,34 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (64.70/100)
-- **Technical Debt Score**: 35.30
-- **Estimated Remediation Effort**: 38.83h
+- **Overall Grade**: `D` (64.58/100)
+- **Technical Debt Score**: 35.42
+- **Estimated Remediation Effort**: 48.86h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=369, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.19 | 0.15 | dependencies=369, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 43.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=14 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=14 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 369 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 369 | **Vulnerabilities**: 10 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-mh63-6h87-95cp`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.47.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2022-0646`** `github.com/aws/aws-sdk-go` `1.47.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-3553`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-4950`** `github.com/valyala/fasthttp` `1.52.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5046`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5047`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5048`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6888`** `github.com/andybalholm/brotli` `1.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `cloud.google.com/go/compute/metadata` `0.10.0` (golang, `go.mod`)
@@ -213,12 +226,13 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_35ff4ba7_313e_42eb_aa2c_9290e3ae3b46["35ff4ba7-313e-42eb-aa2c-9290e3ae3b46"]:::atlasCategory
+        mod_d796780a_317a_430c_b7f6_b31f1a3e12c8["d796780a-317a-430c-b7f6-b31f1a3e12c8"]:::atlasCategory
         mod_manifests_base["manifests/base"]:::atlasCategory
         mod_third_party_nats_streaming_docker_amd64["third_party/nats-streaming-docker/amd64"]:::atlasCategory
         mod_third_party_prometheus_nats_exporter_docker_amd64["third_party/prometheus-nats-exporter-docker/amd64"]:::atlasCategory
@@ -228,7 +242,7 @@ flowchart LR
         art_third_party_nats_streaming_docker_amd64_Dockerfile["third_party/nats-streaming-docker/amd64/Dockerfile"]:::atlasWorkflow
         art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile["third_party/prometheus-nats-exporter-docker/amd64/Dockerfile"]:::atlasWorkflow
     end
-    mod_35ff4ba7_313e_42eb_aa2c_9290e3ae3b46 -->|PACKAGED_BY| art_Dockerfile
+    mod_d796780a_317a_430c_b7f6_b31f1a3e12c8 -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
     mod_third_party_nats_streaming_docker_amd64 -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
@@ -236,7 +250,7 @@ flowchart LR
     mod_third_party_prometheus_nats_exporter_docker_amd64 -->|PACKAGED_BY| art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile
 ```
 
-- `35ff4ba7-313e-42eb-aa2c-9290e3ae3b46` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d796780a-317a-430c-b7f6-b31f1a3e12c8` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
 - `third_party/nats-streaming-docker/amd64` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
@@ -248,6 +262,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argo-events
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

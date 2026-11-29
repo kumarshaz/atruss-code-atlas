@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/snuba
 # Repository Architecture Analysis: getsentry/snuba
 
 ## Metadata
-- **SHA**: `4784a75208454c7852b5a2ddf38199dd99985553`
+- **SHA**: `4456538dfa04bc9382be3d80f1ff148793080992`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.58
-- **avg_cyclomatic_complexity**: 2.81
-- **component_count**: 180
-- **dead_code_count**: 147
+- **avg_cognitive_complexity**: 3.6
+- **avg_cyclomatic_complexity**: 2.83
+- **component_count**: 179
+- **dead_code_count**: 145
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 81.01
+- **duplication_pct**: 80.9
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1376
+- **files_analyzed**: 1370
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Flask
 - **import_edges**: 100 entry(ies)
-- **loc**: 244225
+- **loc**: 242905
 - **max_cognitive_complexity**: 212
 - **max_cyclomatic_complexity**: 84
-- **sloc**: 208661
-- **test_file_count**: 461
+- **sloc**: 207462
+- **test_file_count**: 459
 
 # Architecture: getsentry/snuba
 
 ## Context
 - **Repository**: `getsentry/snuba`
-- **SHA**: `4784a75208454c7852b5a2ddf38199dd99985553`
+- **SHA**: `4456538dfa04bc9382be3d80f1ff148793080992`
 - **Ecosystem**: Python
 - **Framework**: Flask
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/snuba
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/snuba
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/snuba (180 components)"]):::atlasRoot
-    subgraph sg_dir_0_snuba["snuba (99)"]
+    repo_root(["getsentry/snuba (179 components)"]):::atlasRoot
+    subgraph sg_dir_0_snuba["snuba (98)"]
       direction TB
-      dir_0_snuba["snuba (99)"]:::atlasCategory
+      dir_0_snuba["snuba (98)"]:::atlasCategory
       sub_0_0_admin["admin (49)"]:::atlasWorkflow
       dir_0_snuba --> sub_0_0_admin
-      sub_0_1_cli["cli (36)"]:::atlasWorkflow
+      sub_0_1_cli["cli (35)"]:::atlasWorkflow
       dir_0_snuba --> sub_0_1_cli
       sub_0_2_web["web (14)"]:::atlasWorkflow
       dir_0_snuba --> sub_0_2_web
@@ -78,9 +79,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 180 across 3 module group(s):
+Showing top 60 representative components out of 179 across 3 module group(s):
 
-- **Module `snuba`** (99 components — API_ROUTE: 49, CLI_COMMAND: 36, UI_COMPONENT: 13)
+- **Module `snuba`** (98 components — API_ROUTE: 49, CLI_COMMAND: 35, UI_COMPONENT: 13)
 - **Module `rust_snuba`** (79 components — module: 79)
 - **Module `tests`** (2 components — API_ROUTE: 2)
 
@@ -147,22 +148,22 @@ Showing top 60 representative components out of 180 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.05/100)
-- **Technical Debt Score**: 62.95
-- **Estimated Remediation Effort**: 174.19h
+- **Overall Grade**: `F` (36.69/100)
+- **Technical Debt Score**: 63.31
+- **Estimated Remediation Effort**: 263.26h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.81, max_cc=84, duplication=81.01%, dead_code=147 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=845, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.58, max_cognitive=212, fitness_violations=3, oversized_files=19 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=25, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=33 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.83, max_cc=84, duplication=80.90%, dead_code=145 |
+| Dependency Health | `A` | 97.57 | 0.15 | dependencies=845, outdated=0, vulnerable=41, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.60, max_cognitive=212, fitness_violations=3, oversized_files=19 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=24, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=90, secrets=1, pipeline_security_findings=33 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.01) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.9) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (212.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (84.0) exceeds policy threshold (20.0).
 
@@ -171,7 +172,49 @@ Showing top 60 representative components out of 180 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 845 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 845 | **Vulnerabilities**: 90 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2vx6-fcw6-hpr6`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-36hh-v3qg-5jq4`** `pyo3` `0.24.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-36hh-v3qg-5jq4`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-36hh-v3qg-5jq4`** `pyo3` `0.24.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-42vr-xj54-vc7v`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.11` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-47qc-857f-7w7f`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `3.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68rp-wp8r-4726`** `flask` `3.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6jgw-rgmm-7cv6`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-752w-5fwx-jx9f`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7gcf-g7xr-8hxj`** `serde_with` `3.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7gcm-g887-7qv7`** `protobuf` `5.29.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-993g-76c3-p5m4`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9v7f-9g4p-ffgj`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-chgr-c6px-7xpp`** `pyo3` `0.24.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-chgr-c6px-7xpp`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-chgr-c6px-7xpp`** `pyo3` `0.24.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-ffc3-869f-jxw9`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fhv5-28vv-h8m8`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hxm8-2xgr-2p9m`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jwrc-g2q2-pq5p`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4g4-x82p-q773`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pph8-gcv7-4qj5`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-pxh4-856f-4h89`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-vvp9-7p8x-rfvv`** `lz4_flex` `0.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vxcf-c7mx-pg53`** `pyo3` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-w7vc-732c-9m39`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x33g-cr3x-6449`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xgmm-8j9v-c9wx`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2025-183`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-120`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1377`** `flask` `3.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-175`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-177`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-178`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-179`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1805`** `protobuf` `5.29.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2151`** `flask` `3.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/validate-pipelines.yml:49` (`id_token_audience: '6105***REDACTED***'`)
@@ -188,7 +231,7 @@ Showing top 60 representative components out of 180 across 3 module group(s):
 - `datadog` `0.49.1` (PyPI, `pyproject.toml`)
 - `datadog` `0.52.1` (PyPI, `uv.lock`)
 - `devservices` `1.5.0` (PyPI, `pyproject.toml`)
-- `devservices` `1.5.0` (PyPI, `uv.lock`)
+- `devservices` `1.5.5` (PyPI, `uv.lock`)
 - `fastjsonschema` `2.16.2` (PyPI, `pyproject.toml`)
 - `fastjsonschema` `2.16.2` (PyPI, `uv.lock`)
 - `flask` `3.1.0` (PyPI, `pyproject.toml`)
@@ -213,12 +256,13 @@ Showing top 60 representative components out of 180 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6329521d_2747_45d8_914a_6766ecbbc6d4["6329521d-2747-45d8-914a-6766ecbbc6d4"]:::atlasCategory
+        mod_450ecae4_2404_4bd0_b951_eba4480d066a["450ecae4-2404-4bd0-b951-eba4480d066a"]:::atlasCategory
         mod_rust_snuba["rust_snuba"]:::atlasCategory
         mod_snuba_admin["snuba/admin"]:::atlasCategory
     end
@@ -234,10 +278,10 @@ flowchart LR
         job_ci_yml_snuba_image["ci.yml#snuba-image"]:::atlasJob
         job_ci_yml_tests["ci.yml#tests"]:::atlasJob
     end
-    mod_6329521d_2747_45d8_914a_6766ecbbc6d4 -->|BUILT_BY| job_ci_yml_image_smoke_test
-    mod_6329521d_2747_45d8_914a_6766ecbbc6d4 -->|BUILT_BY| job_ci_yml_snuba_image
-    mod_6329521d_2747_45d8_914a_6766ecbbc6d4 -->|PACKAGED_BY| art_Dockerfile
-    mod_6329521d_2747_45d8_914a_6766ecbbc6d4 -->|PACKAGED_BY| art_docker_compose_gcb_yml
+    mod_450ecae4_2404_4bd0_b951_eba4480d066a -->|BUILT_BY| job_ci_yml_image_smoke_test
+    mod_450ecae4_2404_4bd0_b951_eba4480d066a -->|BUILT_BY| job_ci_yml_snuba_image
+    mod_450ecae4_2404_4bd0_b951_eba4480d066a -->|PACKAGED_BY| art_Dockerfile
+    mod_450ecae4_2404_4bd0_b951_eba4480d066a -->|PACKAGED_BY| art_docker_compose_gcb_yml
     mod_rust_snuba -->|BUILT_BY| job_bump_version_yml_bump_version
     mod_rust_snuba -->|BUILT_BY| job_ci_yml_image_smoke_test
     mod_rust_snuba -->|BUILT_BY| job_ci_yml_tests
@@ -250,10 +294,10 @@ flowchart LR
     art_docker_compose_gcb_yml -->|BUILT_BY| job_ci_yml_tests
 ```
 
-- `6329521d-2747-45d8-914a-6766ecbbc6d4` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
-- `6329521d-2747-45d8-914a-6766ecbbc6d4` (code_module) --[BUILT_BY]--> `ci.yml#snuba-image` (ci_job)
-- `6329521d-2747-45d8-914a-6766ecbbc6d4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `6329521d-2747-45d8-914a-6766ecbbc6d4` (code_module) --[PACKAGED_BY]--> `docker-compose.gcb.yml` (container)
+- `450ecae4-2404-4bd0-b951-eba4480d066a` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
+- `450ecae4-2404-4bd0-b951-eba4480d066a` (code_module) --[BUILT_BY]--> `ci.yml#snuba-image` (ci_job)
+- `450ecae4-2404-4bd0-b951-eba4480d066a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `450ecae4-2404-4bd0-b951-eba4480d066a` (code_module) --[PACKAGED_BY]--> `docker-compose.gcb.yml` (container)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `bump-version.yml#bump-version` (ci_job)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `ci.yml#tests` (ci_job)
@@ -270,6 +314,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/snuba
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

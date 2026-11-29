@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/etl
 # Repository Architecture Analysis: supabase/etl
 
 ## Metadata
-- **SHA**: `8c27b92d378f66b5d79165b60e43dc4bc5eb01a8`
+- **SHA**: `c4fc565255605c6a81538e3c93e316f59d833be4`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/etl
 - **component_count**: 270
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.81
+- **duplication_pct**: 0.77
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 408
+- **files_analyzed**: 436
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 202567
+- **loc**: 214381
 - **max_cognitive_complexity**: 44
 - **max_cyclomatic_complexity**: 60
-- **sloc**: 154280
+- **sloc**: 162678
 - **test_file_count**: 81
 
 # Architecture: supabase/etl
 
 ## Context
 - **Repository**: `supabase/etl`
-- **SHA**: `8c27b92d378f66b5d79165b60e43dc4bc5eb01a8`
+- **SHA**: `c4fc565255605c6a81538e3c93e316f59d833be4`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/etl
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/etl
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -52,13 +53,13 @@ graph TD;
     subgraph sg_dir_0_crates["crates (250)"]
       direction TB
       dir_0_crates["crates (250)"]:::atlasCategory
-      sub_0_0_etl["etl (137)"]:::atlasWorkflow
+      sub_0_0_etl["etl (144)"]:::atlasWorkflow
       dir_0_crates --> sub_0_0_etl
-      sub_0_1_etl_destinations["etl-destinations (90)"]:::atlasWorkflow
+      sub_0_1_etl_destinations["etl-destinations (72)"]:::atlasWorkflow
       dir_0_crates --> sub_0_1_etl_destinations
       sub_0_2_etl_config["etl-config (18)"]:::atlasWorkflow
       dir_0_crates --> sub_0_2_etl_config
-      sub_0_more["+1 more submodules (5)"]:::atlasMore
+      sub_0_more["+1 more submodules (16)"]:::atlasMore
       dir_0_crates --> sub_0_more
     end
     repo_root --> dir_0_crates
@@ -100,9 +101,9 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **ReplicationFlow** (`site/src/components/replication-flow.tsx`): UI_COMPONENT
 - **RootLayout** (`site/src/app/layout.tsx`): UI_COMPONENT
 - **activity** (`crates/etl/src/activity.rs`): module
+- **allocator** (`crates/etl-benchmarks/src/allocator.rs`): module
 - **async_result** (`crates/etl/src/destination/async_result.rs`): module
 - **auth** (`crates/etl-destinations/src/snowflake/auth.rs`): module
-- **auth** (`crates/etl-destinations/tests/snowflake/auth.rs`): module
 - **backoff** (`crates/etl-destinations/src/retry/backoff.rs`): module
 - **base** (`crates/etl-config/src/shared/base.rs`): module
 - **base** (`crates/etl/src/destination/base.rs`): module
@@ -110,53 +111,53 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **base** (`crates/etl/src/store/state/base.rs`): module
 - **batch_memory_governor** (`crates/etl/src/runtime/batch_memory_governor.rs`): module
 - **batches** (`crates/etl-destinations/src/ducklake/batches.rs`): module
+- **benchmarking** (`crates/etl-destinations/src/bigquery/benchmarking.rs`): module
+- **benchmarking** (`crates/etl-destinations/src/clickhouse/benchmarking.rs`): module
+- **benchmarking** (`crates/etl/src/benchmarking.rs`): module
+- **bigquery** (`crates/etl-benchmarks/src/hot_paths/bigquery.rs`): module
 - **bool** (`crates/etl/src/postgres/codec/bool.rs`): module
 - **buffer** (`crates/etl-destinations/src/snowflake/streaming/batch/buffer.rs`): module
 - **cache** (`crates/etl/src/store/cache.rs`): module
 - **capabilities** (`crates/etl/src/destination/capabilities.rs`): module
 - **capabilities** (`crates/etl/src/store/capabilities.rs`): module
-- **cdc_property** (`crates/etl-destinations/tests/clickhouse/cdc_property.rs`): module
 - **cdc_workload** (`crates/etl/src/test_utils/cdc_workload.rs`): module
 - **cell** (`crates/etl/src/data/cell.rs`): module
 - **channel** (`crates/etl-destinations/src/snowflake/streaming/channel.rs`): module
 - **child** (`crates/etl/src/postgres/client/child.rs`): module
 - **classify** (`crates/etl-destinations/src/retry/classify.rs`): module
+- **clickhouse** (`crates/etl-benchmarks/src/hot_paths/clickhouse.rs`): module
 - **clickhouse** (`crates/etl-config/src/clickhouse.rs`): module
 - **client** (`crates/etl-destinations/src/bigquery/client.rs`): module
 - **client** (`crates/etl-destinations/src/clickhouse/client.rs`): module
 - **client** (`crates/etl-destinations/src/ducklake/client.rs`): module
 - **client** (`crates/etl-destinations/src/snowflake/client.rs`): module
+- **codec** (`crates/etl-benchmarks/src/hot_paths/codec.rs`): module
 - **common** (`crates/etl-benchmarks/src/common.rs`): module
-- **common** (`crates/etl-destinations/tests/snowflake/common.rs`): module
 - **compose** (`scripts/network-tests/compose.yaml`): module
 - **config** (`crates/etl-destinations/src/ducklake/config.rs`): module
 - **config** (`crates/etl-destinations/src/snowflake/config.rs`): module
 - **config** (`crates/etl/src/config.rs`): module
+- **connect_error** (`crates/etl/src/postgres/connect_error.rs`): module
 - **connection** (`crates/etl-config/src/shared/connection.rs`): module
 - **constants** (`crates/etl/src/constants.rs`): module
 - **copy** (`crates/etl/src/replication/table_sync/copy.rs`): module
 - **copy_cdc_differential** (`crates/etl/tests/copy_cdc_differential.rs`): module
 - **core** (`crates/etl-destinations/src/bigquery/core.rs`): module
 - **core** (`crates/etl-destinations/src/clickhouse/core.rs`): module
-- **core** (`crates/etl-destinations/src/ducklake/core.rs`): module
-- **core** (`crates/etl-destinations/src/snowflake/core.rs`): module
-- **crash_replay** (`crates/etl-destinations/tests/bigquery/crash_replay.rs`): module
-- **crash_replay** (`crates/etl-destinations/tests/ducklake/crash_replay.rs`): module
-- **crash_replay** (`crates/etl-destinations/tests/snowflake/crash_replay.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.65/100)
-- **Technical Debt Score**: 51.35
-- **Estimated Remediation Effort**: 67.50h
+- **Overall Grade**: `F` (48.23/100)
+- **Technical Debt Score**: 51.77
+- **Estimated Remediation Effort**: 372.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.27 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.81%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1689, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `C` | 72.33 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.77%, dead_code=0 |
+| Dependency Health | `A` | 97.10 | 0.15 | dependencies=1675, outdated=0, vulnerable=97, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.58, max_cognitive=44, fitness_violations=2, oversized_files=1 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=4, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=11, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=308, secrets=4, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -170,7 +171,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **etl-config** (`crates/etl-config`, rust, cargo)
 - **etl-destinations** (`crates/etl-destinations`, rust, cargo) -> internal deps: `etl, etl-config, etl-maintenance, etl-postgres, etl-telemetry`
 - **etl-examples** (`crates/etl-examples`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations`
-- **etl-maintenance** (`crates/etl-maintenance`, rust, cargo) -> internal deps: `etl, etl-config`
+- **etl-maintenance** (`crates/etl-maintenance`, rust, cargo) -> internal deps: `etl, etl-config, etl-telemetry`
 - **etl-postgres** (`crates/etl-postgres`, rust, cargo) -> internal deps: `etl-config`
 - **etl-replicator** (`crates/etl-replicator`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-maintenance, etl-telemetry`
 - **etl-telemetry** (`crates/etl-telemetry`, rust, cargo) -> internal deps: `etl-config`
@@ -178,13 +179,55 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1689 | **Vulnerabilities**: 0 | **Secrets**: 4
+- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 308 | **Secrets**: 4
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jfv-g3fh-xq3v`** `tokio-rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-458v-4hrf-g3m4`** `socket2` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4jwc-w2hc-78qv`** `tonic` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:186` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:200` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:214` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:357` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1003` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:359` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1021` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `anyhow` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
@@ -197,9 +240,11 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - `axum` `*` (cargo, `crates/etl-telemetry/Cargo.toml`)
 - `base64` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
 - `byteorder` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
+- `bytes` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
 - `bytes` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
 - `bytes` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `bytes` `*` (cargo, `crates/etl/Cargo.toml`)
+- `chrono` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
 - `chrono` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
 - `chrono` `*` (cargo, `crates/etl-maintenance/Cargo.toml`)
 - `chrono` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
@@ -215,14 +260,13 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - `const-oid` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-maintenance/Cargo.toml`)
-- `etl` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
-- `etl` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
-- ... (+1659 more dependencies)
+- ... (+1645 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -327,6 +371,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/etl
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -334,8 +379,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/etl (16 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 24 jobs)"]
+  pipeline_root(["supabase/etl (17 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (10 workflows · 25 jobs)"]
     direction TB
     subgraph sg_wf_0_Benchmark["Benchmark (2 jobs)"]
       direction TB
@@ -366,48 +411,48 @@ graph TD;
       job_6_build --> job_6_deploy
     end
     pipeline_root --> wf_6_Docs
-    subgraph sg_wf_10_Property_tests["Property tests (2 jobs)"]
+    subgraph sg_wf_11_Property_tests["Property tests (2 jobs)"]
       direction TB
-      wf_10_Property_tests(["Trigger: Property tests"]):::atlasWorkflow
-      job_10_test_build["test-build"]:::atlasJob
-      job_10_test["test"]:::atlasJob
-      wf_10_Property_tests --> job_10_test_build
-      job_10_test_build --> job_10_test
+      wf_11_Property_tests(["Trigger: Property tests"]):::atlasWorkflow
+      job_11_test_build["test-build"]:::atlasJob
+      job_11_test["test"]:::atlasJob
+      wf_11_Property_tests --> job_11_test_build
+      job_11_test_build --> job_11_test
     end
-    pipeline_root --> wf_10_Property_tests
+    pipeline_root --> wf_11_Property_tests
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 11 jobs)"]
     direction TB
-    subgraph sg_wf_11_Publish_image["Publish image (3 jobs)"]
+    subgraph sg_wf_12_Publish_image["Publish image (3 jobs)"]
       direction TB
-      wf_11_Publish_image(["Trigger: Publish image"]):::atlasWorkflow
-      job_11_route["route"]:::atlasJob
-      job_11_image["image"]:::atlasJob
-      job_11_release["release"]:::atlasJob
-      wf_11_Publish_image --> job_11_route
-      job_11_route --> job_11_image
-      job_11_route --> job_11_release
-    end
-    pipeline_root --> wf_11_Publish_image
-    subgraph sg_wf_12_Release["Release (3 jobs)"]
-      direction TB
-      wf_12_Release(["Trigger: Release"]):::atlasWorkflow
-      job_12_tag["tag"]:::atlasJob
+      wf_12_Publish_image(["Trigger: Publish image"]):::atlasWorkflow
+      job_12_route["route"]:::atlasJob
       job_12_image["image"]:::atlasJob
       job_12_release["release"]:::atlasJob
-      wf_12_Release --> job_12_tag
-      job_12_tag --> job_12_image
-      job_12_tag --> job_12_release
-      job_12_image --> job_12_release
+      wf_12_Publish_image --> job_12_route
+      job_12_route --> job_12_image
+      job_12_route --> job_12_release
     end
-    pipeline_root --> wf_12_Release
-    subgraph sg_wf_13_Publish_image__reusable_["Publish image (reusable) (4 jobs)"]
+    pipeline_root --> wf_12_Publish_image
+    subgraph sg_wf_13_Release["Release (3 jobs)"]
       direction TB
-      wf_13_Publish_image__reusable_(["Trigger: Publish image (reusable)"]):::atlasWorkflow
-      job_13_prepare["prepare"]:::atlasJob
-      wf_13_Publish_image__reusable_ --> job_13_prepare
+      wf_13_Release(["Trigger: Release"]):::atlasWorkflow
+      job_13_tag["tag"]:::atlasJob
+      job_13_image["image"]:::atlasJob
+      job_13_release["release"]:::atlasJob
+      wf_13_Release --> job_13_tag
+      job_13_tag --> job_13_image
+      job_13_tag --> job_13_release
+      job_13_image --> job_13_release
     end
-    pipeline_root --> wf_13_Publish_image__reusable_
+    pipeline_root --> wf_13_Release
+    subgraph sg_wf_14_Publish_image__reusable_["Publish image (reusable) (4 jobs)"]
+      direction TB
+      wf_14_Publish_image__reusable_(["Trigger: Publish image (reusable)"]):::atlasWorkflow
+      job_14_prepare["prepare"]:::atlasJob
+      wf_14_Publish_image__reusable_ --> job_14_prepare
+    end
+    pipeline_root --> wf_14_Publish_image__reusable_
   end
   subgraph sg_grp_2_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
@@ -418,9 +463,9 @@ graph TD;
   end
   subgraph sg_grp_3_CI___Verification["CI & Verification (1 workflows · 1 jobs)"]
     direction TB
-    wf_14_Tests__reusable_["Tests (reusable) (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_14_Tests__reusable_
+    wf_15_Tests__reusable_["Tests (reusable) (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_15_Tests__reusable_
   end
-  wf_more["+6 more workflows"]:::atlasMore
+  wf_more["+7 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

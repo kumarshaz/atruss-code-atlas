@@ -1,6 +1,6 @@
 {
   "repository": "zulip/docker-zulip",
-  "sha": "2c89f8f69dcae3fd0f998ffed91da22055e3a238",
+  "sha": "921b41b19471ac1e3c4da2ecf9010b0525c49f26",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 19,
@@ -1388,7 +1388,7 @@
   ],
   "architecture_components": [
     {
-      "name": "e3dc750f-1c88-433b-811f-ede708058c9c",
+      "name": "2a41d9e6-c8ac-492c-ad19-172f07bb600d",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1504,10 +1504,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.47,
-    "overall_grade": "D",
-    "technical_debt_score": 34.53,
-    "remediation_hours": 33.63,
+    "overall_score": 56.33,
+    "overall_grade": "F",
+    "technical_debt_score": 43.67,
+    "remediation_hours": 67.92,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1518,10 +1518,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 40.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=32, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1539,10 +1539,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 92.39,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=46, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=46, outdated=0, vulnerable=7, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1656,7 +1656,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5p39-cfhj-2xmp",
+        "GHSA-82r6-8w77-94w6",
+        "PYSEC-2026-4024",
+        "PYSEC-2026-4025"
+      ]
     },
     {
       "name": "babel",
@@ -1682,7 +1687,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6q48-6c7w-9gw2",
+        "PYSEC-2026-4320"
+      ]
     },
     {
       "name": "charset-normalizer",
@@ -1760,7 +1768,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-65pc-fj4g-8rjx",
+        "PYSEC-2026-215"
+      ]
     },
     {
       "name": "imagesize",
@@ -1877,7 +1888,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5239-wwwm-4pmq",
+        "PYSEC-2026-2987"
+      ]
     },
     {
       "name": "pyyaml",
@@ -1903,7 +1917,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "roman-numerals",
@@ -2085,7 +2102,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82w8-qh3p-5jfq",
+        "GHSA-86qp-5c8j-p5mr",
+        "GHSA-jp82-jpqv-5vv3",
+        "GHSA-wqp7-x3pw-xc5r",
+        "GHSA-x746-7m8f-x49c",
+        "PYSEC-2026-161",
+        "PYSEC-2026-2280",
+        "PYSEC-2026-2281",
+        "PYSEC-2026-248",
+        "PYSEC-2026-249"
+      ]
     },
     {
       "name": "urllib3",
@@ -2098,7 +2126,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8988-9cw3-xx77",
+        "GHSA-gh4c-6fx4-qh6g",
+        "GHSA-mf9v-mfxr-j63j",
+        "GHSA-qccp-gfcp-xxvc",
+        "GHSA-vxq7-64xx-v4gw",
+        "PYSEC-2026-141",
+        "PYSEC-2026-142",
+        "PYSEC-2026-4175",
+        "PYSEC-2026-4176",
+        "PYSEC-2026-4177"
+      ]
     },
     {
       "name": "uvicorn",
@@ -2153,7 +2192,424 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5p39-cfhj-2xmp",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.12.1",
+      "installed_version": "4.12.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 15
+    },
+    {
+      "id": "GHSA-82r6-8w77-94w6",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.12.1",
+      "installed_version": "4.12.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 15
+    },
+    {
+      "id": "PYSEC-2026-4024",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.12.1",
+      "installed_version": "4.12.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 15
+    },
+    {
+      "id": "PYSEC-2026-4025",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.12.1",
+      "installed_version": "4.12.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 15
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "package": "certifi",
+      "purl": "pkg:pypi/certifi@2026.1.4",
+      "installed_version": "2026.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 36
+    },
+    {
+      "id": "PYSEC-2026-4320",
+      "package": "certifi",
+      "purl": "pkg:pypi/certifi@2026.1.4",
+      "installed_version": "2026.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 36
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "package": "idna",
+      "purl": "pkg:pypi/idna@3.11",
+      "installed_version": "3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 132
+    },
+    {
+      "id": "PYSEC-2026-215",
+      "package": "idna",
+      "purl": "pkg:pypi/idna@3.11",
+      "installed_version": "3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 132
+    },
+    {
+      "id": "GHSA-5239-wwwm-4pmq",
+      "package": "pygments",
+      "purl": "pkg:pypi/pygments@2.19.2",
+      "installed_version": "2.19.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 251
+    },
+    {
+      "id": "PYSEC-2026-2987",
+      "package": "pygments",
+      "purl": "pkg:pypi/pygments@2.19.2",
+      "installed_version": "2.19.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 251
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests@2.32.5",
+      "installed_version": "2.32.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 286
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests@2.32.5",
+      "installed_version": "2.32.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 286
+    },
+    {
+      "id": "GHSA-82w8-qh3p-5jfq",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "GHSA-86qp-5c8j-p5mr",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "GHSA-jp82-jpqv-5vv3",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "GHSA-wqp7-x3pw-xc5r",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "GHSA-x746-7m8f-x49c",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "PYSEC-2026-161",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "PYSEC-2026-2280",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "PYSEC-2026-2281",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "PYSEC-2026-248",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "PYSEC-2026-249",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.52.1",
+      "installed_version": "0.52.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 456
+    },
+    {
+      "id": "GHSA-8988-9cw3-xx77",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "GHSA-gh4c-6fx4-qh6g",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "GHSA-mf9v-mfxr-j63j",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "GHSA-qccp-gfcp-xxvc",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "GHSA-vxq7-64xx-v4gw",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "PYSEC-2026-141",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "PYSEC-2026-142",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "PYSEC-2026-4175",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "PYSEC-2026-4176",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    },
+    {
+      "id": "PYSEC-2026-4177",
+      "package": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.6.3",
+      "installed_version": "2.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 468
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
@@ -2191,6 +2647,27 @@
       "target": "kubernetes",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "2a41d9e6-c8ac-492c-ad19-172f07bb600d",
+      "source_type": "code_module",
+      "target": "dockerfile-build.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "2a41d9e6-c8ac-492c-ad19-172f07bb600d",
+      "source_type": "code_module",
+      "target": "dockerfile.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "2a41d9e6-c8ac-492c-ad19-172f07bb600d",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
     },
     {
       "source": "ci/certbot",
@@ -2323,27 +2800,6 @@
       "source_type": "code_module",
       "target": "helm/zulip/values.yaml",
       "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e3dc750f-1c88-433b-811f-ede708058c9c",
-      "source_type": "code_module",
-      "target": "dockerfile-build.yaml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "e3dc750f-1c88-433b-811f-ede708058c9c",
-      "source_type": "code_module",
-      "target": "dockerfile.yaml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "e3dc750f-1c88-433b-811f-ede708058c9c",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {

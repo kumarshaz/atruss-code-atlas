@@ -1,18 +1,18 @@
 {
   "repository": "grafana/ai-sdk",
-  "sha": "edcebe5e9acf9a7a50d89268b534a708c5e201cb",
+  "sha": "876ec81fc7ed77e5536c03b4f988afeb75cd847f",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 819,
-    "loc": 198359,
-    "sloc": 176552,
-    "component_count": 255,
-    "avg_cyclomatic_complexity": 3.35,
-    "max_cyclomatic_complexity": 49,
+    "files_analyzed": 980,
+    "loc": 230292,
+    "sloc": 204839,
+    "component_count": 256,
+    "avg_cyclomatic_complexity": 17.28,
+    "max_cyclomatic_complexity": 101,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.77,
-    "max_cognitive_complexity": 75,
-    "duplication_pct": 6.82,
+    "avg_cognitive_complexity": 26.17,
+    "max_cognitive_complexity": 161,
+    "duplication_pct": 6.24,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -24,9 +24,15 @@
     "file_complexities": [
       {
         "file": "ai-gateway/test/providerwire-v4/gateway-command.test.ts",
-        "loc": 4775,
-        "cyclomatic": 694,
-        "cognitive": 289
+        "loc": 5038,
+        "cyclomatic": 725,
+        "cognitive": 292
+      },
+      {
+        "file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "loc": 594,
+        "cyclomatic": 101,
+        "cognitive": 161
       },
       {
         "file": "test/conformance/tools/upgrade-baseline.mjs",
@@ -110,12 +116,6 @@
         "file": "release/tooling/authorization-evidence.mjs",
         "loc": 132,
         "cyclomatic": 19,
-        "cognitive": 21
-      },
-      {
-        "file": "test/integration/sse-wire-format.test.ts",
-        "loc": 186,
-        "cyclomatic": 15,
         "cognitive": 21
       },
       {
@@ -525,6 +525,101 @@
         "confidence": 0.5
       },
       {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "OpenAI",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "accessSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "assert",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "constants",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "createServer",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "isAbsolute",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "join",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "mkdtempSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "readFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "readdirSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "resolve",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "rmSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "spawn",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "test",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "tmpdir",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "writeFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "z",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ai-gateway/test/openai-chat-completions-adapter/command.test.ts",
+        "target_symbol": "zodResponseFormat",
+        "confidence": 0.5
+      },
+      {
         "source_file": "ai-gateway/test/providerwire-v4/capture.ts",
         "target_symbol": "GatewayProviderSettings",
         "confidence": 0.5
@@ -578,104 +673,9 @@
         "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
         "target_symbol": "GatewayModelNotFoundError",
         "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "GatewayProviderSettings",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "GatewayRateLimitError",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "LanguageModelV4StreamPart",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "assert",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "baseURL",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "collect",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "createGateway",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "describe",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "events",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "fetch",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "it",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "message",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "metadata",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "model",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "read",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "request",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/client-consumption.test.ts",
-        "target_symbol": "stream",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/configured-discovery.test.ts",
-        "target_symbol": "ConfiguredRoute",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ai-gateway/test/providerwire-v4/configured-discovery.test.ts",
-        "target_symbol": "assert",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 1403,
+    "test_file_count": 1549,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -756,7 +756,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -766,7 +766,8 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "id": "go-cache",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Check formatting",
@@ -796,7 +797,28 @@
             {
               "name": "Test",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "env": {
+                "GOFLAGS": "-tags=ci_separate_chat_completions_contract"
+              },
               "run": "mise run test-short"
+            },
+            {
+              "name": "Save Go module downloads",
+              "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'grafana/ai-sdk' && steps.go-cache.outputs.module-hit != 'true' }}",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "${{ steps.go-cache.outputs.module-path }}",
+                "key": "${{ steps.go-cache.outputs.module-key }}"
+              }
+            },
+            {
+              "name": "Save Go build seed",
+              "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'grafana/ai-sdk' && steps.go-cache.outputs.build-hit != 'true' }}",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "${{ steps.go-cache.outputs.build-path }}",
+                "key": "${{ steps.go-cache.outputs.build-key }}"
+              }
             }
           ]
         },
@@ -821,7 +843,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -831,16 +853,18 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "id": "go-cache",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
-              "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "name": "Restore lint analysis seed",
+              "id": "lint-cache",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
-                "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}",
                 "path": "${{ runner.temp }}/golangci-lint",
-                "key": "${{ runner.os }}-${{ runner.arch }}-golangci-${{ hashFiles('mise.toml', '.golangci.yml', '**/go.mod', '**/go.sum') }}-${{ github.sha }}",
-                "restore-keys": "${{ runner.os }}-${{ runner.arch }}-golangci-${{ hashFiles('mise.toml', '.golangci.yml', '**/go.mod', '**/go.sum') }}-\n"
+                "key": "golangci-v3-${{ hashFiles('mise.toml', '.golangci.yml', '**/go.mod', '**/go.sum') }}-${{ steps.go-cache.outputs.build-key }}",
+                "restore-keys": "golangci-v3-${{ hashFiles('mise.toml', '.golangci.yml', '**/go.mod', '**/go.sum') }}-${{ steps.go-cache.outputs.build-prefix }}"
               }
             },
             {
@@ -850,6 +874,15 @@
                 "GOLANGCI_LINT_CACHE": "${{ runner.temp }}/golangci-lint"
               },
               "run": "mise run lint"
+            },
+            {
+              "name": "Save lint analysis seed",
+              "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'grafana/ai-sdk' && steps.lint-cache.outputs.cache-hit != 'true' }}",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "${{ runner.temp }}/golangci-lint",
+                "key": "${{ steps.lint-cache.outputs.cache-primary-key }}"
+              }
             }
           ]
         },
@@ -874,7 +907,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -884,12 +917,37 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "id": "go-cache",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
+              "with": {
+                "build-flavor": "race"
+              }
             },
             {
               "name": "Test with the race detector",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "env": {
+                "GOFLAGS": "-tags=ci_separate_chat_completions_contract"
+              },
               "run": "mise run test-race"
+            },
+            {
+              "uses": "./.github/actions/restore-pnpm-store",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
+            },
+            {
+              "name": "Official Gateway Chat Completions command contracts",
+              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "run": "mise run test-openai-chat-completions-adapter"
+            },
+            {
+              "name": "Save Go build seed",
+              "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'grafana/ai-sdk' && steps.go-cache.outputs.build-hit != 'true' }}",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "${{ steps.go-cache.outputs.build-path }}",
+                "key": "${{ steps.go-cache.outputs.build-key }}"
+              }
             }
           ]
         },
@@ -906,7 +964,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
                 "version": "2026.5.4",
@@ -940,7 +998,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -950,12 +1008,16 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Test module policy fixtures",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "run": "mise run test-module-policy"
+            },
+            {
+              "uses": "./.github/actions/restore-pnpm-store",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Test CI source and artifact gates",
@@ -1000,7 +1062,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -1010,7 +1072,11 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
+            },
+            {
+              "uses": "./.github/actions/restore-pnpm-store",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Validate parity baseline",
@@ -1023,9 +1089,10 @@
               "run": "mise run test-providerwire-v4"
             },
             {
-              "name": "Fetch pinned upstream fixtures",
+              "name": "Fetch upstream provider fixture release tags",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
-              "run": "commit=$(awk '/^  commit:/ { print $2 }' test/conformance/upstream.yaml)\ngit init \"$RUNNER_TEMP/vercel-ai\"\ngit -C \"$RUNNER_TEMP/vercel-ai\" remote add origin https://github.com/vercel/ai.git\ngit -C \"$RUNNER_TEMP/vercel-ai\" fetch --depth=1 origin \"$commit\"\n"
+              "working-directory": "test/conformance/tools",
+              "run": "refs=$(node --input-type=module -e '\n  import { providerFixtureReleases } from \"./coverage-inventory.mts\";\n  for (const { ref } of providerFixtureReleases(\"..\")) console.log(`${ref}:${ref}`);\n')\nmapfile -t refspecs <<< \"$refs\"\ngit init \"$RUNNER_TEMP/vercel-ai\"\ngit -C \"$RUNNER_TEMP/vercel-ai\" fetch --no-tags --depth=1 https://github.com/vercel/ai.git \"${refspecs[@]}\"\n"
             },
             {
               "name": "Validate parity coverage",
@@ -1036,7 +1103,7 @@
               "run": "mise run parity-coverage"
             },
             {
-              "name": "Report provider API shape parity",
+              "name": "Check provider API shape parity",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "run": "mise run parity-provider-shape"
             }
@@ -1063,7 +1130,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -1073,7 +1140,7 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Resolve pnpm store path",
@@ -1083,7 +1150,7 @@
             },
             {
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
               "with": {
                 "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}",
                 "path": "${{ steps.pnpm-store.outputs.path }}",
@@ -1120,7 +1187,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -1130,11 +1197,14 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Gateway tests",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "env": {
+                "GOFLAGS": "-tags=ci_separate_chat_completions_contract"
+              },
               "run": "mise run test-ai-gateway"
             }
           ]
@@ -1161,7 +1231,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -1176,9 +1246,10 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "id": "go-cache",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
               "with": {
-                "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}"
+                "build-flavor": "plugin"
               }
             },
             {
@@ -1189,7 +1260,7 @@
             },
             {
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
               "with": {
                 "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}",
                 "path": "${{ steps.pnpm-store.outputs.path }}",
@@ -1218,6 +1289,15 @@
               "run": "mise run validate-ai-gateway-plugin"
             },
             {
+              "name": "Save Go build seed",
+              "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'grafana/ai-sdk' && steps.go-cache.outputs.build-hit != 'true' }}",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "${{ steps.go-cache.outputs.build-path }}",
+                "key": "${{ steps.go-cache.outputs.build-key }}"
+              }
+            },
+            {
               "name": "Resolve Playwright version",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "id": "playwright",
@@ -1225,7 +1305,7 @@
             },
             {
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
               "with": {
                 "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}",
                 "path": "~/.cache/ms-playwright",
@@ -1236,9 +1316,6 @@
               "name": "Plugin end-to-end tests",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "timeout-minutes": 10,
-              "env": {
-                "GRAFANA_VERSION": "nightly@sha256:5d4bd69f298a7d45b3e14e93d65cd4636cc77619eea120bc1d065662c1b1ceb3"
-              },
               "run": "mise run test-ai-gateway-e2e"
             },
             {
@@ -1338,7 +1415,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
               "with": {
                 "cache": "${{ !startsWith(github.ref, 'refs/tags/') }}",
@@ -1348,7 +1425,7 @@
             },
             {
               "uses": "./.github/actions/cache-go",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}"
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}"
             },
             {
               "name": "Resolve pnpm store path",
@@ -1358,7 +1435,7 @@
             },
             {
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "if": "${{ github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true' }}",
+              "if": "${{ !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}",
               "with": {
                 "lookup-only": "${{ startsWith(github.ref, 'refs/tags/') }}",
                 "path": "${{ steps.pnpm-store.outputs.path }}",
@@ -1404,7 +1481,7 @@
           "id": "build-test",
           "name": "build-test",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": [
             "changes"
           ],
@@ -1414,7 +1491,7 @@
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "changes"
           ],
@@ -1424,7 +1501,7 @@
           "id": "race",
           "name": "race",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": [
             "changes"
           ],
@@ -1442,7 +1519,7 @@
           "id": "module-resolution",
           "name": "module-resolution",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "changes"
           ],
@@ -1452,7 +1529,7 @@
           "id": "parity-baseline",
           "name": "parity-baseline",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "changes"
           ],
@@ -1482,7 +1559,7 @@
           "id": "plugin-build",
           "name": "Build and test AI Gateway plugin",
           "runner": "ubuntu-latest",
-          "steps_count": 18,
+          "steps_count": 19,
           "needs": [
             "changes"
           ],
@@ -1562,7 +1639,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 45,
-          "end_line": 94,
+          "end_line": 111,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1572,8 +1649,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 96,
-          "end_line": 134,
+          "start_line": 113,
+          "end_line": 159,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1583,8 +1660,8 @@
           "message": "Job 'race' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 136,
-          "end_line": 163,
+          "start_line": 161,
+          "end_line": 207,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1594,8 +1671,8 @@
           "message": "Job 'docs-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 165,
-          "end_line": 181,
+          "start_line": 209,
+          "end_line": 225,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1605,8 +1682,8 @@
           "message": "Job 'module-resolution' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 183,
-          "end_line": 226,
+          "start_line": 227,
+          "end_line": 273,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1616,8 +1693,8 @@
           "message": "Job 'parity-baseline' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 228,
-          "end_line": 277,
+          "start_line": 275,
+          "end_line": 331,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1627,8 +1704,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 279,
-          "end_line": 320,
+          "start_line": 333,
+          "end_line": 374,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1638,8 +1715,8 @@
           "message": "Job 'gateway-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 322,
-          "end_line": 350,
+          "start_line": 376,
+          "end_line": 406,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1649,8 +1726,8 @@
           "message": "Job 'plugin-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 352,
-          "end_line": 474,
+          "start_line": 408,
+          "end_line": 536,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1660,8 +1737,8 @@
           "message": "Job 'plugin-validation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 476,
-          "end_line": 516,
+          "start_line": 538,
+          "end_line": 578,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1671,8 +1748,8 @@
           "message": "Job 'conformance-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 518,
-          "end_line": 581,
+          "start_line": 580,
+          "end_line": 643,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1875,7 +1952,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "if": "steps.files.outputs.has_openspec == 'true'",
               "with": {
                 "version": "2026.5.4",
@@ -1978,7 +2055,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "version": "2026.5.4",
                 "install_args": "node",
@@ -2007,7 +2084,7 @@
             "attestations": "write",
             "pull-requests": "read"
           },
-          "uses": "grafana/plugin-ci-workflows/.github/workflows/cd.yml@ci-cd-workflows/v12.0.1",
+          "uses": "grafana/plugin-ci-workflows/.github/workflows/cd.yml@ci-cd-workflows/v12.1.1",
           "with": {
             "branch": "${{ github.sha }}",
             "environment": "dev",
@@ -2098,8 +2175,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'update-plugin-version' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
-        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches."
       ],
       "anti_patterns": [
         {
@@ -2156,17 +2232,6 @@
           "start_line": 13,
           "end_line": 118,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-ai-gateway-dev.yml",
-          "start_line": 42,
-          "end_line": 61,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -2232,7 +2297,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "version": "2026.5.4",
                 "install_args": "node",
@@ -2262,7 +2327,7 @@
             "attestations": "write",
             "pull-requests": "read"
           },
-          "uses": "grafana/plugin-ci-workflows/.github/workflows/cd.yml@ci-cd-workflows/v12.0.1",
+          "uses": "grafana/plugin-ci-workflows/.github/workflows/cd.yml@ci-cd-workflows/v12.1.1",
           "with": {
             "branch": "${{ inputs.commit }}",
             "environment": "ops",
@@ -2352,8 +2417,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
-        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches."
       ],
       "anti_patterns": [
         {
@@ -2399,17 +2463,6 @@
           "start_line": 17,
           "end_line": 114,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-ai-gateway-ops.yml",
-          "start_line": 47,
-          "end_line": 66,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -2477,7 +2530,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "version": "2026.5.4",
                 "install_args": "node go python pnpm",
@@ -2593,7 +2646,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "version": "2026.5.4",
                 "experimental": true
@@ -2713,7 +2766,7 @@
               }
             },
             {
-              "uses": "jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b",
+              "uses": "jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785",
               "with": {
                 "cache": false,
                 "version": "2026.5.4",
@@ -2783,6 +2836,12 @@
     }
   ],
   "architecture_components": [
+    {
+      "name": "active_tools_test",
+      "type": "module",
+      "file": "active_tools_test.go",
+      "line": 1
+    },
     {
       "name": "agent",
       "type": "module",
@@ -2982,18 +3041,6 @@
       "line": 1
     },
     {
-      "name": "provider_options",
-      "type": "module",
-      "file": "provider_options.go",
-      "line": 1
-    },
-    {
-      "name": "provider_options_test",
-      "type": "module",
-      "file": "provider_options_test.go",
-      "line": 1
-    },
-    {
       "name": "provider_prompt_test",
       "type": "module",
       "file": "provider_prompt_test.go",
@@ -3027,6 +3074,12 @@
       "name": "stream",
       "type": "module",
       "file": "stream.go",
+      "line": 1
+    },
+    {
+      "name": "stream_lifecycle_test",
+      "type": "module",
+      "file": "stream_lifecycle_test.go",
       "line": 1
     },
     {
@@ -3204,9 +3257,93 @@
       "line": 1
     },
     {
+      "name": "ui_tool_error_text_test",
+      "type": "module",
+      "file": "ui_tool_error_text_test.go",
+      "line": 1
+    },
+    {
       "name": "Magefile",
       "type": "module",
       "file": "ai-gateway/Magefile.go",
+      "line": 1
+    },
+    {
+      "name": "contract_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/contract_test.go",
+      "line": 1
+    },
+    {
+      "name": "errors",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/errors.go",
+      "line": 1
+    },
+    {
+      "name": "errors_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/errors_test.go",
+      "line": 1
+    },
+    {
+      "name": "handler",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/handler.go",
+      "line": 1
+    },
+    {
+      "name": "handler_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/handler_test.go",
+      "line": 1
+    },
+    {
+      "name": "request",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/request.go",
+      "line": 1
+    },
+    {
+      "name": "response_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/response_test.go",
+      "line": 1
+    },
+    {
+      "name": "settings_native_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/settings_native_test.go",
+      "line": 1
+    },
+    {
+      "name": "settings_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/settings_test.go",
+      "line": 1
+    },
+    {
+      "name": "stream",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/stream.go",
+      "line": 1
+    },
+    {
+      "name": "translate",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/translate.go",
+      "line": 1
+    },
+    {
+      "name": "translate_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/translate_test.go",
+      "line": 1
+    },
+    {
+      "name": "wire_types",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/wire_types.go",
       "line": 1
     },
     {
@@ -3612,6 +3749,60 @@
       "line": 1
     },
     {
+      "name": "definition",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/definition.go",
+      "line": 1
+    },
+    {
+      "name": "doc",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/doc.go",
+      "line": 1
+    },
+    {
+      "name": "phase",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/phase.go",
+      "line": 1
+    },
+    {
+      "name": "source",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/source.go",
+      "line": 1
+    },
+    {
+      "name": "default_instructions",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/tenanttype/default_instructions.go",
+      "line": 1
+    },
+    {
+      "name": "default_settings",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/tenanttype/default_settings.go",
+      "line": 1
+    },
+    {
+      "name": "doc",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/tenanttype/doc.go",
+      "line": 1
+    },
+    {
+      "name": "tenanttype",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/tenanttype/tenanttype.go",
+      "line": 1
+    },
+    {
+      "name": "tenanttype_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/extension/tenanttype/tenanttype_test.go",
+      "line": 1
+    },
+    {
       "name": "doc",
       "type": "module",
       "file": "ai-gateway/pkg/gateway/doc.go",
@@ -3678,6 +3869,48 @@
       "line": 1
     },
     {
+      "name": "calldefaults",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/calldefaults/calldefaults.go",
+      "line": 1
+    },
+    {
+      "name": "calldefaults_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/calldefaults/calldefaults_test.go",
+      "line": 1
+    },
+    {
+      "name": "doc",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/calldefaults/doc.go",
+      "line": 1
+    },
+    {
+      "name": "instructions",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/calldefaults/instructions.go",
+      "line": 1
+    },
+    {
+      "name": "settings",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/calldefaults/settings.go",
+      "line": 1
+    },
+    {
+      "name": "extensions",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/config/extensions.go",
+      "line": 1
+    },
+    {
+      "name": "extensions_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/config/extensions_test.go",
+      "line": 1
+    },
+    {
       "name": "fallback_test",
       "type": "module",
       "file": "ai-gateway/pkg/internal/config/fallback_test.go",
@@ -3732,6 +3965,186 @@
       "line": 1
     },
     {
+      "name": "calldefaults_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/calldefaults_test.go",
+      "line": 1
+    },
+    {
+      "name": "doc",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/doc.go",
+      "line": 1
+    },
+    {
+      "name": "helpers_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/helpers_test.go",
+      "line": 1
+    },
+    {
+      "name": "host",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/host.go",
+      "line": 1
+    },
+    {
+      "name": "host_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/host_test.go",
+      "line": 1
+    },
+    {
+      "name": "namespace",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/namespace.go",
+      "line": 1
+    },
+    {
+      "name": "observations",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/observations.go",
+      "line": 1
+    },
+    {
+      "name": "pipeline",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/pipeline.go",
+      "line": 1
+    },
+    {
+      "name": "pipeline_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/pipeline_test.go",
+      "line": 1
+    },
+    {
+      "name": "plan",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/plan.go",
+      "line": 1
+    },
+    {
+      "name": "plan_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/plan_test.go",
+      "line": 1
+    },
+    {
+      "name": "registry",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/registry.go",
+      "line": 1
+    },
+    {
+      "name": "registry_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/registry_test.go",
+      "line": 1
+    },
+    {
+      "name": "tenant",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/tenant.go",
+      "line": 1
+    },
+    {
+      "name": "tenantcache",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/tenantcache.go",
+      "line": 1
+    },
+    {
+      "name": "tenantcache_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/extensionhost/tenantcache_test.go",
+      "line": 1
+    },
+    {
+      "name": "call_defaults_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/call_defaults_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_admission_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_admission_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_available_models",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_available_models.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_available_models_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_available_models_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_chat_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_chat_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_endpoints_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_endpoints_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_health",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_health.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_health_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_health_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_route",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_route.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_route_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_route_test.go",
+      "line": 1
+    },
+    {
+      "name": "catalog_routes_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/catalog_routes_test.go",
+      "line": 1
+    },
+    {
+      "name": "chat_defaults_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/chat_defaults_test.go",
+      "line": 1
+    },
+    {
+      "name": "chat_extensions_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/chat_extensions_test.go",
+      "line": 1
+    },
+    {
+      "name": "extensions_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/extensions_test.go",
+      "line": 1
+    },
+    {
       "name": "gateway",
       "type": "module",
       "file": "ai-gateway/pkg/internal/gateway/gateway.go",
@@ -3741,6 +4154,18 @@
       "name": "gateway_test",
       "type": "module",
       "file": "ai-gateway/pkg/internal/gateway/gateway_test.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_admission_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/middleware_admission_test.go",
+      "line": 1
+    },
+    {
+      "name": "native_proxy_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/gateway/native_proxy_test.go",
       "line": 1
     },
     {
@@ -3792,6 +4217,78 @@
       "line": 1
     },
     {
+      "name": "constants",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/constants.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_client_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/middleware_client_gen.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_codec_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/middleware_codec_gen.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_object_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/middleware_object_gen.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_schema_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/middleware_schema_gen.go",
+      "line": 1
+    },
+    {
+      "name": "middleware_spec_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/middleware/v1alpha1/middleware_spec_gen.go",
+      "line": 1
+    },
+    {
+      "name": "constants",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/constants.go",
+      "line": 1
+    },
+    {
+      "name": "modelcatalog_client_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/modelcatalog_client_gen.go",
+      "line": 1
+    },
+    {
+      "name": "modelcatalog_codec_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/modelcatalog_codec_gen.go",
+      "line": 1
+    },
+    {
+      "name": "modelcatalog_object_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/modelcatalog_object_gen.go",
+      "line": 1
+    },
+    {
+      "name": "modelcatalog_schema_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/modelcatalog_schema_gen.go",
+      "line": 1
+    },
+    {
+      "name": "modelcatalog_spec_gen",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/modelcatalog/v1alpha1/modelcatalog_spec_gen.go",
+      "line": 1
+    },
+    {
       "name": "model",
       "type": "module",
       "file": "ai-gateway/pkg/internal/nativemodel/model.go",
@@ -3822,466 +4319,29 @@
       "line": 1
     },
     {
+      "name": "endpoint",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/outbound/endpoint.go",
+      "line": 1
+    },
+    {
+      "name": "endpoint_test",
+      "type": "module",
+      "file": "ai-gateway/pkg/internal/outbound/endpoint_test.go",
+      "line": 1
+    },
+    {
       "name": "outbound",
       "type": "module",
       "file": "ai-gateway/pkg/internal/outbound/outbound.go",
       "line": 1
     },
     {
-      "name": "outbound_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/outbound/outbound_test.go",
-      "line": 1
-    },
-    {
-      "name": "handler",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/pluginlog/handler.go",
-      "line": 1
-    },
-    {
-      "name": "handler_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/pluginlog/handler_test.go",
-      "line": 1
-    },
-    {
-      "name": "compose",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/routing/compose.go",
-      "line": 1
-    },
-    {
-      "name": "compose_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/routing/compose_test.go",
-      "line": 1
-    },
-    {
-      "name": "controls",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/routing/controls.go",
-      "line": 1
-    },
-    {
-      "name": "controls_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/routing/controls_test.go",
-      "line": 1
-    },
-    {
-      "name": "agent_export_timeout_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/agent_export_timeout_test.go",
-      "line": 1
-    },
-    {
-      "name": "approval_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/approval_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "catalog",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/catalog.go",
-      "line": 1
-    },
-    {
-      "name": "catalog_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/catalog_test.go",
-      "line": 1
-    },
-    {
-      "name": "fallback_acceptance_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/fallback_acceptance_test.go",
-      "line": 1
-    },
-    {
-      "name": "fallback_correlation_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/fallback_correlation_test.go",
-      "line": 1
-    },
-    {
-      "name": "fallback_route_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/fallback_route_test.go",
-      "line": 1
-    },
-    {
-      "name": "function_tools_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/function_tools_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "generated_file_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/generated_file_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "generated_file_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/generated_file_test.go",
-      "line": 1
-    },
-    {
-      "name": "model_log_policy",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_log_policy.go",
-      "line": 1
-    },
-    {
-      "name": "model_log_policy_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_log_policy_test.go",
-      "line": 1
-    },
-    {
-      "name": "model_observability",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_observability.go",
-      "line": 1
-    },
-    {
-      "name": "model_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "model_observers_helpers_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_observers_helpers_test.go",
-      "line": 1
-    },
-    {
-      "name": "model_observers_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/model_observers_test.go",
-      "line": 1
-    },
-    {
-      "name": "native_options_concurrency_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/native_options_concurrency_test.go",
-      "line": 1
-    },
-    {
-      "name": "native_options_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/native_options_test.go",
-      "line": 1
-    },
-    {
-      "name": "observation",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/observation.go",
-      "line": 1
-    },
-    {
-      "name": "observation_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/observation_test.go",
-      "line": 1
-    },
-    {
-      "name": "outbound_model_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/outbound_model_test.go",
-      "line": 1
-    },
-    {
-      "name": "physical_attempts",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/physical_attempts.go",
-      "line": 1
-    },
-    {
-      "name": "physical_attempts_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/physical_attempts_test.go",
-      "line": 1
-    },
-    {
-      "name": "raw_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/raw_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "reasoning_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/reasoning_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "routed",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/routed.go",
-      "line": 1
-    },
-    {
-      "name": "routed_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/routed_test.go",
-      "line": 1
-    },
-    {
-      "name": "selection",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/selection.go",
-      "line": 1
-    },
-    {
-      "name": "selection_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/selection_test.go",
-      "line": 1
-    },
-    {
-      "name": "server_fallbacks_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/server_fallbacks_test.go",
-      "line": 1
-    },
-    {
-      "name": "sources_adoption_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/sources_adoption_test.go",
-      "line": 1
-    },
-    {
-      "name": "sources_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/sources_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "stream_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/stream_test.go",
-      "line": 1
-    },
-    {
-      "name": "structured_output_client_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/structured_output_client_test.go",
-      "line": 1
-    },
-    {
-      "name": "structured_output_observability_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/structured_output_observability_test.go",
-      "line": 1
-    },
-    {
-      "name": "structured_output_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/structured_output_test.go",
-      "line": 1
-    },
-    {
-      "name": "telemetry",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/telemetry.go",
-      "line": 1
-    },
-    {
-      "name": "telemetry_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/telemetry_test.go",
-      "line": 1
-    },
-    {
-      "name": "translation_test",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/service/translation_test.go",
-      "line": 1
-    },
-    {
-      "name": "approvals_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/approvals_test.go",
-      "line": 1
-    },
-    {
-      "name": "citations",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/citations.go",
-      "line": 1
-    },
-    {
-      "name": "citations_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/citations_test.go",
-      "line": 1
-    },
-    {
-      "name": "discovery",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/discovery.go",
-      "line": 1
-    },
-    {
-      "name": "discovery_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/discovery_test.go",
-      "line": 1
-    },
-    {
-      "name": "doc",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/doc.go",
-      "line": 1
-    },
-    {
-      "name": "error_response",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/error_response.go",
-      "line": 1
-    },
-    {
-      "name": "errors",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/errors.go",
-      "line": 1
-    },
-    {
-      "name": "errors_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/errors_test.go",
-      "line": 1
-    },
-    {
-      "name": "file_inputs",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/file_inputs.go",
-      "line": 1
-    },
-    {
-      "name": "function_tools",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/function_tools.go",
-      "line": 1
-    },
-    {
-      "name": "function_tools_native_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/function_tools_native_test.go",
-      "line": 1
-    },
-    {
-      "name": "function_tools_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/function_tools_test.go",
-      "line": 1
-    },
-    {
-      "name": "generated_file_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/generated_file_test.go",
-      "line": 1
-    },
-    {
-      "name": "handler",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/handler.go",
-      "line": 1
-    },
-    {
-      "name": "handler_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/handler_test.go",
-      "line": 1
-    },
-    {
-      "name": "host_error_writer",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/host_error_writer.go",
-      "line": 1
-    },
-    {
-      "name": "host_error_writer_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/host_error_writer_test.go",
-      "line": 1
-    },
-    {
-      "name": "invalid_output_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/invalid_output_test.go",
-      "line": 1
-    },
-    {
-      "name": "metadata_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/metadata_test.go",
-      "line": 1
-    },
-    {
-      "name": "native_options_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/native_options_test.go",
-      "line": 1
-    },
-    {
-      "name": "native_response_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/native_response_test.go",
-      "line": 1
-    },
-    {
-      "name": "provider_options_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/provider_options_test.go",
-      "line": 1
-    },
-    {
-      "name": "raw",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/raw.go",
-      "line": 1
-    },
-    {
-      "name": "raw_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/raw_test.go",
-      "line": 1
-    },
-    {
-      "name": "raw_usage_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/raw_usage_test.go",
-      "line": 1
-    },
-    {
-      "name": "reasoning",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/reasoning.go",
-      "line": 1
-    },
-    {
-      "name": "reasoning_native_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/reasoning_native_test.go",
-      "line": 1
-    },
-    {
-      "name": "reasoning_test",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/reasoning_test.go",
-      "line": 1
-    },
-    {
-      "name": "request",
-      "type": "module",
-      "file": "ai-gateway/providerwire/v4/request.go",
-      "line": 1
+      "name": "@ai-sdk/openai-chat-completions-adapter-contract",
+      "type": "MODULE",
+      "file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
     },
     {
       "name": "@ai-sdk/providerwire-v4-contract",
@@ -4320,31 +4380,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 59.97,
+    "overall_score": 45.69,
     "overall_grade": "F",
-    "technical_debt_score": 40.03,
-    "remediation_hours": 46.62,
+    "technical_debt_score": 54.31,
+    "remediation_hours": 53.58,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 61.37,
-        "grade": "D",
+        "score": 33.64,
+        "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.35, max_cc=49, duplication=6.82%, dead_code=1"
+        "details": "avg_cc=17.28, max_cc=101, duplication=6.24%, dead_code=1"
       },
       "security": {
         "name": "Security",
-        "score": 75.0,
-        "grade": "C",
+        "score": 54.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=0"
+        "details": "vulnerabilities=3, secrets=1, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 48.0,
+        "score": 18.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.77, max_cognitive=75, fitness_violations=2, oversized_files=3"
+        "details": "avg_cognitive=26.17, max_cognitive=161, fitness_violations=2, oversized_files=4"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -4355,17 +4415,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.77,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=847, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=872, outdated=0, vulnerable=4, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=8, operational_antipatterns=31, parallel_branches=True"
+        "details": "workflows=8, operational_antipatterns=29, parallel_branches=True"
       }
     }
   },
@@ -4385,9 +4445,9 @@
     },
     {
       "name": "github.com/go-jose/go-jose/v4",
-      "version": "4.1.6",
+      "version": "4.1.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.9",
       "manifest_file": "ai-gateway/go.mod",
       "line": 12,
       "is_direct": true,
@@ -4515,9 +4575,9 @@
     },
     {
       "name": "github.com/grafana/authlib",
-      "version": "0.0.0-20260922202713-e3b571f7135d",
+      "version": "0.0.0-20261120113603-423cd15e9545",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/authlib@0.0.0-20260922202713-e3b571f7135d",
+      "purl": "pkg:golang/github.com/grafana/authlib@0.0.0-20261120113603-423cd15e9545",
       "manifest_file": "ai-gateway/go.mod",
       "line": 22,
       "is_direct": true,
@@ -4528,9 +4588,9 @@
     },
     {
       "name": "github.com/grafana/authlib/types",
-      "version": "0.0.0-20260814184937-0d62418c2815",
+      "version": "0.0.0-20261120113603-423cd15e9545",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20260814184937-0d62418c2815",
+      "purl": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261120113603-423cd15e9545",
       "manifest_file": "ai-gateway/go.mod",
       "line": 23,
       "is_direct": true,
@@ -4541,9 +4601,9 @@
     },
     {
       "name": "github.com/grafana/grafana-app-sdk",
-      "version": "0.60.16",
+      "version": "0.63.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk@0.60.16",
+      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk@0.63.4",
       "manifest_file": "ai-gateway/go.mod",
       "line": 24,
       "is_direct": true,
@@ -4553,10 +4613,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/grafana/grafana-app-sdk/plugin",
-      "version": "0.60.16",
+      "name": "github.com/grafana/grafana-app-sdk/logging",
+      "version": "0.63.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk/plugin@0.60.16",
+      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.63.4",
       "manifest_file": "ai-gateway/go.mod",
       "line": 25,
       "is_direct": true,
@@ -4567,9 +4627,9 @@
     },
     {
       "name": "github.com/grafana/grafana-plugin-sdk-go",
-      "version": "0.297.0",
+      "version": "0.300.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.297.0",
+      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.300.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 26,
       "is_direct": true,
@@ -4723,9 +4783,9 @@
     },
     {
       "name": "go.yaml.in/yaml/v4",
-      "version": "4.0.0-rc.6",
+      "version": "4.0.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v4@4.0.0-rc.6",
+      "purl": "pkg:golang/go.yaml.in/yaml/v4@4.0.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 38,
       "is_direct": true,
@@ -4736,9 +4796,9 @@
     },
     {
       "name": "google.golang.org/grpc",
-      "version": "1.84.0",
+      "version": "1.85.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/grpc@1.84.0",
+      "purl": "pkg:golang/google.golang.org/grpc@1.85.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 39,
       "is_direct": true,
@@ -4749,11 +4809,24 @@
     },
     {
       "name": "k8s.io/apimachinery",
-      "version": "0.37.1",
+      "version": "0.37.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.1",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.2",
       "manifest_file": "ai-gateway/go.mod",
       "line": 40,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "k8s.io/client-go",
+      "version": "0.37.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/k8s.io/client-go@0.37.2",
+      "manifest_file": "ai-gateway/go.mod",
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4766,7 +4839,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4779,7 +4852,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/cloud.google.com/go/auth@0.24.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 45,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4792,7 +4865,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 46,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4805,7 +4878,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/cloud.google.com/go/compute/metadata@0.10.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 47,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4818,7 +4891,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/BurntSushi/toml@1.6.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 48,
+      "line": 49,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4831,7 +4904,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/apache/arrow-go/v18@18.8.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 49,
+      "line": 50,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4844,7 +4917,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/bahlo/generic-list-go@0.2.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 50,
+      "line": 51,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4857,7 +4930,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/beorn7/perks@1.0.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 51,
+      "line": 52,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4870,7 +4943,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/bradfitz/gomemcache@0.0.0-20260422231931-4d751bb6e37c",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 52,
+      "line": 53,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4883,7 +4956,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/buger/jsonparser@1.6.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 53,
+      "line": 54,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4896,7 +4969,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/cenkalti/backoff/v5@5.0.3",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 54,
+      "line": 55,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4909,7 +4982,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/cespare/xxhash/v2@2.3.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 55,
+      "line": 56,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4922,7 +4995,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/cheekybits/genny@1.0.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 56,
+      "line": 57,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4935,7 +5008,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/clipperhouse/displaywidth@0.11.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 57,
+      "line": 58,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4948,7 +5021,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/clipperhouse/uax29/v2@2.7.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 58,
+      "line": 59,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4961,7 +5034,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/coder/websocket@1.8.15",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 59,
+      "line": 60,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4974,7 +5047,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/cpuguy83/go-md2man/v2@2.0.7",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 60,
+      "line": 61,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4987,7 +5060,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/davecgh/go-spew@1.1.2-0.20180830191138-d8f796af33cc",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 61,
+      "line": 62,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5000,7 +5073,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/emicklei/go-restful/v3@3.14.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 62,
+      "line": 63,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5013,7 +5086,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/fatih/color@1.19.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 63,
+      "line": 64,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5026,19 +5099,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/felixge/httpsnoop@1.1.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 64,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/fxamacker/cbor/v2",
-      "version": "2.9.4",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.4",
-      "manifest_file": "ai-gateway/go.mod",
       "line": 65,
       "is_direct": false,
       "license": null,
@@ -5047,12 +5107,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/getkin/kin-openapi",
-      "version": "0.149.0",
+      "name": "github.com/fxamacker/cbor/v2",
+      "version": "2.9.6",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getkin/kin-openapi@0.149.0",
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.6",
       "manifest_file": "ai-gateway/go.mod",
       "line": 66,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/getkin/kin-openapi",
+      "version": "0.153.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/getkin/kin-openapi@0.153.0",
+      "manifest_file": "ai-gateway/go.mod",
+      "line": 67,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5065,7 +5138,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-logr/logr@1.4.4",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 67,
+      "line": 68,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5078,7 +5151,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-logr/stdr@1.2.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 68,
+      "line": 69,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5091,7 +5164,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 69,
+      "line": 70,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5104,7 +5177,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 70,
+      "line": 71,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5117,7 +5190,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 71,
+      "line": 72,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5130,7 +5203,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 72,
+      "line": 73,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5143,7 +5216,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 73,
+      "line": 74,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5156,7 +5229,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 74,
+      "line": 75,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5169,7 +5242,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 75,
+      "line": 76,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5182,7 +5255,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 76,
+      "line": 77,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5195,7 +5268,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 77,
+      "line": 78,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5208,7 +5281,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 78,
+      "line": 79,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5221,7 +5294,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 79,
+      "line": 80,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5234,7 +5307,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 80,
+      "line": 81,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5247,7 +5320,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 81,
+      "line": 82,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5260,7 +5333,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 82,
+      "line": 83,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5269,11 +5342,11 @@
     },
     {
       "name": "github.com/goccy/go-json",
-      "version": "0.11.2",
+      "version": "0.12.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/goccy/go-json@0.11.2",
+      "purl": "pkg:golang/github.com/goccy/go-json@0.12.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 83,
+      "line": 84,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5286,7 +5359,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/gogo/googleapis@1.4.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 84,
+      "line": 85,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5299,7 +5372,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/gogo/protobuf@1.3.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 85,
+      "line": 86,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5312,7 +5385,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/golang/protobuf@1.5.4",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 86,
+      "line": 87,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5325,7 +5398,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/flatbuffers@25.12.19+incompatible",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 87,
+      "line": 88,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5338,7 +5411,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 88,
+      "line": 89,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5351,7 +5424,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/go-cmp@0.7.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 89,
+      "line": 90,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5364,7 +5437,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/s2a-go@0.1.11",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 90,
+      "line": 91,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5377,7 +5450,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/uuid@1.6.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 91,
+      "line": 92,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5390,7 +5463,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.24",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 92,
+      "line": 93,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5403,7 +5476,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.26.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 93,
+      "line": 94,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5416,19 +5489,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20260814134254-4a836a70f745",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 94,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/grafana/grafana-app-sdk/logging",
-      "version": "0.60.10",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.60.10",
-      "manifest_file": "ai-gateway/go.mod",
       "line": 95,
       "is_direct": false,
       "license": null,
@@ -5438,9 +5498,9 @@
     },
     {
       "name": "github.com/grafana/otel-profiling-go",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/otel-profiling-go@0.6.0",
+      "purl": "pkg:golang/github.com/grafana/otel-profiling-go@0.7.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 96,
       "is_direct": false,
@@ -5464,9 +5524,9 @@
     },
     {
       "name": "github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus@1.1.0",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus@1.1.1",
       "manifest_file": "ai-gateway/go.mod",
       "line": 98,
       "is_direct": false,
@@ -5490,9 +5550,9 @@
     },
     {
       "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
-      "version": "2.31.0",
+      "version": "2.34.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.31.0",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 100,
       "is_direct": false,
@@ -5555,9 +5615,9 @@
     },
     {
       "name": "github.com/jaegertracing/jaeger-idl",
-      "version": "0.13.2",
+      "version": "0.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/jaegertracing/jaeger-idl@0.13.2",
+      "purl": "pkg:golang/github.com/jaegertracing/jaeger-idl@0.14.0",
       "manifest_file": "ai-gateway/go.mod",
       "line": 105,
       "is_direct": false,
@@ -5581,9 +5641,9 @@
     },
     {
       "name": "github.com/klauspost/compress",
-      "version": "1.20.2",
+      "version": "1.20.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.2",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.3",
       "manifest_file": "ai-gateway/go.mod",
       "line": 107,
       "is_direct": false,
@@ -5594,9 +5654,9 @@
     },
     {
       "name": "github.com/klauspost/cpuid/v2",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.0",
+      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.1",
       "manifest_file": "ai-gateway/go.mod",
       "line": 108,
       "is_direct": false,
@@ -5620,9 +5680,9 @@
     },
     {
       "name": "github.com/mattn/go-colorable",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.15",
+      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.16",
       "manifest_file": "ai-gateway/go.mod",
       "line": 110,
       "is_direct": false,
@@ -5646,9 +5706,9 @@
     },
     {
       "name": "github.com/mattn/go-runewidth",
-      "version": "0.0.30",
+      "version": "0.0.31",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattn/go-runewidth@0.0.30",
+      "purl": "pkg:golang/github.com/mattn/go-runewidth@0.0.31",
       "manifest_file": "ai-gateway/go.mod",
       "line": 112,
       "is_direct": false,
@@ -5697,38 +5757,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/oasdiff/yaml",
-      "version": "0.1.1",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/oasdiff/yaml@0.1.1",
-      "manifest_file": "ai-gateway/go.mod",
-      "line": 116,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/oasdiff/yaml3",
-      "version": "0.0.14",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/oasdiff/yaml3@0.0.14",
-      "manifest_file": "ai-gateway/go.mod",
-      "line": 117,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "github.com/oklog/run",
       "version": "1.2.0",
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/oklog/run@1.2.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 118,
+      "line": 116,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5741,7 +5775,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/olekukonko/cat@0.0.0-20250911104152-50322a0618f6",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 119,
+      "line": 117,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5754,7 +5788,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/olekukonko/errors@1.3.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 120,
+      "line": 118,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5763,11 +5797,11 @@
     },
     {
       "name": "github.com/olekukonko/ll",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/olekukonko/ll@0.1.8",
+      "purl": "pkg:golang/github.com/olekukonko/ll@0.1.9",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 121,
+      "line": 119,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5780,7 +5814,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/olekukonko/tablewriter@1.1.5",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 122,
+      "line": 120,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/pandatix/go-abnf",
+      "version": "0.5.5",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/pandatix/go-abnf@0.5.5",
+      "manifest_file": "ai-gateway/go.mod",
+      "line": 121,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5793,7 +5840,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/patrickmn/go-cache@2.1.0+incompatible",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 123,
+      "line": 122,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5806,7 +5853,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pb33f/go-yaml@0.1.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 124,
+      "line": 123,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5819,7 +5866,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pb33f/ordered-map/v2@2.3.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 125,
+      "line": 124,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5832,7 +5879,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.33",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 126,
+      "line": 125,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5845,7 +5892,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pmezard/go-difflib@1.0.1-0.20181226105442-5d4384ee4fb2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 127,
+      "line": 126,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5858,7 +5905,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/prometheus/client_model@0.6.3",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 128,
+      "line": 127,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5867,11 +5914,11 @@
     },
     {
       "name": "github.com/prometheus/common",
-      "version": "0.72.1",
+      "version": "0.73.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus/common@0.72.1",
+      "purl": "pkg:golang/github.com/prometheus/common@0.73.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 129,
+      "line": 128,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5880,11 +5927,11 @@
     },
     {
       "name": "github.com/prometheus/procfs",
-      "version": "0.22.0",
+      "version": "0.23.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus/procfs@0.22.0",
+      "purl": "pkg:golang/github.com/prometheus/procfs@0.23.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 130,
+      "line": 129,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5897,7 +5944,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/puzpuzpuz/xsync/v4@4.5.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 131,
+      "line": 130,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5910,7 +5957,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/russross/blackfriday/v2@2.1.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 132,
+      "line": 131,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5923,7 +5970,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/spf13/pflag@1.0.10",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 133,
+      "line": 132,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5936,7 +5983,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@0.0.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 134,
+      "line": 133,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5949,7 +5996,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/tidwall/gjson@1.20.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 135,
+      "line": 134,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5962,7 +6009,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/tidwall/match@1.2.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 136,
+      "line": 135,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5975,7 +6022,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/tidwall/pretty@1.2.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 137,
+      "line": 136,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5988,7 +6035,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/tidwall/sjson@1.2.5",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 138,
+      "line": 137,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6001,7 +6048,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/unknwon/bra@0.0.0-20200517080246-1e3013ecaff8",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 139,
+      "line": 138,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6014,7 +6061,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/unknwon/com@1.0.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 140,
+      "line": 139,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6027,7 +6074,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/unknwon/log@0.0.0-20200308114134-929b1006e34a",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 141,
+      "line": 140,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6040,7 +6087,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/urfave/cli@1.22.17",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 142,
+      "line": 141,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6053,7 +6100,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/x448/float16@0.8.4",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 143,
+      "line": 142,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6066,7 +6113,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/zeebo/xxh3@1.1.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 144,
+      "line": 143,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6079,7 +6126,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 145,
+      "line": 144,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6092,7 +6139,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace@0.72.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 146,
+      "line": 145,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6105,7 +6152,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.72.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 147,
+      "line": 146,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6118,7 +6165,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 148,
+      "line": 147,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6131,7 +6178,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/samplers/jaegerremote@0.38.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 149,
+      "line": 148,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6144,7 +6191,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 150,
+      "line": 149,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6157,7 +6204,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 151,
+      "line": 150,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6170,7 +6217,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 152,
+      "line": 151,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6183,7 +6230,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 153,
+      "line": 152,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6196,7 +6243,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 154,
+      "line": 153,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6209,7 +6256,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 155,
+      "line": 154,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6222,7 +6269,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 156,
+      "line": 155,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6235,7 +6282,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 157,
+      "line": 156,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6244,11 +6291,11 @@
     },
     {
       "name": "go.yaml.in/yaml/v3",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.6",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 158,
+      "line": 157,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6261,7 +6308,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 159,
+      "line": 158,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6270,11 +6317,11 @@
     },
     {
       "name": "golang.org/x/exp",
-      "version": "0.0.0-20260908205506-85c1c2202aba",
+      "version": "0.0.0-20261113113407-e3970619a1a4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/exp@0.0.0-20260908205506-85c1c2202aba",
+      "purl": "pkg:golang/golang.org/x/exp@0.0.0-20261113113407-e3970619a1a4",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 160,
+      "line": 159,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6287,7 +6334,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 161,
+      "line": 160,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6296,11 +6343,11 @@
     },
     {
       "name": "golang.org/x/oauth2",
-      "version": "0.37.0",
+      "version": "0.38.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "purl": "pkg:golang/golang.org/x/oauth2@0.38.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 162,
+      "line": 161,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6313,7 +6360,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 163,
+      "line": 162,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6326,7 +6373,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 164,
+      "line": 163,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6339,7 +6386,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/term@0.48.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 165,
+      "line": 164,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6352,7 +6399,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 166,
+      "line": 165,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6365,7 +6412,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/time@0.16.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 167,
+      "line": 166,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6378,7 +6425,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/jsonpatch/v3@3.0.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 168,
+      "line": 167,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6391,7 +6438,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/orderedmap@0.1.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 169,
+      "line": 168,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6404,7 +6451,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/api@0.301.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 170,
+      "line": 169,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6413,11 +6460,11 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261012220534-4341edf3f941",
+      "version": "0.0.0-20261110000943-09e21b237f2c",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261012220534-4341edf3f941",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261110000943-09e21b237f2c",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 171,
+      "line": 170,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6426,11 +6473,11 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261012220534-4341edf3f941",
+      "version": "0.0.0-20261104224025-d1e00e9f33ab",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261012220534-4341edf3f941",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261104224025-d1e00e9f33ab",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 172,
+      "line": 171,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6443,7 +6490,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 173,
+      "line": 172,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6456,7 +6503,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/fsnotify/fsnotify.v1@1.4.7",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 174,
+      "line": 173,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6469,7 +6516,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/inf.v0@0.9.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 175,
+      "line": 174,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6482,7 +6529,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/yaml.v3@3.0.1",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 176,
+      "line": 175,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6491,11 +6538,11 @@
     },
     {
       "name": "k8s.io/api",
-      "version": "0.37.1",
+      "version": "0.37.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/api@0.37.1",
+      "purl": "pkg:golang/k8s.io/api@0.37.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 177,
+      "line": 176,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6504,24 +6551,11 @@
     },
     {
       "name": "k8s.io/apiextensions-apiserver",
-      "version": "0.37.1",
+      "version": "0.37.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.1",
+      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 178,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "k8s.io/client-go",
-      "version": "0.37.1",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.1",
-      "manifest_file": "ai-gateway/go.mod",
-      "line": 179,
+      "line": 177,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6534,7 +6568,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/klog/v2@2.140.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 180,
+      "line": 178,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6547,7 +6581,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/utils@0.0.0-20261023123148-ca04ba58ecab",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 181,
+      "line": 179,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6560,7 +6594,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/json@0.0.0-20260909141634-11ed52e25bc5",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 182,
+      "line": 180,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6573,7 +6607,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/randfill@1.0.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 183,
+      "line": 181,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6586,7 +6620,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 184,
+      "line": 182,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6599,7 +6633,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/yaml@1.6.0",
       "manifest_file": "ai-gateway/go.mod",
-      "line": 185,
+      "line": 183,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -6955,7 +6989,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "identity-obj-proxy",
@@ -7245,9 +7281,9 @@
     },
     {
       "name": "@grafana/data",
-      "version": "13.3.0",
+      "version": "13.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40grafana/data@13.3.0",
+      "purl": "pkg:npm/%40grafana/data@13.3.1",
       "manifest_file": "ai-gateway/package.json",
       "line": 76,
       "is_direct": true,
@@ -7258,9 +7294,9 @@
     },
     {
       "name": "@grafana/i18n",
-      "version": "13.3.0",
+      "version": "13.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40grafana/i18n@13.3.0",
+      "purl": "pkg:npm/%40grafana/i18n@13.3.1",
       "manifest_file": "ai-gateway/package.json",
       "line": 77,
       "is_direct": true,
@@ -7271,9 +7307,9 @@
     },
     {
       "name": "@grafana/runtime",
-      "version": "13.3.0",
+      "version": "13.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40grafana/runtime@13.3.0",
+      "purl": "pkg:npm/%40grafana/runtime@13.3.1",
       "manifest_file": "ai-gateway/package.json",
       "line": 78,
       "is_direct": true,
@@ -7284,9 +7320,9 @@
     },
     {
       "name": "@grafana/schema",
-      "version": "13.3.0",
+      "version": "13.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40grafana/schema@13.3.0",
+      "purl": "pkg:npm/%40grafana/schema@13.3.1",
       "manifest_file": "ai-gateway/package.json",
       "line": 79,
       "is_direct": true,
@@ -7297,9 +7333,9 @@
     },
     {
       "name": "@grafana/ui",
-      "version": "13.3.0",
+      "version": "13.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40grafana/ui@13.3.0",
+      "purl": "pkg:npm/%40grafana/ui@13.3.1",
       "manifest_file": "ai-gateway/package.json",
       "line": 80,
       "is_direct": true,
@@ -7361,10 +7397,75 @@
       "vulnerability_ids": []
     },
     {
-      "name": "ai",
-      "version": "7.0.159",
+      "name": "openai",
+      "version": "6.49.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ai@7.0.159",
+      "purl": "pkg:npm/openai@6.49.0",
+      "manifest_file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@types/node",
+      "version": "25.9.9",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40types/node@25.9.9",
+      "manifest_file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "tsx",
+      "version": "4.23.15",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/tsx@4.23.15",
+      "manifest_file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "line": 15,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/typescript@7.0.2",
+      "manifest_file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/zod@4.6.7",
+      "manifest_file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ai",
+      "version": "7.0.179",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/ai@7.0.179",
       "manifest_file": "ai-gateway/test/providerwire-v4/package.json",
       "line": 16,
       "is_direct": true,
@@ -7375,9 +7476,9 @@
     },
     {
       "name": "@ai-sdk/gateway",
-      "version": "4.0.132",
+      "version": "4.0.152",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.132",
+      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.152",
       "manifest_file": "ai-gateway/test/providerwire-v4/package.json",
       "line": 17,
       "is_direct": true,
@@ -7388,9 +7489,9 @@
     },
     {
       "name": "@ai-sdk/provider",
-      "version": "4.0.35",
+      "version": "4.0.39",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider@4.0.35",
+      "purl": "pkg:npm/%40ai-sdk/provider@4.0.39",
       "manifest_file": "ai-gateway/test/providerwire-v4/package.json",
       "line": 18,
       "is_direct": true,
@@ -7401,9 +7502,9 @@
     },
     {
       "name": "@ai-sdk/provider-utils",
-      "version": "5.0.72",
+      "version": "5.0.83",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.72",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
       "manifest_file": "ai-gateway/test/providerwire-v4/package.json",
       "line": 19,
       "is_direct": true,
@@ -12948,7 +13049,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimist",
@@ -13771,9 +13874,9 @@
     },
     {
       "name": "ai",
-      "version": "7.0.159",
+      "version": "7.0.179",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ai@7.0.159",
+      "purl": "pkg:npm/ai@7.0.179",
       "manifest_file": "test/cli/package.json",
       "line": 9,
       "is_direct": true,
@@ -13784,9 +13887,9 @@
     },
     {
       "name": "@ai-sdk/provider-utils",
-      "version": "5.0.72",
+      "version": "5.0.83",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.72",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
       "manifest_file": "test/cli/package.json",
       "line": 10,
       "is_direct": true,
@@ -14681,9 +14784,9 @@
     },
     {
       "name": "@ai-sdk/amazon-bedrock",
-      "version": "5.0.130",
+      "version": "5.0.146",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.130",
+      "purl": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.146",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 17,
       "is_direct": true,
@@ -14694,9 +14797,9 @@
     },
     {
       "name": "@ai-sdk/anthropic",
-      "version": "4.0.94",
+      "version": "4.0.107",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/anthropic@4.0.94",
+      "purl": "pkg:npm/%40ai-sdk/anthropic@4.0.107",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 18,
       "is_direct": true,
@@ -14707,9 +14810,9 @@
     },
     {
       "name": "@ai-sdk/openai",
-      "version": "4.0.106",
+      "version": "4.0.122",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/openai@4.0.106",
+      "purl": "pkg:npm/%40ai-sdk/openai@4.0.122",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 19,
       "is_direct": true,
@@ -14720,9 +14823,9 @@
     },
     {
       "name": "@ai-sdk/openai-compatible",
-      "version": "3.0.82",
+      "version": "3.0.94",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/openai-compatible@3.0.82",
+      "purl": "pkg:npm/%40ai-sdk/openai-compatible@3.0.94",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 20,
       "is_direct": true,
@@ -14733,9 +14836,9 @@
     },
     {
       "name": "@ai-sdk/provider",
-      "version": "4.0.35",
+      "version": "4.0.39",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider@4.0.35",
+      "purl": "pkg:npm/%40ai-sdk/provider@4.0.39",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 21,
       "is_direct": true,
@@ -14746,9 +14849,9 @@
     },
     {
       "name": "@ai-sdk/provider-utils",
-      "version": "5.0.72",
+      "version": "5.0.83",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.72",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 22,
       "is_direct": true,
@@ -14759,9 +14862,9 @@
     },
     {
       "name": "ai",
-      "version": "7.0.159",
+      "version": "7.0.179",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ai@7.0.159",
+      "purl": "pkg:npm/ai@7.0.179",
       "manifest_file": "test/conformance/tools/package.json",
       "line": 23,
       "is_direct": true,
@@ -14781,7 +14884,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-48c2-rrv3-qjmp"
+      ]
     },
     {
       "name": "zod",
@@ -14797,12 +14902,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "@babel/parser",
+      "version": "7.29.9",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40babel/parser@7.29.9",
+      "manifest_file": "test/conformance/tools/package.json",
+      "line": 28,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "@types/node",
       "version": "25.5.0",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@25.5.0",
       "manifest_file": "test/conformance/tools/package.json",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14815,7 +14933,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx@4.20.0",
       "manifest_file": "test/conformance/tools/package.json",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14828,7 +14946,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@7.0.0",
       "manifest_file": "test/conformance/tools/package.json",
-      "line": 30,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14837,9 +14955,9 @@
     },
     {
       "name": "@ai-sdk/provider-utils",
-      "version": "5.0.72",
+      "version": "5.0.83",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.72",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
       "manifest_file": "test/integration/package.json",
       "line": 9,
       "is_direct": true,
@@ -14850,9 +14968,9 @@
     },
     {
       "name": "@ai-sdk/react",
-      "version": "4.0.163",
+      "version": "4.0.183",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ai-sdk/react@4.0.163",
+      "purl": "pkg:npm/%40ai-sdk/react@4.0.183",
       "manifest_file": "test/integration/package.json",
       "line": 10,
       "is_direct": true,
@@ -14889,9 +15007,9 @@
     },
     {
       "name": "ai",
-      "version": "7.0.159",
+      "version": "7.0.179",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ai@7.0.159",
+      "purl": "pkg:npm/ai@7.0.179",
       "manifest_file": "test/integration/package.json",
       "line": 13,
       "is_direct": true,
@@ -14979,12 +15097,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "github.com/anthropics/anthropic-sdk-go",
+      "version": "1.80.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/anthropics/anthropic-sdk-go@1.80.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 6,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "github.com/grafana/ai-sdk",
       "version": "0.1.0-alpha.5",
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/ai-sdk@0.1.0-alpha.5",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 6,
+      "line": 7,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14997,7 +15128,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/ai-sdk/middleware/logger@0.1.0-alpha.2",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 7,
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/grafana/ai-sdk/providers/anthropic",
+      "version": "0.1.0-alpha.3",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/grafana/ai-sdk/providers/anthropic@0.1.0-alpha.3",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 9,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15010,7 +15154,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/ai-sdk/providers/grafana@0.1.0-alpha.2",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 8,
+      "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/grafana/ai-sdk/providers/openai-compatible",
+      "version": "0.1.0-alpha.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/grafana/ai-sdk/providers/openai-compatible@0.1.0-alpha.2",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 11,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -15023,8 +15180,47 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/stretchr/testify@1.12.1",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 9,
+      "line": 12,
       "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "cloud.google.com/go/auth",
+      "version": "0.24.1",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.1",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 16,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "cloud.google.com/go/auth/oauth2adapt",
+      "version": "0.3.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 17,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "cloud.google.com/go/compute/metadata",
+      "version": "0.10.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/cloud.google.com/go/compute/metadata@0.10.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 18,
+      "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
@@ -15036,7 +15232,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/bahlo/generic-list-go@0.2.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 13,
+      "line": 19,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15049,7 +15245,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/buger/jsonparser@1.6.1",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 14,
+      "line": 20,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15062,7 +15258,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/cespare/xxhash/v2@2.3.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 15,
+      "line": 21,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/felixge/httpsnoop",
+      "version": "1.1.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/felixge/httpsnoop@1.1.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 22,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15075,7 +15284,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 16,
+      "line": 23,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15088,7 +15297,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-logr/logr@1.4.4",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 17,
+      "line": 24,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15101,7 +15310,46 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/go-logr/stdr@1.2.2",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 18,
+      "line": 25,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/google/s2a-go",
+      "version": "0.1.11",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/google/s2a-go@0.1.11",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 26,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/googleapis/enterprise-certificate-proxy",
+      "version": "0.3.24",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.24",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 27,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/googleapis/gax-go/v2",
+      "version": "2.26.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.26.2",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 28,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15114,7 +15362,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/authlib@0.0.0-20260814184937-0d62418c2815",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 19,
+      "line": 29,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15127,7 +15375,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20260814184937-0d62418c2815",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 20,
+      "line": 30,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15140,7 +15388,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20260108123158-1a1acfb6ef2e",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 21,
+      "line": 31,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15153,7 +15401,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/invopop/jsonschema@0.14.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 22,
+      "line": 32,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15166,7 +15414,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/patrickmn/go-cache@2.1.0+incompatible",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 23,
+      "line": 33,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15179,7 +15427,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pb33f/go-yaml@0.1.1",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 24,
+      "line": 34,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15192,7 +15440,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pb33f/ordered-map/v2@2.3.2",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 25,
+      "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15205,7 +15453,72 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/santhosh-tekuri/jsonschema/v6@6.0.3",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 26,
+      "line": 36,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/standard-webhooks/standard-webhooks/libraries",
+      "version": "0.0.1",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@0.0.1",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 37,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/tidwall/gjson",
+      "version": "1.20.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/tidwall/gjson@1.20.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 38,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/tidwall/match",
+      "version": "1.2.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/tidwall/match@1.2.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 39,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/tidwall/pretty",
+      "version": "1.2.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/tidwall/pretty@1.2.2",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 40,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/tidwall/sjson",
+      "version": "1.2.5",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/tidwall/sjson@1.2.5",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 41,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15218,7 +15531,33 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 27,
+      "line": 42,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
+      "version": "0.72.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@0.72.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 43,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "0.72.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.72.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 44,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15231,7 +15570,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 28,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15244,7 +15583,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 29,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15257,7 +15596,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 30,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15270,7 +15609,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 31,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15283,7 +15622,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 32,
+      "line": 49,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/crypto",
+      "version": "0.59.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 50,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15296,7 +15648,20 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 33,
+      "line": 51,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/oauth2",
+      "version": "0.37.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 52,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15305,11 +15670,11 @@
     },
     {
       "name": "golang.org/x/sync",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sync@0.24.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 34,
+      "line": 53,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15318,11 +15683,11 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 35,
+      "line": 54,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15331,11 +15696,37 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.43.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 36,
+      "line": 55,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/time",
+      "version": "0.16.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/time@0.16.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 56,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/api",
+      "version": "0.301.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/api@0.301.0",
+      "manifest_file": "test/integration/testserver/go.mod",
+      "line": 57,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15348,7 +15739,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261012220534-4341edf3f941",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 37,
+      "line": 58,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15361,7 +15752,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/grpc@1.84.0",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 38,
+      "line": 59,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15374,7 +15765,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
       "manifest_file": "test/integration/testserver/go.mod",
-      "line": 39,
+      "line": 60,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15382,7 +15773,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@14.0.0",
+      "installed_version": "14.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ai-gateway/package.json",
+      "line": 48
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 1106
+    },
+    {
+      "id": "GHSA-48c2-rrv3-qjmp",
+      "package": "yaml",
+      "purl": "pkg:npm/yaml@2.7.0",
+      "installed_version": "2.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "test/conformance/tools/package.json",
+      "line": 24
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -15401,7 +15832,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (75.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (161.0) exceeds policy threshold (25.0).",
       "source_component": "ai-gateway/test/providerwire-v4/gateway-command.test.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -15414,7 +15845,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (49.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).",
       "source_component": "ai-gateway/test/providerwire-v4/gateway-command.test.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -15426,7 +15857,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "4c24d0b1-08c9-4388-9405-dfe82a3640b3",
+      "source": "2eb331df-81db-44a1-8526-f15ce06d8626",
       "source_type": "code_module",
       "target": "ai-gateway/.config/docker-compose-base.yaml",
       "target_type": "container",
@@ -15559,7 +15990,7 @@
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "test/conformance",
+      "source": "test/conformance/tools",
       "source_type": "code_module",
       "target": "ci.yml#parity-baseline",
       "target_type": "ci_job",
@@ -15598,6 +16029,13 @@
     {
       "name": "@grafana/aigateway-app",
       "path": "ai-gateway",
+      "ecosystem": "react_ts_js",
+      "manager": "pnpm",
+      "internal_dependencies": []
+    },
+    {
+      "name": "@ai-sdk/openai-chat-completions-adapter-contract",
+      "path": "ai-gateway/test/openai-chat-completions-adapter",
       "ecosystem": "react_ts_js",
       "manager": "pnpm",
       "internal_dependencies": []

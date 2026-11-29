@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "frontend",
-  "sha": "e65584e7243d8cdfa2e6425adc063211324dfb2a",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "55b43df5b5ab4f8913f4d0111855f129afc7ffe3",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -1873,6 +1873,17 @@
           "start_line": 19,
           "end_line": 96,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release' step 3 uses unpinned action 'home-assistant/actions/helpers/verify-version@2026.11.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 39,
+          "end_line": 39,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",

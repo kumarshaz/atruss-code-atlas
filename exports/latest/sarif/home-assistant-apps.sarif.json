@@ -10,6 +10,25 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
+              "id": "ATRUSS-PIPE-008",
+              "name": "UNPINNED_ACTION",
+              "shortDescription": {
+                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -74,6 +93,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/actions-lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/apps",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'hadolint' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -95,6 +141,33 @@
             "category": "pipeline",
             "repository": "home-assistant/apps",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'hadolint' step 2 uses unpinned action 'hadolint/hadolint-action@v3.5.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/apps",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -125,6 +198,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'yamllint' step 2 uses unpinned action 'frenck/action-yamllint@v1.5'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/apps",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -152,30 +252,30 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'update' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@2.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/repository-updater.yaml",
+                  "uri": ".github/workflows/lint.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 13,
-                  "endLine": 16
+                  "startLine": 52,
+                  "endLine": 52
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "HIGH",
             "category": "pipeline",
             "repository": "home-assistant/apps",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for laurent22/joplin
 # Repository Architecture Analysis: laurent22/joplin
 
 ## Metadata
-- **SHA**: `087d613c0c967a682970615260d57cfe1bd6135e`
+- **SHA**: `c22ff6cc14d43844baf8f8f78e16769c967c762e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.5
-- **avg_cyclomatic_complexity**: 2.47
-- **component_count**: 475
-- **dead_code_count**: 76
+- **avg_cyclomatic_complexity**: 2.48
+- **component_count**: 476
+- **dead_code_count**: 74
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 82.22
+- **duplication_pct**: 82.2
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4005
+- **files_analyzed**: 4044
 - **fitness_passed**: False
-- **fitness_violation_count**: 243
+- **fitness_violation_count**: 247
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 499714
+- **loc**: 505446
 - **max_cognitive_complexity**: 397
 - **max_cyclomatic_complexity**: 106
-- **sloc**: 358263
-- **test_file_count**: 2244
+- **sloc**: 362919
+- **test_file_count**: 2274
 
 # Architecture: laurent22/joplin
 
 ## Context
 - **Repository**: `laurent22/joplin`
-- **SHA**: `087d613c0c967a682970615260d57cfe1bd6135e`
+- **SHA**: `c22ff6cc14d43844baf8f8f78e16769c967c762e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for laurent22/joplin
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — laurent22/joplin
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["laurent22/joplin (475 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (470)"]
+    repo_root(["laurent22/joplin (476 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (471)"]
       direction TB
-      dir_0_packages["packages (470)"]:::atlasCategory
+      dir_0_packages["packages (471)"]:::atlasCategory
       sub_0_0_onenote_converter["onenote-converter (170)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_onenote_converter
-      sub_0_1_server["server (113)"]:::atlasWorkflow
+      sub_0_1_server["server (114)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_server
       sub_0_2_app_cli["app-cli (58)"]:::atlasWorkflow
       dir_0_packages --> sub_0_2_app_cli
@@ -68,16 +69,16 @@ graph TD;
     repo_root --> dir_2_Assets
     dir_3__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_3__root_
-    sub_0_1_server -.->|"328 deps"| sub_0_more
-    sub_0_more -.->|"14 deps"| sub_0_1_server
+    sub_0_1_server -.->|"341 deps"| sub_0_more
+    sub_0_more -.->|"15 deps"| sub_0_1_server
     linkStyle 9 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 475 across 4 module group(s):
+Showing top 60 representative components out of 476 across 4 module group(s):
 
-- **Module `packages`** (470 components — module: 169, API_ROUTE: 116, UI_COMPONENT: 63)
+- **Module `packages`** (471 components — module: 169, API_ROUTE: 117, UI_COMPONENT: 63)
 - **Module `.yarn`** (2 components — MODULE: 2)
 - **Module `Assets`** (2 components — MODULE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -95,7 +96,9 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 - **POST_admin_users** (`packages/server/src/routes/admin/users.ts`): API_ROUTE (deps: BaseModel, Day, ErrorUnprocessableEntity, GET_stripe_:id, Hour, Minute (+8 more))
 - **GET_stripe_:id** (`packages/server/src/routes/index/stripe.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, FileController, Hour, Minute, Month (+7 more))
 - **POST_stripe_:id** (`packages/server/src/routes/index/stripe.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, FileController, Hour, Minute, Month (+7 more))
+- **GET_home** (`packages/server/src/routes/index/home.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, GET_stripe_:id, Hour, Minute, Month (+6 more))
 - **ItemModel** (`packages/server/src/models/ItemModel.ts`): DATA_ACCESS_LAYER (deps: BaseChangeModel, BaseModel, ChangeModel, Day, ErrorUnprocessableEntity, FileController (+6 more))
+- **POST_home** (`packages/server/src/routes/index/home.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, GET_stripe_:id, Hour, Minute, Month (+6 more))
 - **SubscriptionModel** (`packages/server/src/models/SubscriptionModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+5 more))
 - **BaseChangeModel** (`packages/server/src/models/ChangeModel/BaseChangeModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, ChangeModel, Day, FileController, Hour, Minute (+4 more))
 - **GET_admin_tasks** (`packages/server/src/routes/admin/tasks.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, Hour, Minute, Month, NotificationModel (+4 more))
@@ -105,13 +108,13 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 - **POST_applications_:id_confirm** (`packages/server/src/routes/index/applications.ts`): API_ROUTE (deps: ApplicationModel, BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute (+4 more))
 - **POST_applications_:id_delete** (`packages/server/src/routes/index/applications.ts`): API_ROUTE (deps: ApplicationModel, BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute (+4 more))
 - **RecoveryCodeModel** (`packages/server/src/models/RecoveryCodeModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, FileController, Hour, Minute (+4 more))
+- **ShareModel** (`packages/server/src/models/ShareModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+4 more))
 - **TaskService** (`packages/server/src/services/TaskService.ts`): SERVICE (deps: BaseService, Day, ErrorUnprocessableEntity, FileController, Hour, Minute (+4 more))
 - **GET_changes** (`packages/server/src/routes/index/changes.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, Hour, Minute, Month, MustacheService (+3 more))
 - **GET_items** (`packages/server/src/routes/index/items.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, Hour, Minute, Month, MustacheService (+3 more))
 - **GET_items_:id_content** (`packages/server/src/routes/index/items.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, Hour, Minute, Month, MustacheService (+3 more))
 - **ResourceService** (`packages/lib/services/ResourceService.ts`): SERVICE (deps: BaseModel, BaseService, Day, Hour, Minute, Month (+3 more))
 - **SessionModel** (`packages/server/src/models/SessionModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+3 more))
-- **ShareModel** (`packages/server/src/models/ShareModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+3 more))
 - **UserItemModel** (`packages/server/src/models/UserItemModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+3 more))
 - **BaseService** (`packages/server/src/services/BaseService.ts`): SERVICE (deps: Day, FileController, Hour, Minute, Month, NotificationType (+2 more))
 - **FullViewer** (`packages/pdf-viewer/FullViewer.tsx`): UI_COMPONENT (deps: CloseButton, DownloadButton, GotoInput, MessageService, OpenLinkButton, PrintButton (+2 more))
@@ -127,35 +130,33 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 - **POST_admin_user_deletions** (`packages/server/src/routes/admin/user_deletions.ts`): API_ROUTE (deps: Day, ErrorUnprocessableEntity, Hour, Minute, Month, NotificationType (+2 more))
 - **PUT_api_batch_items** (`packages/server/src/routes/api/batch_items.ts`): API_ROUTE (deps: GET_api_items_:id, GET_api_items_:id_children, GET_api_items_:id_content, GET_api_items_:id_delta, GET_items, GET_items_:id_content (+2 more))
 - **PUT_api_items_:id_content** (`packages/server/src/routes/api/items.ts`): API_ROUTE (deps: BackupItemModel, BaseChangeModel, BaseModel, ChangeModel, ErrorUnprocessableEntity, ItemModel (+2 more))
+- **ReportService** (`packages/lib/services/ReportService.ts`): SERVICE (deps: BaseModel, Day, ErrorUnprocessableEntity, Hour, Minute, Month (+2 more))
 - **UserDeletionService** (`packages/server/src/services/UserDeletionService.ts`): SERVICE (deps: BaseService, Day, Hour, Minute, Month, NotificationType (+2 more))
 - **BaseModel** (`packages/lib/BaseModel.ts`): DATA_ACCESS_LAYER (deps: Day, Hour, Minute, Month, NotificationType, Second (+1 more))
 - **GET_upgrade** (`packages/server/src/routes/index/upgrade.ts`): API_ROUTE (deps: ErrorUnprocessableEntity, GET_stripe_:id, NotificationModel, NotificationType, POST_stripe_:id, ShareUserModel (+1 more))
 - **MiniViewerApp** (`packages/pdf-viewer/miniViewer.tsx`): UI_COMPONENT (deps: CloseButton, DownloadButton, MessageService, OpenLinkButton, PrintButton, VerticalPages (+1 more))
 - **POST_upgrade** (`packages/server/src/routes/index/upgrade.ts`): API_ROUTE (deps: ErrorUnprocessableEntity, GET_stripe_:id, NotificationModel, NotificationType, POST_stripe_:id, ShareUserModel (+1 more))
-- **ReportService** (`packages/lib/services/ReportService.ts`): SERVICE (deps: BaseModel, Day, Hour, Minute, Month, Second (+1 more))
-- **GET_home** (`packages/server/src/routes/index/home.ts`): API_ROUTE (deps: ErrorUnprocessableEntity, GET_stripe_:id, NotificationType, POST_stripe_:id, ShareUserModel, UserModel)
 - **ApplicationModel** (`packages/server/src/models/ApplicationModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, ErrorUnprocessableEntity, GET_api_application_auth_:id, NotificationModel, NotificationType)
 - **ItemResourceModel** (`packages/server/src/models/ItemResourceModel.ts`): DATA_ACCESS_LAYER (deps: BackupItemModel, BaseModel, ItemModel, NotificationType, UserItemModel)
+- **ShareService** (`packages/lib/services/share/ShareService.ts`): SERVICE (deps: BaseModel, EncryptionService, KvStore, NotificationType, ResourceService)
 - **ChangeModel** (`packages/server/src/models/ChangeModel/ChangeModel.new.ts`): DATA_ACCESS_LAYER (deps: BaseChangeModel, BaseModel, FileController, NotificationType)
 - **ChangeModel** (`packages/server/src/models/ChangeModel/ChangeModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, ErrorUnprocessableEntity, FileController, NotificationType)
 - **EncryptionConfigScreen** (`packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx`): UI_COMPONENT (deps: DialogButtonRow, DialogTitle, ToggleEditorsButton, ToolbarButton)
 - **GET_api_share_users** (`packages/server/src/routes/api/share_users.ts`): API_ROUTE (deps: BaseModel, ErrorUnprocessableEntity, NotificationType, ShareUserModel)
-- **LockModel** (`packages/server/src/models/LockModel.ts`): DATA_ACCESS_LAYER (deps: BaseModel, ErrorUnprocessableEntity, KeyValueModel, NotificationType)
-- **NoteListWrapper** (`packages/app-desktop/gui/NoteListWrapper/NoteListWrapper.tsx`): UI_COMPONENT (deps: NotificationType, ToggleEditorsButton, ToolbarButton, WindowIdContext)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.50/100)
-- **Technical Debt Score**: 68.50
-- **Estimated Remediation Effort**: 712.07h
+- **Overall Grade**: `F` (30.69/100)
+- **Technical Debt Score**: 69.31
+- **Estimated Remediation Effort**: 4525.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.47, max_cc=106, duplication=82.22%, dead_code=76 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=16170, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.50, max_cognitive=397, fitness_violations=243, oversized_files=15 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.48, max_cc=106, duplication=82.20%, dead_code=74 |
+| Dependency Health | `A` | 94.60 | 0.15 | dependencies=16172, outdated=0, vulnerable=1747, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.50, max_cognitive=397, fitness_violations=247, oversized_files=15 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3803, secrets=0, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -200,7 +201,7 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (GET_api_items_:id -> BaseChangeModel)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (GET_api_items_:id -> BaseModel)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (GET_api_items_:id -> ChangeModel)
-- ... (+203 more fitness violations)
+- ... (+207 more fitness violations)
 
 ### Workspace Packages
 - **joplin** (`packages/app-cli`, react_ts_js, yarn) -> internal deps: `@joplin/lib, @joplin/renderer, @joplin/tools, @joplin/utils`
@@ -234,7 +235,49 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 16170 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 16172 | **Vulnerabilities**: 3803 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.13.24` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `androidx.appcompat:appcompat` `1.1.0` (Maven, `packages/react-native-alarm-notification/android/build.gradle`)
@@ -267,19 +310,20 @@ Showing top 60 representative components out of 475 across 4 module group(s):
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/renderer/Cargo.toml`)
 - `enum-primitive-derive` `0.2.2` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
-- ... (+16140 more dependencies)
+- ... (+16142 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
-        mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552["5f0a67fd-2707-4b33-9a6d-30f58fb69552"]:::atlasCategory
+        mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b["8c8be6ee-2694-4501-97a8-24a867d1ab0b"]:::atlasCategory
         mod_Assets_TinyMCE_JoplinLists_src_main_ts["Assets/TinyMCE/JoplinLists/src/main/ts"]:::atlasCategory
         mod_packages_app_cli["packages/app-cli"]:::atlasCategory
         mod_packages_app_desktop["packages/app-desktop"]:::atlasCategory
@@ -324,13 +368,13 @@ flowchart LR
     end
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_Dockerfile_server
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_Dockerfile_transcribe
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_docker_compose_db_dev_yml
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_docker_compose_server_dev_yml
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_docker_compose_server_yml
-    mod_5f0a67fd_2707_4b33_9a6d_30f58fb69552 -->|PACKAGED_BY| art_docker_compose_transcribe_yml
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_Dockerfile_server
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_Dockerfile_transcribe
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_docker_compose_db_dev_yml
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_docker_compose_server_dev_yml
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_docker_compose_server_yml
+    mod_8c8be6ee_2694_4501_97a8_24a867d1ab0b -->|PACKAGED_BY| art_docker_compose_transcribe_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_Dockerfile_server
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_Dockerfile_transcribe
@@ -398,13 +442,13 @@ flowchart LR
 
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
-- `5f0a67fd-2707-4b33-9a6d-30f58fb69552` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
+- `8c8be6ee-2694-4501-97a8-24a867d1ab0b` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
@@ -442,6 +486,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — laurent22/joplin
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

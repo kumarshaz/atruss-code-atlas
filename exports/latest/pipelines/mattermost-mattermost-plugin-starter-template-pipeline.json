@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost-plugin-starter-template",
-  "sha": "0bb75c86fa1126fd24815278f72fc629c1ef78ca",
-  "analyzed_at": "2026-11-15T05:22:55Z",
+  "sha": "6cdd569943519bb769ce1cbc38ff02c9b6e8f326",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -62,17 +62,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'plugin-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 14,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",

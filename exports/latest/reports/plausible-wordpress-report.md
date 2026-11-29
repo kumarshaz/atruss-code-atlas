@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for plausible/wordpress
 # Repository Architecture Analysis: plausible/wordpress
 
 ## Metadata
-- **SHA**: `7a2076b30654a90b8b52f156a136d2313a9d827b`
+- **SHA**: `f8e1d553c86a5a85b6206b88898ba352d884d954`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 227
+- **component_count**: 228
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 227
+- **files_analyzed**: 228
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 59928
+- **loc**: 60362
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 28756
-- **test_file_count**: 23
+- **sloc**: 28973
+- **test_file_count**: 24
 
 # Architecture: plausible/wordpress
 
 ## Context
 - **Repository**: `plausible/wordpress`
-- **SHA**: `7a2076b30654a90b8b52f156a136d2313a9d827b`
+- **SHA**: `f8e1d553c86a5a85b6206b88898ba352d884d954`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for plausible/wordpress
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — plausible/wordpress
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["plausible/wordpress (227 components)"]):::atlasRoot
+    repo_root(["plausible/wordpress (228 components)"]):::atlasRoot
     subgraph sg_dir_0_src["src (201)"]
       direction TB
       dir_0_src["src (201)"]:::atlasCategory
@@ -62,10 +63,10 @@ graph TD;
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (23)"]
+    subgraph sg_dir_1_tests["tests (24)"]
       direction TB
-      dir_1_tests["tests (23)"]:::atlasCategory
-      sub_1_0_integration["integration (20)"]:::atlasWorkflow
+      dir_1_tests["tests (24)"]:::atlasCategory
+      sub_1_0_integration["integration (21)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_integration
       sub_1_1__module_root_["(module root) (3)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1__module_root_
@@ -79,10 +80,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 227 across 4 module group(s):
+Showing top 60 representative components out of 228 across 4 module group(s):
 
 - **Module `src`** (201 components — module: 201)
-- **Module `tests`** (23 components — module: 23)
+- **Module `tests`** (24 components — module: 24)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `mu-plugin`** (1 components — module: 1)
 
@@ -149,22 +150,55 @@ Showing top 60 representative components out of 227 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.20/100)
-- **Technical Debt Score**: 33.80
-- **Estimated Remediation Effort**: 29.95h
+- **Overall Grade**: `D` (65.09/100)
+- **Technical Debt Score**: 34.91
+- **Estimated Remediation Effort**: 61.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=54, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 77.59 | 0.15 | dependencies=54, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=10 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=0, pipeline_security_findings=10 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 54 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 54 | **Vulnerabilities**: 31 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34xg-wgjx-8xph`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.88.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3pwp-g2mj-5p3v`** `wp-coding-standards/wpcs` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vvj-4cpr-p986`** `webpack` `5.88.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.18.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8fgc-7cc6-rx7x`** `webpack` `5.88.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.18.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2w2-prh8-qm98`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cwmx-hcrq-mhc3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f2wf-25xc-69c9`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hq7v-mx3g-29hw`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7rv-6hp3-vh96`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.4.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.4.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vm85-hxw5-5432`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w248-ffj2-4v5q`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wxmh-65f7-jcvw`** `guzzlehttp/psr7` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `composer/installers` `*` (composer, `composer.json`)
@@ -203,26 +237,28 @@ Showing top 60 representative components out of 227 across 4 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3f550800_6b2e_48f9_87b3_80611d138837["3f550800-6b2e-48f9-87b3-80611d138837"]:::atlasCategory
+        mod_2ec0b549_9c46_401c_ae8e_acda7f1fb9ae["2ec0b549-9c46-401c-ae8e-acda7f1fb9ae"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_push_yml_integration["push.yml#integration"]:::atlasJob
     end
-    mod_3f550800_6b2e_48f9_87b3_80611d138837 -->|BUILT_BY| job_push_yml_integration
+    mod_2ec0b549_9c46_401c_ae8e_acda7f1fb9ae -->|BUILT_BY| job_push_yml_integration
 ```
 
-- `3f550800-6b2e-48f9-87b3-80611d138837` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
+- `2ec0b549-9c46-401c-ae8e-acda7f1fb9ae` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — plausible/wordpress
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

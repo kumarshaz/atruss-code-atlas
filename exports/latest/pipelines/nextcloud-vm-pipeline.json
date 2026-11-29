@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "vm",
-  "sha": "775ae1418ad212bbc7729874453d5c4a34f1210b",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "5d494b43dcb04be96131a3b52f6ea6d61de907ae",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "check-code-with-shellcheck.yml",
@@ -237,7 +237,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.0'. Pin to a 40-character commit SHA.",
+          "message": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
           "start_line": 16,
@@ -355,9 +355,9 @@
       ]
     },
     {
-      "id": "update-wireguard-major-version.yml",
-      "path": ".github/workflows/update-wireguard-major-version.yml",
-      "name": "Update WireGuard Major Version",
+      "id": "update-pinned-images.yml",
+      "path": ".github/workflows/update-pinned-images.yml",
+      "name": "Update Pinned Images",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -369,10 +369,17 @@
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": []
+        },
+        {
+          "id": "update-runlike",
+          "name": "Update the pinned runlike image digest",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -380,15 +387,19 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "update-runlike": 0.0,
           "update-wireguard": 0.0
         },
         "pagerank": {
-          "update-wireguard": 1.0
+          "update-runlike": 0.5,
+          "update-wireguard": 0.5
         },
         "downstream_impact": {
+          "update-runlike": [],
           "update-wireguard": []
         },
         "critical_nodes": [
+          "update-runlike",
           "update-wireguard"
         ],
         "max_blast_radius": 0
@@ -400,9 +411,20 @@
           "severity": "HIGH",
           "message": "Job 'update-wireguard' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-wireguard-major-version.yml",
+          "file_source": ".github/workflows/update-pinned-images.yml",
           "start_line": 66,
           "end_line": 66,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-runlike' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-pinned-images.yml",
+          "start_line": 139,
+          "end_line": 139,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -411,9 +433,20 @@
           "severity": "LOW",
           "message": "Job 'update-wireguard' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-wireguard-major-version.yml",
+          "file_source": ".github/workflows/update-pinned-images.yml",
           "start_line": 10,
           "end_line": 88,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-runlike' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-pinned-images.yml",
+          "start_line": 90,
+          "end_line": 154,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

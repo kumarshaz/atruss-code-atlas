@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "self-host",
-  "sha": "03e222b23f5fe89e8cd4036976044c859324fb44",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "c814dedc18a8a345a45750245b93abc84551f54e",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "auto-label-pr-sdlc.yml",
@@ -68,97 +68,6 @@
       ]
     },
     {
-      "id": "build-bitwarden-lite-workflow-target.yml",
-      "path": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-      "name": "Build Bitwarden lite (fork PR)",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "check-run",
-          "name": "Check PR run approval",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "build",
-          "name": "Build Docker image (fork PR)",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "check-run"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "source_job": "build",
-          "target_workflow": ".github/workflows/build-bitwarden-lite.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "source_job": "check-run",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/check-run.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build": 0.0,
-          "check-run": 0.0
-        },
-        "pagerank": {
-          "build": 0.649123,
-          "check-run": 0.350877
-        },
-        "downstream_impact": {
-          "build": [],
-          "check-run": [
-            "build"
-          ]
-        },
-        "critical_nodes": [
-          "build",
-          "check-run"
-        ],
-        "max_blast_radius": 1
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-run' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "start_line": 15,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "start_line": 21,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "build-bitwarden-lite.yml",
       "path": ".github/workflows/build-bitwarden-lite.yml",
       "name": "Build Bitwarden lite",
@@ -166,25 +75,15 @@
         "push",
         "repository_dispatch",
         "workflow_dispatch",
-        "workflow_call",
         "pull_request"
       ],
       "jobs": [
-        {
-          "id": "check-event-source",
-          "name": "Check event and source",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": []
-        },
         {
           "id": "setup",
           "name": "Setup",
           "runner": "ubuntu-24.04",
           "steps_count": 5,
-          "needs": [
-            "check-event-source"
-          ]
+          "needs": []
         },
         {
           "id": "build-docker",
@@ -197,51 +96,44 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
           "build-docker": 0.0,
-          "check-event-source": 0.0,
-          "setup": 0.5
+          "setup": 0.0
         },
         "pagerank": {
-          "build-docker": 0.474412,
-          "check-event-source": 0.184417,
-          "setup": 0.341172
+          "build-docker": 0.649123,
+          "setup": 0.350877
         },
         "downstream_impact": {
           "build-docker": [],
-          "check-event-source": [
-            "build-docker",
-            "setup"
-          ],
           "setup": [
             "build-docker"
           ]
         },
         "critical_nodes": [
-          "setup",
           "build-docker",
-          "check-event-source"
+          "setup"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-005",
-          "type": "SEQUENTIAL_ONLY",
-          "severity": "LOW",
-          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 119,
-          "end_line": 517,
-          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+          "start_line": 261,
+          "end_line": 468,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
@@ -250,8 +142,8 @@
           "message": "Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 219,
-          "end_line": 219,
+          "start_line": 164,
+          "end_line": 164,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -261,8 +153,8 @@
           "message": "Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 226,
-          "end_line": 226,
+          "start_line": 171,
+          "end_line": 171,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -272,20 +164,9 @@
           "message": "Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 345,
-          "end_line": 345,
+          "start_line": 296,
+          "end_line": 296,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-event-source' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 120,
-          "end_line": 128,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -294,8 +175,8 @@
           "message": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 130,
-          "end_line": 308,
+          "start_line": 77,
+          "end_line": 260,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -397,19 +278,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'enforce-label' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/enforce-pr-labels-sdlc.yml",
-          "start_line": 11,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "review-code.yml",
@@ -456,19 +325,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     }
   ]
 }

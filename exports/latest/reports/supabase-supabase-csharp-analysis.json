@@ -1,24 +1,34 @@
 {
   "repository": "supabase/supabase-csharp",
-  "sha": "0bda9b48515941adb9ec537725cc8b0b0fd24046",
+  "sha": "092e78b9fe7f38a1e9658adb40ad09885ce8f167",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 688,
-    "loc": 60148,
-    "sloc": 41263,
-    "component_count": 37,
-    "avg_cyclomatic_complexity": 1.44,
+    "files_analyzed": 1060,
+    "loc": 87944,
+    "sloc": 62402,
+    "component_count": 44,
+    "avg_cyclomatic_complexity": 1.33,
     "max_cyclomatic_complexity": 36,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.44,
+    "avg_cognitive_complexity": 0.33,
     "max_cognitive_complexity": 49,
-    "duplication_pct": 87.65,
-    "dead_code_count": 90,
+    "duplication_pct": 90.46,
+    "dead_code_count": 172,
     "dead_code_symbols": [
       {
         "name": "Fixtures",
         "file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/Fixtures.cs",
         "line": 6
+      },
+      {
+        "name": "BlockingCaller",
+        "file": "packages/Core/Core.Tests/Support/BlockingCaller.cs",
+        "line": 11
+      },
+      {
+        "name": "LogCapture",
+        "file": "packages/Core/Core.Tests/Support/LogCapture.cs",
+        "line": 10
       },
       {
         "name": "FakeAssembly",
@@ -28,12 +38,27 @@
       {
         "name": "ImplementedCapabilityAttribute",
         "file": "packages/Core/Core/Attributes/CapabilityAttributes.cs",
-        "line": 45
+        "line": 46
       },
       {
         "name": "PartialCapabilityAttribute",
         "file": "packages/Core/Core/Attributes/CapabilityAttributes.cs",
-        "line": 68
+        "line": 69
+      },
+      {
+        "name": "NotApplicableCapabilityAttribute",
+        "file": "packages/Core/Core/Attributes/CapabilityAttributes.cs",
+        "line": 90
+      },
+      {
+        "name": "ClientInfoHeader",
+        "file": "packages/Core/Core/ClientIdentification/ClientInfoHeader.cs",
+        "line": 13
+      },
+      {
+        "name": "ReleaseVersion",
+        "file": "packages/Core/Core/ClientIdentification/ReleaseVersion.cs",
+        "line": 9
       },
       {
         "name": "JsonBodyReader",
@@ -41,8 +66,43 @@
         "line": 7
       },
       {
+        "name": "TraceContext",
+        "file": "packages/Core/Core/Http/TraceContext.cs",
+        "line": 7
+      },
+      {
+        "name": "TraceParentExtensions",
+        "file": "packages/Core/Core/Http/TraceParentExtensions.cs",
+        "line": 6
+      },
+      {
+        "name": "SdkLog",
+        "file": "packages/Core/Core/Logging/SdkLog.cs",
+        "line": 8
+      },
+      {
+        "name": "BlockingCaller",
+        "file": "packages/Functions/Functions.Tests/Support/BlockingCaller.cs",
+        "line": 11
+      },
+      {
+        "name": "LocalStackToken",
+        "file": "packages/Functions/Functions.Tests/Support/LocalStackToken.cs",
+        "line": 11
+      },
+      {
+        "name": "LogCapture",
+        "file": "packages/Functions/Functions.Tests/Support/LogCapture.cs",
+        "line": 10
+      },
+      {
         "name": "CustomProviderResponses",
         "file": "packages/Gotrue/Gotrue.Tests/Common/CustomProviderResponses.cs",
+        "line": 13
+      },
+      {
+        "name": "OAuthClientResponses",
+        "file": "packages/Gotrue/Gotrue.Tests/Common/OAuthClientResponses.cs",
         "line": 13
       },
       {
@@ -59,6 +119,11 @@
         "name": "BlockingCaller",
         "file": "packages/Gotrue/Gotrue.Tests/Support/BlockingCaller.cs",
         "line": 16
+      },
+      {
+        "name": "LogCapture",
+        "file": "packages/Gotrue/Gotrue.Tests/Support/LogCapture.cs",
+        "line": 10
       },
       {
         "name": "Mailbox",
@@ -116,6 +181,21 @@
         "line": 7
       },
       {
+        "name": "EnumWireName",
+        "file": "packages/Gotrue/Gotrue/Common/EnumWireName.cs",
+        "line": 8
+      },
+      {
+        "name": "PrintMembers",
+        "file": "packages/Gotrue/Gotrue/Common/OAuthClientCredentials.cs",
+        "line": 20
+      },
+      {
+        "name": "OAuthClientOptionsBody",
+        "file": "packages/Gotrue/Gotrue/Common/OAuthClientOptionsBody.cs",
+        "line": 8
+      },
+      {
         "name": "OidcDiscoveryDocumentResponse",
         "file": "packages/Gotrue/Gotrue/Common/OidcDiscoveryDocumentResponse.cs",
         "line": 7
@@ -158,17 +238,17 @@
       {
         "name": "Spans",
         "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
-        "line": 67
+        "line": 50
       },
       {
         "name": "Tags",
         "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
-        "line": 102
+        "line": 85
       },
       {
         "name": "Channels",
         "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
-        "line": 113
+        "line": 96
       },
       {
         "name": "ListCustomProvidersQuery",
@@ -184,112 +264,38 @@
         "name": "PathSegment",
         "file": "packages/Gotrue/Gotrue/PathSegment.cs",
         "line": 6
-      },
-      {
-        "name": "ObjectToInferredTypesConverter",
-        "file": "packages/Gotrue/Gotrue/Serialization/ObjectToInferredTypesConverter.cs",
-        "line": 16
-      },
-      {
-        "name": "PrintMembers",
-        "file": "packages/Gotrue/Gotrue/UpdateCustomProvider/CustomProviderChanges.cs",
-        "line": 37
-      },
-      {
-        "name": "CanonicalUuid",
-        "file": "packages/Gotrue/Gotrue/UpdateFactor/CanonicalUuid.cs",
-        "line": 6
-      },
-      {
-        "name": "VerifyRecoveryCodeBody",
-        "file": "packages/Gotrue/Gotrue/VerifyRecoveryCode/VerifyRecoveryCodeBody.cs",
-        "line": 5
-      },
-      {
-        "name": "LocalStack",
-        "file": "packages/Postgrest/Postgrest.Tests/Support/LocalStack.cs",
-        "line": 12
-      },
-      {
-        "name": "ObjectToInferredTypesConverter",
-        "file": "packages/Postgrest/Postgrest/Converters/ObjectToInferredTypesConverter.cs",
-        "line": 15
-      },
-      {
-        "name": "PostgrestEnumConverter",
-        "file": "packages/Postgrest/Postgrest/Converters/PostgrestStringEnumConverter.cs",
-        "line": 17
-      },
-      {
-        "name": "CanConvert",
-        "file": "packages/Postgrest/Postgrest/Converters/PostgrestStringEnumConverter.cs",
-        "line": 23
-      },
-      {
-        "name": "CreateConverter",
-        "file": "packages/Postgrest/Postgrest/Converters/PostgrestStringEnumConverter.cs",
-        "line": 25
-      },
-      {
-        "name": "RangeConverter",
-        "file": "packages/Postgrest/Postgrest/Converters/RangeConverter.cs",
-        "line": 13
-      },
-      {
-        "name": "TypeExtensions",
-        "file": "packages/Postgrest/Postgrest/Extensions/TypeExtensions.cs",
-        "line": 5
-      },
-      {
-        "name": "Helpers",
-        "file": "packages/Postgrest/Postgrest/Helpers.cs",
-        "line": 26
-      },
-      {
-        "name": "RemoveRequestPreparedHandler",
-        "file": "packages/Postgrest/Postgrest/Hooks.cs",
-        "line": 56
-      },
-      {
-        "name": "RuntimeHelpers",
-        "file": "packages/Postgrest/Postgrest/IntRange.cs",
-        "line": 239
-      },
-      {
-        "name": "GetSubArray",
-        "file": "packages/Postgrest/Postgrest/IntRange.cs",
-        "line": 244
-      },
-      {
-        "name": "SelectExpressionVisitor",
-        "file": "packages/Postgrest/Postgrest/Linq/SelectExpressionVisitor.cs",
-        "line": 13
       }
     ],
     "file_complexities": [
       {
         "file": "packages/Gotrue/Gotrue/Client.cs",
-        "loc": 1473,
-        "cyclomatic": 156,
+        "loc": 1489,
+        "cyclomatic": 157,
         "cognitive": 152
       },
       {
         "file": "packages/Postgrest/Postgrest/Table.cs",
-        "loc": 1035,
-        "cyclomatic": 136,
-        "cognitive": 141
+        "loc": 1145,
+        "cyclomatic": 140,
+        "cognitive": 144
       },
       {
         "file": "packages/Realtime/Realtime/RealtimeChannel.cs",
-        "loc": 944,
-        "cyclomatic": 74,
-        "cognitive": 75
+        "loc": 1035,
+        "cyclomatic": 82,
+        "cognitive": 81
       },
       {
         "file": "packages/Gotrue/Gotrue/Api.cs",
-        "loc": 1191,
+        "loc": 1241,
         "cyclomatic": 76,
         "cognitive": 73
+      },
+      {
+        "file": "packages/Realtime/Realtime/RealtimeSocket.cs",
+        "loc": 679,
+        "cyclomatic": 46,
+        "cognitive": 59
       },
       {
         "file": "packages/Postgrest/Postgrest/Linq/WhereExpressionVisitor.cs",
@@ -299,26 +305,26 @@
       },
       {
         "file": "packages/Storage/Storage/StorageFileApi.cs",
-        "loc": 1137,
+        "loc": 1146,
         "cyclomatic": 62,
         "cognitive": 51
       },
       {
         "file": "packages/Storage/Storage/Extensions/HttpClientProgress.cs",
-        "loc": 498,
+        "loc": 518,
         "cyclomatic": 46,
         "cognitive": 49
       },
       {
         "file": "packages/Realtime/Realtime/Client.cs",
-        "loc": 553,
-        "cyclomatic": 45,
-        "cognitive": 44
+        "loc": 577,
+        "cyclomatic": 50,
+        "cognitive": 46
       },
       {
-        "file": "packages/Postgrest/Postgrest/Helpers.cs",
-        "loc": 251,
-        "cyclomatic": 29,
+        "file": "packages/Realtime/Realtime/RealtimePresence.cs",
+        "loc": 350,
+        "cyclomatic": 31,
         "cognitive": 35
       },
       {
@@ -328,16 +334,10 @@
         "cognitive": 34
       },
       {
-        "file": "packages/Realtime/Realtime/RealtimePresence.cs",
-        "loc": 262,
-        "cyclomatic": 22,
-        "cognitive": 33
-      },
-      {
-        "file": "packages/Realtime/Realtime/RealtimeSocket.cs",
-        "loc": 518,
+        "file": "packages/Postgrest/Postgrest/Helpers.cs",
+        "loc": 252,
         "cyclomatic": 28,
-        "cognitive": 32
+        "cognitive": 31
       },
       {
         "file": "packages/Postgrest/Postgrest/PostgrestSerializerOptions.cs",
@@ -353,21 +353,27 @@
       },
       {
         "file": "packages/Gotrue/Gotrue/StatelessClient.cs",
-        "loc": 370,
+        "loc": 396,
         "cyclomatic": 27,
         "cognitive": 29
       },
       {
         "file": "packages/Gotrue/Gotrue/TokenRefresh.cs",
-        "loc": 221,
+        "loc": 231,
         "cyclomatic": 29,
         "cognitive": 28
       },
       {
         "file": "packages/Gotrue/Gotrue/Helpers.cs",
-        "loc": 314,
-        "cyclomatic": 28,
+        "loc": 322,
+        "cyclomatic": 29,
         "cognitive": 24
+      },
+      {
+        "file": "packages/Realtime/Realtime/RealtimeBroadcast.cs",
+        "loc": 164,
+        "cyclomatic": 23,
+        "cognitive": 22
       },
       {
         "file": "packages/Postgrest/Postgrest/IntRange.cs",
@@ -376,46 +382,40 @@
         "cognitive": 22
       },
       {
+        "file": "packages/Storage/Storage/Helpers.cs",
+        "loc": 266,
+        "cyclomatic": 21,
+        "cognitive": 21
+      },
+      {
+        "file": "packages/Functions/Functions/Client.cs",
+        "loc": 331,
+        "cyclomatic": 25,
+        "cognitive": 20
+      },
+      {
         "file": "packages/Gotrue/Gotrue.Tests/Support/TotpGenerator.cs",
         "loc": 104,
         "cyclomatic": 18,
         "cognitive": 20
       },
       {
-        "file": "packages/Storage/Storage/Helpers.cs",
-        "loc": 222,
-        "cyclomatic": 18,
+        "file": "packages/Realtime/Realtime/RealtimeSerializerOptions.cs",
+        "loc": 109,
+        "cyclomatic": 13,
         "cognitive": 19
+      },
+      {
+        "file": "packages/Supabase/Supabase/Client.cs",
+        "loc": 374,
+        "cyclomatic": 23,
+        "cognitive": 18
       },
       {
         "file": "packages/Gotrue/Gotrue/PersistenceListener.cs",
         "loc": 100,
         "cyclomatic": 23,
         "cognitive": 18
-      },
-      {
-        "file": "packages/Realtime/Realtime/Converters/PostgresNestedArrayConverter.cs",
-        "loc": 100,
-        "cyclomatic": 19,
-        "cognitive": 18
-      },
-      {
-        "file": "packages/Postgrest/Postgrest.Tests/Linq/WhereClauseTests.cs",
-        "loc": 304,
-        "cyclomatic": 17,
-        "cognitive": 18
-      },
-      {
-        "file": "packages/Functions/Functions/Client.cs",
-        "loc": 314,
-        "cyclomatic": 22,
-        "cognitive": 17
-      },
-      {
-        "file": "packages/CapabilityMatrix/CapabilityMatrix/DeclaredInSource/CapabilityDeclarations.cs",
-        "loc": 124,
-        "cyclomatic": 16,
-        "cognitive": 16
       }
     ],
     "import_edges": [
@@ -648,6 +648,11 @@
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/GeneratingTheComplianceFile/ComplianceFileTests.cs",
         "target_symbol": "GeneratingTheComplianceFile",
         "confidence": 0.5
+      },
+      {
+        "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/GeneratingTheComplianceFile/ComplianceFileTests.cs",
+        "target_symbol": "Render",
+        "confidence": 0.8
       },
       {
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/GeneratingTheComplianceFile/ComplianceFileTests.cs",
@@ -913,16 +918,11 @@
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
         "target_symbol": "FeatureCatalogue",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
-        "target_symbol": "FeatureCompliance",
-        "confidence": 0.8
       }
     ],
     "framework": "ASP.NET Core",
     "fitness_passed": false,
-    "fitness_violation_count": 5
+    "fitness_violation_count": 6
   },
   "pipelines": [
     {
@@ -1734,7 +1734,7 @@
             {
               "name": "Generate token",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ secrets.RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.RELEASER_PRIVATE_KEY }}"
@@ -1819,7 +1819,7 @@
             {
               "name": "Generate token",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ secrets.RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.RELEASER_PRIVATE_KEY }}"
@@ -2262,9 +2262,34 @@
       "dependencies": []
     },
     {
+      "name": "SlowHandler",
+      "type": "SERVICE",
+      "file": "packages/Core/Core.Tests/Http/RetryExecutorLoggingTests.cs",
+      "ecosystem": ".net",
+      "dependencies": [
+        "StubHandler"
+      ]
+    },
+    {
+      "name": "StubHandler",
+      "type": "SERVICE",
+      "file": "packages/Core/Core.Tests/Http/RetryExecutorLoggingTests.cs",
+      "ecosystem": ".net",
+      "dependencies": [
+        "SlowHandler"
+      ]
+    },
+    {
       "name": "StubHandler",
       "type": "SERVICE",
       "file": "packages/Core/Core.Tests/Http/RetryExecutorTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "CapturingHandler",
+      "type": "SERVICE",
+      "file": "packages/Core/Core.Tests/Http/TraceContextTests.cs",
       "ecosystem": ".net",
       "dependencies": []
     },
@@ -2333,6 +2358,13 @@
       "dependencies": []
     },
     {
+      "name": "VectorService",
+      "type": "SERVICE",
+      "file": "packages/Storage/Storage/VectorBuckets/Common/VectorService.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "StubHandler",
       "type": "SERVICE",
       "file": "packages/Storage/Storage.Tests/Files/PurgeCacheCancellationTests.cs",
@@ -2361,6 +2393,27 @@
       "dependencies": []
     },
     {
+      "name": "RecordingHandler",
+      "type": "SERVICE",
+      "file": "packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientRequestsTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "PathRecordingHandler",
+      "type": "SERVICE",
+      "file": "packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "RecordingHandler",
+      "type": "SERVICE",
+      "file": "packages/Supabase/Supabase.Tests/Observability/ClientInfoWiringTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "CountingHandler",
       "type": "SERVICE",
       "file": "packages/extensions/DependencyInjection/DependencyInjection.Tests/SupabaseServiceCollectionExtensionsTests.cs",
@@ -2369,31 +2422,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 34.95,
+    "overall_score": 32.39,
     "overall_grade": "F",
-    "technical_debt_score": 65.05,
-    "remediation_hours": 107.29,
+    "technical_debt_score": 67.61,
+    "remediation_hours": 168.99,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.44, max_cc=36, duplication=87.65%, dead_code=90"
+        "details": "avg_cc=1.33, max_cc=36, duplication=90.46%, dead_code=172"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=3, pipeline_security_findings=9"
+        "details": "vulnerabilities=26, secrets=8, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 13.0,
+        "score": 1.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.44, max_cognitive=49, fitness_violations=5, oversized_files=7"
+        "details": "avg_cognitive=0.33, max_cognitive=49, fitness_violations=6, oversized_files=8"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2404,10 +2457,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 79.92,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=106, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=118, outdated=0, vulnerable=12, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2508,7 +2561,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rpch-cqj9-h65r"
+      ]
     },
     {
       "name": "coverlet.collector",
@@ -2537,12 +2592,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Core/Core.Tests/Core.Tests.csproj",
+      "line": 21,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "NSubstitute",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Core/Core.Tests/Core.Tests.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2555,7 +2623,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
       "manifest_file": "packages/Core/Core.Tests/Core.Tests.csproj",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2568,7 +2636,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestAdapter",
       "manifest_file": "packages/Core/Core.Tests/Core.Tests.csproj",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2581,7 +2649,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestFramework",
       "manifest_file": "packages/Core/Core.Tests/Core.Tests.csproj",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2615,12 +2683,38 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Bcl.TimeProvider",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Bcl.TimeProvider",
+      "manifest_file": "packages/Core/Core/Core.csproj",
+      "line": 41,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions",
+      "manifest_file": "packages/Core/Core/Core.csproj",
+      "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "System.Diagnostics.DiagnosticSource",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource",
       "manifest_file": "packages/Core/Core/Core.csproj",
-      "line": 41,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2633,12 +2727,16 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Text.Json",
       "manifest_file": "packages/Core/Core/Core.csproj",
-      "line": 42,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
     },
     {
       "name": "FluentAssertions",
@@ -2654,12 +2752,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "NSubstitute",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 16,
+      "line": 17,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2672,7 +2783,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.IdentityModel.Tokens",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 17,
+      "line": 18,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2685,7 +2796,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 18,
+      "line": 19,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2698,7 +2809,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestAdapter",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 19,
+      "line": 20,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2711,7 +2822,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestFramework",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 20,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2724,7 +2835,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/coverlet.collector",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2737,12 +2848,14 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-59j7-ghrg-fj52"
+      ]
     },
     {
       "name": "Verify.MSTest",
@@ -2750,7 +2863,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.MSTest",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2763,7 +2876,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2807,7 +2920,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
     },
     {
       "name": "System.Diagnostics.DiagnosticSource",
@@ -2846,7 +2963,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-v435-xc8x-wvr9"
+      ]
     },
     {
       "name": "FluentAssertions",
@@ -2862,12 +2983,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
+      "line": 21,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "Microsoft.NET.Test.Sdk",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2880,7 +3014,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestAdapter",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2893,7 +3027,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestFramework",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2906,7 +3040,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2919,12 +3053,14 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-59j7-ghrg-fj52"
+      ]
     },
     {
       "name": "Verify.MSTest",
@@ -2932,7 +3068,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.MSTest",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2945,7 +3081,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2989,7 +3125,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
     },
     {
       "name": "System.Diagnostics.DiagnosticSource",
@@ -3015,7 +3155,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-59j7-ghrg-fj52"
+      ]
     },
     {
       "name": "Microsoft.NET.Test.Sdk",
@@ -3083,12 +3225,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "NSubstitute",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3101,12 +3256,14 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Npgsql",
       "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-x9vc-6hfv-hg8c"
+      ]
     },
     {
       "name": "Verify.MSTest",
@@ -3114,7 +3271,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.MSTest",
       "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3127,7 +3284,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3161,12 +3318,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "PolySharp",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/PolySharp",
+      "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
+      "line": 39,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "System.Diagnostics.DiagnosticSource",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource",
       "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
-      "line": 39,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3179,12 +3349,16 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Text.Json",
       "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
-      "line": 40,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
     },
     {
       "name": "Microsoft.NET.Test.Sdk",
@@ -3252,12 +3426,38 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Realtime/Realtime.Tests/Realtime.Tests.csproj",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "Verify.MSTest",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.MSTest",
       "manifest_file": "packages/Realtime/Realtime.Tests/Realtime.Tests.csproj",
-      "line": 23,
+      "line": 24,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "NSubstitute",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/NSubstitute",
+      "manifest_file": "packages/Realtime/Realtime.Tests/Realtime.Tests.csproj",
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3270,7 +3470,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/Realtime/Realtime.Tests/Realtime.Tests.csproj",
-      "line": 24,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3283,7 +3483,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers",
       "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
-      "line": 38,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3296,12 +3496,16 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Text.Json",
       "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
-      "line": 42,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
     },
     {
       "name": "Websocket.Client",
@@ -3309,7 +3513,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Websocket.Client",
       "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3447,10 +3651,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "System.Text.Json",
+      "name": "PolySharp",
       "version": "",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/System.Text.Json",
+      "purl": "pkg:nuget/PolySharp",
       "manifest_file": "packages/Storage/Storage/Storage.csproj",
       "line": 37,
       "is_direct": true,
@@ -3460,12 +3664,29 @@
       "vulnerability_ids": []
     },
     {
+      "name": "System.Text.Json",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/System.Text.Json",
+      "manifest_file": "packages/Storage/Storage/Storage.csproj",
+      "line": 41,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w"
+      ]
+    },
+    {
       "name": "MimeMapping",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MimeMapping",
       "manifest_file": "packages/Storage/Storage/Storage.csproj",
-      "line": 38,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3478,7 +3699,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource",
       "manifest_file": "packages/Storage/Storage/Storage.csproj",
-      "line": 39,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3499,12 +3720,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
+      "line": 19,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "NSubstitute",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
-      "line": 19,
+      "line": 20,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3517,7 +3751,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
       "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
-      "line": 20,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3530,7 +3764,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestAdapter",
       "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3543,7 +3777,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestFramework",
       "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3556,7 +3790,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/coverlet.collector",
       "manifest_file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3759,6 +3993,19 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/_base/Sample/Sample.csproj",
+      "line": 18,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "Microsoft.NET.Test.Sdk",
       "version": "18.8.1",
       "ecosystem": "NuGet",
@@ -3798,15 +4045,365 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-rpch-cqj9-h65r",
+      "package": "YamlDotNet",
+      "purl": "pkg:nuget/YamlDotNet",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj",
+      "line": 24
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Core/Core/Core.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Core/Core/Core.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Core/Core/Core.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-59j7-ghrg-fj52",
+      "package": "System.IdentityModel.Tokens.Jwt",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
+      "line": 26
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Functions/Functions/Functions.csproj",
+      "line": 41
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Functions/Functions/Functions.csproj",
+      "line": 41
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Functions/Functions/Functions.csproj",
+      "line": 41
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "BouncyCastle.Cryptography",
+      "purl": "pkg:nuget/BouncyCastle.Cryptography",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "BouncyCastle.Cryptography",
+      "purl": "pkg:nuget/BouncyCastle.Cryptography",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "BouncyCastle.Cryptography",
+      "purl": "pkg:nuget/BouncyCastle.Cryptography",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-59j7-ghrg-fj52",
+      "package": "System.IdentityModel.Tokens.Jwt",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
+      "line": 26
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Gotrue/Gotrue/Gotrue.csproj",
+      "line": 48
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Gotrue/Gotrue/Gotrue.csproj",
+      "line": 48
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Gotrue/Gotrue/Gotrue.csproj",
+      "line": 48
+    },
+    {
+      "id": "GHSA-59j7-ghrg-fj52",
+      "package": "System.IdentityModel.Tokens.Jwt",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Gotrue/Gotrue/Gotrue.csproj",
+      "line": 50
+    },
+    {
+      "id": "GHSA-x9vc-6hfv-hg8c",
+      "package": "Npgsql",
+      "purl": "pkg:nuget/Npgsql",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
+      "line": 25
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Postgrest/Postgrest/Postgrest.csproj",
+      "line": 44
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
+      "line": 43
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
+      "line": 43
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Realtime/Realtime/Realtime.csproj",
+      "line": 43
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Storage/Storage/Storage.csproj",
+      "line": 41
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Storage/Storage/Storage.csproj",
+      "line": 41
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/Storage/Storage/Storage.csproj",
+      "line": 41
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "packages/Postgrest/Postgrest.Tests/Support/LocalStack.cs",
+      "start_line": 17,
+      "end_line": 17,
+      "redacted_snippet": "internal const string AnonKey = \"eyJh***REDACTED***\";",
+      "entropy": 5.4937,
+      "message": "High-entropy credential candidate (H=5.49 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "packages/Realtime/Realtime.Tests/Helpers.cs",
-      "start_line": 11,
-      "end_line": 11,
+      "start_line": 10,
+      "end_line": 10,
       "redacted_snippet": "public const string ApiKeyAnon = \"sb_p***REDACTED***\";",
       "entropy": 4.6318,
       "message": "High-entropy credential candidate (H=4.63 > 4.5) detected."
@@ -3816,11 +4413,44 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/Realtime/Realtime.Tests/Helpers.cs",
-      "start_line": 12,
-      "end_line": 12,
+      "start_line": 11,
+      "end_line": 11,
       "redacted_snippet": "public const string ApiKey = \"sb_s***REDACTED***\";",
       "entropy": 4.7841,
       "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "packages/Supabase/Supabase.Tests/AuthFlowType/PkceAuthClientTests.cs",
+      "start_line": 19,
+      "end_line": 19,
+      "redacted_snippet": "private const string PublishableKey = \"sb_p***REDACTED***\";",
+      "entropy": 4.6318,
+      "message": "High-entropy credential candidate (H=4.63 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs",
+      "start_line": 20,
+      "end_line": 20,
+      "redacted_snippet": "private const string ServiceKey = \"sb_s***REDACTED***\";",
+      "entropy": 4.7841,
+      "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "packages/Supabase/Supabase.Tests/PrivateChannel/SupabaseAuthPrivateChannelTests.cs",
+      "start_line": 19,
+      "end_line": 19,
+      "redacted_snippet": "private const string PublishableKey = \"sb_p***REDACTED***\";",
+      "entropy": 4.6318,
+      "message": "High-entropy credential candidate (H=4.63 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -3832,6 +4462,17 @@
       "redacted_snippet": "private const string ServiceKey = \"sb_s***REDACTED***\";",
       "entropy": 4.7841,
       "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "packages/Supabase/Supabase.Tests/ThirdPartyAuth/ThirdPartyAuthTests.cs",
+      "start_line": 28,
+      "end_line": 28,
+      "redacted_snippet": "private const string PublishableKey = \"sb_p***REDACTED***\";",
+      "entropy": 4.6318,
+      "message": "High-entropy credential candidate (H=4.63 > 4.5) detected."
     }
   ],
   "fitness_violations": [
@@ -3852,6 +4493,19 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (SlowHandler -> StubHandler -> SlowHandler)",
+      "source_component": "SlowHandler",
+      "target_component": "StubHandler",
+      "source_layer": "SERVICE",
+      "target_layer": "SERVICE",
+      "file_source": "packages/Core/Core.Tests/Http/RetryExecutorLoggingTests.cs",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
       "message": "Circular dependency detected between architectural components. (SynchronousLogoutHandler -> UnreachableHandler -> SynchronousLogoutHandler)",
       "source_component": "SynchronousLogoutHandler",
       "target_component": "UnreachableHandler",
@@ -3865,7 +4519,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.65) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.46) exceeds policy threshold (15.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/charts-clickhouse
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/charts-clickhouse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -136,22 +137,29 @@ Showing top 60 representative components out of 137 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.53/100)
-- **Technical Debt Score**: 44.47
-- **Estimated Remediation Effort**: 63.46h
+- **Overall Grade**: `F` (54.46/100)
+- **Technical Debt Score**: 45.54
+- **Estimated Remediation Effort**: 68.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 89.80 | 0.20 | avg_cc=1.73, max_cc=15, duplication=5.47%, dead_code=1 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=7, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 77.86 | 0.15 | dependencies=7, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 95.50 | 0.15 | avg_cognitive=1.05, max_cognitive=23, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=21, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=5, secrets=3, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 7 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 7 | **Vulnerabilities**: 5 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-cg8m-r9f2-5wm2`** `black` `21.12b0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-fj7x-q9j7-g6q6`** `black` `21.12b0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `PYSEC-2024-48`** `black` `21.12b0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `PYSEC-2026-2120`** `black` `21.12b0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `PYSEC-2026-2121`** `black` `21.12b0` (fixed: `none`, REACHABLE_FROM_CI)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `ci/kubetest/custom_k8s_resources/redis_external_with_existing_secret.yaml:57` (`redis-password: c3Rh***REDACTED***`)
@@ -171,6 +179,7 @@ Showing top 60 representative components out of 137 across 2 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -255,6 +264,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/charts-clickhouse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

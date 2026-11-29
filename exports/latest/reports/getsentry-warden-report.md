@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/warden
 # Repository Architecture Analysis: getsentry/warden
 
 ## Metadata
-- **SHA**: `a1b65ab5a58fd9b91b96d6a828b7624bd15c5766`
+- **SHA**: `a5b05b4f8d30c681d85db42d78bc3f6a52850f02`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for getsentry/warden
 - **component_count**: 61
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 87.4
+- **duplication_pct**: 87.44
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 414
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Astro
 - **import_edges**: 100 entry(ies)
-- **loc**: 104961
+- **loc**: 105443
 - **max_cognitive_complexity**: 147
 - **max_cyclomatic_complexity**: 73
-- **sloc**: 88159
+- **sloc**: 88478
 - **test_file_count**: 146
 
 # Architecture: getsentry/warden
 
 ## Context
 - **Repository**: `getsentry/warden`
-- **SHA**: `a1b65ab5a58fd9b91b96d6a828b7624bd15c5766`
+- **SHA**: `a5b05b4f8d30c681d85db42d78bc3f6a52850f02`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Astro
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/warden
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/warden
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -148,22 +149,22 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.79/100)
-- **Technical Debt Score**: 52.21
-- **Estimated Remediation Effort**: 87.53h
+- **Overall Grade**: `F` (45.80/100)
+- **Technical Debt Score**: 54.20
+- **Estimated Remediation Effort**: 151.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 32.68 | 0.20 | avg_cc=4.33, max_cc=73, duplication=87.40%, dead_code=6 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1474, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 32.68 | 0.20 | avg_cc=4.33, max_cc=73, duplication=87.44%, dead_code=6 |
+| Dependency Health | `A` | 98.76 | 0.15 | dependencies=1453, outdated=0, vulnerable=36, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.36, max_cognitive=147, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 56.00 | 0.15 | workflows=8, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 9.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=63, secrets=1, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.4) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.44) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (147.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (73.0) exceeds policy threshold (20.0).
 
@@ -177,7 +178,49 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1474 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 1453 | **Vulnerabilities**: 63 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f72v-6w45-q472`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fm4j-4xhm-xpwx`** `sandbox` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gc25-3vc5-2jf9`** `sandbox` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h7mg-cq63-vhpq`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h7mg-cq63-vhpq`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h7mg-cq63-vhpq`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jpvv-r467-5p4w`** `@hono/node-server` `1.19.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `packages/warden/src/cli/commands/setup-app.test.ts:20` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -213,12 +256,13 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - `@modelcontextprotocol/sdk` `1.32.1` (npm, `pnpm-lock.yaml`)
 - `@neondatabase/serverless` `1.1.0` (npm, `packages/warden-service/package.json`)
 - `@neondatabase/serverless` `1.1.0` (npm, `pnpm-lock.yaml`)
-- ... (+1444 more dependencies)
+- ... (+1423 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -239,6 +283,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/warden
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

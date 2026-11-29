@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 # Repository Architecture Analysis: open-runtimes/open-runtimes
 
 ## Metadata
-- **SHA**: `e78dcbcfc0f8bc10f45d2b192c85756b86b808ae`
+- **SHA**: `423f19d81568a94bd4400f7cbc22df36d5813c16`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.59
-- **avg_cyclomatic_complexity**: 6.79
-- **component_count**: 98
-- **dead_code_count**: 1
-- **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 65.21
+- **avg_cognitive_complexity**: 6.41
+- **avg_cyclomatic_complexity**: 6.7
+- **component_count**: 102
+- **dead_code_count**: 2
+- **dead_code_symbols**: 2 entry(ies)
+- **duplication_pct**: 65.41
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 257
+- **files_analyzed**: 265
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 16521
+- **loc**: 17544
 - **max_cognitive_complexity**: 103
 - **max_cyclomatic_complexity**: 69
-- **sloc**: 13699
-- **test_file_count**: 421
+- **sloc**: 14557
+- **test_file_count**: 445
 
 # Architecture: open-runtimes/open-runtimes
 
 ## Context
 - **Repository**: `open-runtimes/open-runtimes`
-- **SHA**: `e78dcbcfc0f8bc10f45d2b192c85756b86b808ae`
+- **SHA**: `423f19d81568a94bd4400f7cbc22df36d5813c16`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — open-runtimes/open-runtimes
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["open-runtimes/open-runtimes (98 components)"]):::atlasRoot
-    subgraph sg_dir_0_tests["tests (56)"]
+    repo_root(["open-runtimes/open-runtimes (102 components)"]):::atlasRoot
+    subgraph sg_dir_0_tests["tests (60)"]
       direction TB
-      dir_0_tests["tests (56)"]:::atlasCategory
+      dir_0_tests["tests (60)"]:::atlasCategory
       sub_0_0_resources_functions_remix["resources/functions/remix (10)"]:::atlasWorkflow
       dir_0_tests --> sub_0_0_resources_functions_remix
       sub_0_1_resources_functions_tanstack_start_native["resources/functions/tanstack_start_native (9)"]:::atlasWorkflow
       dir_0_tests --> sub_0_1_resources_functions_tanstack_start_native
       sub_0_2_resources_functions_tanstack_start_nitro_listener["resources/functions/tanstack_start_nitro_listener (9)"]:::atlasWorkflow
       dir_0_tests --> sub_0_2_resources_functions_tanstack_start_nitro_listener
-      sub_0_more["+11 more submodules (28)"]:::atlasMore
+      sub_0_more["+13 more submodules (32)"]:::atlasMore
       dir_0_tests --> sub_0_more
     end
     repo_root --> dir_0_tests
@@ -81,18 +82,20 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 98 across 3 module group(s):
+Showing top 60 representative components out of 102 across 3 module group(s):
 
-- **Module `tests`** (56 components — UI_COMPONENT: 41, MODULE: 14, API_ROUTE: 1)
+- **Module `tests`** (60 components — UI_COMPONENT: 41, MODULE: 16, API_ROUTE: 3)
 - **Module `runtimes`** (41 components — module: 35, MODULE: 6)
 - **Module `.github`** (1 components — MODULE: 1)
 
 - **App** (`tests/resources/functions/remix/app/root.tsx`): UI_COMPONENT
+- **AppController** (`tests/resources/functions/nestjs/src/app.controller.ts`): API_ROUTE
 - **DotNetRuntime** (`runtimes/dotnet/versions/10/DotNetRuntime.csproj`): MODULE
 - **DotNetRuntime** (`runtimes/dotnet/versions/6.0/DotNetRuntime.csproj`): MODULE
 - **DotNetRuntime** (`runtimes/dotnet/versions/7.0/DotNetRuntime.csproj`): MODULE
 - **DotNetRuntime** (`runtimes/dotnet/versions/8.0/DotNetRuntime.csproj`): MODULE
 - **GET_api_**** (`tests/resources/functions/angular/src/server.ts`): API_ROUTE
+- **GET_users_:id** (`tests/resources/functions/express/server.js`): API_ROUTE
 - **Index** (`tests/resources/functions/remix/app/routes/_index.tsx`): UI_COMPONENT
 - **Index** (`tests/resources/functions/remix/app/routes/concurrency.tsx`): UI_COMPONENT
 - **Index** (`tests/resources/functions/remix/app/routes/date.tsx`): UI_COMPONENT
@@ -142,36 +145,76 @@ Showing top 60 representative components out of 98 across 3 module group(s):
 - **config** (`runtimes/ruby/versions/latest/src/config.rb`): module
 - **execute** (`runtimes/ruby/versions/3.0/src/execute.rb`): module
 - **execute** (`runtimes/ruby/versions/latest/src/execute.rb`): module
+- **express-test** (`tests/resources/functions/express/package.json`): MODULE
 - **lib** (`runtimes/rust/versions/latest/src/function/lib.rs`): module
 - **logger** (`runtimes/php/versions/latest/src/logger.php`): module
-- **logger** (`runtimes/ruby/versions/latest/src/logger.rb`): module
-- **main** (`runtimes/go/versions/latest/src/main.go`): module
-- **main** (`runtimes/rust/versions/latest/src/main.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (54.65/100)
-- **Technical Debt Score**: 45.35
-- **Estimated Remediation Effort**: 46.13h
+- **Overall Grade**: `F` (48.22/100)
+- **Technical Debt Score**: 51.78
+- **Estimated Remediation Effort**: 3240.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 32.84 | 0.20 | avg_cc=6.79, max_cc=69, duplication=65.21%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=7109, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 47.23 | 0.15 | avg_cognitive=6.59, max_cognitive=103, fitness_violations=3, oversized_files=1 |
+| Code Quality | `F` | 31.20 | 0.20 | avg_cc=6.70, max_cc=69, duplication=65.41%, dead_code=2 |
+| Dependency Health | `A` | 96.12 | 0.15 | dependencies=7302, outdated=0, vulnerable=566, has_lockfile=True |
+| Maintainability | `F` | 47.77 | 0.15 | avg_cognitive=6.41, max_cognitive=103, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `D` | 66.00 | 0.15 | workflows=3, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 28.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3192, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.21) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.41) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (103.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (69.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 7109 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 7302 | **Vulnerabilities**: 3192 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `2.0.1-rc.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hm-7w47-xw72`** `tensorflow` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.11` (fixed: `none`, REACHABLE_FROM_CI)
 
 ### Inventory Sample
 - `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/1.6/build.gradle`)
@@ -204,19 +247,20 @@ Showing top 60 representative components out of 98 across 3 module group(s):
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/latest/build.gradle`)
 - `io.javalin:javalin` `6.1.3` (Maven, `runtimes/java/versions/11.0/build.gradle`)
 - `io.javalin:javalin` `6.1.3` (Maven, `runtimes/java/versions/17.0/build.gradle`)
-- ... (+7079 more dependencies)
+- ... (+7272 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_workflows_version_audit[".github/workflows/version-audit"]:::atlasCategory
-        mod_8efc7635_b5c9_4274_a531_6ed15d1f78fa["8efc7635-b5c9-4274-a531-6ed15d1f78fa"]:::atlasCategory
+        mod_f40fec78_ceb3_4aec_844c_f19a01294f91["f40fec78-ceb3-4aec-844c-f19a01294f91"]:::atlasCategory
         mod_runtimes_bun["runtimes/bun"]:::atlasCategory
         mod_runtimes_bun_versions_latest["runtimes/bun/versions/latest"]:::atlasCategory
         mod_runtimes_cpp["runtimes/cpp"]:::atlasCategory
@@ -286,7 +330,7 @@ flowchart LR
         job_version_audit_yml_analyze_runtimes["version-audit.yml#analyze-runtimes"]:::atlasJob
     end
     mod__github_workflows_version_audit -->|BUILT_BY| job_version_audit_yml_analyze_runtimes
-    mod_8efc7635_b5c9_4274_a531_6ed15d1f78fa -->|BUILT_BY| job_test_yaml_open_runtimes
+    mod_f40fec78_ceb3_4aec_844c_f19a01294f91 -->|BUILT_BY| job_test_yaml_open_runtimes
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_bun_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_cpp_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_dart_Dockerfile
@@ -400,7 +444,7 @@ flowchart LR
 ```
 
 - `.github/workflows/version-audit` (code_module) --[BUILT_BY]--> `version-audit.yml#analyze-runtimes` (ci_job)
-- `8efc7635-b5c9-4274-a531-6ed15d1f78fa` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
+- `f40fec78-ceb3-4aec-844c-f19a01294f91` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/bun/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/cpp/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/dart/Dockerfile` (container)
@@ -445,6 +489,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — open-runtimes/open-runtimes
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

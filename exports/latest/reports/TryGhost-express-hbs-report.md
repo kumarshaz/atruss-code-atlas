@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 # Repository Architecture Analysis: TryGhost/express-hbs
 
 ## Metadata
-- **SHA**: `50e1e7018dda89a35874bc598dd6a1358882fa61`
+- **SHA**: `98a3dc82667a9de1ad047290177226f431da908f`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 
 ## Context
 - **Repository**: `TryGhost/express-hbs`
-- **SHA**: `50e1e7018dda89a35874bc598dd6a1358882fa61`
+- **SHA**: `98a3dc82667a9de1ad047290177226f431da908f`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/express-hbs
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -148,7 +149,7 @@ graph TD;
 ### Inventory Sample
 - `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
 - `@types/express` `5.0.6` (npm, `package.json`)
-- `@types/node` `26.6.6` (npm, `package.json`)
+- `@types/node` `26.6.11` (npm, `package.json`)
 - `cookie-parser` `1.4.7` (npm, `package.json`)
 - `express` `5.3.0` (npm, `package.json`)
 - `handlebars` `4.7.10` (npm, `package.json`)
@@ -156,8 +157,8 @@ graph TD;
 - `lodash` `4.18.1` (npm, `package.json`)
 - `mocha` `12.0.3` (npm, `package.json`)
 - `nyc` `18.0.0` (npm, `package.json`)
-- `oxfmt` `0.76.0` (npm, `package.json`)
-- `oxlint` `1.91.0` (npm, `package.json`)
+- `oxfmt` `0.80.0` (npm, `package.json`)
+- `oxlint` `1.95.0` (npm, `package.json`)
 - `readdirp` `3.6.0` (npm, `package.json`)
 - `rewire` `9.0.1` (npm, `package.json`)
 - `supertest` `7.3.2` (npm, `package.json`)
@@ -168,6 +169,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/express-hbs
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

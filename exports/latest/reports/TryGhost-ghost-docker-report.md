@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/ghost-docker
 # Repository Architecture Analysis: TryGhost/ghost-docker
 
 ## Metadata
-- **SHA**: `74e0df94c51ff45b5fcf6194be9ed18d7e147757`
+- **SHA**: `f4b3a71496b2e1a07acd5c7046b39da402a590cf`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/ghost-docker
 
 ## Context
 - **Repository**: `TryGhost/ghost-docker`
-- **SHA**: `74e0df94c51ff45b5fcf6194be9ed18d7e147757`
+- **SHA**: `f4b3a71496b2e1a07acd5c7046b39da402a590cf`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/ghost-docker
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/ghost-docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -89,6 +90,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -109,6 +111,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/ghost-docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

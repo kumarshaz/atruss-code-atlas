@@ -1,8 +1,8 @@
 {
   "org": "plausible",
   "repository": "website",
-  "sha": "f9eaf9adc468b6369882977021cd9860a1b816d6",
-  "analyzed_at": "2026-11-15T05:22:58Z",
+  "sha": "7467b19d589067f318d7ef8a823c92c466474f2f",
+  "analyzed_at": "2026-11-29T16:13:13Z",
   "workflows": [
     {
       "id": "jekyll.yml",
@@ -15,100 +15,60 @@
       "jobs": [
         {
           "id": "build",
-          "name": "build",
+          "name": "Build",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 6,
           "needs": []
+        },
+        {
+          "id": "deploy",
+          "name": "Deploy",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "build"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "deploy": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.350877,
+          "deploy": 0.649123
         },
         "downstream_impact": {
-          "build": []
+          "build": [
+            "deploy"
+          ],
+          "deploy": []
         },
         "critical_nodes": [
+          "deploy",
           "build"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
           "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'marocchino/tool-versions-action@v1'. Pin to a 40-character commit SHA.",
+          "message": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 15,
-          "end_line": 15,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 5 uses unpinned action 'ruby/setup-ruby@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 7 uses unpinned action 'tailscale/github-action@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 35,
-          "end_line": 35,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 8 uses unpinned action 'burnett01/rsync-deployments@6.0.0'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 43,
-          "end_line": 43,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 3,
-          "end_line": 6,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/jekyll.yml",
-          "start_line": 9,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 49,
+          "end_line": 89,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ]
     }

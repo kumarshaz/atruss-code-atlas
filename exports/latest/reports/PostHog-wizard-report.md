@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/wizard
 # Repository Architecture Analysis: PostHog/wizard
 
 ## Metadata
-- **SHA**: `39e6166812974bff7a02e1ee6a94e786b5c21e2a`
+- **SHA**: `ae3685bc72782495854d184f188d63ac36adb674`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.17
 - **avg_cyclomatic_complexity**: 3.26
-- **component_count**: 356
+- **component_count**: 362
 - **dead_code_count**: 9
 - **dead_code_symbols**: 9 entry(ies)
-- **duplication_pct**: 83.71
+- **duplication_pct**: 84.09
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1149
+- **files_analyzed**: 1201
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 178747
-- **max_cognitive_complexity**: 218
-- **max_cyclomatic_complexity**: 151
-- **sloc**: 144689
-- **test_file_count**: 424
+- **loc**: 191755
+- **max_cognitive_complexity**: 228
+- **max_cyclomatic_complexity**: 150
+- **sloc**: 156005
+- **test_file_count**: 444
 
 # Architecture: PostHog/wizard
 
 ## Context
 - **Repository**: `PostHog/wizard`
-- **SHA**: `39e6166812974bff7a02e1ee6a94e786b5c21e2a`
+- **SHA**: `ae3685bc72782495854d184f188d63ac36adb674`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/wizard
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/wizard
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,15 +49,15 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/wizard (356 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (287)"]
+    repo_root(["PostHog/wizard (362 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (293)"]
       direction TB
-      dir_0_src["src (287)"]:::atlasCategory
-      sub_0_0_tui["tui (177)"]:::atlasWorkflow
+      dir_0_src["src (293)"]:::atlasCategory
+      sub_0_0_tui["tui (180)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_tui
-      sub_0_1_shared["shared (73)"]:::atlasWorkflow
+      sub_0_1_shared["shared (74)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_shared
-      sub_0_2_services["services (18)"]:::atlasWorkflow
+      sub_0_2_services["services (20)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_services
       sub_0_more["+2 more submodules (19)"]:::atlasMore
       dir_0_src --> sub_0_more
@@ -80,9 +81,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 356 across 4 module group(s):
+Showing top 60 representative components out of 362 across 4 module group(s):
 
-- **Module `src`** (287 components — UI_COMPONENT: 271, SERVICE: 15, MODULE: 1)
+- **Module `src`** (293 components — UI_COMPONENT: 277, SERVICE: 15, MODULE: 1)
 - **Module `e2e-tests`** (62 components — UI_COMPONENT: 50, MODULE: 11, API_ROUTE: 1)
 - **Module `__mocks__`** (6 components — UI_COMPONENT: 6)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -100,7 +101,9 @@ Showing top 60 representative components out of 356 across 4 module group(s):
 - **ExitScreen** (`src/tui/screens/ExitScreen.tsx`): UI_COMPONENT (deps: SessionStore, WizardStore)
 - **LibraryShelf** (`src/tui/components/visualizer/LibraryShelf.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
 - **MatrixRain** (`src/tui/components/visualizer/MatrixRain.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
+- **POSTHOG_SDK** (`src/services/project-discovery/traits/sdks.ts`): UI_COMPONENT (deps: POSTHOG_SDKS, STRIPE_SDKS)
 - **Route** (`e2e-tests/test-applications/react-tanstack-test-app/src/routes/users.route.tsx`): UI_COMPONENT (deps: APIRoute, DEPLOY_URL)
+- **SDK_FEATURE_MINIMUMS** (`src/services/project-discovery/traits/sdks.ts`): UI_COMPONENT (deps: POSTHOG_SDKS, STRIPE_SDKS)
 - **Tumblers** (`src/tui/components/visualizer/Tumblers.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
 - **APIRoute** (`e2e-tests/test-applications/react-tanstack-test-app/src/routes/api/users.$id.ts`): UI_COMPONENT (deps: DEPLOY_URL)
 - **APIRoute** (`e2e-tests/test-applications/react-tanstack-test-app/src/routes/api/users.ts`): UI_COMPONENT (deps: DEPLOY_URL)
@@ -110,6 +113,7 @@ Showing top 60 representative components out of 356 across 4 module group(s):
 - **TANSTACK_START_AGENT_CONFIG** (`src/services/frameworks/tanstack-start/tanstack-start-wizard-agent.ts`): UI_COMPONENT (deps: FRAMEWORK_PACKAGES)
 - **@posthog/wizard** (`package.json`): MODULE
 - **AGENTIC_DETECTION_FIRST_ATTEMPT_TIMEOUT_MS** (`src/shared/constants.ts`): UI_COMPONENT
+- **AGENTIC_DETECTION_RETRY_BACKOFF_MS** (`src/shared/constants.ts`): UI_COMPONENT
 - **AGENTIC_DETECTION_RETRY_TIMEOUT_MS** (`src/shared/constants.ts`): UI_COMPONENT
 - **ANALYTICS_HOST_URL** (`src/shared/constants.ts`): UI_COMPONENT
 - **ANALYTICS_POSTHOG_PUBLIC_PROJECT_WRITE_KEY** (`src/shared/constants.ts`): UI_COMPONENT
@@ -137,54 +141,95 @@ Showing top 60 representative components out of 356 across 4 module group(s):
 - **BARE_REACT_NATIVE_REASON** (`src/programs/error-tracking-upload-source-maps/detect-agentic.ts`): UI_COMPONENT
 - **BlurTabBarBackground** (`e2e-tests/test-applications/expo-test-app/components/ui/TabBarBackground.ios.tsx`): UI_COMPONENT
 - **Box** (`__mocks__/ink.ts`): UI_COMPONENT
-- **C** (`src/services/warehouse-sources/__tests__/detect.test.ts`): UI_COMPONENT
+- **C** (`src/services/project-discovery/__tests__/tools.test.ts`): UI_COMPONENT
 - **CONTEXT_MILL_RELEASES_URL** (`src/shared/constants.ts`): UI_COMPONENT
 - **CONTEXT_MILL_URL** (`src/shared/constants.ts`): UI_COMPONENT
 - **CardLayout** (`src/tui/primitives/CardLayout.tsx`): UI_COMPONENT
 - **ChatGptWebMCPClient** (`src/shared/mcp-clients/clients/chatgpt-web.ts`): SERVICE
 - **CheckRow** (`src/tui/programs/audit/screens/AuditChecksViewer/CheckRow.tsx`): UI_COMPONENT
 - **ClaudeCodeMCPClient** (`src/shared/mcp-clients/clients/claude-code.ts`): SERVICE
-- **ClaudeMCPClient** (`src/shared/mcp-clients/clients/claude.ts`): SERVICE
-- **ClaudeWebMCPClient** (`src/shared/mcp-clients/clients/claude-web.ts`): SERVICE
-- **CodexMCPClient** (`src/shared/mcp-clients/clients/codex.ts`): SERVICE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.19/100)
-- **Technical Debt Score**: 51.81
-- **Estimated Remediation Effort**: 92.94h
+- **Overall Grade**: `F` (47.81/100)
+- **Technical Debt Score**: 52.19
+- **Estimated Remediation Effort**: 1597.62h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.96 | 0.20 | avg_cc=3.26, max_cc=151, duplication=83.71%, dead_code=9 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=6797, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.17, max_cognitive=218, fitness_violations=3, oversized_files=17 |
-| Pipeline Health | `C` | 73.00 | 0.15 | workflows=9, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=11, pipeline_security_findings=4 |
+| Code Quality | `F` | 30.96 | 0.20 | avg_cc=3.26, max_cc=150, duplication=84.09%, dead_code=9 |
+| Dependency Health | `A` | 97.45 | 0.15 | dependencies=6797, outdated=0, vulnerable=347, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.17, max_cognitive=228, fitness_violations=3, oversized_files=16 |
+| Pipeline Health | `C` | 73.00 | 0.15 | workflows=8, operational_antipatterns=3, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1502, secrets=13, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.71) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (218.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (151.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.09) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (228.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (150.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6797 | **Vulnerabilities**: 0 | **Secrets**: 11
+- **Dependencies Parsed**: 6797 | **Vulnerabilities**: 1502 | **Secrets**: 13
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `8.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `14.2.21` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `14.2.21` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26f5-8h2x-34xh`** `h3` `2.0.0-beta.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `README.md:245` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
-- **[HIGH] `ATRUSS-SEC-005`** at `README.md:826` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `README.md:223` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `README.md:804` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/benchmarking.md:69` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:35` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:293` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `scripts/smoke-test-ci.sh:19` (`#   export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:70` (`"fatal: could not read from 'https://vincent:ghp_***REDACTED***@github.com/PostHog/ai-plugin.git'",`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:72` (`expect(out).not.toContain('ghp_***REDACTED***');`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:95` (`expect(redactSecrets('remote: token ghp_***REDACTED*** denied')).toBe(`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:99` (`redactSecrets('using gith***REDACTED*** now'),`)
-- **[CRITICAL] `ATRUSS-SEC-003`** at `src/shared/mcp-clients/__tests__/results.test.ts:105` (`redactSecrets('OPENAI_API_KEY sk-p***REDACTED*** is invalid'),`)
-- **[CRITICAL] `ATRUSS-SEC-003`** at `src/shared/mcp-clients/__tests__/results.test.ts:130` (`redactSecrets('Missing OPENAI_API_KEY=sk-p***REDACTED***'),`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:95` (`"fatal: could not read from 'https://vincent:ghp_***REDACTED***@github.com/PostHog/ai-plugin.git'",`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:97` (`expect(out).not.toContain('ghp_***REDACTED***');`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:120` (`expect(redactSecrets('remote: token ghp_***REDACTED*** denied')).toBe(`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:124` (`redactSecrets('using gith***REDACTED*** now'),`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/shared/mcp-clients/__tests__/results.test.ts:130` (`redactSecrets('OPENAI_API_KEY sk-p***REDACTED*** is invalid'),`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/shared/mcp-clients/__tests__/results.test.ts:155` (`redactSecrets('Missing OPENAI_API_KEY=sk-p***REDACTED***'),`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `src/shared/utils/__tests__/env-scan.test.ts:73` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `com.android.tools.build:gradle` `*` (Maven, `e2e-tests/test-applications/react-native-test-app/android/build.gradle`)
@@ -223,6 +268,7 @@ Showing top 60 representative components out of 356 across 4 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -255,6 +301,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/wizard
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -262,8 +309,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["PostHog/wizard (9 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 6 jobs)"]
+  pipeline_root(["PostHog/wizard (8 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 5 jobs)"]
     direction TB
     subgraph sg_wf_2_MCP_Install["MCP Install (1 jobs)"]
       direction TB
@@ -272,31 +319,24 @@ graph TD;
       wf_2_MCP_Install --> job_2_mcp_install
     end
     pipeline_root --> wf_2_MCP_Install
-    subgraph sg_wf_4_Provisioning_Probe["Provisioning Probe (1 jobs)"]
+    subgraph sg_wf_6_Smoke_Test["Smoke Test (1 jobs)"]
       direction TB
-      wf_4_Provisioning_Probe(["Trigger: Provisioning Probe"]):::atlasWorkflow
-      job_4_probe["probe"]:::atlasJob
-      wf_4_Provisioning_Probe --> job_4_probe
+      wf_6_Smoke_Test(["Trigger: Smoke Test"]):::atlasWorkflow
+      job_6_smoke_test["smoke-test"]:::atlasJob
+      wf_6_Smoke_Test --> job_6_smoke_test
     end
-    pipeline_root --> wf_4_Provisioning_Probe
-    subgraph sg_wf_7_Smoke_Test["Smoke Test (1 jobs)"]
+    pipeline_root --> wf_6_Smoke_Test
+    subgraph sg_wf_7_Wizard_CI_Trigger["Wizard CI Trigger (3 jobs)"]
       direction TB
-      wf_7_Smoke_Test(["Trigger: Smoke Test"]):::atlasWorkflow
-      job_7_smoke_test["smoke-test"]:::atlasJob
-      wf_7_Smoke_Test --> job_7_smoke_test
+      wf_7_Wizard_CI_Trigger(["Trigger: Wizard CI Trigger"]):::atlasWorkflow
+      job_7_post_welcome["post-welcome"]:::atlasJob
+      job_7_handle_command["handle-command"]:::atlasJob
+      job_7_handle_snapshots_command["handle-snapshots-command"]:::atlasJob
+      wf_7_Wizard_CI_Trigger --> job_7_post_welcome
+      wf_7_Wizard_CI_Trigger --> job_7_handle_command
+      wf_7_Wizard_CI_Trigger --> job_7_handle_snapshots_command
     end
-    pipeline_root --> wf_7_Smoke_Test
-    subgraph sg_wf_8_Wizard_CI_Trigger["Wizard CI Trigger (3 jobs)"]
-      direction TB
-      wf_8_Wizard_CI_Trigger(["Trigger: Wizard CI Trigger"]):::atlasWorkflow
-      job_8_post_welcome["post-welcome"]:::atlasJob
-      job_8_handle_command["handle-command"]:::atlasJob
-      job_8_handle_snapshots_command["handle-snapshots-command"]:::atlasJob
-      wf_8_Wizard_CI_Trigger --> job_8_post_welcome
-      wf_8_Wizard_CI_Trigger --> job_8_handle_command
-      wf_8_Wizard_CI_Trigger --> job_8_handle_snapshots_command
-    end
-    pipeline_root --> wf_8_Wizard_CI_Trigger
+    pipeline_root --> wf_7_Wizard_CI_Trigger
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 5 jobs)"]
     direction TB
@@ -321,22 +361,22 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_5_Publish["Publish (2 jobs)"]
+    subgraph sg_wf_4_Publish["Publish (2 jobs)"]
       direction TB
-      wf_5_Publish(["Trigger: Publish"]):::atlasWorkflow
-      job_5_check_package_version["check-package-version"]:::atlasJob
-      job_5_release["release"]:::atlasJob
-      wf_5_Publish --> job_5_check_package_version
-      job_5_check_package_version --> job_5_release
+      wf_4_Publish(["Trigger: Publish"]):::atlasWorkflow
+      job_4_check_package_version["check-package-version"]:::atlasJob
+      job_4_release["release"]:::atlasJob
+      wf_4_Publish --> job_4_check_package_version
+      job_4_check_package_version --> job_4_release
     end
-    pipeline_root --> wf_5_Publish
-    subgraph sg_wf_6_release_please["release-please (1 jobs)"]
+    pipeline_root --> wf_4_Publish
+    subgraph sg_wf_5_release_please["release-please (1 jobs)"]
       direction TB
-      wf_6_release_please(["Trigger: release-please"]):::atlasWorkflow
-      job_6_release_please["release-please"]:::atlasJob
-      wf_6_release_please --> job_6_release_please
+      wf_5_release_please(["Trigger: release-please"]):::atlasWorkflow
+      job_5_release_please["release-please"]:::atlasJob
+      wf_5_release_please --> job_5_release_please
     end
-    pipeline_root --> wf_6_release_please
+    pipeline_root --> wf_5_release_please
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB

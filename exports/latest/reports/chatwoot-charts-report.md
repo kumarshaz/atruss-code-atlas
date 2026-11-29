@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for chatwoot/charts
 # Repository Architecture Analysis: chatwoot/charts
 
 ## Metadata
-- **SHA**: `15d0e5842aa9d04a26b59dd856fe1b70c5e9a939`
+- **SHA**: `17ff08c8787bf45629f76eb1a9c9721badd36bbc`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 11
+- **component_count**: 15
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 11
+- **files_analyzed**: 15
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 542
+- **loc**: 890
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 461
+- **sloc**: 770
 - **test_file_count**: 1
 
 # Architecture: chatwoot/charts
 
 ## Context
 - **Repository**: `chatwoot/charts`
-- **SHA**: `15d0e5842aa9d04a26b59dd856fe1b70c5e9a939`
+- **SHA**: `17ff08c8787bf45629f76eb1a9c9721badd36bbc`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for chatwoot/charts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — chatwoot/charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -50,40 +51,52 @@ graph TD;
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     Chart["Chart : module"]:::atlasJob
     values_ci["values.ci : module"]:::atlasJob
+    values_sentinel_test["values.sentinel-test : module"]:::atlasJob
+    values_v4_upgrade["values.v4-upgrade : module"]:::atlasJob
     values["values : module"]:::atlasJob
-    env_configmap["env-configmap : module"]:::atlasJob
+    env_secret["env-secret : module"]:::atlasJob
     ingress["ingress : module"]:::atlasJob
     migrations_job["migrations-job : module"]:::atlasJob
     serviceaccount["serviceaccount : module"]:::atlasJob
     web_deployment["web-deployment : module"]:::atlasJob
+    web_hpa["web-hpa : module"]:::atlasJob
     web_service["web-service : module"]:::atlasJob
     worker_deployment["worker-deployment : module"]:::atlasJob
+    worker_hpa["worker-hpa : module"]:::atlasJob
     test_connection["test-connection : module"]:::atlasJob
     repo_root(["chatwoot/charts"]):::atlasRoot
     repo_root --> Chart
-    repo_root --> env_configmap
+    repo_root --> env_secret
     repo_root --> ingress
     repo_root --> migrations_job
     repo_root --> serviceaccount
     repo_root --> test_connection
     repo_root --> values
     repo_root --> values_ci
+    repo_root --> values_sentinel_test
+    repo_root --> values_v4_upgrade
     repo_root --> web_deployment
+    repo_root --> web_hpa
     repo_root --> web_service
     repo_root --> worker_deployment
+    repo_root --> worker_hpa
 ```
 
 ## Component Details
 - **Chart** (`charts/chatwoot/Chart.yaml`): module
 - **values.ci** (`charts/chatwoot/values.ci.yaml`): module
+- **values.sentinel-test** (`charts/chatwoot/values.sentinel-test.yaml`): module
+- **values.v4-upgrade** (`charts/chatwoot/values.v4-upgrade.yaml`): module
 - **values** (`charts/chatwoot/values.yaml`): module
-- **env-configmap** (`charts/chatwoot/templates/env-configmap.yaml`): module
+- **env-secret** (`charts/chatwoot/templates/env-secret.yaml`): module
 - **ingress** (`charts/chatwoot/templates/ingress.yaml`): module
 - **migrations-job** (`charts/chatwoot/templates/migrations-job.yaml`): module
 - **serviceaccount** (`charts/chatwoot/templates/serviceaccount.yaml`): module
 - **web-deployment** (`charts/chatwoot/templates/web-deployment.yaml`): module
+- **web-hpa** (`charts/chatwoot/templates/web-hpa.yaml`): module
 - **web-service** (`charts/chatwoot/templates/web-service.yaml`): module
 - **worker-deployment** (`charts/chatwoot/templates/worker-deployment.yaml`): module
+- **worker-hpa** (`charts/chatwoot/templates/worker-hpa.yaml`): module
 - **test-connection** (`charts/chatwoot/templates/tests/test-connection.yaml`): module
 
 ## 6-Dimension Repository Scorecard
@@ -105,6 +118,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -140,6 +154,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — chatwoot/charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

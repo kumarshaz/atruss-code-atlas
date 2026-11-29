@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/mattermost-plugin-starter-template",
-  "sha": "0bb75c86fa1126fd24815278f72fc629c1ef78ca",
+  "sha": "6cdd569943519bb769ce1cbc38ff02c9b6e8f326",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 30,
@@ -716,21 +716,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'plugin-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'min-server-version' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'plugin-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 14,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1112,10 +1100,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 87.4,
-    "overall_grade": "B",
-    "technical_debt_score": 12.6,
-    "remediation_hours": 14.95,
+    "overall_score": 68.12,
+    "overall_grade": "D",
+    "technical_debt_score": 31.88,
+    "remediation_hours": 33.27,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1126,10 +1114,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 2.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=14, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1147,17 +1135,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.12,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1019, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=1019, outdated=0, vulnerable=18, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 93.0,
+        "score": 96.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=4, parallel_branches=True"
+        "details": "workflows=3, operational_antipatterns=3, parallel_branches=True"
       }
     }
   },
@@ -1589,7 +1577,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6278"
+      ]
     },
     {
       "name": "github.com/hashicorp/errwrap",
@@ -2304,7 +2294,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5932"
+      ]
     },
     {
       "name": "golang.org/x/mod",
@@ -2330,7 +2322,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6860",
+        "GO-2026-6866"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -8362,7 +8357,12 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-wjr9-j795-jxcr",
+        "GHSA-xhq7-xmqj-769h"
+      ]
     },
     {
       "name": "fastest-levenshtein",
@@ -8700,7 +8700,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "glob-parent",
@@ -8752,7 +8754,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "globals",
@@ -10871,7 +10875,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimist",
@@ -12964,7 +12970,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "minimatch",
@@ -12977,7 +12985,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "lru-cache",
@@ -13003,7 +13013,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -14410,7 +14422,190 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6278",
+      "package": "github.com/gorilla/websocket",
+      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
+      "installed_version": "1.5.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 41
+    },
+    {
+      "id": "GO-2026-5932",
+      "package": "golang.org/x/crypto",
+      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 96
+    },
+    {
+      "id": "GO-2026-6860",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 98
+    },
+    {
+      "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 98
+    },
+    {
+      "id": "GHSA-333x-w4r6-6crp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.8",
+      "installed_version": "3.1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6904
+    },
+    {
+      "id": "GHSA-w74x-v6f9-j3xg",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.8",
+      "installed_version": "3.1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6904
+    },
+    {
+      "id": "GHSA-wjr9-j795-jxcr",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.8",
+      "installed_version": "3.1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6904
+    },
+    {
+      "id": "GHSA-xhq7-xmqj-769h",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.8",
+      "installed_version": "3.1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6904
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 7251
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 7305
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9667
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11899
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11921
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11944
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

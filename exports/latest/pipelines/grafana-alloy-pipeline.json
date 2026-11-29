@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "alloy",
-  "sha": "c3e1ae85298ba073c112115a692f8f458a5bcb56",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "34196c190ff4dfeaa47ffd6e205a6d292fcdd7c2",
+  "analyzed_at": "2026-11-29T16:13:07Z",
   "workflows": [
     {
       "id": "agent_bump_beyla.yml",
@@ -472,6 +472,59 @@
       ]
     },
     {
+      "id": "bump-scenarios-docs.yml",
+      "path": ".github/workflows/bump-scenarios-docs.yml",
+      "name": "Bump alloy-scenarios documentation",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "bump",
+          "name": "bump",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "bump": 0.0
+        },
+        "pagerank": {
+          "bump": 1.0
+        },
+        "downstream_impact": {
+          "bump": []
+        },
+        "critical_nodes": [
+          "bump"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'bump' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/bump-scenarios-docs.yml",
+          "start_line": 19,
+          "end_line": 83,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "check-alloy-mixin-rendered.yml",
       "path": ".github/workflows/check-alloy-mixin-rendered.yml",
       "name": "Test Alloy mixin",
@@ -894,52 +947,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 22,
-          "end_line": 29,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-boringcrypto-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 31,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 40,
-          "end_line": 47,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-boringcrypto-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 49,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "check-windows-container.yml",
@@ -987,19 +995,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-windows-container.yml",
-          "start_line": 27,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "check-windows-release-build.yml",
@@ -1126,19 +1122,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'docs-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check_docs.yml",
-          "start_line": 10,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "create_build_image.yml",
@@ -1204,59 +1188,6 @@
       ]
     },
     {
-      "id": "depcheck.yml",
-      "path": ".github/workflows/depcheck.yml",
-      "name": "Check Dependencies",
-      "triggers": [
-        "workflow_dispatch",
-        "schedule"
-      ],
-      "jobs": [
-        {
-          "id": "check",
-          "name": "Check",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "check": 0.0
-        },
-        "pagerank": {
-          "check": 1.0
-        },
-        "downstream_impact": {
-          "check": []
-        },
-        "critical_nodes": [
-          "check"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/depcheck.yml",
-          "start_line": 14,
-          "end_line": 26,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "deploy-pr-preview.yml",
       "path": ".github/workflows/deploy-pr-preview.yml",
       "name": "Deploy pr preview",
@@ -1312,17 +1243,6 @@
           "start_line": 16,
           "end_line": 41,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-pr-preview.yml",
-          "start_line": 16,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -1344,7 +1264,7 @@
         {
           "id": "windows",
           "name": "windows",
-          "runner": "windows-2025",
+          "runner": "github-hosted-windows-x64-large",
           "steps_count": 3,
           "needs": []
         }
@@ -1383,8 +1303,8 @@
           "message": "Job 'linux' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docker-images.yml",
-          "start_line": 19,
-          "end_line": 43,
+          "start_line": 20,
+          "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1394,8 +1314,8 @@
           "message": "Job 'windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docker-images.yml",
-          "start_line": 44,
-          "end_line": 62,
+          "start_line": 45,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1445,19 +1365,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/fuzz-go-pr.yml",
-          "start_line": 9,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "fuzz-go-scheduled.yml",
@@ -1505,19 +1413,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/fuzz-go-scheduled.yml",
-          "start_line": 11,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "fuzz-go.yml",
@@ -2145,7 +2041,7 @@
           "id": "lint_go",
           "name": "Lint Go",
           "runner": "ubuntu-latest-8-cores",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         },
         {
@@ -2212,8 +2108,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 98,
+          "end_line": 98,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -2224,7 +2120,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
           "start_line": 9,
-          "end_line": 30,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2234,8 +2130,8 @@
           "message": "Job 'govulncheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 32,
-          "end_line": 52,
+          "start_line": 35,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2245,8 +2141,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 54,
-          "end_line": 72,
+          "start_line": 57,
+          "end_line": 75,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2256,8 +2152,8 @@
           "message": "Job 'lint_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 74,
-          "end_line": 101,
+          "start_line": 77,
+          "end_line": 104,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2438,39 +2334,6 @@
           "start_line": 10,
           "end_line": 19,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 10,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 21,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 32,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -2688,61 +2551,6 @@
           "start_line": 16,
           "end_line": 23,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 16,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 25,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 34,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 43,
-          "end_line": 50,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 52,
-          "end_line": 59,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3680,18 +3488,28 @@
           ]
         },
         {
+          "id": "export_sbom",
+          "name": "Export SBOM",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "validate"
+          ]
+        },
+        {
           "id": "upload_release_artifacts",
           "name": "Upload release artifacts",
           "runner": "labels:github-hosted-ubuntu-x64-large",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
-            "sign_alloy_windows_installer"
+            "sign_alloy_windows_installer",
+            "export_sbom"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 11,
-        "edge_count": 10,
+        "node_count": 12,
+        "edge_count": 12,
         "is_valid_dag": true,
         "max_depth": 5
       },
@@ -3729,30 +3547,32 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build_alloy": 0.044444,
-          "build_alloy_windows_installer": 0.066667,
+          "build_alloy": 0.027273,
+          "build_alloy_windows_installer": 0.045455,
+          "export_sbom": 0.009091,
           "publish_linux_boringcrypto_container": 0.0,
           "publish_linux_boringcrypto_distroless_container": 0.0,
           "publish_linux_container": 0.0,
           "publish_linux_distroless_container": 0.0,
           "publish_windows_container": 0.0,
-          "sign_alloy_windows": 0.066667,
-          "sign_alloy_windows_installer": 0.044444,
+          "sign_alloy_windows": 0.045455,
+          "sign_alloy_windows_installer": 0.027273,
           "upload_release_artifacts": 0.0,
           "validate": 0.0
         },
         "pagerank": {
-          "build_alloy": 0.058393,
-          "build_alloy_windows_installer": 0.136811,
-          "publish_linux_boringcrypto_container": 0.058393,
-          "publish_linux_boringcrypto_distroless_container": 0.058393,
-          "publish_linux_container": 0.058393,
-          "publish_linux_distroless_container": 0.058393,
-          "publish_windows_container": 0.058393,
-          "sign_alloy_windows": 0.100781,
-          "sign_alloy_windows_installer": 0.167435,
-          "upload_release_artifacts": 0.193467,
-          "validate": 0.051147
+          "build_alloy": 0.052281,
+          "build_alloy_windows_installer": 0.12402,
+          "export_sbom": 0.052281,
+          "publish_linux_boringcrypto_container": 0.052281,
+          "publish_linux_boringcrypto_distroless_container": 0.052281,
+          "publish_linux_container": 0.052281,
+          "publish_linux_distroless_container": 0.052281,
+          "publish_windows_container": 0.052281,
+          "sign_alloy_windows": 0.091059,
+          "sign_alloy_windows_installer": 0.152038,
+          "upload_release_artifacts": 0.220294,
+          "validate": 0.04662
         },
         "downstream_impact": {
           "build_alloy": [
@@ -3763,6 +3583,9 @@
           ],
           "build_alloy_windows_installer": [
             "sign_alloy_windows_installer",
+            "upload_release_artifacts"
+          ],
+          "export_sbom": [
             "upload_release_artifacts"
           ],
           "publish_linux_boringcrypto_container": [],
@@ -3782,6 +3605,7 @@
           "validate": [
             "build_alloy",
             "build_alloy_windows_installer",
+            "export_sbom",
             "publish_linux_boringcrypto_container",
             "publish_linux_boringcrypto_distroless_container",
             "publish_linux_container",
@@ -3793,11 +3617,12 @@
           ]
         },
         "critical_nodes": [
+          "upload_release_artifacts",
           "sign_alloy_windows_installer",
           "build_alloy_windows_installer",
-          "upload_release_artifacts",
           "sign_alloy_windows",
           "build_alloy",
+          "export_sbom",
           "publish_linux_boringcrypto_container",
           "publish_linux_boringcrypto_distroless_container",
           "publish_linux_container",
@@ -3805,7 +3630,7 @@
           "publish_windows_container",
           "validate"
         ],
-        "max_blast_radius": 10
+        "max_blast_radius": 11
       },
       "anti_patterns": [
         {
@@ -3892,8 +3717,8 @@
           "message": "HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 244,
-          "end_line": 304,
+          "start_line": 283,
+          "end_line": 350,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3905,61 +3730,6 @@
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 21,
           "end_line": 49,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 50,
-          "end_line": 57,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 59,
-          "end_line": 66,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 68,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 77,
-          "end_line": 84,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 86,
-          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4010,11 +3780,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 244,
-          "end_line": 304,
+          "end_line": 281,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 283,
+          "end_line": 350,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -4127,19 +3908,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'submit_winget_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-winget-on-publish.yml",
-          "start_line": 10,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "release-wrong-version-on-branch-guard.yml",
@@ -4405,39 +4174,6 @@
           "start_line": 120,
           "end_line": 157,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 159,
-          "end_line": 163,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'kubernetes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 165,
-          "end_line": 169,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'helm' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 171,
-          "end_line": 176,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -4498,17 +4234,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test_full.yml",
-          "start_line": 11,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -4707,17 +4432,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test_pr.yml",
-          "start_line": 9,
-          "end_line": 10,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",

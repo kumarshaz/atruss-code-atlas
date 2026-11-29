@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Edition
 # Repository Architecture Analysis: TryGhost/Edition
 
 ## Metadata
-- **SHA**: `405d716b199b2b34376e71a74afe9b2ebd355a25`
+- **SHA**: `55f8139c696156285432183214dd049ec5bb3bfb`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Edition
 
 ## Context
 - **Repository**: `TryGhost/Edition`
-- **SHA**: `405d716b199b2b34376e71a74afe9b2ebd355a25`
+- **SHA**: `55f8139c696156285432183214dd049ec5bb3bfb`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/Edition
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Edition
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -81,7 +82,7 @@ graph TD;
 ### Inventory Sample
 - `@tryghost/shared-theme-assets` `2.7.5` (npm, `package.json`)
 - `@tryghost/theme-translations` `0.0.9` (npm, `package.json`)
-- `autoprefixer` `10.6.2` (npm, `package.json`)
+- `autoprefixer` `10.7.0` (npm, `package.json`)
 - `beeper` `2.1.0` (npm, `package.json`)
 - `cssnano` `9.9.0` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
@@ -92,7 +93,7 @@ graph TD;
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `5.1.0` (npm, `package.json`)
 - `ordered-read-streams` `2.0.0` (npm, `package.json`)
-- `postcss` `8.5.32` (npm, `package.json`)
+- `postcss` `8.5.33` (npm, `package.json`)
 - `postcss-easy-import` `4.0.0` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
 
@@ -100,29 +101,31 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_42245e49_577e_4ea3_ae04_2de14e9f7d18["42245e49-577e-4ea3-ae04-2de14e9f7d18"]:::atlasCategory
+        mod_df0dd840_e708_4b07_aeb4_7b44d137e03b["df0dd840-e708-4b07-aeb4-7b44d137e03b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_42245e49_577e_4ea3_ae04_2de14e9f7d18 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_42245e49_577e_4ea3_ae04_2de14e9f7d18 -->|BUILT_BY| job_test_yml_test
+    mod_df0dd840_e708_4b07_aeb4_7b44d137e03b -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_df0dd840_e708_4b07_aeb4_7b44d137e03b -->|BUILT_BY| job_test_yml_test
 ```
 
-- `42245e49-577e-4ea3-ae04-2de14e9f7d18` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `42245e49-577e-4ea3-ae04-2de14e9f7d18` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `df0dd840-e708-4b07-aeb4-7b44d137e03b` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `df0dd840-e708-4b07-aeb4-7b44d137e03b` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Edition
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

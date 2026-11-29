@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a15330c6-54a5-49a1-9561-b11173eae7d4",
+  "serialNumber": "urn:uuid:299c1cec-619b-4795-8d6c-792afd24df8e",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/ai-plugins@c0fb6f6d22cefcef0311a47d5b5a6856297e94fa",
+      "bom-ref": "pkg:github/bitwarden/ai-plugins@80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
       "name": "bitwarden/ai-plugins",
-      "version": "c0fb6f6d22cefcef0311a47d5b5a6856297e94fa"
+      "version": "80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c"
     }
   },
   "components": [
@@ -40,7 +40,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },
@@ -91,7 +91,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },
@@ -280,7 +280,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package.json,plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "package.json,plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },
@@ -782,7 +782,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },
@@ -804,7 +804,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },
@@ -826,14 +826,14 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json,plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/ai-plugins@c0fb6f6d22cefcef0311a47d5b5a6856297e94fa",
+      "ref": "pkg:github/bitwarden/ai-plugins@80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
       "dependsOn": [
         "pkg:npm/%40modelcontextprotocol/sdk@1.32.0",
         "pkg:npm/%40types/node@24.13.3",
@@ -976,5 +976,72 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@13.0.6",
+          "versions": [
+            {
+              "version": "13.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.6",
+          "versions": [
+            {
+              "version": "10.2.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json"
+        }
+      ]
+    }
+  ]
 }

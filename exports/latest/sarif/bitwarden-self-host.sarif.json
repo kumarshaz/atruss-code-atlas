@@ -10,13 +10,13 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
-              "id": "ATRUSS-PIPE-005",
-              "name": "SEQUENTIAL_ONLY",
+              "id": "ATRUSS-PIPE-001",
+              "name": "NO_TEST_GATE",
               "shortDescription": {
-                "text": "Workflow chains jobs strictly sequentially with no parallel branches."
+                "text": "Deployment job executes without an upstream test gate in its needs chain."
               },
               "defaultConfiguration": {
-                "level": "note"
+                "level": "error"
               },
               "properties": {
                 "tags": [
@@ -25,7 +25,7 @@
                 ]
               },
               "help": {
-                "text": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+                "text": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
               }
             },
             {
@@ -128,114 +128,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'check-run' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 21,
-                  "endLine": 35
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-005",
-          "level": "note",
-          "message": {
-            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-bitwarden-lite.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 119,
-                  "endLine": 517
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check-event-source' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-bitwarden-lite.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 120,
-                  "endLine": 128
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -246,8 +138,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 308
+                  "startLine": 77,
+                  "endLine": 260
                 }
               }
             }
@@ -273,8 +165,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 219,
-                  "endLine": 219
+                  "startLine": 164,
+                  "endLine": 164
                 }
               }
             }
@@ -300,8 +192,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 226,
-                  "endLine": 226
+                  "startLine": 171,
+                  "endLine": 171
                 }
               }
             }
@@ -311,6 +203,33 @@
             "category": "pipeline",
             "repository": "bitwarden/self-host",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-bitwarden-lite.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 261,
+                  "endLine": 468
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "bitwarden/self-host",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
@@ -327,8 +246,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 345,
-                  "endLine": 345
+                  "startLine": 296,
+                  "endLine": 296
                 }
               }
             }
@@ -356,60 +275,6 @@
                 "region": {
                   "startLine": 11,
                   "endLine": 60
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'enforce-label' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/enforce-pr-labels-sdlc.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 15
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "bitwarden/self-host",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/review-code.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10,
-                  "endLine": 21
                 }
               }
             }

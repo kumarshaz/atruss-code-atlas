@@ -1,20 +1,25 @@
 {
   "repository": "supabase/supabase-js",
-  "sha": "13211d930a144fc4b0852bf0698a58097ed6e963",
+  "sha": "f39eb7232ac7b2ff7f85cc9d5b0ff250e41147af",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 359,
-    "loc": 101537,
-    "sloc": 70586,
+    "files_analyzed": 364,
+    "loc": 102034,
+    "sloc": 71028,
     "component_count": 44,
     "avg_cyclomatic_complexity": 3.17,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.89,
+    "avg_cognitive_complexity": 2.91,
     "max_cognitive_complexity": 79,
-    "duplication_pct": 84.49,
-    "dead_code_count": 15,
+    "duplication_pct": 84.44,
+    "dead_code_count": 16,
     "dead_code_symbols": [
+      {
+        "name": "create",
+        "file": "eslint.docs.config.mjs",
+        "line": 13
+      },
       {
         "name": "lockNoOp",
         "file": "packages/core/auth-js/src/GoTrueClient.ts",
@@ -112,8 +117,8 @@
       },
       {
         "file": "packages/core/storage-js/src/packages/StorageFileApi.ts",
-        "loc": 1593,
-        "cyclomatic": 94,
+        "loc": 1606,
+        "cyclomatic": 96,
         "cognitive": 140
       },
       {
@@ -256,12 +261,57 @@
       },
       {
         "source_file": "eslint.config.mjs",
+        "target_symbol": "docsRules",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "eslint.config.mjs",
         "target_symbol": "globals",
         "confidence": 0.5
       },
       {
         "source_file": "eslint.config.mjs",
         "target_symbol": "nx",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "exec",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "fileURLToPath",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "index",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "meta",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "parser",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "schema",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.docs.config.mjs",
+        "target_symbol": "start",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/core/auth-js/eslint.config.mjs",
+        "target_symbol": "docsRules",
         "confidence": 0.5
       },
       {
@@ -698,54 +748,9 @@
         "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
         "target_symbol": "OAuthClientListResponse",
         "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "OAuthClientResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "PageParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "Pagination",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "SIGN_OUT_SCOPES",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "SignOutScope",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "UpdateCustomProviderParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "UpdateOAuthClientParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "User",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "UserResponse",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 262,
+    "test_file_count": 265,
     "framework": "Next.js",
     "fitness_passed": false,
     "fitness_violation_count": 12
@@ -783,22 +788,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'block-merge' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'block-merge' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/block-merge.yml",
-          "start_line": 10,
-          "end_line": 14,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/block-merge.yml",
@@ -927,6 +918,11 @@
             {
               "name": "Check common types are in sync",
               "run": "pnpm run codegen:check"
+            },
+            {
+              "name": "Lint SDK documentation",
+              "if": "github.event_name == 'pull_request'",
+              "run": "pnpm lint:docs"
             },
             {
               "name": "Build affected packages",
@@ -1102,6 +1098,10 @@
           "if": "needs.check-affected.outputs.storage != '0'",
           "steps": [
             {
+              "name": "Reserve Supabase ports",
+              "run": "# Keep outbound connections from taking Supabase ports before Docker binds them.\n# Reserve before checkout, dependency installation, and image downloads.\nreserved_ports=$(sysctl -n net.ipv4.ip_local_reserved_ports)\nsudo sysctl -w \"net.ipv4.ip_local_reserved_ports=${reserved_ports:+${reserved_ports},}54320-54329\"\nsysctl net.ipv4.ip_local_port_range\n"
+            },
+            {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "filter": "tree:0",
@@ -1147,8 +1147,14 @@
             },
             {
               "name": "Run storage-js tests",
+              "id": "storage-tests",
               "run": "pnpm nx test:storage storage-js",
               "timeout-minutes": 15
+            },
+            {
+              "name": "Diagnose Storage test failure",
+              "if": "failure() && steps.storage-tests.outcome == 'failure'",
+              "run": "sysctl net.ipv4.ip_local_port_range net.ipv4.ip_local_reserved_ports\nsudo ss -tanp '( sport >= :54320 and sport <= :54329 )'\ndocker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'\n"
             },
             {
               "name": "Save Docker images to cache",
@@ -1460,7 +1466,7 @@
           "id": "build",
           "name": "Build and Common Checks",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
             "check-affected"
           ],
@@ -1492,7 +1498,7 @@
           "id": "test-storage",
           "name": "Test storage-js",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": [
             "check-affected",
             "build"
@@ -1601,7 +1607,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
           "start_line": 72,
-          "end_line": 113,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1611,8 +1617,8 @@
           "message": "Job 'test-fast' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 118,
-          "end_line": 173,
+          "start_line": 121,
+          "end_line": 176,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1622,8 +1628,8 @@
           "message": "Job 'test-auth-cli' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 178,
-          "end_line": 249,
+          "start_line": 181,
+          "end_line": 252,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1633,8 +1639,8 @@
           "message": "Job 'test-storage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 254,
-          "end_line": 323,
+          "start_line": 257,
+          "end_line": 340,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1644,8 +1650,8 @@
           "message": "Job 'test-auth-js-docker' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 328,
-          "end_line": 390,
+          "start_line": 345,
+          "end_line": 407,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1655,8 +1661,8 @@
           "message": "Job 'test-postgrest-js' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 398,
-          "end_line": 513,
+          "start_line": 415,
+          "end_line": 530,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1666,8 +1672,8 @@
           "message": "Job 'test-postgrest-js-v12' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 519,
-          "end_line": 580,
+          "start_line": 536,
+          "end_line": 597,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1677,8 +1683,8 @@
           "message": "Job 'coverage-report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 584,
-          "end_line": 594,
+          "start_line": 601,
+          "end_line": 611,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1688,8 +1694,8 @@
           "message": "Job 'all-core-tests-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-core.yml",
-          "start_line": 599,
-          "end_line": 621,
+          "start_line": 616,
+          "end_line": 638,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2185,33 +2191,9 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'ci-core' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'ci-supabase-js' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'coveralls-finish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci-core' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 28,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci-supabase-js' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 36,
-          "end_line": 42,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -2397,9 +2379,7 @@
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'deprecate' performs deployment without upstream test gates ('needs:' block is empty).",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'deprecate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'deprecate' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -2433,28 +2413,6 @@
           "file_source": ".github/workflows/deprecate-version.yml",
           "start_line": 19,
           "end_line": 120,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deprecate-version.yml",
-          "start_line": 121,
-          "end_line": 130,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deprecate-version.yml",
-          "start_line": 132,
-          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2683,7 +2641,7 @@
               "env": {
                 "VERSION": "${{ inputs.version }}"
               },
-              "run": "# The downstream workflows run `npm install` / `pnpm install` against the public\n# registry. Right after a publish the registry can take a minute or more to serve\n# the new version, and every downstream run then fails with \"No matching version\n# found\". Poll the same abbreviated packument the installers use until every\n# package resolves at the requested version, or give up after 10 minutes.\nset -o pipefail\n# The npm packument keys versions without a leading \"v\".\nVERSION=\"${VERSION#v}\"\npackages=\"@supabase/supabase-js @supabase/auth-js @supabase/functions-js @supabase/postgrest-js @supabase/realtime-js @supabase/storage-js\"\nattempts=40\ninterval=15\nmissing=\"\"\nfor ((i = 1; i <= attempts; i++)); do\n  missing=\"\"\n  for pkg in $packages; do\n    if ! curl -fsSL -H 'Accept: application/vnd.npm.install-v1+json' \"https://registry.npmjs.org/${pkg}\" \\\n      | jq -e --arg v \"$VERSION\" '.versions[$v] != null' > /dev/null; then\n      missing=\"${missing} ${pkg}\"\n    fi\n  done\n  if [ -z \"$missing\" ]; then\n    echo \"All packages resolve at ${VERSION} on npm.\"\n    exit 0\n  fi\n  echo \"Attempt ${i}/${attempts}: not yet on npm at ${VERSION}:${missing}\"\n  sleep \"$interval\"\ndone\necho \"::error::Gave up waiting for${missing} at ${VERSION} on npm after $((attempts * interval))s. Does the version exist?\"\nexit 1\n"
+              "run": "# The downstream workflows run `npm install` / `pnpm install` against the public\n# registry. Right after a publish the registry can take a minute or more to serve\n# the new version, and every downstream run then fails with \"No matching version\n# found\". The packument can list a version before its tarball is served, and the\n# installers then fail with a 404 on the .tgz. Poll the same abbreviated packument\n# the installers use, then request the tarball it points to, until every package\n# resolves at the requested version, or give up after 10 minutes.\nset -o pipefail\n# The npm packument keys versions without a leading \"v\".\nVERSION=\"${VERSION#v}\"\npackages=\"@supabase/supabase-js @supabase/auth-js @supabase/functions-js @supabase/postgrest-js @supabase/realtime-js @supabase/storage-js\"\nattempts=40\ninterval=15\nmissing=\"\"\nfor ((i = 1; i <= attempts; i++)); do\n  missing=\"\"\n  for pkg in $packages; do\n    tarball=$(curl -fsSL -H 'Accept: application/vnd.npm.install-v1+json' \"https://registry.npmjs.org/${pkg}\" \\\n      | jq -r --arg v \"$VERSION\" '.versions[$v].dist.tarball // empty') || tarball=\"\"\n    if [ -z \"$tarball\" ] || ! curl -fsSIL -o /dev/null \"$tarball\"; then\n      missing=\"${missing} ${pkg}\"\n    fi\n  done\n  if [ -z \"$missing\" ]; then\n    echo \"All packages resolve at ${VERSION} on npm.\"\n    exit 0\n  fi\n  echo \"Attempt ${i}/${attempts}: not yet on npm at ${VERSION}:${missing}\"\n  sleep \"$interval\"\ndone\necho \"::error::Gave up waiting for${missing} at ${VERSION} on npm after $((attempts * interval))s. Does the version exist?\"\nexit 1\n"
             },
             {
               "name": "Dispatch update workflows",
@@ -2743,7 +2701,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dogfood.yml",
           "start_line": 98,
-          "end_line": 128,
+          "end_line": 131,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -2754,7 +2712,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dogfood.yml",
           "start_line": 42,
-          "end_line": 290,
+          "end_line": 293,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3155,22 +3113,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'label' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/label-issues.yml",
-          "start_line": 14,
-          "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/label-issues.yml",
@@ -3307,8 +3251,7 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'integration-tests' omits least-privilege 'permissions:' or sets write-all.",
-        "[LOW] NO_TIMEOUT: Job 'preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'integration-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'preview' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -3331,17 +3274,6 @@
           "file_source": ".github/workflows/preview-release.yml",
           "start_line": 26,
           "end_line": 103,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/preview-release.yml",
-          "start_line": 104,
-          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4225,24 +4157,11 @@
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'notify-next-failure' omits least-privilege 'permissions:' or sets write-all.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'notify-next-success' omits least-privilege 'permissions:' or sets write-all.",
         "[LOW] NO_TIMEOUT: Job 'release-stable' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'docs-after-stable-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'trigger-dogfood' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'trigger-supabase-docs-update' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release-beta' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-beta-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-beta-success' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release-next' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'ci-core' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'ci-supabase-js' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'coveralls-finish' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'release-canary' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-stable-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-stable-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-dogfood-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-canary-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-canary-partial-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-next-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-next-success' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'release-canary' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -4502,28 +4421,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'docs-after-stable-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 175,
-          "end_line": 183,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'trigger-dogfood' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 185,
-          "end_line": 197,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'trigger-supabase-docs-update' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
@@ -4546,55 +4443,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'notify-beta-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 343,
-          "end_line": 352,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-beta-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 354,
-          "end_line": 364,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'release-next' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 366,
           "end_line": 477,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci-core' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 479,
-          "end_line": 486,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci-supabase-js' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 488,
-          "end_line": 495,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4617,83 +4470,6 @@
           "file_source": ".github/workflows/publish.yml",
           "start_line": 520,
           "end_line": 600,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-stable-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 602,
-          "end_line": 611,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-stable-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 613,
-          "end_line": 623,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-dogfood-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 625,
-          "end_line": 635,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-canary-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 637,
-          "end_line": 646,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-canary-partial-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 651,
-          "end_line": 660,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-next-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 662,
-          "end_line": 671,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-next-success' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 673,
-          "end_line": 682,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5302,22 +5078,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sync-compliance.yml",
-          "start_line": 9,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/sync-compliance.yml",
@@ -5374,22 +5136,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-capabilities.yml",
-          "start_line": 11,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/validate-capabilities.yml",
@@ -5799,31 +5547,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.36,
+    "overall_score": 31.13,
     "overall_grade": "F",
-    "technical_debt_score": 68.64,
-    "remediation_hours": 169.31,
+    "technical_debt_score": 68.87,
+    "remediation_hours": 415.61,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 29.32,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.17, max_cc=54, duplication=84.49%, dead_code=15"
+        "details": "avg_cc=3.17, max_cc=54, duplication=84.44%, dead_code=16"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=4, pipeline_security_findings=21"
+        "details": "vulnerabilities=257, secrets=4, pipeline_security_findings=21"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.89, max_cognitive=79, fitness_violations=12, oversized_files=13"
+        "details": "avg_cognitive=2.91, max_cognitive=79, fitness_violations=12, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5834,17 +5582,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 98.42,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1893, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=1893, outdated=0, vulnerable=60, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=17, operational_antipatterns=63, parallel_branches=True"
+        "details": "workflows=17, operational_antipatterns=41, parallel_branches=True"
       }
     }
   },
@@ -5855,7 +5603,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40commitlint/cli@19.8.1",
       "manifest_file": "package.json",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5868,7 +5616,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40commitlint/config-conventional@19.8.1",
       "manifest_file": "package.json",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5881,7 +5629,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40commitlint/cz-commitlint@19.8.1",
       "manifest_file": "package.json",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5894,7 +5642,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40eslint/js@10.0.1",
       "manifest_file": "package.json",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5907,7 +5655,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/eslint@23.1.0",
       "manifest_file": "package.json",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5920,7 +5668,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/eslint-plugin@23.1.0",
       "manifest_file": "package.json",
-      "line": 30,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5933,7 +5681,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/jest@23.1.0",
       "manifest_file": "package.json",
-      "line": 31,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5946,7 +5694,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/js@23.1.0",
       "manifest_file": "package.json",
-      "line": 32,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5959,7 +5707,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/playwright@23.1.0",
       "manifest_file": "package.json",
-      "line": 33,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5972,7 +5720,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/vite@23.1.0",
       "manifest_file": "package.json",
-      "line": 34,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5985,7 +5733,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/vitest@23.1.0",
       "manifest_file": "package.json",
-      "line": 35,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5998,7 +5746,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40nx/web@23.1.0",
       "manifest_file": "package.json",
-      "line": 36,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6011,7 +5759,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40swc-node/register@1.11.1",
       "manifest_file": "package.json",
-      "line": 37,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6024,7 +5772,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40swc/core@1.15.8",
       "manifest_file": "package.json",
-      "line": 38,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6037,7 +5785,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40swc/helpers@0.5.21",
       "manifest_file": "package.json",
-      "line": 39,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6050,7 +5798,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@20.19.9",
       "manifest_file": "package.json",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6063,7 +5811,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.21.0",
       "manifest_file": "package.json",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6076,7 +5824,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/parser@8.21.0",
       "manifest_file": "package.json",
-      "line": 42,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6089,7 +5837,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/commitizen@4.3.1",
       "manifest_file": "package.json",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6102,7 +5850,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@10.0.1",
       "manifest_file": "package.json",
-      "line": 44,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6115,7 +5863,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-config-prettier@10.1.8",
       "manifest_file": "package.json",
-      "line": 45,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6128,7 +5876,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/globals@16.4.0",
       "manifest_file": "package.json",
-      "line": 46,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6141,7 +5889,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/husky@9.1.7",
       "manifest_file": "package.json",
-      "line": 47,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6154,7 +5902,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jiti@2.4.2",
       "manifest_file": "package.json",
-      "line": 48,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6167,7 +5915,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonc-eslint-parser@2.1.0",
       "manifest_file": "package.json",
-      "line": 49,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6180,7 +5928,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsr@0.13.5",
       "manifest_file": "package.json",
-      "line": 50,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6193,12 +5941,16 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nx@23.1.0",
       "manifest_file": "package.json",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hrvq-x7jp-36xv",
+        "GHSA-w2vw-w76x-qr89",
+        "GHSA-w3vv-58gj-gw77"
+      ]
     },
     {
       "name": "prettier",
@@ -6206,7 +5958,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.6.2",
       "manifest_file": "package.json",
-      "line": 52,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6219,7 +5971,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/supabase@3.0.0",
       "manifest_file": "package.json",
-      "line": 53,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6232,7 +5984,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-node@10.9.1",
       "manifest_file": "package.json",
-      "line": 54,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6245,7 +5997,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx@4.21.0",
       "manifest_file": "package.json",
-      "line": 55,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6258,7 +6010,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.8.3",
       "manifest_file": "package.json",
-      "line": 56,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6271,7 +6023,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript-eslint@8.21.0",
       "manifest_file": "package.json",
-      "line": 57,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6284,12 +6036,18 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vite@7.3.5",
       "manifest_file": "package.json",
-      "line": 58,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22"
+      ]
     },
     {
       "name": "@supabase/auth-js",
@@ -6302,7 +6060,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8r88-6cj9-9fh5"
+      ]
     },
     {
       "name": "react",
@@ -6510,7 +6270,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22"
+      ]
     },
     {
       "name": "@playwright/test",
@@ -6549,7 +6315,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qxc2-j82w-r537"
+      ]
     },
     {
       "name": "@types/jest",
@@ -6796,7 +6564,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2v37-7h3g-55p8"
+      ]
     },
     {
       "name": "openai",
@@ -7043,7 +6813,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@radix-ui/react-checkbox",
@@ -7160,7 +6932,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vvgp-ww4w-46vf"
+      ]
     },
     {
       "name": "next-themes",
@@ -7329,7 +7109,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-566m-qj78-rww5",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-hwj9-h5mp-3pm3",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "tailwindcss",
@@ -7511,7 +7299,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5xrq-8626-4rwp",
+        "GHSA-82fw-gwwq-j7x9",
+        "GHSA-9crc-q9x8-hgqq"
+      ]
     },
     {
       "name": "web-worker",
@@ -7654,7 +7446,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8r88-6cj9-9fh5"
+      ]
     },
     {
       "name": "@supabase/functions-js",
@@ -8356,7 +8150,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@testing-library/react-native",
@@ -8460,7 +8256,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "@radix-ui/react-checkbox",
@@ -8590,7 +8389,92 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-223j-4rm8-mrmf",
+        "GHSA-2464-fhr4-w9xw",
+        "GHSA-25mp-g6fv-mqxx",
+        "GHSA-267c-6grr-h53f",
+        "GHSA-26hh-7cqf-hhc6",
+        "GHSA-2xp9-vwfh-vxw4",
+        "GHSA-36qx-fr4f-26g5",
+        "GHSA-39w2-rjm5-chcv",
+        "GHSA-3f5c-4qxj-vmpf",
+        "GHSA-3g8h-86w9-wvmq",
+        "GHSA-3h52-269p-cp9r",
+        "GHSA-3w37-wq28-93x7",
+        "GHSA-3x4c-7xq6-9pq8",
+        "GHSA-4342-x723-ch2f",
+        "GHSA-4633-3j49-mh5q",
+        "GHSA-492v-c6pp-mqqv",
+        "GHSA-4c39-4ccg-62r3",
+        "GHSA-4jqv-mc3x-m676",
+        "GHSA-5f7q-jpqc-wp7h",
+        "GHSA-5j59-xgg2-r9c4",
+        "GHSA-5vj8-3v2h-h38v",
+        "GHSA-673q-mjm6-r5xr",
+        "GHSA-67rr-84xm-4c7r",
+        "GHSA-68g3-v927-f742",
+        "GHSA-6gpp-xcg3-4w24",
+        "GHSA-77r5-gw3j-2mpf",
+        "GHSA-7gfc-8cq8-jh5f",
+        "GHSA-7m27-7ghc-44w9",
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-89xv-2m56-2m9x",
+        "GHSA-8h8q-6873-q5fj",
+        "GHSA-955p-x3mx-jcvp",
+        "GHSA-9g9p-9gw9-jx7f",
+        "GHSA-9gr3-7897-pp7m",
+        "GHSA-9qr9-h5gf-34mp",
+        "GHSA-c4j6-fc7j-m34r",
+        "GHSA-c59h-r6p8-q9wc",
+        "GHSA-cjq9-62q9-8jv4",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-f82v-jwr5-mffw",
+        "GHSA-f87g-xv8r-7p7x",
+        "GHSA-ffhc-5mcf-pf4q",
+        "GHSA-fmvm-x8mv-47mj",
+        "GHSA-fq54-2j52-jc42",
+        "GHSA-fq77-7p7r-83rj",
+        "GHSA-fr5h-rqp8-mj6g",
+        "GHSA-g5qg-72qw-gw5v",
+        "GHSA-g77x-44xx-532m",
+        "GHSA-ggv3-7p47-pfv8",
+        "GHSA-gp8f-8m3g-qvj9",
+        "GHSA-gx5p-jg67-6x7h",
+        "GHSA-h25m-26qc-wcjf",
+        "GHSA-h27x-g6w4-24gq",
+        "GHSA-h64f-5h5j-jqjh",
+        "GHSA-h694-7cp9-m8p3",
+        "GHSA-jcc7-9wpm-mj36",
+        "GHSA-m34x-wgrh-g897",
+        "GHSA-m99w-x7hq-7vfj",
+        "GHSA-mcj8-r9mp-w47p",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-mg66-mrh9-m8jx",
+        "GHSA-mq59-m269-xvcx",
+        "GHSA-mwv6-3258-q52c",
+        "GHSA-p293-qw3h-jr36",
+        "GHSA-p3m5-59mp-jv5r",
+        "GHSA-p9j2-gv94-2wf4",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-q4gf-8mx6-v5v3",
+        "GHSA-q8wf-6r8g-63ch",
+        "GHSA-qpjv-v59x-3qc4",
+        "GHSA-qw96-mm2g-c8m7",
+        "GHSA-r2fc-ccr8-96c4",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vcvr-r3jv-pc5j",
+        "GHSA-vfv6-92ff-j949",
+        "GHSA-vvgp-ww4w-46vf",
+        "GHSA-vxf5-wxwp-m7g9",
+        "GHSA-w37m-7fhw-fmv9",
+        "GHSA-wfc6-r584-vfw7",
+        "GHSA-wff4-fpwg-qqv3",
+        "GHSA-wr66-vrwm-5g5x",
+        "GHSA-x56p-c8cg-q435",
+        "GHSA-xv57-4mr9-wg8v"
+      ]
     },
     {
       "name": "next-themes",
@@ -8733,7 +8617,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-566m-qj78-rww5",
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-7fh5-64p2-3v2j",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-hwj9-h5mp-3pm3",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "tailwindcss",
@@ -11606,7 +11498,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qxc2-j82w-r537"
+      ]
     },
     {
       "name": "@floating-ui/core",
@@ -16650,7 +16544,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82fw-gwwq-j7x9",
+        "GHSA-qxg6-89mg-rqv8"
+      ]
     },
     {
       "name": "@vitest/pretty-format",
@@ -17508,7 +17405,29 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3pq3-5fj3-cg6v",
+        "GHSA-42h9-826w-cgv3",
+        "GHSA-44g4-m2mj-wpvx",
+        "GHSA-4hqw-qxg8-jxx2",
+        "GHSA-542g-h47m-68v8",
+        "GHSA-7q8q-rj6j-mhjq",
+        "GHSA-9fr6-4gfg-395g",
+        "GHSA-c29m-xwm3-cm6r",
+        "GHSA-f4gw-2p7v-4548",
+        "GHSA-gcfj-64vw-6mp9",
+        "GHSA-hcpx-6fm6-wx23",
+        "GHSA-j8rh-479h-cp32",
+        "GHSA-jqh4-m9w3-8hp9",
+        "GHSA-m8m8-qj5v-23w3",
+        "GHSA-mghh-pgcx-3jjj",
+        "GHSA-mmx7-hfxf-jppx",
+        "GHSA-mwf2-3pr3-8698",
+        "GHSA-pmv8-rq9r-6j72",
+        "GHSA-vh66-26gq-q6x8",
+        "GHSA-x97p-jq2g-jp4f",
+        "GHSA-xj6q-8x83-jv6g"
+      ]
     },
     {
       "name": "axobject-query",
@@ -17859,7 +17778,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5pm8-86m8-9m6r",
+        "GHSA-c475-qrg2-pj4r",
+        "GHSA-r4jh-29pc-gfqr"
+      ]
     },
     {
       "name": "bcrypt-pbkdf",
@@ -17924,7 +17847,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -17937,7 +17867,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -17950,7 +17887,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "braces",
@@ -20199,7 +20143,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g7r4-m6w7-qqqr"
+      ]
     },
     {
       "name": "escalade",
@@ -20784,7 +20730,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7pqw-9j4j-h8q3",
+        "GHSA-jmr9-qjv8-65gv"
+      ]
     },
     {
       "name": "fast-deep-equal",
@@ -20875,7 +20824,19 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-4c8g-83qw-93j6",
+        "GHSA-7p8r-x3mc-p8w7",
+        "GHSA-f65p-4m7j-42xc",
+        "GHSA-fph4-wmhf-6fwf",
+        "GHSA-hrr3-gc8f-f4qj",
+        "GHSA-jqff-g426-hqxp",
+        "GHSA-qw65-cvwx-89v3",
+        "GHSA-v2hh-gcrm-f6hx",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-xhq7-xmqj-769h"
+      ]
     },
     {
       "name": "fastq",
@@ -20940,7 +20901,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-px8p-9vwx-vf98"
+      ]
     },
     {
       "name": "figures",
@@ -21122,7 +21085,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8r9p-f939-6h3c",
+        "GHSA-mrwp-f3q8-3g9p",
+        "GHSA-q3jh-wrc6-jgq8"
+      ]
     },
     {
       "name": "for-each",
@@ -21174,7 +21141,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hmw2-7cc7-3qxx"
+      ]
     },
     {
       "name": "form-data",
@@ -21538,7 +21507,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "glob",
@@ -21707,7 +21678,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8r5x-fm3f-whwj",
+        "GHSA-p8wg-vrv2-v86f",
+        "GHSA-xw65-4hp5-5hc7"
+      ]
     },
     {
       "name": "hard-rejection",
@@ -22422,7 +22397,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-22jq-vg5j-6vgg",
+        "GHSA-2vr4-cq9g-pvrc",
+        "GHSA-4xrf-jv44-h6hh",
+        "GHSA-h3mg-xc3c-68pw",
+        "GHSA-j6r3-76f7-8jcv",
+        "GHSA-mwp4-54f8-5fhr",
+        "GHSA-rpw4-54j3-4h4q",
+        "GHSA-rxp7-6hxx-x8q5"
+      ]
     },
     {
       "name": "irregular-plurals",
@@ -23592,7 +23576,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ]
     },
     {
       "name": "js-yaml",
@@ -23605,7 +23594,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ]
     },
     {
       "name": "jsdom",
@@ -24229,7 +24223,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-22p9-wv53-3rq4",
+        "GHSA-v245-v573-v5vm"
+      ]
     },
     {
       "name": "locate-path",
@@ -24593,7 +24590,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg"
+      ]
     },
     {
       "name": "log-symbols",
@@ -24827,7 +24827,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-253c-mchw-3w2r",
+        "GHSA-6v5v-wf23-fmfq",
+        "GHSA-gfr2-rv44-r23c",
+        "GHSA-r7fv-28h4-cvq7",
+        "GHSA-vfgh-jcmw-g37q"
+      ]
     },
     {
       "name": "marked-terminal",
@@ -25074,7 +25080,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimatch",
@@ -25113,7 +25121,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimist-options",
@@ -25373,7 +25383,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vvgp-ww4w-46vf"
+      ]
     },
     {
       "name": "node-domexception",
@@ -25542,7 +25560,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hrvq-x7jp-36xv",
+        "GHSA-w2vw-w76x-qr89",
+        "GHSA-w3vv-58gj-gw77"
+      ]
     },
     {
       "name": "object-assign",
@@ -26426,7 +26448,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf",
+        "GHSA-w9m9-85wc-3x92"
+      ]
     },
     {
       "name": "postcss-value-parser",
@@ -26452,7 +26477,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fxqj-rqcc-2cmp"
+      ]
     },
     {
       "name": "postcss",
@@ -26699,7 +26726,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4mjr-xmp4-gh2g",
+        "GHSA-6pq8-jhm2-2vcw",
+        "GHSA-q8mj-m7cp-5q26",
+        "GHSA-x5fp-wj9c-mxmx"
+      ]
     },
     {
       "name": "quansync",
@@ -27791,7 +27823,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7w5x-hrqm-74c2",
+        "GHSA-r4xh-jqrq-34v2"
+      ]
     },
     {
       "name": "socks-proxy-agent",
@@ -28584,7 +28619,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8cj5-5rvv-wf4v",
+        "GHSA-pq67-2wwv-3xjx",
+        "GHSA-vj76-c3g6-qr5v"
+      ]
     },
     {
       "name": "tar-fs",
@@ -28844,7 +28883,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-52f5-9888-hmc6",
+        "GHSA-ph9p-34f9-6g65"
+      ]
     },
     {
       "name": "tmp",
@@ -29767,7 +29809,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22"
+      ]
     },
     {
       "name": "vitest",
@@ -29780,7 +29828,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82fw-gwwq-j7x9"
+      ]
     },
     {
       "name": "w3c-xmlserializer",
@@ -30170,7 +30220,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "xml-name-validator",
@@ -30456,10 +30509,3354 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-hrvq-x7jp-36xv",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-w2vw-w76x-qr89",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-w3vv-58gj-gw77",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-8r88-6cj9-9fh5",
+      "package": "@supabase/auth-js",
+      "purl": "pkg:npm/%40supabase/auth-js",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/example/react/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-qxc2-j82w-r537",
+      "package": "@faker-js/faker",
+      "purl": "pkg:npm/%40faker-js/faker@9.9.0",
+      "installed_version": "9.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/auth-js/package.json",
+      "line": 41
+    },
+    {
+      "id": "GHSA-2v37-7h3g-55p8",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.17",
+      "installed_version": "3.3.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/functions-js/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.25.76",
+      "installed_version": "3.25.76",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/postgrest-js/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-566m-qj78-rww5",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-hwj9-h5mp-3pm3",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/realtime-js/example/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-5xrq-8626-4rwp",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/package.json",
+      "line": 57
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/package.json",
+      "line": 57
+    },
+    {
+      "id": "GHSA-9crc-q9x8-hgqq",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/realtime-js/package.json",
+      "line": 57
+    },
+    {
+      "id": "GHSA-8r88-6cj9-9fh5",
+      "package": "@supabase/auth-js",
+      "purl": "pkg:npm/%40supabase/auth-js",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/package.json",
+      "line": 112
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.25.2",
+      "installed_version": "7.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/expo/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.0",
+      "installed_version": "8.18.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/expo/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.0",
+      "installed_version": "8.18.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/expo/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-223j-4rm8-mrmf",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-2464-fhr4-w9xw",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-25mp-g6fv-mqxx",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-267c-6grr-h53f",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-26hh-7cqf-hhc6",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-2xp9-vwfh-vxw4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-36qx-fr4f-26g5",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-39w2-rjm5-chcv",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-3f5c-4qxj-vmpf",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-3g8h-86w9-wvmq",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-3h52-269p-cp9r",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-3w37-wq28-93x7",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-3x4c-7xq6-9pq8",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-4342-x723-ch2f",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-4633-3j49-mh5q",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-492v-c6pp-mqqv",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-4c39-4ccg-62r3",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-4jqv-mc3x-m676",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-5f7q-jpqc-wp7h",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-5j59-xgg2-r9c4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-5vj8-3v2h-h38v",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-673q-mjm6-r5xr",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-67rr-84xm-4c7r",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-68g3-v927-f742",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-6gpp-xcg3-4w24",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-77r5-gw3j-2mpf",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-7gfc-8cq8-jh5f",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-7m27-7ghc-44w9",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-89xv-2m56-2m9x",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-8h8q-6873-q5fj",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-955p-x3mx-jcvp",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-9g9p-9gw9-jx7f",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-9gr3-7897-pp7m",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-9qr9-h5gf-34mp",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-c4j6-fc7j-m34r",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-c59h-r6p8-q9wc",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-cjq9-62q9-8jv4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-f82v-jwr5-mffw",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-f87g-xv8r-7p7x",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-ffhc-5mcf-pf4q",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-fmvm-x8mv-47mj",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-fq54-2j52-jc42",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-fq77-7p7r-83rj",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-fr5h-rqp8-mj6g",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-g5qg-72qw-gw5v",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-g77x-44xx-532m",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-ggv3-7p47-pfv8",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-gp8f-8m3g-qvj9",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-gx5p-jg67-6x7h",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-h25m-26qc-wcjf",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-h27x-g6w4-24gq",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-h64f-5h5j-jqjh",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-h694-7cp9-m8p3",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-jcc7-9wpm-mj36",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-m34x-wgrh-g897",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-m99w-x7hq-7vfj",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mcj8-r9mp-w47p",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mg66-mrh9-m8jx",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mq59-m269-xvcx",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mwv6-3258-q52c",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-p293-qw3h-jr36",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-p3m5-59mp-jv5r",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-p9j2-gv94-2wf4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-q4gf-8mx6-v5v3",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-q8wf-6r8g-63ch",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-qpjv-v59x-3qc4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-qw96-mm2g-c8m7",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-r2fc-ccr8-96c4",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-vcvr-r3jv-pc5j",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-vfv6-92ff-j949",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-vxf5-wxwp-m7g9",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-w37m-7fhw-fmv9",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-wfc6-r584-vfw7",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-wff4-fpwg-qqv3",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-wr66-vrwm-5g5x",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-x56p-c8cg-q435",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-xv57-4mr9-wg8v",
+      "package": "next",
+      "purl": "pkg:npm/next",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-566m-qj78-rww5",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-7fh5-64p2-3v2j",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-hwj9-h5mp-3pm3",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8",
+      "installed_version": "8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/core/supabase-js/test/integration/next/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-qxc2-j82w-r537",
+      "package": "@faker-js/faker",
+      "purl": "pkg:npm/%40faker-js/faker@9.9.0",
+      "installed_version": "9.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1673
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.6",
+      "installed_version": "4.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3771
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.6",
+      "installed_version": "4.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3771
+    },
+    {
+      "id": "GHSA-3pq3-5fj3-cg6v",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-42h9-826w-cgv3",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-44g4-m2mj-wpvx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-4hqw-qxg8-jxx2",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-542g-h47m-68v8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-7q8q-rj6j-mhjq",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-9fr6-4gfg-395g",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-c29m-xwm3-cm6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-f4gw-2p7v-4548",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-gcfj-64vw-6mp9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-hcpx-6fm6-wx23",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-j8rh-479h-cp32",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-jqh4-m9w3-8hp9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-m8m8-qj5v-23w3",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-mghh-pgcx-3jjj",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-mmx7-hfxf-jppx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-mwf2-3pr3-8698",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-pmv8-rq9r-6j72",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-vh66-26gq-q6x8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-x97p-jq2g-jp4f",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-xj6q-8x83-jv6g",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4028
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.3.1",
+      "installed_version": "5.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4170
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.3.1",
+      "installed_version": "5.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4170
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.3.1",
+      "installed_version": "5.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4170
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.14",
+      "installed_version": "1.1.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4187
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.0",
+      "installed_version": "2.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4190
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.6",
+      "installed_version": "5.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4193
+    },
+    {
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.27.7",
+      "installed_version": "0.27.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4869
+    },
+    {
+      "id": "GHSA-7pqw-9j4j-h8q3",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5107
+    },
+    {
+      "id": "GHSA-jmr9-qjv8-65gv",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5107
+    },
+    {
+      "id": "GHSA-333x-w4r6-6crp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-4c8g-83qw-93j6",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-7p8r-x3mc-p8w7",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-f65p-4m7j-42xc",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-fph4-wmhf-6fwf",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-hrr3-gc8f-f4qj",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-jqff-g426-hqxp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-qw65-cvwx-89v3",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-v2hh-gcrm-f6hx",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-w74x-v6f9-j3xg",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-xhq7-xmqj-769h",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5132
+    },
+    {
+      "id": "GHSA-px8p-9vwx-vf98",
+      "package": "fflate",
+      "purl": "pkg:npm/fflate@0.8.2",
+      "installed_version": "0.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5153
+    },
+    {
+      "id": "GHSA-8r9p-f939-6h3c",
+      "package": "follow-redirects",
+      "purl": "pkg:npm/follow-redirects@1.16.0",
+      "installed_version": "1.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5205
+    },
+    {
+      "id": "GHSA-mrwp-f3q8-3g9p",
+      "package": "follow-redirects",
+      "purl": "pkg:npm/follow-redirects@1.16.0",
+      "installed_version": "1.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5205
+    },
+    {
+      "id": "GHSA-q3jh-wrc6-jgq8",
+      "package": "follow-redirects",
+      "purl": "pkg:npm/follow-redirects@1.16.0",
+      "installed_version": "1.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5205
+    },
+    {
+      "id": "GHSA-hmw2-7cc7-3qxx",
+      "package": "form-data",
+      "purl": "pkg:npm/form-data@4.0.5",
+      "installed_version": "4.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5225
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5334
+    },
+    {
+      "id": "GHSA-8r5x-fm3f-whwj",
+      "package": "handlebars",
+      "purl": "pkg:npm/handlebars@4.7.9",
+      "installed_version": "4.7.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5386
+    },
+    {
+      "id": "GHSA-p8wg-vrv2-v86f",
+      "package": "handlebars",
+      "purl": "pkg:npm/handlebars@4.7.9",
+      "installed_version": "4.7.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5386
+    },
+    {
+      "id": "GHSA-xw65-4hp5-5hc7",
+      "package": "handlebars",
+      "purl": "pkg:npm/handlebars@4.7.9",
+      "installed_version": "4.7.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5386
+    },
+    {
+      "id": "GHSA-22jq-vg5j-6vgg",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-2vr4-cq9g-pvrc",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-4xrf-jv44-h6hh",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-mwp4-54f8-5fhr",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-rpw4-54j3-4h4q",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.2.0",
+      "installed_version": "10.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5597
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.2",
+      "installed_version": "3.14.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5981
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.2",
+      "installed_version": "3.14.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5981
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.2",
+      "installed_version": "3.14.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5981
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.14.2",
+      "installed_version": "3.14.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5981
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5985
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5985
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5985
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5985
+    },
+    {
+      "id": "GHSA-22p9-wv53-3rq4",
+      "package": "linkify-it",
+      "purl": "pkg:npm/linkify-it@5.0.0",
+      "installed_version": "5.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6197
+    },
+    {
+      "id": "GHSA-v245-v573-v5vm",
+      "package": "linkify-it",
+      "purl": "pkg:npm/linkify-it@5.0.0",
+      "installed_version": "5.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6197
+    },
+    {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "package": "lodash",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "installed_version": "4.17.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6285
+    },
+    {
+      "id": "GHSA-xxjr-mmjv-4gpg",
+      "package": "lodash",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "installed_version": "4.17.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6285
+    },
+    {
+      "id": "GHSA-253c-mchw-3w2r",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it@14.1.1",
+      "installed_version": "14.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6350
+    },
+    {
+      "id": "GHSA-6v5v-wf23-fmfq",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it@14.1.1",
+      "installed_version": "14.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6350
+    },
+    {
+      "id": "GHSA-gfr2-rv44-r23c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it@14.1.1",
+      "installed_version": "14.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6350
+    },
+    {
+      "id": "GHSA-r7fv-28h4-cvq7",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it@14.1.1",
+      "installed_version": "14.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6350
+    },
+    {
+      "id": "GHSA-vfgh-jcmw-g37q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it@14.1.1",
+      "installed_version": "14.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6350
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6427
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6438
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.2",
+      "installed_version": "16.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6513
+    },
+    {
+      "id": "GHSA-hrvq-x7jp-36xv",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6585
+    },
+    {
+      "id": "GHSA-w2vw-w76x-qr89",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6585
+    },
+    {
+      "id": "GHSA-w3vv-58gj-gw77",
+      "package": "nx",
+      "purl": "pkg:npm/nx@23.1.0",
+      "installed_version": "23.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6585
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6881
+    },
+    {
+      "id": "GHSA-w9m9-85wc-3x92",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6881
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.20",
+      "installed_version": "8.5.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6888
+    },
+    {
+      "id": "GHSA-4mjr-xmp4-gh2g",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6961
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6961
+    },
+    {
+      "id": "GHSA-q8mj-m7cp-5q26",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6961
+    },
+    {
+      "id": "GHSA-x5fp-wj9c-mxmx",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6961
+    },
+    {
+      "id": "GHSA-7w5x-hrqm-74c2",
+      "package": "smol-toml",
+      "purl": "pkg:npm/smol-toml@1.6.1",
+      "installed_version": "1.6.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7319
+    },
+    {
+      "id": "GHSA-r4xh-jqrq-34v2",
+      "package": "smol-toml",
+      "purl": "pkg:npm/smol-toml@1.6.1",
+      "installed_version": "1.6.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7319
+    },
+    {
+      "id": "GHSA-8cj5-5rvv-wf4v",
+      "package": "tar-fs",
+      "purl": "pkg:npm/tar-fs@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7555
+    },
+    {
+      "id": "GHSA-pq67-2wwv-3xjx",
+      "package": "tar-fs",
+      "purl": "pkg:npm/tar-fs@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7555
+    },
+    {
+      "id": "GHSA-vj76-c3g6-qr5v",
+      "package": "tar-fs",
+      "purl": "pkg:npm/tar-fs@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7555
+    },
+    {
+      "id": "GHSA-52f5-9888-hmc6",
+      "package": "tmp",
+      "purl": "pkg:npm/tmp@0.0.33",
+      "installed_version": "0.0.33",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7624
+    },
+    {
+      "id": "GHSA-ph9p-34f9-6g65",
+      "package": "tmp",
+      "purl": "pkg:npm/tmp@0.0.33",
+      "installed_version": "0.0.33",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7624
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7985
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7985
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7985
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7985
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 7985
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@4.1.6",
+      "installed_version": "4.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 8025
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.20.0",
+      "installed_version": "8.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 8178
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.20.0",
+      "installed_version": "8.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 8178
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.25.76",
+      "installed_version": "3.25.76",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 8270
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -30628,7 +34025,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.49) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (84.44) exceeds policy threshold (15.0).",
       "source_component": "packages/core/auth-js/src/GoTrueClient.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

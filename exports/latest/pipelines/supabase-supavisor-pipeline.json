@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supavisor",
-  "sha": "e59909dc629230a4c07af3df16957ef22a184774",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "2f91cd5c05d7cc0bc1066613f3858f9962adebbc",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "dispatch-build-base-artifact.yml",
@@ -629,17 +629,6 @@
           "file_source": ".github/workflows/publish_docker.yml",
           "start_line": 135,
           "end_line": 149,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 150,
-          "end_line": 156,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

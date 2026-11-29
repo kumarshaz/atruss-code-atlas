@@ -1,12 +1,12 @@
 {
   "repository": "langfuse/langfuse-k8s",
-  "sha": "a2d42cd4db1b50bbcca800e2d3b870a09a17d7a0",
+  "sha": "1e562801ea52e1be1db1df0e4f3142d4f5160dda",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
-    "files_analyzed": 67,
-    "loc": 7678,
-    "sloc": 6653,
-    "component_count": 67,
+    "files_analyzed": 73,
+    "loc": 8797,
+    "sloc": 7700,
+    "component_count": 73,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 36,
+    "test_file_count": 42,
     "framework": "Helm Chart",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -54,7 +54,7 @@
             },
             {
               "name": "Install Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310"
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e"
             },
             {
               "name": "Add chart dependency repositories",
@@ -71,7 +71,7 @@
             },
             {
               "name": "Login to GitHub Container Registry",
-              "uses": "docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6",
+              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.actor }}",
@@ -195,7 +195,7 @@
             },
             {
               "name": "Set up Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "v3.19.0"
               }
@@ -214,7 +214,7 @@
             },
             {
               "name": "Publish Test Results",
-              "uses": "EnricoMi/publish-unit-test-result-action@7622c5bf3d112a72ab4fa3951c2aa5723d8ab92d",
+              "uses": "EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f",
               "if": "always()",
               "with": {
                 "files": "test-results.xml",
@@ -352,7 +352,7 @@
             {
               "name": "Create Pull Request",
               "if": "steps.version-check.outputs.needs_update == 'true'",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "chore: bump langfuse to ${{ steps.latest-version.outputs.latest }}\n\n- Update appVersion to ${{ steps.latest-version.outputs.latest }}\n- Bump chart version to ${{ steps.update-chart.outputs.chart_version }}\n- Update generated documentation\n",
@@ -437,7 +437,7 @@
             },
             {
               "name": "Set up Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "v3.19.0"
               }
@@ -837,6 +837,12 @@
       "line": 1
     },
     {
+      "name": "clickhouse-external-secret_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/clickhouse-external-secret_test.yaml",
+      "line": 1
+    },
+    {
       "name": "clickhouse-image-tag_test",
       "type": "module",
       "file": "charts/langfuse/tests/clickhouse-image-tag_test.yaml",
@@ -849,6 +855,18 @@
       "line": 1
     },
     {
+      "name": "clickhouse-pod-template_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/clickhouse-pod-template_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "clickhouse-probes_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/clickhouse-probes_test.yaml",
+      "line": 1
+    },
+    {
       "name": "clickhouse-pull-secrets_test",
       "type": "module",
       "file": "charts/langfuse/tests/clickhouse-pull-secrets_test.yaml",
@@ -858,6 +876,12 @@
       "name": "clickhouse-resources_test",
       "type": "module",
       "file": "charts/langfuse/tests/clickhouse-resources_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "clickhouse-service-account_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/clickhouse-service-account_test.yaml",
       "line": 1
     },
     {
@@ -888,6 +912,12 @@
       "name": "gateway_test",
       "type": "module",
       "file": "charts/langfuse/tests/gateway_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "global-image-registry_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/global-image-registry_test.yaml",
       "line": 1
     },
     {
@@ -948,6 +978,12 @@
       "name": "seaweedfs-image_test",
       "type": "module",
       "file": "charts/langfuse/tests/seaweedfs-image_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "termination-grace_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/termination-grace_test.yaml",
       "line": 1
     },
     {
@@ -1075,8 +1111,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "README.md",
-      "start_line": 467,
-      "end_line": 467,
+      "start_line": 470,
+      "end_line": 470,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.1659,
       "message": "Private key material header detected."

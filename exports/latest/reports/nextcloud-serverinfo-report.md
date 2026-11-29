@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 # Repository Architecture Analysis: nextcloud/serverinfo
 
 ## Metadata
-- **SHA**: `5b4fe4d799afa39482776bbc6d48250b57b1f3ad`
+- **SHA**: `6ecf2e9289662a79b89ce3cb189c6bd1950107fd`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 24734
+- **loc**: 24736
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 16650
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 
 ## Context
 - **Repository**: `nextcloud/serverinfo`
-- **SHA**: `5b4fe4d799afa39482776bbc6d48250b57b1f3ad`
+- **SHA**: `6ecf2e9289662a79b89ce3cb189c6bd1950107fd`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/serverinfo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -152,22 +153,30 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 48.88h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 54.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=799, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.44 | 0.15 | dependencies=800, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=6, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 799 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 800 | **Vulnerabilities**: 6 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@nextcloud/axios` `2.6.0` (npm, `package-lock.json`)
@@ -200,13 +209,14 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 - `vue` `3.5.44` (npm, `package.json`)
 - `vue-chartjs` `5.3.4` (npm, `package-lock.json`)
 - `vue-chartjs` `5.3.4` (npm, `package.json`)
-- ... (+769 more dependencies)
+- ... (+770 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/serverinfo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

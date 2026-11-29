@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "alloy-scenarios",
-  "sha": "10a8373825acff859a35d2acaf1fbcdd884e1e1d",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "check-image-versions.yml",
@@ -16,6 +16,47 @@
         {
           "id": "check",
           "name": "Compose fallbacks vs image-versions.env",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check": 0.0
+        },
+        "pagerank": {
+          "check": 1.0
+        },
+        "downstream_impact": {
+          "check": []
+        },
+        "critical_nodes": [
+          "check"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "check-scenarios-docs.yml",
+      "path": ".github/workflows/check-scenarios-docs.yml",
+      "name": "check-scenarios-docs",
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        {
+          "id": "check",
+          "name": "Check scenario tables",
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": []

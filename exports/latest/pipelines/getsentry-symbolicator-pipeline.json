@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "symbolicator",
-  "sha": "5b27326580c4a174f26f3c511b9f058c80ca09fb",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "0a25efb3182ca946befeaaff8a35edd0f21a3633",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -1037,17 +1037,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'native' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 11,
-          "end_line": 17,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "key-connector",
-  "sha": "a41978a24fb9ebaf357ca13c4b525e46d103b574",
-  "analyzed_at": "2026-11-15T05:22:58Z",
+  "sha": "1bda04b7aac31db9e770756e0f87c631454437e5",
+  "analyzed_at": "2026-11-29T16:13:13Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -217,19 +217,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/respond.yml",
-          "start_line": 16,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "review-code.yml",
@@ -276,19 +264,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "test.yml",

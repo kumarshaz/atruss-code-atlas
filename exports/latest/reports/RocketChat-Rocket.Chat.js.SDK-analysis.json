@@ -1,18 +1,18 @@
 {
   "repository": "RocketChat/Rocket.Chat.js.SDK",
-  "sha": "ecf4fedcf8ab6121e62a6b95bb48823afd805afd",
+  "sha": "e90a19ffff954c4f86a337940de19cc6b29d0be8",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 63,
-    "loc": 9312,
-    "sloc": 6804,
+    "loc": 9347,
+    "sloc": 6855,
     "component_count": 4,
-    "avg_cyclomatic_complexity": 1.39,
+    "avg_cyclomatic_complexity": 1.38,
     "max_cyclomatic_complexity": 9,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.39,
+    "avg_cognitive_complexity": 0.38,
     "max_cognitive_complexity": 7,
-    "duplication_pct": 77.25,
+    "duplication_pct": 77.23,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -30,7 +30,7 @@
       },
       {
         "file": "lib/drivers/socket.ts",
-        "loc": 505,
+        "loc": 508,
         "cyclomatic": 51,
         "cognitive": 15
       },
@@ -59,15 +59,9 @@
         "cognitive": 5
       },
       {
-        "file": "lib/drivers/ddpSubscriptions.ts",
-        "loc": 205,
-        "cyclomatic": 23,
-        "cognitive": 4
-      },
-      {
         "file": "lib/drivers/connection.ts",
-        "loc": 294,
-        "cyclomatic": 35,
+        "loc": 295,
+        "cyclomatic": 36,
         "cognitive": 3
       },
       {
@@ -77,8 +71,14 @@
         "cognitive": 3
       },
       {
+        "file": "lib/drivers/ddpSubscriptions.ts",
+        "loc": 203,
+        "cyclomatic": 23,
+        "cognitive": 2
+      },
+      {
         "file": "interfaces/index.ts",
-        "loc": 704,
+        "loc": 708,
         "cyclomatic": 6,
         "cognitive": 2
       },
@@ -102,7 +102,7 @@
       },
       {
         "file": "lib/drivers/driver.ts",
-        "loc": 235,
+        "loc": 233,
         "cyclomatic": 7,
         "cognitive": 0
       },
@@ -126,13 +126,13 @@
       },
       {
         "file": "lib/drivers/__tests__/ddp.subscriptions.spec.ts",
-        "loc": 603,
+        "loc": 648,
         "cyclomatic": 1,
         "cognitive": 0
       },
       {
         "file": "lib/drivers/__tests__/socket.open.spec.ts",
-        "loc": 526,
+        "loc": 586,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -149,14 +149,14 @@
         "cognitive": 0
       },
       {
-        "file": "lib/drivers/__tests__/driver.mediaSubs.spec.ts",
-        "loc": 319,
+        "file": "lib/api/__tests__/RocketChat.spec.ts",
+        "loc": 254,
         "cyclomatic": 1,
         "cognitive": 0
       },
       {
-        "file": "lib/api/__tests__/RocketChat.spec.ts",
-        "loc": 254,
+        "file": "lib/drivers/__tests__/driver.mediaSubs.spec.ts",
+        "loc": 247,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -813,31 +813,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 83.35,
-    "overall_grade": "B",
-    "technical_debt_score": 16.65,
-    "remediation_hours": 30.86,
+    "overall_score": 70.66,
+    "overall_grade": "C",
+    "technical_debt_score": 29.34,
+    "remediation_hours": 43.03,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 73.0,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.39, max_cc=9, duplication=77.25%, dead_code=1"
+        "details": "avg_cc=1.38, max_cc=9, duplication=77.23%, dead_code=1"
       },
       "security": {
         "name": "Security",
-        "score": 88.0,
-        "grade": "B",
+        "score": 25.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=9, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 74.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "avg_cognitive=0.39, max_cognitive=7, fitness_violations=1, oversized_files=5"
+        "details": "avg_cognitive=0.38, max_cognitive=7, fitness_violations=1, oversized_files=5"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -848,10 +848,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.38,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=568, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=568, outdated=0, vulnerable=7, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4332,7 +4332,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7"
+      ]
     },
     {
       "name": "browserslist",
@@ -5021,7 +5025,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "graceful-fs",
@@ -6516,7 +6522,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh"
+      ]
     },
     {
       "name": "jsesc",
@@ -6685,7 +6693,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minipass",
@@ -7595,7 +7605,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7"
+      ]
     },
     {
       "name": "glob",
@@ -8248,14 +8262,132 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.4",
+      "installed_version": "2.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4156
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.4",
+      "installed_version": "2.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4156
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.1.4",
+      "installed_version": "2.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4156
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4793
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@3.15.1",
+      "installed_version": "3.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6531
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6668
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.18",
+      "installed_version": "1.1.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7534
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.18",
+      "installed_version": "1.1.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7534
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.18",
+      "installed_version": "1.1.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7534
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (77.25) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (77.23) exceeds policy threshold (15.0).",
       "source_component": "lib/api/api.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -8267,7 +8399,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "8827baeb-7c68-4d85-a843-c01c0114dce3",
+      "source": "c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6",
       "source_type": "code_module",
       "target": "ci.yml#checks",
       "target_type": "ci_job",

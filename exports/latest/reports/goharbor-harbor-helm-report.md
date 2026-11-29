@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-helm
 # Repository Architecture Analysis: goharbor/harbor-helm
 
 ## Metadata
-- **SHA**: `ed46e35fc022100d90c9fd743e72ddc8b5b82de4`
+- **SHA**: `0076d1a389226e226aa57bd01b3bd9ffc8d6ba8f`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for goharbor/harbor-helm
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 0 entry(ies)
-- **loc**: 243
+- **loc**: 274
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 207
+- **sloc**: 237
 - **test_file_count**: 24
 
 # Architecture: goharbor/harbor-helm
 
 ## Context
 - **Repository**: `goharbor/harbor-helm`
-- **SHA**: `ed46e35fc022100d90c9fd743e72ddc8b5b82de4`
+- **SHA**: `0076d1a389226e226aa57bd01b3bd9ffc8d6ba8f`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-helm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/harbor-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -64,7 +65,7 @@ graph TD;
 
 - **Overall Grade**: `F` (58.40/100)
 - **Technical Debt Score**: 41.60
-- **Estimated Remediation Effort**: 41.90h
+- **Estimated Remediation Effort**: 43.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -72,7 +73,7 @@ graph TD;
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=3, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 1.00 | 0.15 | workflows=5, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -91,6 +92,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -142,6 +144,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/harbor-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/richdocuments
 # Repository Architecture Analysis: nextcloud/richdocuments
 
 ## Metadata
-- **SHA**: `4e8b9888284103007f1021dfbb3e84070f674122`
+- **SHA**: `ecaeada95f3904ed3a7a259518c5ba61723dbe48`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 179
+- **component_count**: 183
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 179
+- **files_analyzed**: 183
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 20512
+- **loc**: 21195
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 14397
-- **test_file_count**: 68
+- **sloc**: 14864
+- **test_file_count**: 72
 
 # Architecture: nextcloud/richdocuments
 
 ## Context
 - **Repository**: `nextcloud/richdocuments`
-- **SHA**: `4e8b9888284103007f1021dfbb3e84070f674122`
+- **SHA**: `ecaeada95f3904ed3a7a259518c5ba61723dbe48`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/richdocuments
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/richdocuments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/richdocuments (179 components)"]):::atlasRoot
+    repo_root(["nextcloud/richdocuments (183 components)"]):::atlasRoot
     subgraph sg_dir_0_lib["lib (131)"]
       direction TB
       dir_0_lib["lib (131)"]:::atlasCategory
@@ -62,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (41)"]
+    subgraph sg_dir_1_tests["tests (45)"]
       direction TB
-      dir_1_tests["tests (41)"]:::atlasCategory
-      sub_1_0_lib["lib (33)"]:::atlasWorkflow
+      dir_1_tests["tests (45)"]:::atlasCategory
+      sub_1_0_lib["lib (37)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_lib
       sub_1_1_features["features (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_features
@@ -87,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 179 across 6 module group(s):
+Showing top 60 representative components out of 183 across 6 module group(s):
 
 - **Module `lib`** (131 components — module: 131)
-- **Module `tests`** (41 components — module: 41)
+- **Module `tests`** (45 components — module: 45)
 - **Module `templates`** (3 components — module: 3)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `appinfo`** (1 components — module: 1)
@@ -125,6 +126,7 @@ Showing top 60 representative components out of 179 across 6 module group(s):
 - **CapabilitiesServiceTest** (`tests/lib/Service/CapabilitiesServiceTest.php`): module
 - **Cleanup** (`lib/Backgroundjobs/Cleanup.php`): module
 - **CollaboraTemplateProvider** (`lib/Template/CollaboraTemplateProvider.php`): module
+- **CollaboraTemplateProviderTest** (`tests/lib/Template/CollaboraTemplateProviderTest.php`): module
 - **CollaboraUpdate** (`lib/SetupCheck/CollaboraUpdate.php`): module
 - **CollaboraUpdateTest** (`tests/lib/SetupCheck/CollaboraUpdateTest.php`): module
 - **ConnectivityCheck** (`lib/SetupCheck/ConnectivityCheck.php`): module
@@ -155,26 +157,49 @@ Showing top 60 representative components out of 179 across 6 module group(s):
 - **EMF** (`lib/Preview/EMF.php`): module
 - **ExpiredTokenException** (`lib/Exceptions/ExpiredTokenException.php`): module
 - **FederationContext** (`tests/features/bootstrap/FederationContext.php`): module
-- **FederationController** (`lib/Controller/FederationController.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 56.38h
+- **Overall Grade**: `D` (60.45/100)
+- **Technical Debt Score**: 39.55
+- **Estimated Remediation Effort**: 78.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1494, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.67 | 0.15 | dependencies=1501, outdated=0, vulnerable=10, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=46, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1494 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1501 | **Vulnerabilities**: 22 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3q6v-r5mr-hxv8`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8rr7-cvq3-gmfh`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-97jj-33gv-5xf9`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cwmx-hcrq-mhc3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f2wf-25xc-69c9`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w248-ffj2-4v5q`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `league/commonmark` `2.10` (composer, `composer.json`)
@@ -192,8 +217,8 @@ Showing top 60 representative components out of 179 across 6 module group(s):
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package-lock.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package.json`)
-- `@nextcloud/dialogs` `7.5.0` (npm, `package-lock.json`)
 - `@nextcloud/dialogs` `7.5.0` (npm, `package.json`)
+- `@nextcloud/dialogs` `7.6.0` (npm, `package-lock.json`)
 - `@nextcloud/e2e-test-server` `0.6.1` (npm, `package-lock.json`)
 - `@nextcloud/e2e-test-server` `0.6.1` (npm, `package.json`)
 - `@nextcloud/eslint-config` `9.0.1` (npm, `package-lock.json`)
@@ -207,12 +232,13 @@ Showing top 60 representative components out of 179 across 6 module group(s):
 - `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
 - `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
-- ... (+1464 more dependencies)
+- ... (+1471 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -254,6 +280,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/richdocuments
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

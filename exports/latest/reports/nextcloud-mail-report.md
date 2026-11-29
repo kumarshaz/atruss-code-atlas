@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/mail
 # Repository Architecture Analysis: nextcloud/mail
 
 ## Metadata
-- **SHA**: `c43e29b6b0be392898ecdcd4f0bf9944a67ef9aa`
+- **SHA**: `49b434f4e3e4044316fd11f3d6a99938ca35a31c`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/mail
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 894
+- **files_analyzed**: 903
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 122815
+- **loc**: 125854
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 89067
-- **test_file_count**: 517
+- **sloc**: 91378
+- **test_file_count**: 533
 
 # Architecture: nextcloud/mail
 
 ## Context
 - **Repository**: `nextcloud/mail`
-- **SHA**: `c43e29b6b0be392898ecdcd4f0bf9944a67ef9aa`
+- **SHA**: `49b434f4e3e4044316fd11f3d6a99938ca35a31c`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/mail
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/mail
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -142,36 +143,42 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 99.38h
+- **Overall Grade**: `D` (60.46/100)
+- **Technical Debt Score**: 39.54
+- **Estimated Remediation Effort**: 105.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1287, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.73 | 0.15 | dependencies=1311, outdated=0, vulnerable=7, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=51, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=18, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=55, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=18, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1287 | **Vulnerabilities**: 0 | **Secrets**: 18
+- **Dependencies Parsed**: 1311 | **Vulnerabilities**: 4 | **Secrets**: 18
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:574` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:979` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:997` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:998` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:572` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:977` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:995` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:996` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:860` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:858` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:971` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:969` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:575` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:980` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:998` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:999` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:573` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:978` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:996` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:997` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:863` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:861` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:992` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:990` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/tests/data/user@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/cn-only@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/debug@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -199,43 +206,51 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `glenscott/url-normalizer` `1.4` (composer, `composer.json`)
 - `gravatarphp/gravatar` `*` (composer, `composer.json`)
 - `hamza221/html2text` `1.0` (composer, `composer.json`)
-- `jeremykendall/php-domain-parser` `6.4.0` (composer, `composer.json`)
+- `jeremykendall/php-domain-parser` `6.4.1` (composer, `composer.json`)
 - `nextcloud/horde-managesieve` `1.0.1` (composer, `composer.json`)
 - `nextcloud/horde-smtp` `1.0.3` (composer, `composer.json`)
 - `nextcloud/kitinerary` `1.0` (composer, `composer.json`)
-- `nextcloud/kitinerary-bin` `1.0.7` (composer, `composer.json`)
+- `nextcloud/kitinerary-bin` `1.0.8` (composer, `composer.json`)
 - `nextcloud/kitinerary-flatpak` `1.0.1` (composer, `composer.json`)
 - `nextcloud/kitinerary-sys` `2.0.1` (composer, `composer.json`)
 - `nextcloud/openapi-extractor` `1.9.1` (composer, `vendor-bin/openapi/composer.json`)
 - `phpmailer/dkimvalidator` `0.3.1` (composer, `composer.json`)
 - `psr/log` `3.0.2` (composer, `vendor-bin/psalm-stubs/composer.json`)
 - `rubix/ml` `2.6.1` (composer, `composer.json`)
-- ... (+1257 more dependencies)
+- ... (+1281 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
+    subgraph code_modules["Code Modules"]
+        mod_vendor_bin_rector["vendor-bin/rector"]:::atlasCategory
+    end
     subgraph ci_jobs["CI/CD Jobs"]
         job_appstore_conventional_build_publish_yml_build_and_publish["appstore-conventional-build-publish.yml#build_and_publish"]:::atlasJob
+        job_lint_rector_yml_changes["lint-rector.yml#changes"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_release["release"]:::atlasTarget
     end
     job_appstore_conventional_build_publish_yml_build_and_publish -->|DEPLOYS_TO| env_release
+    mod_vendor_bin_rector -->|BUILT_BY| job_lint_rector_yml_changes
 ```
 
 - `appstore-conventional-build-publish.yml#build_and_publish` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
+- `vendor-bin/rector` (code_module) --[BUILT_BY]--> `lint-rector.yml#changes` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/mail
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -243,53 +258,46 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/mail (23 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (12 workflows · 26 jobs)"]
+  pipeline_root(["nextcloud/mail (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (13 workflows · 29 jobs)"]
     direction TB
-    subgraph sg_wf_6_Lint_eslint["Lint eslint (3 jobs)"]
+    subgraph sg_wf_7_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
-      wf_6_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
-      job_6_changes["changes"]:::atlasJob
-      job_6_lint["lint"]:::atlasJob
-      job_6_summary["summary"]:::atlasJob
-      wf_6_Lint_eslint --> job_6_changes
-      job_6_changes --> job_6_lint
-      job_6_changes --> job_6_summary
-      job_6_lint --> job_6_summary
+      wf_7_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
+      job_7_changes["changes"]:::atlasJob
+      job_7_lint["lint"]:::atlasJob
+      job_7_summary["summary"]:::atlasJob
+      wf_7_Lint_eslint --> job_7_changes
+      job_7_changes --> job_7_lint
+      job_7_changes --> job_7_summary
+      job_7_lint --> job_7_summary
     end
-    pipeline_root --> wf_6_Lint_eslint
-    subgraph sg_wf_9_Lint_php["Lint php (3 jobs)"]
+    pipeline_root --> wf_7_Lint_eslint
+    subgraph sg_wf_10_Lint_php["Lint php (3 jobs)"]
       direction TB
-      wf_9_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
-      job_9_matrix["matrix"]:::atlasJob
-      job_9_php_lint["php-lint"]:::atlasJob
-      job_9_summary["summary"]:::atlasJob
-      wf_9_Lint_php --> job_9_matrix
-      job_9_matrix --> job_9_php_lint
-      job_9_php_lint --> job_9_summary
+      wf_10_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
+      job_10_matrix["matrix"]:::atlasJob
+      job_10_php_lint["php-lint"]:::atlasJob
+      job_10_summary["summary"]:::atlasJob
+      wf_10_Lint_php --> job_10_matrix
+      job_10_matrix --> job_10_php_lint
+      job_10_php_lint --> job_10_summary
     end
-    pipeline_root --> wf_9_Lint_php
-    subgraph sg_wf_21_Test["Test (9 jobs)"]
+    pipeline_root --> wf_10_Lint_php
+    subgraph sg_wf_23_Test["Test (9 jobs)"]
       direction TB
-      wf_21_Test(["Trigger: Test"]):::atlasWorkflow
-      job_21_changes["changes"]:::atlasJob
-      job_21_unit_tests["unit-tests"]:::atlasJob
-      job_21_integration_tests["integration-tests"]:::atlasJob
-      wf_21_Test --> job_21_changes
-      job_21_changes --> job_21_unit_tests
-      job_21_changes --> job_21_integration_tests
+      wf_23_Test(["Trigger: Test"]):::atlasWorkflow
+      job_23_changes["changes"]:::atlasJob
+      job_23_unit_tests["unit-tests"]:::atlasJob
+      job_23_integration_tests["integration-tests"]:::atlasJob
+      wf_23_Test --> job_23_changes
+      job_23_changes --> job_23_unit_tests
+      job_23_changes --> job_23_integration_tests
     end
-    pipeline_root --> wf_21_Test
+    pipeline_root --> wf_23_Test
   end
   subgraph sg_grp_1_Security___Governance["Security & Governance (5 workflows · 6 jobs)"]
     direction TB
-    subgraph sg_wf_3_Block_unconventional_commits["Block unconventional commits (1 jobs)"]
-      direction TB
-      wf_3_Block_unconventional_commits(["Trigger: Block unconventional commits"]):::atlasWorkflow
-      job_3_block_unconventional_commits["block-unconventional-commits"]:::atlasJob
-      wf_3_Block_unconventional_commits --> job_3_block_unconventional_commits
-    end
-    pipeline_root --> wf_3_Block_unconventional_commits
     subgraph sg_wf_4_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]
       direction TB
       wf_4_Block_fixup_and_squash_commits(["Trigger: Block fixup and squash commits"]):::atlasWorkflow
@@ -297,15 +305,15 @@ graph TD;
       wf_4_Block_fixup_and_squash_commits --> job_4_commit_message_check
     end
     pipeline_root --> wf_4_Block_fixup_and_squash_commits
-    subgraph sg_wf_11_Selective_npm_audit_fix["Selective npm audit fix (2 jobs)"]
+    subgraph sg_wf_13_Selective_npm_audit_fix["Selective npm audit fix (2 jobs)"]
       direction TB
-      wf_11_Selective_npm_audit_fix(["Trigger: Selective npm audit fix"]):::atlasWorkflow
-      job_11_matrix["matrix"]:::atlasJob
-      job_11_fix["fix"]:::atlasJob
-      wf_11_Selective_npm_audit_fix --> job_11_matrix
-      job_11_matrix --> job_11_fix
+      wf_13_Selective_npm_audit_fix(["Trigger: Selective npm audit fix"]):::atlasWorkflow
+      job_13_matrix["matrix"]:::atlasJob
+      job_13_fix["fix"]:::atlasJob
+      wf_13_Selective_npm_audit_fix --> job_13_matrix
+      job_13_matrix --> job_13_fix
     end
-    pipeline_root --> wf_11_Selective_npm_audit_fix
+    pipeline_root --> wf_13_Selective_npm_audit_fix
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (3 workflows · 3 jobs)"]
     direction TB
@@ -326,16 +334,26 @@ graph TD;
   end
   subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_15_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
+    subgraph sg_wf_17_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
       direction TB
-      wf_15_Ask_for_feedback_on_PRs(["Trigger: Ask for feedback on PRs"]):::atlasWorkflow
-      job_15_pr_feedback["pr-feedback"]:::atlasJob
-      wf_15_Ask_for_feedback_on_PRs --> job_15_pr_feedback
+      wf_17_Ask_for_feedback_on_PRs(["Trigger: Ask for feedback on PRs"]):::atlasWorkflow
+      job_17_pr_feedback["pr-feedback"]:::atlasJob
+      wf_17_Ask_for_feedback_on_PRs --> job_17_pr_feedback
     end
-    pipeline_root --> wf_15_Ask_for_feedback_on_PRs
-    wf_22_Update_public_suffix_list["Update public suffix list (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Update_public_suffix_list
+    pipeline_root --> wf_17_Ask_for_feedback_on_PRs
+    subgraph sg_wf_24_Update_public_suffix_list["Update public suffix list (1 jobs)"]
+      direction TB
+      wf_24_Update_public_suffix_list(["Trigger: Update public suffix list"]):::atlasWorkflow
+      job_24_update_public_suffix_list["update-public-suffix-list"]:::atlasJob
+      wf_24_Update_public_suffix_list --> job_24_update_public_suffix_list
+    end
+    pipeline_root --> wf_24_Update_public_suffix_list
   end
-  wf_more["+13 more workflows"]:::atlasMore
+  subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+    direction TB
+    wf_5_Issue_triage_label["Issue triage label (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_5_Issue_triage_label
+  end
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

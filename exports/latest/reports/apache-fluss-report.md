@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/fluss
 # Repository Architecture Analysis: apache/fluss
 
 ## Metadata
-- **SHA**: `0c022131f943ce9fc36cad5431bfc78b9c6a9556`
+- **SHA**: `60f8d54a15345afd96e768f87d7215b298b30964`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.5
+- **avg_cognitive_complexity**: 1.51
 - **avg_cyclomatic_complexity**: 1.79
-- **component_count**: 437
-- **dead_code_count**: 45
-- **dead_code_symbols**: 45 entry(ies)
-- **duplication_pct**: 75.44
+- **component_count**: 440
+- **dead_code_count**: 47
+- **dead_code_symbols**: 47 entry(ies)
+- **duplication_pct**: 74.94
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3737
+- **files_analyzed**: 3838
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 831795
-- **max_cognitive_complexity**: 98
+- **loc**: 873432
+- **max_cognitive_complexity**: 120
 - **max_cyclomatic_complexity**: 51
-- **sloc**: 599864
-- **test_file_count**: 1394
+- **sloc**: 634333
+- **test_file_count**: 1429
 
 # Architecture: apache/fluss
 
 ## Context
 - **Repository**: `apache/fluss`
-- **SHA**: `0c022131f943ce9fc36cad5431bfc78b9c6a9556`
+- **SHA**: `60f8d54a15345afd96e768f87d7215b298b30964`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for apache/fluss
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/fluss
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,38 +49,38 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/fluss (437 components)"]):::atlasRoot
-    subgraph sg_dir_0_fluss_rust["fluss-rust (290)"]
+    repo_root(["apache/fluss (440 components)"]):::atlasRoot
+    subgraph sg_dir_0_fluss_rust["fluss-rust (291)"]
       direction TB
-      dir_0_fluss_rust["fluss-rust (290)"]:::atlasCategory
+      dir_0_fluss_rust["fluss-rust (291)"]:::atlasCategory
       sub_0_0_crates["crates (218)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_0_crates
-      sub_0_1_bindings["bindings (71)"]:::atlasWorkflow
+      sub_0_1_bindings["bindings (72)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_1_bindings
       sub_0_2_website["website (1)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_2_website
     end
     repo_root --> dir_0_fluss_rust
-    subgraph sg_dir_1_fluss_gateway["fluss-gateway (30)"]
+    subgraph sg_dir_1_helm["helm (32)"]
       direction TB
-      dir_1_fluss_gateway["fluss-gateway (30)"]:::atlasCategory
-      sub_1_0_src["src (26)"]:::atlasWorkflow
-      dir_1_fluss_gateway --> sub_1_0_src
-      sub_1_1_tests["tests (4)"]:::atlasWorkflow
-      dir_1_fluss_gateway --> sub_1_1_tests
+      dir_1_helm["helm (32)"]:::atlasCategory
+      sub_1_0_tests["tests (19)"]:::atlasWorkflow
+      dir_1_helm --> sub_1_0_tests
+      sub_1_1_templates["templates (11)"]:::atlasWorkflow
+      dir_1_helm --> sub_1_1_templates
+      sub_1_2__module_root_["(module root) (2)"]:::atlasWorkflow
+      dir_1_helm --> sub_1_2__module_root_
     end
-    repo_root --> dir_1_fluss_gateway
-    subgraph sg_dir_2_helm["helm (30)"]
+    repo_root --> dir_1_helm
+    subgraph sg_dir_2_fluss_gateway["fluss-gateway (30)"]
       direction TB
-      dir_2_helm["helm (30)"]:::atlasCategory
-      sub_2_0_tests["tests (17)"]:::atlasWorkflow
-      dir_2_helm --> sub_2_0_tests
-      sub_2_1_templates["templates (11)"]:::atlasWorkflow
-      dir_2_helm --> sub_2_1_templates
-      sub_2_2__module_root_["(module root) (2)"]:::atlasWorkflow
-      dir_2_helm --> sub_2_2__module_root_
+      dir_2_fluss_gateway["fluss-gateway (30)"]:::atlasCategory
+      sub_2_0_src["src (26)"]:::atlasWorkflow
+      dir_2_fluss_gateway --> sub_2_0_src
+      sub_2_1_tests["tests (4)"]:::atlasWorkflow
+      dir_2_fluss_gateway --> sub_2_1_tests
     end
-    repo_root --> dir_2_helm
+    repo_root --> dir_2_fluss_gateway
     subgraph sg_dir_3_website["website (24)"]
       direction TB
       dir_3_website["website (24)"]:::atlasCategory
@@ -106,11 +107,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 437 across 24 module group(s):
+Showing top 60 representative components out of 440 across 24 module group(s):
 
-- **Module `fluss-rust`** (290 components — module: 289, MODULE: 1)
+- **Module `fluss-rust`** (291 components — module: 290, MODULE: 1)
+- **Module `helm`** (32 components — module: 32)
 - **Module `fluss-gateway`** (30 components — module: 30)
-- **Module `helm`** (30 components — module: 30)
 - **Module `website`** (24 components — UI_COMPONENT: 23, MODULE: 1)
 - **Module `devkit`** (11 components — module: 11)
 - **Module `fluss-filesystems`** (10 components — MODULE: 10)
@@ -167,6 +168,7 @@ Showing top 60 representative components out of 437 across 24 module group(s):
 - **append** (`fluss-rust/crates/fluss/src/client/table/append.rs`): module
 - **append_writer** (`fluss-rust/bindings/elixir/lib/fluss/append_writer.ex`): module
 - **append_writer** (`fluss-rust/bindings/elixir/native/fluss_nif/src/append_writer.rs`): module
+- **argument_validation** (`fluss-rust/bindings/elixir/lib/fluss/argument_validation.ex`): module
 - **arrow** (`fluss-rust/crates/fluss/src/record/arrow.rs`): module
 - **arrow_compression** (`fluss-rust/crates/fluss/src/compression/arrow_compression.rs`): module
 - **arrow_compression_ratio_estimator** (`fluss-rust/crates/fluss/src/compression/arrow_compression_ratio_estimator.rs`): module
@@ -180,32 +182,73 @@ Showing top 60 representative components out of 437 across 24 module group(s):
 - **binary_array** (`fluss-rust/crates/fluss/src/row/binary_array.rs`): module
 - **binary_map** (`fluss-rust/crates/fluss/src/row/binary_map.rs`): module
 - **binary_writer** (`fluss-rust/crates/fluss/src/row/binary/binary_writer.rs`): module
-- **binding** (`fluss-rust/crates/fluss/src/predicate/binding.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.05/100)
-- **Technical Debt Score**: 62.95
-- **Estimated Remediation Effort**: 139.58h
+- **Overall Grade**: `F` (36.21/100)
+- **Technical Debt Score**: 63.79
+- **Estimated Remediation Effort**: 655.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.79, max_cc=51, duplication=75.44%, dead_code=45 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1493, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.50, max_cognitive=98, fitness_violations=3, oversized_files=22 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=23 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.79, max_cc=51, duplication=74.94%, dead_code=47 |
+| Dependency Health | `A` | 94.37 | 0.15 | dependencies=1696, outdated=0, vulnerable=191, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.51, max_cognitive=120, fitness_violations=3, oversized_files=22 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=20, operational_antipatterns=31, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=516, secrets=1, pipeline_security_findings=23 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (75.44) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (98.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (120.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (51.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1493 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 1696 | **Vulnerabilities**: 516 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-api-java` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `1.20.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343h-94h5-c4wr`** `at.yawk.lz4:lz4-java` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36hh-v3qg-5jq4`** `pyo3` `0.28.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36hh-v3qg-5jq4`** `pyo3` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cv2-h65g-fgmm`** `astral-tokio-tar` `0.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3pxv-7cmr-fjr4`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pxv-7cmr-fjr4`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.10.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-445c-vh5m-36rj`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-445c-vh5m-36rj`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-47qc-857f-7w7f`** `pyo3` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `fluss-filesystems/fluss-fs-gs/src/test/resources/fake-service-account.json:5` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -241,18 +284,19 @@ Showing top 60 representative components out of 437 across 24 module group(s):
 - `com.qcloud:cos_api` `5.6.139` (Maven, `fluss-filesystems/fluss-fs-cos/pom.xml`)
 - `com.tencentcloudapi:tencentcloud-sdk-java-sts` `3.1.678` (Maven, `fluss-filesystems/fluss-fs-cos/pom.xml`)
 - `com.ververica:frocksdbjni` `*` (Maven, `fluss-server/pom.xml`)
-- ... (+1463 more dependencies)
+- ... (+1666 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4ba4c261_57d3_4b0d_bd2b_e6148ff2ce7e["4ba4c261-57d3-4b0d-bd2b-e6148ff2ce7e"]:::atlasCategory
+        mod_3d6b374e_166e_43e3_a6c4_1bea632297a3["3d6b374e-166e-43e3-a6c4-1bea632297a3"]:::atlasCategory
         mod_devkit["devkit"]:::atlasCategory
         mod_docker_fluss["docker/fluss"]:::atlasCategory
         mod_docker_fluss_gateway["docker/fluss-gateway"]:::atlasCategory
@@ -300,6 +344,7 @@ flowchart LR
         art_helm_tests_env_test_yaml["helm/tests/env_test.yaml"]:::atlasWorkflow
         art_helm_tests_extra_volumes_test_yaml["helm/tests/extra_volumes_test.yaml"]:::atlasWorkflow
         art_helm_tests_imagepullsecrets_test_yaml["helm/tests/imagepullsecrets_test.yaml"]:::atlasWorkflow
+        art_helm_tests_listeners_env_test_yaml["helm/tests/listeners_env_test.yaml"]:::atlasWorkflow
         art_helm_tests_listeners_test_yaml["helm/tests/listeners_test.yaml"]:::atlasWorkflow
         art_helm_tests_metrics_test_yaml["helm/tests/metrics_test.yaml"]:::atlasWorkflow
         art_helm_tests_naming_test_yaml["helm/tests/naming_test.yaml"]:::atlasWorkflow
@@ -312,6 +357,7 @@ flowchart LR
         art_helm_tests_secrets_validate_test_yaml["helm/tests/secrets_validate_test.yaml"]:::atlasWorkflow
         art_helm_tests_security_test_yaml["helm/tests/security_test.yaml"]:::atlasWorkflow
         art_helm_tests_services_test_yaml["helm/tests/services_test.yaml"]:::atlasWorkflow
+        art_helm_tests_storage_test_yaml["helm/tests/storage_test.yaml"]:::atlasWorkflow
         art_helm_tests_validate_test_yaml["helm/tests/validate_test.yaml"]:::atlasWorkflow
         art_helm_values_yaml["helm/values.yaml"]:::atlasWorkflow
     end
@@ -346,8 +392,8 @@ flowchart LR
     end
     job_helm_chart_yaml_test_helm_chart -->|DEPLOYS_TO| env_azure
     job_helm_chart_yaml_test_helm_chart -->|DEPLOYS_TO| env_kubernetes
-    mod_4ba4c261_57d3_4b0d_bd2b_e6148ff2ce7e -->|BUILT_BY| job_client_integration_yml_build_server_image
-    mod_4ba4c261_57d3_4b0d_bd2b_e6148ff2ce7e -->|BUILT_BY| job_gateway_ci_yml_container_smoke_test
+    mod_3d6b374e_166e_43e3_a6c4_1bea632297a3 -->|BUILT_BY| job_client_integration_yml_build_server_image
+    mod_3d6b374e_166e_43e3_a6c4_1bea632297a3 -->|BUILT_BY| job_gateway_ci_yml_container_smoke_test
     mod_devkit -->|BUILT_BY| job_devkit_smoke_yaml_smoke
     mod_devkit -->|PACKAGED_BY| art_devkit_docker_compose_yml
     mod_docker_fluss -->|BUILT_BY| job_client_integration_yml_build_server_image
@@ -372,6 +418,7 @@ flowchart LR
     mod_docker_fluss -->|PACKAGED_BY| art_helm_templates_svc_tablet_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_annotations_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_extra_volumes_test_yaml
+    mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_listeners_env_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_listeners_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_metrics_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_naming_test_yaml
@@ -379,6 +426,7 @@ flowchart LR
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_scheduling_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_secrets_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_security_test_yaml
+    mod_docker_fluss -->|PACKAGED_BY| art_helm_tests_storage_test_yaml
     mod_docker_fluss -->|PACKAGED_BY| art_helm_values_yaml
     mod_docker_fluss_gateway -->|BUILT_BY| job_client_integration_yml_build_server_image
     mod_docker_fluss_gateway -->|BUILT_BY| job_gateway_ci_yml_check_license_and_formatting
@@ -447,6 +495,7 @@ flowchart LR
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_templates_svc_tablet_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_annotations_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_extra_volumes_test_yaml
+    mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_listeners_env_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_listeners_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_metrics_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_naming_test_yaml
@@ -454,6 +503,7 @@ flowchart LR
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_scheduling_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_secrets_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_security_test_yaml
+    mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_tests_storage_test_yaml
     mod_fluss_rust_crates_fluss -->|PACKAGED_BY| art_helm_values_yaml
     mod_fluss_rust_crates_fluss_gen -->|PACKAGED_BY| art_devkit_docker_compose_yml
     mod_fluss_rust_crates_fluss_gen -->|PACKAGED_BY| art_helm_tests_naming_test_yaml
@@ -482,6 +532,7 @@ flowchart LR
     mod_helm -->|PACKAGED_BY| art_helm_tests_env_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_extra_volumes_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_imagepullsecrets_test_yaml
+    mod_helm -->|PACKAGED_BY| art_helm_tests_listeners_env_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_listeners_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_metrics_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_naming_test_yaml
@@ -494,6 +545,7 @@ flowchart LR
     mod_helm -->|PACKAGED_BY| art_helm_tests_secrets_validate_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_security_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_services_test_yaml
+    mod_helm -->|PACKAGED_BY| art_helm_tests_storage_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_tests_validate_test_yaml
     mod_helm -->|PACKAGED_BY| art_helm_values_yaml
     mod_tools_ci_fluss_ci_tools -->|BUILT_BY| job_license_check_yml_build
@@ -520,6 +572,7 @@ flowchart LR
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_templates_svc_tablet_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_annotations_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_extra_volumes_test_yaml
+    art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_listeners_env_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_listeners_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_metrics_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_naming_test_yaml
@@ -527,13 +580,14 @@ flowchart LR
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_scheduling_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_secrets_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_security_test_yaml
+    art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_tests_storage_test_yaml
     art_docker_fluss_Dockerfile -->|PACKAGED_BY| art_helm_values_yaml
 ```
 
 - `helm-chart.yaml#test-helm-chart` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `helm-chart.yaml#test-helm-chart` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `4ba4c261-57d3-4b0d-bd2b-e6148ff2ce7e` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
-- `4ba4c261-57d3-4b0d-bd2b-e6148ff2ce7e` (code_module) --[BUILT_BY]--> `gateway-ci.yml#container-smoke-test` (ci_job)
+- `3d6b374e-166e-43e3-a6c4-1bea632297a3` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
+- `3d6b374e-166e-43e3-a6c4-1bea632297a3` (code_module) --[BUILT_BY]--> `gateway-ci.yml#container-smoke-test` (ci_job)
 - `devkit` (code_module) --[BUILT_BY]--> `devkit-smoke.yaml#smoke` (ci_job)
 - `devkit` (code_module) --[PACKAGED_BY]--> `devkit/docker-compose.yml` (container)
 - `docker/fluss` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
@@ -558,6 +612,7 @@ flowchart LR
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/templates/svc-tablet.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/annotations_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/extra_volumes_test.yaml` (iac)
+- `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/listeners_env_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/listeners_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/metrics_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/naming_test.yaml` (iac)
@@ -565,17 +620,17 @@ flowchart LR
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/scheduling_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/secrets_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/security_test.yaml` (iac)
+- `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/tests/storage_test.yaml` (iac)
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/values.yaml` (iac)
 - `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
 - `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `gateway-ci.yml#check-license-and-formatting` (ci_job)
-- `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `gateway-ci.yml#container-smoke-test` (ci_job)
-- `docker/fluss-gateway` (code_module) --[PACKAGED_BY]--> `docker/fluss-gateway/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/fluss
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -583,7 +638,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["apache/fluss (19 workflows)"]):::atlasRoot
+  pipeline_root(["apache/fluss (20 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (9 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_1_CI_Template["CI Template (1 jobs)"]
@@ -610,7 +665,7 @@ graph TD;
     end
     pipeline_root --> wf_6_Check_Documentation
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (6 workflows · 18 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (7 workflows · 19 jobs)"]
     direction TB
     subgraph sg_wf_4_Client_Integration["Client Integration (8 jobs)"]
       direction TB
@@ -635,17 +690,17 @@ graph TD;
       wf_8_Gateway_CI --> job_8_check_license_and_formatting
     end
     pipeline_root --> wf_8_Gateway_CI
-    subgraph sg_wf_14_Rust_Build_and_Tests["Rust Build and Tests (3 jobs)"]
+    subgraph sg_wf_15_Rust_Build_and_Tests["Rust Build and Tests (3 jobs)"]
       direction TB
-      wf_14_Rust_Build_and_Tests(["Trigger: Rust Build and Tests"]):::atlasWorkflow
-      job_14_build_and_unit_test["build-and-unit-test"]:::atlasJob
-      job_14_lake_msrv["lake-msrv"]:::atlasJob
-      job_14_proto_up_to_date["proto-up-to-date"]:::atlasJob
-      wf_14_Rust_Build_and_Tests --> job_14_build_and_unit_test
-      wf_14_Rust_Build_and_Tests --> job_14_lake_msrv
-      wf_14_Rust_Build_and_Tests --> job_14_proto_up_to_date
+      wf_15_Rust_Build_and_Tests(["Trigger: Rust Build and Tests"]):::atlasWorkflow
+      job_15_build_and_unit_test["build-and-unit-test"]:::atlasJob
+      job_15_lake_msrv["lake-msrv"]:::atlasJob
+      job_15_proto_up_to_date["proto-up-to-date"]:::atlasJob
+      wf_15_Rust_Build_and_Tests --> job_15_build_and_unit_test
+      wf_15_Rust_Build_and_Tests --> job_15_lake_msrv
+      wf_15_Rust_Build_and_Tests --> job_15_proto_up_to_date
     end
-    pipeline_root --> wf_14_Rust_Build_and_Tests
+    pipeline_root --> wf_15_Rust_Build_and_Tests
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (3 workflows · 7 jobs)"]
     direction TB
@@ -656,23 +711,23 @@ graph TD;
       wf_7_Deploy_Documentation --> job_7_deploy
     end
     pipeline_root --> wf_7_Deploy_Documentation
-    subgraph sg_wf_13_Release_Python["Release Python (5 jobs)"]
+    subgraph sg_wf_14_Release_Python["Release Python (5 jobs)"]
       direction TB
-      wf_13_Release_Python(["Trigger: Release Python"]):::atlasWorkflow
-      job_13_version_check["version-check"]:::atlasJob
-      job_13_sdist["sdist"]:::atlasJob
-      wf_13_Release_Python --> job_13_version_check
-      job_13_version_check --> job_13_sdist
+      wf_14_Release_Python(["Trigger: Release Python"]):::atlasWorkflow
+      job_14_version_check["version-check"]:::atlasJob
+      job_14_sdist["sdist"]:::atlasJob
+      wf_14_Release_Python --> job_14_version_check
+      job_14_version_check --> job_14_sdist
     end
-    pipeline_root --> wf_13_Release_Python
-    wf_17_Release_Rust["Release Rust (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_17_Release_Rust
+    pipeline_root --> wf_14_Release_Python
+    wf_18_Release_Rust["Release Rust (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_18_Release_Rust
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    wf_12_Process_Stale_Pull_Requests["Process Stale Pull Requests (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_12_Process_Stale_Pull_Requests
+    wf_13_Process_Stale_Pull_Requests["Process Stale Pull Requests (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_13_Process_Stale_Pull_Requests
   end
-  wf_more["+9 more workflows"]:::atlasMore
+  wf_more["+10 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

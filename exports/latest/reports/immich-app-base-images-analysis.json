@@ -1,11 +1,11 @@
 {
   "repository": "immich-app/base-images",
-  "sha": "1e95d65c6d4c34906b78eb064e06644515d24e6e",
+  "sha": "64e0fd120c385a08069412a86f1209b39a0f7c45",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 2,
-    "loc": 42,
-    "sloc": 39,
+    "loc": 50,
+    "sloc": 47,
     "component_count": 2,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -158,7 +158,7 @@
               "id": "metadata",
               "uses": "docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302",
               "with": {
-                "flavor": "# Disable latest tag\nlatest=false\n",
+                "flavor": "# Disable latest tag\nlatest=false\nsuffix=${{ matrix.variant == 'upgrade' && '-upgrade' || '' }}\n",
                 "images": "name=ghcr.io/${{ github.repository_owner }}/postgres\n",
                 "tags": "type=raw,value=${{ matrix.pg }}-vectorchord${{ matrix.vectorchord }}-pgvector${{ matrix.pgvector }}-pgvectors${{ matrix.pgvectors }},enable=${{ matrix.pgvectors != '' }}\ntype=raw,value=${{ matrix.pg }}-vectorchord${{ matrix.vectorchord }}-pgvectors${{ matrix.pgvectors }},enable=${{matrix.pgvectors != '' && matrix.pgvector == fromJson(steps.latest-pgvector.outputs.result) }}\ntype=raw,value=${{ matrix.pg }}-vectorchord${{ matrix.vectorchord }}-pgvector${{ matrix.pgvector }},enable=${{ matrix.pgvectors == '' }}\ntype=raw,value=${{ matrix.pg }}-vectorchord${{ matrix.vectorchord }},enable=${{ matrix.pgvectors == '' && matrix.pgvector == fromJson(steps.latest-pgvector.outputs.result) }}\n"
               }
@@ -174,7 +174,7 @@
                 "cache-to": "type=gha,mode=max",
                 "tags": "${{ steps.metadata.outputs.tags }}",
                 "labels": "${{ steps.metadata.outputs.labels }}",
-                "build-args": "PG_MAJOR=${{ matrix.pg }}\nVECTORCHORD_TAG=${{ matrix.vectorchord }}\nPGVECTORS_TAG=${{ matrix.pgvectors }}\nPGVECTOR_TAG=${{ matrix.pgvector }}\n"
+                "build-args": "PG_MAJOR=${{ matrix.pg }}\nVECTORCHORD_TAG=${{ matrix.vectorchord }}\nPGVECTORS_TAG=${{ matrix.pgvectors }}\nPGVECTOR_TAG=${{ matrix.pgvector }}\nUPGRADABLE_MAJORS=${{ matrix.upgradable_majors }}\n"
               }
             }
           ]
@@ -256,7 +256,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
           "start_line": 53,
-          "end_line": 158,
+          "end_line": 160,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -289,7 +289,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
           "start_line": 53,
-          "end_line": 158,
+          "end_line": 160,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -299,8 +299,8 @@
           "message": "Job 'results' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
-          "start_line": 159,
-          "end_line": 171,
+          "start_line": 161,
+          "end_line": 173,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -453,7 +453,6 @@
       "findings": [
         "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
         "[LOW] NO_TIMEOUT: Job 'pre-job' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_and_push' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'success-check' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -477,17 +476,6 @@
           "file_source": ".github/workflows/build-server-base.yml",
           "start_line": 18,
           "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build_and_push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-server-base.yml",
-          "start_line": 37,
-          "end_line": 59,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -571,22 +559,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate-pr-title' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr-title' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/org-pr-require-conventional-commit.yml",
-          "start_line": 8,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/org-pr-require-conventional-commit.yml",
@@ -647,22 +621,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/org-zizmor.yml",
-          "start_line": 9,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/org-zizmor.yml",
@@ -890,10 +850,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 82.75,
+    "overall_score": 84.1,
     "overall_grade": "B",
-    "technical_debt_score": 17.25,
-    "remediation_hours": 14.81,
+    "technical_debt_score": 15.9,
+    "remediation_hours": 12.97,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -932,10 +892,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 57.0,
-        "grade": "F",
+        "score": 66.0,
+        "grade": "D",
         "weight": 0.15,
-        "details": "workflows=6, operational_antipatterns=13, parallel_branches=True"
+        "details": "workflows=6, operational_antipatterns=10, parallel_branches=True"
       }
     }
   },
@@ -969,6 +929,13 @@
       "source": "postgres",
       "source_type": "code_module",
       "target": "server/Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "server",
+      "source_type": "code_module",
+      "target": "postgres/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

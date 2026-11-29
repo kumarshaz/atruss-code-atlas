@@ -67,13 +67,13 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-006",
-              "name": "UNFILTERED_MAIN_PUSH",
+              "id": "ATRUSS-PIPE-005",
+              "name": "SEQUENTIAL_ONLY",
               "shortDescription": {
-                "text": "Deployment workflow triggers on push without branch or tag filters."
+                "text": "Workflow chains jobs strictly sequentially with no parallel branches."
               },
               "defaultConfiguration": {
-                "level": "error"
+                "level": "note"
               },
               "properties": {
                 "tags": [
@@ -82,7 +82,7 @@
                 ]
               },
               "help": {
-                "text": "Restrict push triggers using explicit 'branches:' or 'tags:' allowlists (for example, branches: [main])."
+                "text": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
               }
             },
             {
@@ -162,6 +162,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-013",
+              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+              "shortDescription": {
+                "text": "actions/checkout persists git credentials in job that uploads artifacts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-005",
               "name": "HIGH_ENTROPY_SECRET",
               "shortDescription": {
@@ -179,6 +198,118 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-8wmf-6v46-5gfg",
+              "name": "VULNERABILITY_GHSA-8wmf-6v46-5gfg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-8wmf-6v46-5gfg affecting go.opentelemetry.io/otel/sdk."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-q7gw-24fr-5p69",
+              "name": "VULNERABILITY_GHSA-q7gw-24fr-5p69",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-q7gw-24fr-5p69 affecting go.opentelemetry.io/otel/sdk."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-5024",
+              "name": "VULNERABILITY_GO-2026-5024",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5024 affecting golang.org/x/sys."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-5158",
+              "name": "VULNERABILITY_GO-2026-5158",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5158 affecting go.opentelemetry.io/otel."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6505",
+              "name": "VULNERABILITY_GO-2026-6505",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6505 affecting go.opentelemetry.io/otel/sdk."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6974",
+              "name": "VULNERABILITY_GO-2026-6974",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6974 affecting go.opentelemetry.io/otel/sdk."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6975",
+              "name": "VULNERABILITY_GO-2026-6975",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6975 affecting go.opentelemetry.io/otel."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -188,18 +319,18 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.32 > 4.5) detected. Snippet: trusted-public-keys = nix-***REDACTED*** cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+            "text": "High-entropy credential candidate (H=5.32 > 4.5) detected. Snippet: extra-trusted-public-keys = nix-***REDACTED***"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/actions/nix-install-ephemeral/action.yml",
+                  "uri": ".github/actions/install-nix/setup-nix.sh",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 53,
-                  "endLine": 53
+                  "startLine": 34,
+                  "endLine": 34
                 }
               }
             }
@@ -225,8 +356,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 25,
-                  "endLine": 41
+                  "startLine": 21,
+                  "endLine": 37
                 }
               }
             }
@@ -242,7 +373,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -252,8 +383,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -279,8 +410,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 272
+                  "startLine": 38,
+                  "endLine": 324
                 }
               }
             }
@@ -306,8 +437,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 272
+                  "startLine": 38,
+                  "endLine": 324
                 }
               }
             }
@@ -323,7 +454,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -333,8 +464,332 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 66,
+                  "endLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 73
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 88,
+                  "endLine": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "endLine": 142
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "endLine": 153
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 164,
+                  "endLine": 164
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 170,
+                  "endLine": 170
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 18 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 219,
+                  "endLine": 219
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 20 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 244,
+                  "endLine": 259
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 21 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 264,
+                  "endLine": 279
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 23 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 299,
+                  "endLine": 299
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 24 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 316,
+                  "endLine": 316
                 }
               }
             }
@@ -350,18 +805,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'check-extension-versions' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/check-shellscripts.yml",
+                  "uri": ".github/workflows/check-extension-versions.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 33
+                  "startLine": 9,
+                  "endLine": 42
                 }
               }
             }
@@ -377,18 +832,18 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'check-extension-versions' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/check-shellscripts.yml",
+                  "uri": ".github/workflows/check-extension-versions.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 19,
+                  "endLine": 19
                 }
               }
             }
@@ -404,99 +859,18 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA."
+            "text": "Job 'check-extension-versions' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/check-shellscripts.yml",
+                  "uri": ".github/workflows/check-extension-versions.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'build' step 3 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/check-shellscripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'check-release-version' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'check-release-version' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 27,
+                  "endLine": 27
                 }
               }
             }
@@ -523,7 +897,7 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 52
+                  "endLine": 51
                 }
               }
             }
@@ -550,7 +924,88 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 52
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'cleanup' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cleanup-stale-ec2.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cleanup-stale-ec2.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "endLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cleanup-stale-ec2.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 104
                 }
               }
             }
@@ -566,7 +1021,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'cleanup' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v4'. Pin to a 40-character commit SHA."
+            "text": "Job 'notify' step 5 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -576,8 +1031,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 23
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -604,7 +1059,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 80
+                  "endLine": 79
                 }
               }
             }
@@ -631,7 +1086,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 80
+                  "endLine": 79
                 }
               }
             }
@@ -644,10 +1099,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'build-native' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build-native' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
@@ -659,6 +1114,87 @@
                 "region": {
                   "startLine": 34,
                   "endLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-native' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-native' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-native' step 4 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45
                 }
               }
             }
@@ -684,8 +1220,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 82,
-                  "endLine": 391
+                  "startLine": 81,
+                  "endLine": 390
                 }
               }
             }
@@ -711,8 +1247,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 82,
-                  "endLine": 391
+                  "startLine": 81,
+                  "endLine": 390
                 }
               }
             }
@@ -738,8 +1274,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 122,
-                  "endLine": 264
+                  "startLine": 121,
+                  "endLine": 263
                 }
               }
             }
@@ -765,8 +1301,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 392,
-                  "endLine": 460
+                  "startLine": 391,
+                  "endLine": 459
                 }
               }
             }
@@ -776,6 +1312,33 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'release' step 4 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 455,
+                  "endLine": 455
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -793,7 +1356,7 @@
                 },
                 "region": {
                   "startLine": 17,
-                  "endLine": 41
+                  "endLine": 36
                 }
               }
             }
@@ -803,6 +1366,114 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'check-changes' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-smoke-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'check-changes' step 3 uses unpinned action '$/.github/actions/check-docker-image-changes'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-smoke-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'cli-smoke-test' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-smoke-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'cli-smoke-test' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/cli-smoke-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 59,
+                  "endLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -819,8 +1490,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 112
+                  "startLine": 93,
+                  "endLine": 102
                 }
               }
             }
@@ -846,8 +1517,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 29,
-                  "endLine": 52
+                  "startLine": 23,
+                  "endLine": 41
                 }
               }
             }
@@ -860,10 +1531,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'skip-notification' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'check-changes' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -873,17 +1544,98 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 144
+                  "startLine": 34,
+                  "endLine": 34
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "HIGH",
             "category": "pipeline",
             "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'check-changes' step 3 uses unpinned action '$/.github/actions/check-docker-image-changes'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/docker-image-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'docker-image-test' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/docker-image-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'docker-image-test' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/docker-image-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 73
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -900,8 +1652,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18,
-                  "endLine": 67
+                  "startLine": 17,
+                  "endLine": 66
                 }
               }
             }
@@ -917,7 +1669,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -954,8 +1706,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 68,
-                  "endLine": 91
+                  "startLine": 67,
+                  "endLine": 90
                 }
               }
             }
@@ -971,7 +1723,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1008,8 +1760,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 80,
-                  "endLine": 80
+                  "startLine": 79,
+                  "endLine": 79
                 }
               }
             }
@@ -1035,8 +1787,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 92,
-                  "endLine": 155
+                  "startLine": 91,
+                  "endLine": 154
                 }
               }
             }
@@ -1052,7 +1804,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build_release_image' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build_release_image' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1064,6 +1816,87 @@
                 "region": {
                   "startLine": 102,
                   "endLine": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 104,
+                  "endLine": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 5 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 107
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 7 uses unpinned action 'docker/build-push-action@v7.4.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 144,
+                  "endLine": 144
                 }
               }
             }
@@ -1089,8 +1922,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 156,
-                  "endLine": 205
+                  "startLine": 155,
+                  "endLine": 204
                 }
               }
             }
@@ -1103,10 +1936,37 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'merge_manifest' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 163,
+                  "endLine": 163
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'merge_manifest' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'merge_manifest' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1118,6 +1978,60 @@
                 "region": {
                   "startLine": 164,
                   "endLine": 164
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'merge_manifest' step 3 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 165,
+                  "endLine": 165
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'merge_manifest' step 4 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 166,
+                  "endLine": 166
                 }
               }
             }
@@ -1143,8 +2057,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 206,
-                  "endLine": 270
+                  "startLine": 205,
+                  "endLine": 269
                 }
               }
             }
@@ -1160,7 +2074,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'combine_results' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'combine_results' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1197,8 +2111,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 271,
-                  "endLine": 282
+                  "startLine": 270,
+                  "endLine": 281
                 }
               }
             }
@@ -1214,18 +2128,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'trigger' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/dockerhub-release-matrix.yml",
+                  "uri": ".github/workflows/integration-trigger.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 271,
-                  "endLine": 282
+                  "startLine": 14,
+                  "endLine": 17
                 }
               }
             }
@@ -1268,7 +2182,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'prepare' step 2 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'prepare' step 1 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1278,8 +2192,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -1322,7 +2236,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1332,8 +2246,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 74,
-                  "endLine": 74
+                  "startLine": 75,
+                  "endLine": 75
                 }
               }
             }
@@ -1403,7 +2317,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build_release_image' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build_release_image' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1413,8 +2327,89 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 99
+                  "startLine": 100,
+                  "endLine": 100
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 5 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_release_image' step 7 uses unpinned action 'docker/build-push-action@v7.4.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 152,
+                  "endLine": 152
                 }
               }
             }
@@ -1454,10 +2449,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'merge_manifest' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'merge_manifest' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
@@ -1469,6 +2464,87 @@
                 "region": {
                   "startLine": 171,
                   "endLine": 171
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'merge_manifest' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 172,
+                  "endLine": 172
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'merge_manifest' step 3 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 173,
+                  "endLine": 173
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'merge_manifest' step 4 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/manual-docker-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 174,
+                  "endLine": 174
                 }
               }
             }
@@ -1511,7 +2587,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'combine_results' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'combine_results' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1521,8 +2597,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 218,
-                  "endLine": 218
+                  "startLine": 219,
+                  "endLine": 219
                 }
               }
             }
@@ -1565,33 +2641,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/manual-docker-release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 278,
-                  "endLine": 289
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1619,7 +2668,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'version' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'version' step 2 uses unpinned action 'mikefarah/yq@v4.54.3'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1629,8 +2678,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21,
-                  "endLine": 21
+                  "startLine": 23,
+                  "endLine": 23
                 }
               }
             }
@@ -1640,33 +2689,6 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'mirror' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/mirror-postgrest.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 37
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -1724,48 +2746,129 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'nix-eval' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 22,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'nix-build-packages-aarch64-linux' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/mirror.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
                   "startLine": 28,
-                  "endLine": 55
+                  "endLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'mirror' step 2 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mirror.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'mirror' step 3 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mirror.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'mirror' step 4 uses unpinned action 'akhilerm/tag-push-action@v2.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mirror.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 68
                 }
               }
             }
@@ -1781,7 +2884,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'nix-build-checks-aarch64-linux' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'version-diff-comment' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -1791,8 +2894,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 57,
-                  "endLine": 86
+                  "startLine": 69,
+                  "endLine": 106
                 }
               }
             }
@@ -1805,10 +2908,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'nix-build-packages-aarch64-darwin' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'version-diff-comment' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -1818,8 +2921,89 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 88,
-                  "endLine": 118
+                  "startLine": 93,
+                  "endLine": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'version-diff-comment' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 101,
+                  "endLine": 101
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'eval' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 100
                 }
               }
             }
@@ -1832,21 +3016,75 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'nix-build-checks-aarch64-darwin' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'eval' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 120,
-                  "endLine": 149
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'eval' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'leaf-builds' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 125
                 }
               }
             }
@@ -1859,21 +3097,75 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'nix-build-packages-x86_64-linux' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'leaf-builds' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 151,
-                  "endLine": 178
+                  "startLine": 116,
+                  "endLine": 116
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'leaf-builds' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "endLine": 123
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'builds' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "endLine": 154
                 }
               }
             }
@@ -1886,21 +3178,75 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'nix-build-checks-x86_64-linux' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'builds' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 180,
-                  "endLine": 209
+                  "startLine": 145,
+                  "endLine": 145
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'builds' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 152,
+                  "endLine": 152
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'checks' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 156,
+                  "endLine": 181
                 }
               }
             }
@@ -1913,84 +3259,138 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'run-testinfra' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'checks' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 211,
+                  "startLine": 172,
+                  "endLine": 172
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'checks' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 179,
+                  "endLine": 179
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'version-diff' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 209,
+                  "endLine": 269
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'version-diff' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 220,
                   "endLine": 220
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
           "message": {
-            "text": "Job 'run-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'version-diff' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
+                  "uri": ".github/workflows/nix-ci-per-system.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 222,
-                  "endLine": 228
+                  "startLine": 231,
+                  "endLine": 231
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "HIGH",
             "category": "pipeline",
             "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'docker-image-test' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/nix-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 230,
-                  "endLine": 235
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -2024,7 +3424,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'dependency-analysis' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'dependency-analysis' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2034,8 +3434,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 33,
-                  "endLine": 33
+                  "startLine": 36,
+                  "endLine": 36
                 }
               }
             }
@@ -2051,7 +3451,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'dependency-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v3'. Pin to a 40-character commit SHA."
+            "text": "Job 'dependency-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2078,7 +3478,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'dependency-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v4'. Pin to a 40-character commit SHA."
+            "text": "Job 'dependency-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2132,7 +3532,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'extension-analysis' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'extension-analysis' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2142,8 +3542,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 85,
-                  "endLine": 85
+                  "startLine": 88,
+                  "endLine": 88
                 }
               }
             }
@@ -2159,7 +3559,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'extension-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v3'. Pin to a 40-character commit SHA."
+            "text": "Job 'extension-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2186,7 +3586,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'extension-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v4'. Pin to a 40-character commit SHA."
+            "text": "Job 'extension-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2210,48 +3610,21 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/nix-eval.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'eval' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'ring' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/nix-eval.yml",
+                  "uri": ".github/workflows/public-integration-doorbell.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 52
+                  "startLine": 24,
+                  "endLine": 71
                 }
               }
             }
@@ -2294,7 +3667,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 2 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2304,8 +3677,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 25,
-                  "endLine": 25
+                  "startLine": 32,
+                  "endLine": 32
                 }
               }
             }
@@ -2348,7 +3721,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'release-migrations-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2358,8 +3731,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 25,
+                  "endLine": 25
                 }
               }
             }
@@ -2386,7 +3759,7 @@
                 },
                 "region": {
                   "startLine": 14,
-                  "endLine": 40
+                  "endLine": 39
                 }
               }
             }
@@ -2402,7 +3775,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2412,8 +3785,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 25,
+                  "endLine": 25
                 }
               }
             }
@@ -2439,8 +3812,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 97
+                  "startLine": 40,
+                  "endLine": 114
                 }
               }
             }
@@ -2466,8 +3839,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 97
+                  "startLine": 40,
+                  "endLine": 114
                 }
               }
             }
@@ -2493,8 +3866,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 97
+                  "startLine": 40,
+                  "endLine": 114
                 }
               }
             }
@@ -2510,7 +3883,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2520,8 +3893,62 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 50,
-                  "endLine": 50
+                  "startLine": 54,
+                  "endLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 100,
+                  "endLine": 100
                 }
               }
             }
@@ -2547,8 +3974,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 154
+                  "startLine": 115,
+                  "endLine": 189
                 }
               }
             }
@@ -2574,8 +4001,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 154
+                  "startLine": 115,
+                  "endLine": 189
                 }
               }
             }
@@ -2591,7 +4018,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-prod' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2601,8 +4028,62 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 109,
-                  "endLine": 109
+                  "startLine": 130,
+                  "endLine": 130
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "endLine": 161
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 176
                 }
               }
             }
@@ -2628,386 +4109,467 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21,
-                  "endLine": 45
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "HIGH: Job 'publish-staging' performs deployment without an upstream test job in its 'needs:' chain."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 97
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-003",
-          "level": "warning",
-          "message": {
-            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 97
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 97
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'publish-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 55,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "HIGH: Job 'publish-prod' performs deployment without an upstream test job in its 'needs:' chain."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 98,
-                  "endLine": 152
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'publish-prod' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 98,
-                  "endLine": 152
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'publish-prod' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 110,
-                  "endLine": 110
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-006",
-          "level": "error",
-          "message": {
-            "text": "Deployment workflow triggers on 'push' without branch or tag filters."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 4,
-                  "endLine": 10
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Restrict push triggers using explicit 'branches:' or 'tags:' allowlists (for example, branches: [main])."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 18,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 24,
-                  "endLine": 24
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 166
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-003",
-          "level": "warning",
-          "message": {
-            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 166
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/qemu-image-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
+                  "startLine": 23,
                   "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'publish-staging' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 115
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-003",
+          "level": "warning",
+          "message": {
+            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 115
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 115
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "endLine": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'publish-prod' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 116,
+                  "endLine": 186
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'publish-prod' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 116,
+                  "endLine": 186
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 132,
+                  "endLine": 132
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "endLine": 161
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 173,
+                  "endLine": 173
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 191
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "endLine": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 69,
+                  "endLine": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 4 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "endLine": 77
                 }
               }
             }
@@ -3023,7 +4585,7 @@
           "ruleId": "ATRUSS-PIPE-009",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'build' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
           },
           "locations": [
             {
@@ -3033,8 +4595,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 63,
-                  "endLine": 66
+                  "startLine": 134,
+                  "endLine": 138
                 }
               }
             }
@@ -3047,21 +4609,210 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
           "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
+                  "uri": ".github/workflows/qemu-image-release.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11,
-                  "endLine": 23
+                  "startLine": 35,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-003",
+          "level": "warning",
+          "message": {
+            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 6 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 74
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 87,
+                  "endLine": 87
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 9 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "endLine": 95
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/qemu-image-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "endLine": 125
                 }
               }
             }
@@ -3077,18 +4828,18 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'notify' step 1 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
+                  "uri": ".github/workflows/qemu-image-release.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 17
+                  "startLine": 112,
+                  "endLine": 112
                 }
               }
             }
@@ -3101,43 +4852,124 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-004",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
           "message": {
-            "text": "Potential hardcoded credential in job 'build' env 'POSTGRES_PASSWORD'. Use GitHub Secrets instead."
+            "text": "Job 'rehash' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
+                  "uri": ".github/workflows/renovate-rehash.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 99
                 }
               }
             }
           ],
           "properties": {
-            "severity": "CRITICAL",
+            "severity": "LOW",
             "category": "pipeline",
             "repository": "supabase/postgres",
-            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
+            "text": "Job 'rehash' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
+                  "uri": ".github/workflows/renovate-rehash.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-005",
+          "level": "note",
+          "message": {
+            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 239
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'gen-matrix' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'gen-matrix' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -3155,64 +4987,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-009",
+          "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 44,
-                  "endLine": 44
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'gen-matrix' step 3 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3222,8 +5000,197 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 38
+                  "startLine": 45,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'ami' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 115,
+                  "endLine": 115
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'ami' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 122,
+                  "endLine": 122
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'ami' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 130,
+                  "endLine": 130
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'ami' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "endLine": 141
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 207,
+                  "endLine": 207
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'report-disk-usage' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/testinfra-ami-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 217,
+                  "endLine": 239
                 }
               }
             }
@@ -3233,87 +5200,6 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/testinfra-ami-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 28,
-                  "endLine": 28
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-003",
-          "level": "warning",
-          "message": {
-            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/testinfra-ami-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 39,
-                  "endLine": 169
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'test-ami-nix' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/testinfra-ami-build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 57,
-                  "endLine": 57
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -3344,6 +5230,60 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'update-flake-lock-non-critical' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-flake-lock-non-critical.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'update-flake-lock-non-critical' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-flake-lock-non-critical.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "endLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -3357,8 +5297,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9,
-                  "endLine": 45
+                  "startLine": 10,
+                  "endLine": 41
                 }
               }
             }
@@ -3368,6 +5308,60 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'update-flake-lock' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-flake-lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'update-flake-lock' step 4 uses unpinned action 'DeterminateSystems/update-flake-lock@v29'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-flake-lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -3384,8 +5378,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 310,
-                  "endLine": 310
+                  "startLine": 489,
+                  "endLine": 489
                 }
               }
             }
@@ -3401,18 +5395,45 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.32 > 4.5) detected. Snippet: extra-trusted-public-keys = nix-***REDACTED***"
+            "text": "High-entropy credential candidate (H=5.48 > 4.5) detected. Snippet: hashed_passwd: \"$6$c***REDACTED***\""
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "ebssurrogate/scripts/qemu-bootstrap-nix.sh",
+                  "uri": "nix/packages/build-qemu-image/user-data-cloudimg",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 90,
-                  "endLine": 90
+                  "startLine": 6,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/postgres",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.48 > 4.5) detected. Snippet: hashed_passwd: \"$6$c***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/build-qemu-image/user-data-cloudimg",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
                 }
               }
             }
@@ -3449,6 +5470,266 @@
             "category": "secret",
             "repository": "supabase/postgres",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GO-2026-5158",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5158] go.opentelemetry.io/otel 1.43.0: Vulnerable package go.opentelemetry.io/otel"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6975",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6975] go.opentelemetry.io/otel 1.43.0: Vulnerable package go.opentelemetry.io/otel"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GHSA-8wmf-6v46-5gfg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8wmf-6v46-5gfg] go.opentelemetry.io/otel/sdk 1.43.0: Vulnerable package go.opentelemetry.io/otel/sdk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GHSA-q7gw-24fr-5p69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q7gw-24fr-5p69] go.opentelemetry.io/otel/sdk 1.43.0: Vulnerable package go.opentelemetry.io/otel/sdk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6505",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6505] go.opentelemetry.io/otel/sdk 1.43.0: Vulnerable package go.opentelemetry.io/otel/sdk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6974",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6974] go.opentelemetry.io/otel/sdk 1.43.0: Vulnerable package go.opentelemetry.io/otel/sdk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GHSA-q7gw-24fr-5p69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q7gw-24fr-5p69] go.opentelemetry.io/otel/trace 1.43.0: Vulnerable package go.opentelemetry.io/otel/trace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6974",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6974] go.opentelemetry.io/otel/trace 1.43.0: Vulnerable package go.opentelemetry.io/otel/trace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5024",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5024] golang.org/x/sys 0.42.0: Vulnerable package golang.org/x/sys"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/pg-startup-profiler/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5024",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5024] golang.org/x/sys 0.30.0: Vulnerable package golang.org/x/sys"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nix/packages/supascan/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/postgres"
           }
         },
         {
@@ -3515,12 +5796,12 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "scripts/nix-provision.sh",
+                  "uri": "packer/scripts/provision-common.sh",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 35,
-                  "endLine": 35
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -3546,8 +5827,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 146,
-                  "endLine": 146
+                  "startLine": 149,
+                  "endLine": 149
                 }
               }
             }
@@ -3573,8 +5854,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 147,
-                  "endLine": 147
+                  "startLine": 150,
+                  "endLine": 150
                 }
               }
             }
@@ -3600,62 +5881,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 148,
-                  "endLine": 148
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "supabase/postgres",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.48 > 4.5) detected. Snippet: hashed_passwd: \"$6$c***REDACTED***\""
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "user-data-cloudimg",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "supabase/postgres",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.48 > 4.5) detected. Snippet: hashed_passwd: \"$6$c***REDACTED***\""
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "user-data-cloudimg",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 9,
-                  "endLine": 9
+                  "startLine": 151,
+                  "endLine": 151
                 }
               }
             }

@@ -1,8 +1,8 @@
 {
   "org": "appwrite",
   "repository": "sdk-for-go",
-  "sha": "ac4b239fee3e8ad8f36b7ac179bb1a5e90f7669b",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "9569fd58501e0b6b435ca3117dd6b9379ecb5322",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "autoclose.yml",
@@ -60,17 +60,6 @@
           "start_line": 3,
           "end_line": 5,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'auto_close' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/autoclose.yml",
-          "start_line": 8,
-          "end_line": 11,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     }

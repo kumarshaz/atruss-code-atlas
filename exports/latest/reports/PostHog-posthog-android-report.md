@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-android
 # Repository Architecture Analysis: PostHog/posthog-android
 
 ## Metadata
-- **SHA**: `9621c396b6d22a03a5f0f653bddc3605ba7fefbb`
+- **SHA**: `2096bec469e8d9bb8bbb47d667954a20cc206fdd`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 13.05
-- **avg_cyclomatic_complexity**: 21.39
+- **avg_cognitive_complexity**: 14.06
+- **avg_cyclomatic_complexity**: 23.51
 - **component_count**: 3
-- **dead_code_count**: 0
-- **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 81.35
+- **dead_code_count**: 2
+- **dead_code_symbols**: 2 entry(ies)
+- **duplication_pct**: 82.18
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 481
+- **files_analyzed**: 508
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 117952
-- **max_cognitive_complexity**: 984
-- **max_cyclomatic_complexity**: 898
-- **sloc**: 92153
-- **test_file_count**: 240
+- **loc**: 135448
+- **max_cognitive_complexity**: 969
+- **max_cyclomatic_complexity**: 1096
+- **sloc**: 106235
+- **test_file_count**: 259
 
 # Architecture: PostHog/posthog-android
 
 ## Context
 - **Repository**: `PostHog/posthog-android`
-- **SHA**: `9621c396b6d22a03a5f0f653bddc3605ba7fefbb`
+- **SHA**: `2096bec469e8d9bb8bbb47d667954a20cc206fdd`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/posthog-android
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/posthog-android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -60,24 +61,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.63/100)
-- **Technical Debt Score**: 61.37
-- **Estimated Remediation Effort**: 103.61h
+- **Overall Grade**: `F` (36.05/100)
+- **Technical Debt Score**: 63.95
+- **Estimated Remediation Effort**: 130.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 20.00 | 0.20 | avg_cc=21.39, max_cc=898, duplication=81.35%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=131, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 12.85 | 0.15 | avg_cognitive=13.05, max_cognitive=984, fitness_violations=3, oversized_files=14 |
-| Pipeline Health | `F` | 48.00 | 0.15 | workflows=10, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=18, pipeline_security_findings=1 |
+| Code Quality | `F` | 16.00 | 0.20 | avg_cc=23.51, max_cc=1096, duplication=82.18%, dead_code=2 |
+| Dependency Health | `A` | 93.98 | 0.15 | dependencies=133, outdated=0, vulnerable=16, has_lockfile=True |
+| Maintainability | `F` | 12.00 | 0.15 | avg_cognitive=14.06, max_cognitive=969, fitness_violations=3, oversized_files=16 |
+| Pipeline Health | `F` | 43.00 | 0.15 | workflows=10, operational_antipatterns=13, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=18, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.35) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (984.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (898.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.18) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (969.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1096.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **posthog** (`posthog`, react_ts_js, pnpm)
@@ -89,18 +90,42 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 131 | **Vulnerabilities**: 0 | **Secrets**: 18
+- **Dependencies Parsed**: 133 | **Vulnerabilities**: 23 | **Secrets**: 18
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-36p3-wjmg-h94x`** `org.springframework.boot:spring-boot-starter-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hc2-jh7r-wrc3`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hc2-jh7r-wrc3`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hc2-jh7r-wrc3`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hc2-jh7r-wrc3`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hc2-jh7r-wrc3`** `com.squareup.okhttp3:okhttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pqg4-j6r4-53mv`** `shell-quote` `1.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r937-wjx7-w2jp`** `org.jetbrains.kotlin:kotlin-gradle-plugin` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w33c-445m-f8w7`** `com.squareup.okio:okio` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-android/src/main/java/com/posthog/android/internal/errortracking/NativeCrashOptOutIntervalStore.kt:19` (`private val closedKey = "$CLO***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog-android/src/test/resources/json/snapshots/batch-request.json:11` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-android/src/test/resources/json/snapshots/flags-request.json:14` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-android/src/test/resources/json/snapshots/session-replay-request.json:41` (`"api_key": "_6SG***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:16` (`//        val projectToken = "_6SG***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:18` (`val projectToken = "phc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:20` (`//        val projectToken = "phc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:98` (`"api_key": "_6SG***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:233` (`"api_key": "_6SG***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:15` (`//        val projectToken = "_6SG***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:17` (`val projectToken = "phc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:19` (`//        val projectToken = "phc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:100` (`"api_key": "_6SG***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:235` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-features-disabled.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-features-enabled.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-no-flags.json:2` (`"token": "phc_***REDACTED***",`)
@@ -110,6 +135,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/batch-request.json:2` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/flags-request.json:2` (`"api_key": "_6SG***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/remote-config-v2-trigger-groups.json:2` (`"token": "phc_***REDACTED***",`)
 
 ### Inventory Sample
 - `androidx.activity:activity` `*` (Maven, `posthog-android-surveys-compose/build.gradle.kts`)
@@ -142,12 +168,13 @@ graph TD;
 - `androidx.test:core` `*` (Maven, `posthog-android/build.gradle.kts`)
 - `androidx.test:core-ktx` `*` (Maven, `posthog-android/build.gradle.kts`)
 - `androidx.test:rules` `*` (Maven, `posthog-android/build.gradle.kts`)
-- ... (+101 more dependencies)
+- ... (+103 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -166,11 +193,13 @@ flowchart LR
         art_sdk_compliance_adapter_docker_compose_yml["sdk_compliance_adapter/docker-compose.yml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
+        job_generate_references_yml_generate_references["generate-references.yml#generate-references"]:::atlasJob
         job_release_yml_version_bump["release.yml#version-bump"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_Release["Release"]:::atlasTarget
     end
+    job_generate_references_yml_generate_references -->|DEPLOYS_TO| env_Release
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
     mod_posthog -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_posthog -->|PACKAGED_BY| art_sdk_compliance_adapter_docker_compose_yml
@@ -184,6 +213,7 @@ flowchart LR
     mod_sdk_compliance_adapter -->|PACKAGED_BY| art_sdk_compliance_adapter_docker_compose_yml
 ```
 
+- `generate-references.yml#generate-references` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `posthog` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `posthog` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/docker-compose.yml` (container)
@@ -201,6 +231,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/posthog-android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

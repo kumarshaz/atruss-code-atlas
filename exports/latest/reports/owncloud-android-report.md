@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/android
 # Repository Architecture Analysis: owncloud/android
 
 ## Metadata
-- **SHA**: `dc748c73c4d491107a27eb22490dafe7cde2903c`
+- **SHA**: `268c1284e0be4417a4adf01ca4a7785df7e75287`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,37 +16,37 @@ description: Arc42 and Pipeline report for owncloud/android
 - **component_count**: 0
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 85.31
+- **duplication_pct**: 85.33
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 1012
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 118084
+- **loc**: 118145
 - **max_cognitive_complexity**: 382
 - **max_cyclomatic_complexity**: 338
-- **sloc**: 77624
+- **sloc**: 77686
 - **test_file_count**: 119
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.85/100)
-- **Technical Debt Score**: 36.15
-- **Estimated Remediation Effort**: 61.10h
+- **Overall Grade**: `D` (65.65/100)
+- **Technical Debt Score**: 34.35
+- **Estimated Remediation Effort**: 58.65h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 34.00 | 0.20 | avg_cc=6.00, max_cc=338, duplication=85.31%, dead_code=2 |
+| Code Quality | `F` | 34.00 | 0.20 | avg_cc=6.00, max_cc=338, duplication=85.33%, dead_code=2 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=6, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.56, max_cognitive=382, fitness_violations=3, oversized_files=15 |
-| Pipeline Health | `F` | 55.00 | 0.15 | workflows=11, operational_antipatterns=13, parallel_branches=False |
+| Pipeline Health | `D` | 67.00 | 0.15 | workflows=11, operational_antipatterns=9, parallel_branches=False |
 | Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.31) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.33) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (382.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (338.0) exceeds policy threshold (20.0).
 
@@ -66,6 +66,7 @@ description: Arc42 and Pipeline report for owncloud/android
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -89,6 +90,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — owncloud/android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

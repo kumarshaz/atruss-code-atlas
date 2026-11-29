@@ -112,10 +112,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 73.55,
-    "overall_grade": "C",
-    "technical_debt_score": 26.45,
-    "remediation_hours": 22.82,
+    "overall_score": 67.68,
+    "overall_grade": "D",
+    "technical_debt_score": 32.32,
+    "remediation_hours": 27.28,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -126,10 +126,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 79.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=3, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -147,10 +147,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 73.89,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -186,7 +186,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2qp4-g3q3-f92w",
+        "GHSA-cqj8-47ch-rvvq"
+      ]
     },
     {
       "name": "androidx.core:core-ktx",
@@ -277,10 +280,52 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r937-wjx7-w2jp"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2qp4-g3q3-f92w",
+      "package": "org.jetbrains.kotlin:kotlin-stdlib",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app/build.gradle",
+      "line": 41
+    },
+    {
+      "id": "GHSA-cqj8-47ch-rvvq",
+      "package": "org.jetbrains.kotlin:kotlin-stdlib",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app/build.gradle",
+      "line": 41
+    },
+    {
+      "id": "GHSA-r937-wjx7-w2jp",
+      "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "build.gradle",
+      "line": 11
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

@@ -48,6 +48,7 @@ description: Arc42 and Pipeline report for nextcloud/viewer
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/viewer
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

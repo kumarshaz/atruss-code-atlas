@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 # Repository Architecture Analysis: getsentry/self-hosted
 
 ## Metadata
-- **SHA**: `2c7379ea6ca9ce199d34e2c737758a0e034168b1`
+- **SHA**: `835245951d6023dd4a7dd47466c455967a1c732b`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,14 +16,14 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 - **component_count**: 3
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 52.14
+- **duplication_pct**: 52.0
 - **file_complexities**: 11 entry(ies)
 - **files_analyzed**: 13
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Unknown
 - **import_edges**: 70 entry(ies)
-- **loc**: 1871
+- **loc**: 1830
 - **max_cognitive_complexity**: 12
 - **max_cyclomatic_complexity**: 10
 - **sloc**: 1184
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 
 ## Context
 - **Repository**: `getsentry/self-hosted`
-- **SHA**: `2c7379ea6ca9ce199d34e2c737758a0e034168b1`
+- **SHA**: `835245951d6023dd4a7dd47466c455967a1c732b`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/self-hosted
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -60,26 +61,46 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.60/100)
-- **Technical Debt Score**: 40.40
-- **Estimated Remediation Effort**: 44.78h
+- **Overall Grade**: `F` (56.05/100)
+- **Technical Debt Score**: 43.95
+- **Estimated Remediation Effort**: 63.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=10, duplication=52.14%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=55, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=10, duplication=52.00%, dead_code=1 |
+| Dependency Health | `A` | 96.36 | 0.15 | dependencies=55, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `B` | 84.00 | 0.15 | avg_cognitive=0.97, max_cognitive=12, fitness_violations=1, oversized_files=2 |
 | Pipeline Health | `F` | 26.00 | 0.15 | workflows=7, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 15.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=18, secrets=1, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (52.14) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (52.0) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 55 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 55 | **Vulnerabilities**: 18 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-4j63-6c4x-wfg4`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-65pc-fj4g-8rjx`** `idna` `3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6655-6qjp-jx7x`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g44-g9rc-x53w`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g6cj-pr64-35w5`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g6cj-pr64-35w5`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jwv3-5hgf-82ww`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jwv3-5hgf-82ww`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m2h6-j472-rp4c`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m2h6-j472-rp4c`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mmhr-3c5m-f64f`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-215`** `idna` `3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-3552`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3552`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3553`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3553`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3554`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3554`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `sentry/config.example.yml:135` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -121,15 +142,16 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__integration_test_custom_ca_roots["_integration-test/custom-ca-roots"]:::atlasCategory
+        mod_a5b0c378_ca7a_46b4_9bee_d4c7bc15e2d6["a5b0c378-ca7a-46b4-9bee-d4c7bc15e2d6"]:::atlasCategory
         mod_clickhouse["clickhouse"]:::atlasCategory
         mod_cron["cron"]:::atlasCategory
-        mod_e812dfff_95b8_4b5a_87f0_e9f284e5f7b5["e812dfff-95b8-4b5a-87f0-e9f284e5f7b5"]:::atlasCategory
         mod_sentry["sentry"]:::atlasCategory
         mod_workstation_postinstall["workstation/postinstall"]:::atlasCategory
         mod_workstation_preinstall["workstation/preinstall"]:::atlasCategory
@@ -151,10 +173,10 @@ flowchart LR
     end
     job_fast_revert_yml_revert -->|DEPLOYS_TO| env_fast_revert
     mod__integration_test_custom_ca_roots -->|PACKAGED_BY| art__integration_test_custom_ca_roots_docker_compose_test_yml
+    mod_a5b0c378_ca7a_46b4_9bee_d4c7bc15e2d6 -->|PACKAGED_BY| art_docker_compose_yml
     mod_clickhouse -->|PACKAGED_BY| art_clickhouse_Dockerfile
     mod_clickhouse -->|PACKAGED_BY| art_docker_compose_yml
     mod_cron -->|PACKAGED_BY| art_cron_Dockerfile
-    mod_e812dfff_95b8_4b5a_87f0_e9f284e5f7b5 -->|PACKAGED_BY| art_docker_compose_yml
     mod_sentry -->|PACKAGED_BY| art_docker_compose_yml
     mod_sentry -->|PACKAGED_BY| art_sentry_Dockerfile
     mod_sentry -->|PACKAGED_BY| art_workstation_postinstall_Dockerfile
@@ -165,10 +187,10 @@ flowchart LR
 
 - `fast-revert.yml#revert` (ci_job) --[DEPLOYS_TO]--> `fast-revert` (environment)
 - `_integration-test/custom-ca-roots` (code_module) --[PACKAGED_BY]--> `_integration-test/custom-ca-roots/docker-compose.test.yml` (container)
+- `a5b0c378-ca7a-46b4-9bee-d4c7bc15e2d6` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `clickhouse/Dockerfile` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `cron` (code_module) --[PACKAGED_BY]--> `cron/Dockerfile` (container)
-- `e812dfff-95b8-4b5a-87f0-e9f284e5f7b5` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `sentry` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `sentry` (code_module) --[PACKAGED_BY]--> `sentry/Dockerfile` (container)
 - `sentry` (code_module) --[PACKAGED_BY]--> `workstation/postinstall/Dockerfile` (container)
@@ -181,6 +203,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/self-hosted
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

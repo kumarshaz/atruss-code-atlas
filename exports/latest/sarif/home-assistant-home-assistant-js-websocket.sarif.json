@@ -119,6 +119,38 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-gcx4-mw62-g8wm",
+              "name": "VULNERABILITY_GHSA-gcx4-mw62-g8wm",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-gcx4-mw62-g8wm affecting rollup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-mw96-cpmx-2vgc",
+              "name": "VULNERABILITY_GHSA-mw96-cpmx-2vgc",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mw96-cpmx-2vgc affecting rollup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -560,7 +592,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (50.45) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (55.68) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -631,6 +663,58 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "home-assistant/home-assistant-js-websocket"
+          }
+        },
+        {
+          "ruleId": "GHSA-gcx4-mw62-g8wm",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-gcx4-mw62-g8wm] rollup 4.3.0: Vulnerable package rollup"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "home-assistant/home-assistant-js-websocket"
+          }
+        },
+        {
+          "ruleId": "GHSA-mw96-cpmx-2vgc",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mw96-cpmx-2vgc] rollup 4.3.0: Vulnerable package rollup"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "home-assistant/home-assistant-js-websocket"
           }
         }

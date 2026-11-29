@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 # Repository Architecture Analysis: TryGhost/Casper
 
 ## Metadata
-- **SHA**: `c0cd68e16dbcf682e6fb316a5fab4bffb4c8a920`
+- **SHA**: `be50bcd834aa03af25acc0c135ea90ca1e8d7070`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 
 ## Context
 - **Repository**: `TryGhost/Casper`
-- **SHA**: `c0cd68e16dbcf682e6fb316a5fab4bffb4c8a920`
+- **SHA**: `be50bcd834aa03af25acc0c135ea90ca1e8d7070`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Casper
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -79,9 +80,9 @@ graph TD;
 - **Dependencies Parsed**: 17 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@tryghost/release-utils` `0.9.4` (npm, `package.json`)
+- `@tryghost/release-utils` `0.10.1` (npm, `package.json`)
 - `@tryghost/theme-translations` `0.0.22` (npm, `package.json`)
-- `autoprefixer` `10.6.2` (npm, `package.json`)
+- `autoprefixer` `10.7.0` (npm, `package.json`)
 - `beeper` `2.1.0` (npm, `package.json`)
 - `cssnano` `9.9.0` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
@@ -91,8 +92,8 @@ graph TD;
 - `gulp-postcss` `10.0.0` (npm, `package.json`)
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `6.1.0` (npm, `package.json`)
-- `inquirer` `14.3.0` (npm, `package.json`)
-- `postcss` `8.5.32` (npm, `package.json`)
+- `inquirer` `14.3.1` (npm, `package.json`)
+- `postcss` `8.5.33` (npm, `package.json`)
 - `postcss-color-mod-function` `4.1.1` (npm, `package.json`)
 - `postcss-easy-import` `4.0.0` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
@@ -101,29 +102,31 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_336d9ccc_14ca_4f62_b546_268b94e761fa["336d9ccc-14ca-4f62-b546-268b94e761fa"]:::atlasCategory
+        mod_7725560d_418a_47f1_a0e1_059e33d1fae9["7725560d-418a-47f1-a0e1-059e33d1fae9"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_336d9ccc_14ca_4f62_b546_268b94e761fa -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_336d9ccc_14ca_4f62_b546_268b94e761fa -->|BUILT_BY| job_test_yml_test
+    mod_7725560d_418a_47f1_a0e1_059e33d1fae9 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_7725560d_418a_47f1_a0e1_059e33d1fae9 -->|BUILT_BY| job_test_yml_test
 ```
 
-- `336d9ccc-14ca-4f62-b546-268b94e761fa` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `336d9ccc-14ca-4f62-b546-268b94e761fa` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `7725560d-418a-47f1-a0e1-059e33d1fae9` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `7725560d-418a-47f1-a0e1-059e33d1fae9` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Casper
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a731d718-9709-46d6-9d80-c6b2245bbd77",
+  "serialNumber": "urn:uuid:246f6d2d-fc8c-4f18-9560-00695faef0b4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/symbolic@3ed4b8ac7850ad5c781ddfa95743e96d81786b5b",
+      "bom-ref": "pkg:github/getsentry/symbolic@f82ff64957fa225611a488771b9727276d8ba061",
       "name": "getsentry/symbolic",
-      "version": "3ed4b8ac7850ad5c781ddfa95743e96d81786b5b"
+      "version": "f82ff64957fa225611a488771b9727276d8ba061"
     }
   },
   "components": [
@@ -676,6 +676,27 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bitflags",
+      "name": "bitflags",
+      "purl": "pkg:cargo/bitflags",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "symbolic-debuginfo/Cargo.toml"
         }
       ]
     },
@@ -2465,7 +2486,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-symcache/Cargo.toml"
+          "value": "symbolic-debuginfo/Cargo.toml,symbolic-symcache/Cargo.toml"
         }
       ]
     },
@@ -9619,11 +9640,12 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/symbolic@3ed4b8ac7850ad5c781ddfa95743e96d81786b5b",
+      "ref": "pkg:github/getsentry/symbolic@f82ff64957fa225611a488771b9727276d8ba061",
       "dependsOn": [
         "pkg:cargo/anyhow",
         "pkg:cargo/anylog",
         "pkg:cargo/async-trait",
+        "pkg:cargo/bitflags",
         "pkg:cargo/bitflags@2",
         "pkg:cargo/bytes",
         "pkg:cargo/chrono",
@@ -9813,6 +9835,10 @@
     },
     {
       "ref": "pkg:cargo/bit-vec@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bitflags",
       "dependsOn": []
     },
     {
@@ -11452,5 +11478,2214 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2grh-hm3w-w7hv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-434x-w66g-qw3r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-434x-w66g-qw3r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/bytes"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-434x-w66g-qw3r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-434x-w66g-qw3r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/bytes@1.11.0",
+          "versions": [
+            {
+              "version": "1.11.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-43w2-9j62-hq99",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-43w2-9j62-hq99"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4q83-7cq4-p6wg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-55m5-whcv-c49c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-55m5-whcv-c49c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5wjr-9356-4wc8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5wjr-9356-4wc8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-66p5-j55p-32r9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-66p5-j55p-32r9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-69gw-hgj3-45m7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-69gw-hgj3-45m7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7rrj-xr53-82p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7rrj-xr53-82p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8f24-6m29-wm2r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f24-6m29-wm2r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8hxf-qr8p-62x4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8hxf-qr8p-62x4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-94vh-gphv-8pm8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-94vh-gphv-8pm8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9hj8-73fh-9963",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9hj8-73fh-9963"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cq8v-f236-94qc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rand@0.8.5",
+          "versions": [
+            {
+              "version": "0.8.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fg7r-2g4j-5cgr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hjqx-j4rw-g7xv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hjqx-j4rw-g7xv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m5pq-gvj9-9vr8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m5pq-gvj9-9vr8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/regex"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m665-v7pm-7grj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m665-v7pm-7grj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mm7v-vpv8-xfc3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mm7v-vpv8-xfc3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7v9-x93c-xqv3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7v9-x93c-xqv3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r6v5-fh4h-64xc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r6v5-fh4h-64xc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r6v5-fh4h-64xc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time@0.3.37",
+          "versions": [
+            {
+              "version": "0.3.37",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr8g-9fpq-6wmg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr8g-9fpq-6wmg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rxr4-x558-x7hw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rxr4-x558-x7hw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wcg3-cvx6-7396",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wcg3-cvx6-7396"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wwq9-3cpr-mm53",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wwq9-3cpr-mm53"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/hashbrown"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xwfj-jgwm-7wp5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xwfj-jgwm-7wp5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xwfj-jgwm-7wp5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xwfj-jgwm-7wp5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber@0.3.19",
+          "versions": [
+            {
+              "version": "0.3.19",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2018-0003",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2018-0003"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2018-0018",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2018-0018"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2019-0009",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2019-0009"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2019-0012",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2019-0012"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2020-0071",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2020-0071"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2020-0159",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2020-0159"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0003",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0003"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smallvec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0072"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0124"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2022-0013",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2022-0013"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/regex"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0001",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0001"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0005"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0078",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0078"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2024-0402",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2024-0402"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/hashbrown"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0023"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0023"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0055",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0055"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0055",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0055"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tracing-subscriber@0.3.19",
+          "versions": [
+            {
+              "version": "0.3.19",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0168",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0168"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0007",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0007"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/bytes"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0007",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0007"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/bytes@1.11.0",
+          "versions": [
+            {
+              "version": "1.11.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0009",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0009"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0009",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0009"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/time@0.3.37",
+          "versions": [
+            {
+              "version": "0.3.37",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0097"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rand@0.8.5",
+          "versions": [
+            {
+              "version": "0.8.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/anyhow"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/addr2line/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/anyhow@1.0.100",
+          "versions": [
+            {
+              "version": "1.0.100",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0194",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0194"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/quick-xml"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0195",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0195"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/quick-xml"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0204",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0204"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/crossbeam-epoch@0.9.18",
+          "versions": [
+            {
+              "version": "0.9.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/smartstring@1.0.1",
+          "versions": [
+            {
+              "version": "1.0.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0367",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0367"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0368",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0368"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0369",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0369"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0384",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0384"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0386"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/minidump_stackwalk/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0386"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0391",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0391"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zstd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0392",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0392"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zstd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0393",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0393"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zstd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0429",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0429"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0441",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0441"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/pin-utils@0.1.0",
+          "versions": [
+            {
+              "version": "0.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-unreal/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono@0.4.39",
+          "versions": [
+            {
+              "version": "0.4.39",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0545",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0545"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0546",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0546"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0547",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0547"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0548",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0548"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zip"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "symbolic-debuginfo/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0592"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/url@2.5.4",
+          "versions": [
+            {
+              "version": "2.5.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    }
+  ]
 }

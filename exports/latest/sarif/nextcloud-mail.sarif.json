@@ -179,6 +179,54 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-848j-6mx2-7j84",
+              "name": "VULNERABILITY_GHSA-848j-6mx2-7j84",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-848j-6mx2-7j84 affecting elliptic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -566,6 +614,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/issue-triage-label.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/mail",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -848,6 +923,87 @@
                 "region": {
                   "startLine": 64,
                   "endLine": 76
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/mail",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint-rector.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/mail",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'rector' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint-rector.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 76
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/mail",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint-rector.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 88
                 }
               }
             }
@@ -1549,7 +1705,7 @@
                 },
                 "region": {
                   "startLine": 63,
-                  "endLine": 114
+                  "endLine": 116
                 }
               }
             }
@@ -1575,8 +1731,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 116,
-                  "endLine": 317
+                  "startLine": 118,
+                  "endLine": 323
                 }
               }
             }
@@ -1602,8 +1758,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 318,
-                  "endLine": 342
+                  "startLine": 324,
+                  "endLine": 348
                 }
               }
             }
@@ -1629,8 +1785,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 338,
-                  "endLine": 338
+                  "startLine": 344,
+                  "endLine": 344
                 }
               }
             }
@@ -1656,8 +1812,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 344,
-                  "endLine": 356
+                  "startLine": 350,
+                  "endLine": 362
                 }
               }
             }
@@ -1683,8 +1839,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 358,
-                  "endLine": 424
+                  "startLine": 364,
+                  "endLine": 430
                 }
               }
             }
@@ -1710,8 +1866,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 380,
-                  "endLine": 380
+                  "startLine": 386,
+                  "endLine": 386
                 }
               }
             }
@@ -1737,8 +1893,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 426,
-                  "endLine": 439
+                  "startLine": 432,
+                  "endLine": 445
                 }
               }
             }
@@ -1764,8 +1920,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 441,
-                  "endLine": 514
+                  "startLine": 447,
+                  "endLine": 520
                 }
               }
             }
@@ -1791,8 +1947,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 515,
-                  "endLine": 538
+                  "startLine": 521,
+                  "endLine": 544
                 }
               }
             }
@@ -1872,8 +2028,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 574,
-                  "endLine": 574
+                  "startLine": 575,
+                  "endLine": 575
                 }
               }
             }
@@ -1899,8 +2055,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 979,
-                  "endLine": 979
+                  "startLine": 980,
+                  "endLine": 980
                 }
               }
             }
@@ -1917,33 +2073,6 @@
           "level": "error",
           "message": {
             "text": "High-entropy credential candidate (H=5.28 > 4.5) detected. Snippet: \"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key.\" : \"\u6307\u5b9a\u3055\u308c***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "l10n/ja.js",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 997,
-                  "endLine": 997
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "nextcloud/mail",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=4.84 > 4.5) detected. Snippet: \"Failed to import the certificate. Please check the password.\" : \"\u8a3c\u660e\u66f8\u306e***REDACTED***\","
           },
           "locations": [
             {
@@ -1970,6 +2099,33 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
+            "text": "High-entropy credential candidate (H=4.84 > 4.5) detected. Snippet: \"Failed to import the certificate. Please check the password.\" : \"\u8a3c\u660e\u66f8\u306e***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "l10n/ja.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 999,
+                  "endLine": 999
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "nextcloud/mail",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
             "text": "High-entropy credential candidate (H=5.65 > 4.5) detected. Snippet: \"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn.\" : \"\u3053\u306e\u30a2\u30ab***REDACTED***\","
           },
           "locations": [
@@ -1980,8 +2136,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 572,
-                  "endLine": 572
+                  "startLine": 573,
+                  "endLine": 573
                 }
               }
             }
@@ -2007,8 +2163,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 977,
-                  "endLine": 977
+                  "startLine": 978,
+                  "endLine": 978
                 }
               }
             }
@@ -2025,33 +2181,6 @@
           "level": "error",
           "message": {
             "text": "High-entropy credential candidate (H=5.28 > 4.5) detected. Snippet: \"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key.\" : \"\u6307\u5b9a\u3055\u308c***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "l10n/ja.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 995,
-                  "endLine": 995
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "nextcloud/mail",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=4.84 > 4.5) detected. Snippet: \"Failed to import the certificate. Please check the password.\" : \"\u8a3c\u660e\u66f8\u306e***REDACTED***\","
           },
           "locations": [
             {
@@ -2078,6 +2207,33 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
+            "text": "High-entropy credential candidate (H=4.84 > 4.5) detected. Snippet: \"Failed to import the certificate. Please check the password.\" : \"\u8a3c\u660e\u66f8\u306e***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "l10n/ja.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 997,
+                  "endLine": 997
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "nextcloud/mail",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
             "text": "High-entropy credential candidate (H=4.59 > 4.5) detected. Snippet: \"Without a master user, all users authenticate with their normal username and this master password.\" : \"\u5982\u679c\u6ca1\u6709***REDACTED***\","
           },
           "locations": [
@@ -2088,8 +2244,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 860,
-                  "endLine": 860
+                  "startLine": 863,
+                  "endLine": 863
                 }
               }
             }
@@ -2115,8 +2271,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 858,
-                  "endLine": 858
+                  "startLine": 861,
+                  "endLine": 861
                 }
               }
             }
@@ -2142,8 +2298,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 971,
-                  "endLine": 971
+                  "startLine": 992,
+                  "endLine": 992
                 }
               }
             }
@@ -2169,8 +2325,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 969,
-                  "endLine": 969
+                  "startLine": 990,
+                  "endLine": 990
                 }
               }
             }
@@ -2180,6 +2336,110 @@
             "category": "secret",
             "repository": "nextcloud/mail",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-848j-6mx2-7j84",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-848j-6mx2-7j84] elliptic 6.6.1: Vulnerable package elliptic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7775,
+                  "endLine": 7775
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/mail"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.7: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8930,
+                  "endLine": 8930
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/mail"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11883,
+                  "endLine": 11883
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/mail"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16429,
+                  "endLine": 16429
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/mail"
           }
         },
         {

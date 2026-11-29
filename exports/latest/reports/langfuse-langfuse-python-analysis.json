@@ -1,18 +1,18 @@
 {
   "repository": "langfuse/langfuse-python",
-  "sha": "077448c7a4ae8708f29e1434177bf9f3c667119b",
+  "sha": "46be3ed6d97f07b788eba1bbc7d737e31c867500",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 595,
-    "loc": 126083,
-    "sloc": 104966,
-    "component_count": 32,
-    "avg_cyclomatic_complexity": 2.57,
+    "files_analyzed": 644,
+    "loc": 133781,
+    "sloc": 111675,
+    "component_count": 35,
+    "avg_cyclomatic_complexity": 2.6,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.05,
+    "avg_cognitive_complexity": 2.07,
     "max_cognitive_complexity": 130,
-    "duplication_pct": 89.95,
+    "duplication_pct": 90.4,
     "dead_code_count": 7,
     "dead_code_symbols": [
       {
@@ -23,12 +23,12 @@
       {
         "name": "_find_and_process_media",
         "file": "langfuse/_task_manager/media_manager.py",
-        "line": 99
+        "line": 102
       },
       {
         "name": "_upload_media_sync",
         "file": "langfuse/_task_manager/media_manager.py",
-        "line": 375
+        "line": 378
       },
       {
         "name": "_create_prompt_context",
@@ -54,9 +54,9 @@
     "file_complexities": [
       {
         "file": "langfuse/openai.py",
-        "loc": 1623,
-        "cyclomatic": 261,
-        "cognitive": 414
+        "loc": 1629,
+        "cyclomatic": 262,
+        "cognitive": 415
       },
       {
         "file": "langfuse/langchain/CallbackHandler.py",
@@ -66,9 +66,15 @@
       },
       {
         "file": "langfuse/_client/client.py",
-        "loc": 4297,
+        "loc": 4295,
         "cyclomatic": 212,
-        "cognitive": 271
+        "cognitive": 270
+      },
+      {
+        "file": "langfuse/api/unstable/topics/raw_client.py",
+        "loc": 3436,
+        "cyclomatic": 241,
+        "cognitive": 240
       },
       {
         "file": "langfuse/api/unstable/dashboards/raw_client.py",
@@ -113,12 +119,6 @@
         "cognitive": 125
       },
       {
-        "file": "langfuse/api/unstable/topics/raw_client.py",
-        "loc": 1675,
-        "cyclomatic": 121,
-        "cognitive": 120
-      },
-      {
         "file": "langfuse/_client/propagation.py",
         "loc": 827,
         "cyclomatic": 73,
@@ -143,16 +143,16 @@
         "cognitive": 102
       },
       {
+        "file": "langfuse/_task_manager/media_manager.py",
+        "loc": 535,
+        "cyclomatic": 72,
+        "cognitive": 100
+      },
+      {
         "file": "langfuse/experiment.py",
         "loc": 1253,
         "cyclomatic": 55,
         "cognitive": 100
-      },
-      {
-        "file": "langfuse/_task_manager/media_manager.py",
-        "loc": 540,
-        "cyclomatic": 73,
-        "cognitive": 99
       },
       {
         "file": "langfuse/api/projects/raw_client.py",
@@ -163,6 +163,12 @@
       {
         "file": "langfuse/api/scim/raw_client.py",
         "loc": 1528,
+        "cyclomatic": 99,
+        "cognitive": 98
+      },
+      {
+        "file": "langfuse/api/organization_models/raw_client.py",
+        "loc": 1421,
         "cyclomatic": 99,
         "cognitive": 98
       },
@@ -186,7 +192,7 @@
       },
       {
         "file": "langfuse/api/llm_connections/raw_client.py",
-        "loc": 1453,
+        "loc": 1461,
         "cyclomatic": 85,
         "cognitive": 84
       },
@@ -195,12 +201,6 @@
         "loc": 794,
         "cyclomatic": 63,
         "cognitive": 81
-      },
-      {
-        "file": "langfuse/api/models/raw_client.py",
-        "loc": 1348,
-        "cyclomatic": 71,
-        "cognitive": 70
       }
     ],
     "import_edges": [
@@ -705,7 +705,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 59,
+    "test_file_count": 60,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -733,7 +733,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -761,7 +761,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -826,7 +826,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.11.2",
                 "python-version": "${{ matrix.python-version }}",
@@ -899,14 +899,14 @@
             "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
             "HUGGINGFACEHUB_API_TOKEN": "${{ secrets.HUGGINGFACEHUB_API_TOKEN }}",
             "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
-            "SKIP_LIVE_PROVIDER": "${{ matrix.suite == 'live_provider' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
+            "SKIP_LIVE_PROVIDER": "${{ matrix.suite == 'live_provider' && github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.id == 49699333) }}"
           },
           "name": "${{ matrix.job_name }}",
           "steps": [
             {
-              "name": "Skip live-provider tests on fork PRs",
+              "name": "Skip live-provider tests on fork and Dependabot PRs",
               "if": "${{ env.SKIP_LIVE_PROVIDER == 'true' }}",
-              "run": "echo \"::notice::Live-provider tests are skipped on fork PRs because provider secrets are unavailable. They run after merge on main.\""
+              "run": "echo \"::notice::Live-provider tests are skipped on fork and Dependabot PRs. They run on non-Dependabot same-repo PRs and after merge on main.\""
             },
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -918,7 +918,7 @@
             {
               "name": "Install uv and set Python version",
               "if": "${{ env.SKIP_LIVE_PROVIDER != 'true' }}",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -1143,8 +1143,8 @@
           "message": "Job 'all-tests-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 289,
-          "end_line": 300,
+          "start_line": 290,
+          "end_line": 301,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1666,7 +1666,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.12",
@@ -1743,7 +1743,7 @@
             {
               "name": "Create release GitHub App token",
               "id": "release-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ vars.RELEASE_APP_CLIENT_ID }}",
                 "private-key": "${{ secrets.RELEASE_APP_PRIVATE_KEY }}",
@@ -2156,6 +2156,24 @@
       ]
     },
     {
+      "name": "NoOpSpanExporter",
+      "type": "SERVICE",
+      "file": "tests/unit/test_initialization.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "LangfuseResourceManager"
+      ]
+    },
+    {
+      "name": "RecordingExporter",
+      "type": "SERVICE",
+      "file": "tests/unit/test_initialization.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "LangfuseResourceManager"
+      ]
+    },
+    {
       "name": "TestModel",
       "type": "DATA_ACCESS_LAYER",
       "file": "tests/unit/test_json.py",
@@ -2282,34 +2300,43 @@
       "dependencies": [
         "InMemorySpanExporter"
       ]
+    },
+    {
+      "name": "RecordingExporter",
+      "type": "SERVICE",
+      "file": "tests/unit/test_span_processor.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "InMemorySpanExporter"
+      ]
     }
   ],
   "scorecard": {
-    "overall_score": 45.6,
+    "overall_score": 44.2,
     "overall_grade": "F",
-    "technical_debt_score": 54.4,
-    "remediation_hours": 90.34,
+    "technical_debt_score": 55.8,
+    "remediation_hours": 181.78,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 36.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.57, max_cc=54, duplication=89.95%, dead_code=7"
+        "details": "avg_cc=2.60, max_cc=54, duplication=90.40%, dead_code=7"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=91, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.05, max_cognitive=130, fitness_violations=3, oversized_files=23"
+        "details": "avg_cognitive=2.07, max_cognitive=130, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2320,10 +2347,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 90.65,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=123, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=123, outdated=0, vulnerable=23, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2346,7 +2373,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-h8pj-cxx2-jfg2",
+        "PYSEC-2022-183"
+      ]
     },
     {
       "name": "pydantic",
@@ -2359,7 +2389,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mr82-8j83-vxmv",
+        "PYSEC-2026-1812"
+      ]
     },
     {
       "name": "backoff",
@@ -2411,7 +2444,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2463,7 +2499,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ]
     },
     {
       "name": "pytest-timeout",
@@ -2580,7 +2619,20 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g6r-c272-w58r",
+        "GHSA-6qv9-48xg-fc7f",
+        "GHSA-926x-3r5x-gfhw",
+        "GHSA-c67j-w6g6-q2cm",
+        "GHSA-pjwx-r37v-7724",
+        "GHSA-qh6h-p6c9-ff54",
+        "PYSEC-2026-1518",
+        "PYSEC-2026-2193",
+        "PYSEC-2026-2562",
+        "PYSEC-2026-2563",
+        "PYSEC-2026-2564",
+        "PYSEC-2026-373"
+      ]
     },
     {
       "name": "langchain-openai",
@@ -2593,7 +2645,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r7w7-9xr2-qq2r",
+        "PYSEC-2026-76"
+      ]
     },
     {
       "name": "langchain",
@@ -2606,7 +2661,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gr75-jv2w-4656",
+        "PYSEC-2026-2192"
+      ]
     },
     {
       "name": "langgraph",
@@ -2619,7 +2677,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g48c-2wqr-h844",
+        "PYSEC-2026-83"
+      ]
     },
     {
       "name": "autoevals",
@@ -2879,7 +2940,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8"
+      ]
     },
     {
       "name": "gevent",
@@ -3087,7 +3158,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gr75-jv2w-4656",
+        "PYSEC-2026-2192"
+      ]
     },
     {
       "name": "langchain-core",
@@ -3100,7 +3174,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-926x-3r5x-gfhw",
+        "GHSA-pjwx-r37v-7724",
+        "PYSEC-2026-2563",
+        "PYSEC-2026-2564"
+      ]
     },
     {
       "name": "langchain-openai",
@@ -3113,7 +3192,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r7w7-9xr2-qq2r",
+        "PYSEC-2026-76"
+      ]
     },
     {
       "name": "langgraph",
@@ -3139,7 +3221,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fjqc-hq36-qh5p",
+        "PYSEC-2026-2573"
+      ]
     },
     {
       "name": "langgraph-prebuilt",
@@ -3165,7 +3250,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fvww-7h3r-vfhp",
+        "GHSA-w39p-vh2g-g8g5",
+        "PYSEC-2026-2575",
+        "PYSEC-2026-4240"
+      ]
     },
     {
       "name": "langsmith",
@@ -3178,7 +3268,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f4xh-w4cj-qxq8"
+      ]
     },
     {
       "name": "librt",
@@ -3260,9 +3352,9 @@
     },
     {
       "name": "opentelemetry-api",
-      "version": "1.45.1",
+      "version": "1.45.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
       "manifest_file": "uv.lock",
       "line": 1180,
       "is_direct": true,
@@ -3325,9 +3417,9 @@
     },
     {
       "name": "opentelemetry-instrumentation",
-      "version": "0.66b1",
+      "version": "0.66b2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-instrumentation@0.66b1",
+      "purl": "pkg:pypi/opentelemetry-instrumentation@0.66b2",
       "manifest_file": "uv.lock",
       "line": 1252,
       "is_direct": false,
@@ -3338,9 +3430,9 @@
     },
     {
       "name": "opentelemetry-instrumentation-threading",
-      "version": "0.66b1",
+      "version": "0.66b2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-instrumentation-threading@0.66b1",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-threading@0.66b2",
       "manifest_file": "uv.lock",
       "line": 1267,
       "is_direct": true,
@@ -3364,9 +3456,9 @@
     },
     {
       "name": "opentelemetry-sdk",
-      "version": "1.45.1",
+      "version": "1.45.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-sdk@1.45.1",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.2",
       "manifest_file": "uv.lock",
       "line": 1293,
       "is_direct": true,
@@ -3377,9 +3469,9 @@
     },
     {
       "name": "opentelemetry-semantic-conventions",
-      "version": "0.66b1",
+      "version": "0.66b2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b1",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b2",
       "manifest_file": "uv.lock",
       "line": 1307,
       "is_direct": false,
@@ -3568,7 +3660,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5239-wwwm-4pmq",
+        "PYSEC-2026-2987"
+      ]
     },
     {
       "name": "pytest",
@@ -3581,7 +3676,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ]
     },
     {
       "name": "pytest-asyncio",
@@ -3698,7 +3796,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "requests-toolbelt",
@@ -3854,7 +3955,43 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-394h-qwmc-48pf",
+        "GHSA-43mp-35q3-x3fq",
+        "GHSA-494p-63j8-28p3",
+        "GHSA-558c-9hv2-4prj",
+        "GHSA-5vjq-rrrf-7h2q",
+        "GHSA-6w3r-xr62-4xcp",
+        "GHSA-8rjx-v5ww-45pp",
+        "GHSA-94p9-xgh2-xp45",
+        "GHSA-9h9j-4vrj-gf7g",
+        "GHSA-c947-3pg5-gm8q",
+        "GHSA-c978-59m8-c77v",
+        "GHSA-cw65-gx24-rc82",
+        "GHSA-cx28-75q4-x26q",
+        "GHSA-fc2g-4w5p-6whm",
+        "GHSA-hhxq-47xx-j5xx",
+        "GHSA-p58f-9548-mpm2",
+        "GHSA-qmx5-4p3x-wvqf",
+        "GHSA-vxj4-q4g9-crj7",
+        "GHSA-x78j-v8h9-3j2q",
+        "PYSEC-2026-4011",
+        "PYSEC-2026-4012",
+        "PYSEC-2026-4013",
+        "PYSEC-2026-4014",
+        "PYSEC-2026-4372",
+        "PYSEC-2026-4374",
+        "PYSEC-2026-4375",
+        "PYSEC-2026-4378",
+        "PYSEC-2026-4379",
+        "PYSEC-2026-4380",
+        "PYSEC-2026-4381",
+        "PYSEC-2026-4382",
+        "PYSEC-2026-4384",
+        "PYSEC-2026-4385",
+        "PYSEC-2026-4386",
+        "PYSEC-2026-4387"
+      ]
     },
     {
       "name": "werkzeug",
@@ -3935,14 +4072,1198 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-h8pj-cxx2-jfg2",
+      "package": "httpx",
+      "purl": "pkg:pypi/httpx@0.15.4",
+      "installed_version": "0.15.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 35
+    },
+    {
+      "id": "PYSEC-2022-183",
+      "package": "httpx",
+      "purl": "pkg:pypi/httpx@0.15.4",
+      "installed_version": "0.15.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 35
+    },
+    {
+      "id": "GHSA-mr82-8j83-vxmv",
+      "package": "pydantic",
+      "purl": "pkg:pypi/pydantic@2",
+      "installed_version": "2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 36
+    },
+    {
+      "id": "PYSEC-2026-1812",
+      "package": "pydantic",
+      "purl": "pkg:pypi/pydantic@2",
+      "installed_version": "2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 36
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.0",
+      "installed_version": "1.45.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 40
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.0",
+      "installed_version": "1.45.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 40
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "package": "pytest",
+      "purl": "pkg:pypi/pytest@7.4",
+      "installed_version": "7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "PYSEC-2026-1845",
+      "package": "pytest",
+      "purl": "pkg:pypi/pytest@7.4",
+      "installed_version": "7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-2g6r-c272-w58r",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-6qv9-48xg-fc7f",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-926x-3r5x-gfhw",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-c67j-w6g6-q2cm",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-pjwx-r37v-7724",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-qh6h-p6c9-ff54",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-1518",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-2193",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-2562",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-2563",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-2564",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "PYSEC-2026-373",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 64
+    },
+    {
+      "id": "GHSA-r7w7-9xr2-qq2r",
+      "package": "langchain-openai",
+      "purl": "pkg:pypi/langchain-openai@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 65
+    },
+    {
+      "id": "PYSEC-2026-76",
+      "package": "langchain-openai",
+      "purl": "pkg:pypi/langchain-openai@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 65
+    },
+    {
+      "id": "GHSA-gr75-jv2w-4656",
+      "package": "langchain",
+      "purl": "pkg:pypi/langchain@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 67
+    },
+    {
+      "id": "PYSEC-2026-2192",
+      "package": "langchain",
+      "purl": "pkg:pypi/langchain@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 67
+    },
+    {
+      "id": "GHSA-g48c-2wqr-h844",
+      "package": "langgraph",
+      "purl": "pkg:pypi/langgraph@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 68
+    },
+    {
+      "id": "PYSEC-2026-83",
+      "package": "langgraph",
+      "purl": "pkg:pypi/langgraph@1",
+      "installed_version": "1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 68
+    },
+    {
+      "id": "GHSA-567q-5qvw-pf92",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-8mx5-7m5m-r77g",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-9vhv-jxww-xfm5",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-fq56-3cx3-fjxp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-rfpc-qcw5-3pc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 269
+    },
+    {
+      "id": "GHSA-gr75-jv2w-4656",
+      "package": "langchain",
+      "purl": "pkg:pypi/langchain@1.2.13",
+      "installed_version": "1.2.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 662
+    },
+    {
+      "id": "PYSEC-2026-2192",
+      "package": "langchain",
+      "purl": "pkg:pypi/langchain@1.2.13",
+      "installed_version": "1.2.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 662
+    },
+    {
+      "id": "GHSA-926x-3r5x-gfhw",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1.2.22",
+      "installed_version": "1.2.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 676
+    },
+    {
+      "id": "GHSA-pjwx-r37v-7724",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1.2.22",
+      "installed_version": "1.2.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 676
+    },
+    {
+      "id": "PYSEC-2026-2563",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1.2.22",
+      "installed_version": "1.2.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 676
+    },
+    {
+      "id": "PYSEC-2026-2564",
+      "package": "langchain-core",
+      "purl": "pkg:pypi/langchain-core@1.2.22",
+      "installed_version": "1.2.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 676
+    },
+    {
+      "id": "GHSA-r7w7-9xr2-qq2r",
+      "package": "langchain-openai",
+      "purl": "pkg:pypi/langchain-openai@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 695
+    },
+    {
+      "id": "PYSEC-2026-76",
+      "package": "langchain-openai",
+      "purl": "pkg:pypi/langchain-openai@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 695
+    },
+    {
+      "id": "GHSA-fjqc-hq36-qh5p",
+      "package": "langgraph-checkpoint",
+      "purl": "pkg:pypi/langgraph-checkpoint@4.0.1",
+      "installed_version": "4.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 801
+    },
+    {
+      "id": "PYSEC-2026-2573",
+      "package": "langgraph-checkpoint",
+      "purl": "pkg:pypi/langgraph-checkpoint@4.0.1",
+      "installed_version": "4.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 801
+    },
+    {
+      "id": "GHSA-fvww-7h3r-vfhp",
+      "package": "langgraph-sdk",
+      "purl": "pkg:pypi/langgraph-sdk@0.3.12",
+      "installed_version": "0.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 827
+    },
+    {
+      "id": "GHSA-w39p-vh2g-g8g5",
+      "package": "langgraph-sdk",
+      "purl": "pkg:pypi/langgraph-sdk@0.3.12",
+      "installed_version": "0.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 827
+    },
+    {
+      "id": "PYSEC-2026-2575",
+      "package": "langgraph-sdk",
+      "purl": "pkg:pypi/langgraph-sdk@0.3.12",
+      "installed_version": "0.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 827
+    },
+    {
+      "id": "PYSEC-2026-4240",
+      "package": "langgraph-sdk",
+      "purl": "pkg:pypi/langgraph-sdk@0.3.12",
+      "installed_version": "0.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 827
+    },
+    {
+      "id": "GHSA-f4xh-w4cj-qxq8",
+      "package": "langsmith",
+      "purl": "pkg:pypi/langsmith@0.8.0",
+      "installed_version": "0.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 840
+    },
+    {
+      "id": "GHSA-5239-wwwm-4pmq",
+      "package": "pygments",
+      "purl": "pkg:pypi/pygments@2.19.2",
+      "installed_version": "2.19.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1722
+    },
+    {
+      "id": "PYSEC-2026-2987",
+      "package": "pygments",
+      "purl": "pkg:pypi/pygments@2.19.2",
+      "installed_version": "2.19.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1722
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "package": "pytest",
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "installed_version": "8.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 1731
+    },
+    {
+      "id": "PYSEC-2026-1845",
+      "package": "pytest",
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "installed_version": "8.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 1731
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests@2.32.5",
+      "installed_version": "2.32.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1998
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests@2.32.5",
+      "installed_version": "2.32.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1998
+    },
+    {
+      "id": "GHSA-394h-qwmc-48pf",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-43mp-35q3-x3fq",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-494p-63j8-28p3",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-558c-9hv2-4prj",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-5vjq-rrrf-7h2q",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-6w3r-xr62-4xcp",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-8rjx-v5ww-45pp",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-94p9-xgh2-xp45",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-9h9j-4vrj-gf7g",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-c947-3pg5-gm8q",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-c978-59m8-c77v",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-cw65-gx24-rc82",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-cx28-75q4-x26q",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-fc2g-4w5p-6whm",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-hhxq-47xx-j5xx",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-p58f-9548-mpm2",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-qmx5-4p3x-wvqf",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-vxj4-q4g9-crj7",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "GHSA-x78j-v8h9-3j2q",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4011",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4012",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4013",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4014",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4372",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4374",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4375",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4378",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4379",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4380",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4381",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4382",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4384",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4385",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4386",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    },
+    {
+      "id": "PYSEC-2026-4387",
+      "package": "virtualenv",
+      "purl": "pkg:pypi/virtualenv@21.2.0",
+      "installed_version": "21.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2335
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.95) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.4) exceeds policy threshold (15.0).",
       "source_component": "langfuse/openai.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3987,91 +5308,91 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "ci.yml#all-tests-passed",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "ci.yml#e2e-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "ci.yml#linting",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "ci.yml#type-checking",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "ci.yml#unit-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "cla-gate.yml#evaluate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "claude-review-maintainer-prs.yml#comment",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "dependabot-merge.yml#dependabot",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "package-availability-check.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "validate-pr-title.yml#validate-pr-title",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c9582069-ed42-4614-97b3-39b09904a77c",
+      "source": "7babd196-ae3c-4628-905e-69458e842e40",
       "source_type": "code_module",
       "target": "release.yml#release-python-sdk",
       "target_type": "ci_job",

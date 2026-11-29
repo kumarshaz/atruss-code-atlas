@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/builder",
-  "sha": "9b2658ea6ddfd83d528e5d8e37393893bf5e92d7",
+  "sha": "594133230c4f996d378a8e84a25e882d5d0cb81a",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 1,
@@ -24,6 +24,99 @@
   },
   "pipelines": [
     {
+      "id": "actions-lock.yml",
+      "path": ".github/workflows/actions-lock.yml",
+      "name": "Verify actions lockfile",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "jobs": {
+        "verify": {
+          "name": "Verify actions lockfile",
+          "runs-on": "ubuntu-latest",
+          "env": {
+            "GH_ACTIONS_LOCK_VERSION": "v0.5.1"
+          },
+          "steps": [
+            {
+              "name": "Check out the repository",
+              "uses": "actions/checkout@v7.0.1",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Check that branch refs are pinned to a commit",
+              "run": "if grep -rnE --include='*.yml' --include='*.yaml' 'uses:\\s*[^ #]+@(main|master|dev)\\b' .github action.yml actions; then\n  echo \"::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them\"\n  exit 1\nfi\n"
+            },
+            {
+              "name": "Install gh-actions-lock",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\""
+            },
+            {
+              "name": "Verify lockfile",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "gh actions-lock --verify"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "verify",
+          "name": "Verify actions lockfile",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/actions-lock.yml",
+          "start_line": 23,
+          "end_line": 47,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "verify": 0.0
+        },
+        "pagerank": {
+          "verify": 1.0
+        },
+        "downstream_impact": {
+          "verify": []
+        },
+        "critical_nodes": [
+          "verify"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "release-drafter.yml",
       "path": ".github/workflows/release-drafter.yml",
       "name": "Release Drafter",
@@ -37,19 +130,19 @@
           "steps": [
             {
               "name": "Checkout the repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "fetch-depth": 0
               }
             },
             {
-              "name": "Find Next Version",
+              "name": "Find next version",
               "id": "version",
-              "run": "declare -i newpost\nlatest=$(git describe --tags $(git rev-list --tags --max-count=1))\nlatestpre=$(echo \"$latest\" | awk '{split($0,a,\".\"); print a[1] \".\" a[2]}')\ndatepre=$(date --utc '+%Y.%m')\n\n\nif [[ \"$latestpre\" == \"$datepre\" ]]; then\n    latestpost=$(echo \"$latest\" | awk '{split($0,a,\".\"); print a[3]}')\n    newpost=$latestpost+1\nelse\n    newpost=0\nfi\n\necho Current version:    $latest\necho New target version: $datepre.$newpost\necho \"version=$datepre.$newpost\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "declare -i newpost\nlatest=$(git describe --tags $(git rev-list --tags --max-count=1))\nlatestpre=$(echo \"$latest\" | awk '{split($0,a,\".\"); print a[1] \".\" a[2]}')\ndatepre=$(date --utc '+%Y.%-m')\n\nif [[ \"$latestpre\" == \"$datepre\" ]]; then\n  latestpost=$(echo \"$latest\" | awk '{split($0,a,\".\"); print a[3]}')\n  newpost=$latestpost+1\nelse\n  newpost=0\nfi\n\necho Current version: $latest\necho New target version: $datepre.$newpost\necho \"version=$datepre.$newpost\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Run Release Drafter",
-              "uses": "release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0",
+              "uses": "release-drafter/release-drafter@v7.11.0",
               "with": {
                 "tag": "${{ steps.version.outputs.version }}",
                 "name": "${{ steps.version.outputs.version }}"
@@ -79,6 +172,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'update_release_draft' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] UNPINNED_ACTION: Job 'update_release_draft' step 3 uses unpinned action 'release-drafter/release-drafter@v7.11.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'update_release_draft' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -91,8 +185,19 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-drafter.yml",
           "start_line": 9,
-          "end_line": 44,
+          "end_line": 43,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update_release_draft' step 3 uses unpinned action 'release-drafter/release-drafter@v7.11.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-drafter.yml",
+          "start_line": 38,
+          "end_line": 38,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -113,7 +218,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-drafter.yml",
           "start_line": 9,
-          "end_line": 44,
+          "end_line": 43,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -200,14 +305,14 @@
           "steps": [
             {
               "name": "Check out the repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Login to container registry",
-              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
+              "uses": "docker/login-action@v4.8.0",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.repository_owner }}",
@@ -221,7 +326,7 @@
             },
             {
               "name": "Build image with an existing skip-existing tag",
-              "uses": "./actions/build-image",
+              "uses": "$/actions/build-image",
               "with": {
                 "arch": "amd64",
                 "container-registry-password": "${{ secrets.GITHUB_TOKEN }}",
@@ -243,7 +348,7 @@
             },
             {
               "name": "Publish manifest with an existing skip-existing tag",
-              "uses": "./actions/publish-multi-arch-manifest",
+              "uses": "$/actions/publish-multi-arch-manifest",
               "with": {
                 "architectures": "${{ needs.app.outputs.architectures }}",
                 "container-registry-password": "${{ secrets.GITHUB_TOKEN }}",
@@ -303,8 +408,10 @@
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'check_publish' performs deployment without upstream test gates ('needs:' block is empty).",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+        "[HIGH] UNPINNED_ACTION: Job 'skip_existing' step 2 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'skip_existing' step 4 uses unpinned action '$/actions/build-image'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'skip_existing' step 6 uses unpinned action '$/actions/publish-multi-arch-manifest'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'check_publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'app' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'skip_existing' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -331,6 +438,39 @@
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'skip_existing' step 2 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-actions.yml",
+          "start_line": 106,
+          "end_line": 106,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'skip_existing' step 4 uses unpinned action '$/actions/build-image'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-actions.yml",
+          "start_line": 121,
+          "end_line": 121,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'skip_existing' step 6 uses unpinned action '$/actions/publish-multi-arch-manifest'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-actions.yml",
+          "start_line": 144,
+          "end_line": 144,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -339,17 +479,6 @@
           "file_source": ".github/workflows/test-actions.yml",
           "start_line": 34,
           "end_line": 72,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'app' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-actions.yml",
-          "start_line": 73,
-          "end_line": 83,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -427,7 +556,7 @@
           "steps": [
             {
               "name": "Check out the repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
@@ -435,7 +564,7 @@
             {
               "name": "Get app information",
               "id": "info",
-              "uses": "home-assistant/actions/helpers/info@86d4564712fa02543c808e3a693dd04f9d3f8361",
+              "uses": "home-assistant/actions/helpers/info@2026.11.0",
               "with": {
                 "path": "./${{ inputs.app }}"
               }
@@ -456,7 +585,7 @@
             {
               "name": "Prepare build matrix",
               "id": "matrix",
-              "uses": "./actions/prepare-multi-arch-matrix",
+              "uses": "$/actions/prepare-multi-arch-matrix",
               "with": {
                 "architectures": "${{ steps.info.outputs.architectures }}",
                 "image-name": "${{ steps.normalize.outputs.image_name }}",
@@ -481,14 +610,14 @@
           "steps": [
             {
               "name": "Check out the repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Build image",
-              "uses": "./actions/build-image",
+              "uses": "$/actions/build-image",
               "with": {
                 "arch": "${{ matrix.arch }}",
                 "container-registry-password": "${{ secrets.GITHUB_TOKEN }}",
@@ -520,14 +649,14 @@
           "steps": [
             {
               "name": "Check out the repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Publish multi-arch manifest",
-              "uses": "./actions/publish-multi-arch-manifest",
+              "uses": "$/actions/publish-multi-arch-manifest",
               "with": {
                 "architectures": "${{ needs.prepare.outputs.architectures }}",
                 "container-registry-password": "${{ secrets.GITHUB_TOKEN }}",
@@ -538,7 +667,7 @@
             },
             {
               "name": "Verify manifest signature",
-              "uses": "./actions/cosign-verify",
+              "uses": "$/actions/cosign-verify",
               "with": {
                 "image": "${{ needs.prepare.outputs.registry_prefix }}/${{ needs.prepare.outputs.image_name }}:${{ needs.prepare.outputs.version }}",
                 "cosign-identity": "^https://github.com/home-assistant/builder/.*",
@@ -595,6 +724,11 @@
       "findings": [
         "[HIGH] NO_TEST_GATE: HIGH: Job 'manifest' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+        "[HIGH] UNPINNED_ACTION: Job 'prepare' step 2 uses unpinned action 'home-assistant/actions/helpers/info@2026.11.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'prepare' step 4 uses unpinned action '$/actions/prepare-multi-arch-matrix'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 2 uses unpinned action '$/actions/build-image'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'manifest' step 2 uses unpinned action '$/actions/publish-multi-arch-manifest'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'manifest' step 3 uses unpinned action '$/actions/cosign-verify'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -621,6 +755,61 @@
           "start_line": 124,
           "end_line": 162,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'prepare' step 2 uses unpinned action 'home-assistant/actions/helpers/info@2026.11.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-build-app.yml",
+          "start_line": 48,
+          "end_line": 48,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'prepare' step 4 uses unpinned action '$/actions/prepare-multi-arch-matrix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-build-app.yml",
+          "start_line": 81,
+          "end_line": 81,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 2 uses unpinned action '$/actions/build-image'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-build-app.yml",
+          "start_line": 105,
+          "end_line": 105,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'manifest' step 2 uses unpinned action '$/actions/publish-multi-arch-manifest'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-build-app.yml",
+          "start_line": 140,
+          "end_line": 140,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'manifest' step 3 uses unpinned action '$/actions/cosign-verify'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-build-app.yml",
+          "start_line": 151,
+          "end_line": 151,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -696,10 +885,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 79.6,
-    "overall_grade": "C",
-    "technical_debt_score": 20.4,
-    "remediation_hours": 17.6,
+    "overall_score": 62.0,
+    "overall_grade": "D",
+    "technical_debt_score": 38.0,
+    "remediation_hours": 35.5,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -710,10 +899,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 88.0,
-        "grade": "B",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=10"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -741,7 +930,7 @@
         "score": 20.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=12, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=12, parallel_branches=True"
       }
     }
   },
@@ -750,6 +939,13 @@
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
+    {
+      "source": ".github/tests/app",
+      "source_type": "code_module",
+      "target": "actions-lock.yml#verify",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
     {
       "source": ".github/tests/app",
       "source_type": "code_module",

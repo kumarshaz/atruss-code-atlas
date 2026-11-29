@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 # Repository Architecture Analysis: langfuse/langfuse-cli
 
 ## Metadata
-- **SHA**: `46d3bce82e695cdf1dc05c89f9f9822e4260d065`
+- **SHA**: `dcff1fa3bf32d4de9813a3632b82e8330f33c71a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.58
+- **avg_cognitive_complexity**: 6.59
 - **avg_cyclomatic_complexity**: 6.05
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 65.53
+- **duplication_pct**: 65.7
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 60
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 11059
+- **loc**: 11147
 - **max_cognitive_complexity**: 128
 - **max_cyclomatic_complexity**: 72
-- **sloc**: 10138
+- **sloc**: 10223
 - **test_file_count**: 19
 
 # Architecture: langfuse/langfuse-cli
 
 ## Context
 - **Repository**: `langfuse/langfuse-cli`
-- **SHA**: `46d3bce82e695cdf1dc05c89f9f9822e4260d065`
+- **SHA**: `dcff1fa3bf32d4de9813a3632b82e8330f33c71a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/langfuse-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,28 +57,31 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.65/100)
-- **Technical Debt Score**: 58.35
-- **Estimated Remediation Effort**: 61.19h
+- **Overall Grade**: `F` (40.81/100)
+- **Technical Debt Score**: 59.19
+- **Estimated Remediation Effort**: 62.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.80 | 0.20 | avg_cc=6.05, max_cc=72, duplication=65.53%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=9, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.26 | 0.15 | avg_cognitive=6.58, max_cognitive=128, fitness_violations=3, oversized_files=3 |
+| Code Quality | `F` | 37.80 | 0.20 | avg_cc=6.05, max_cc=72, duplication=65.70%, dead_code=0 |
+| Dependency Health | `C` | 79.44 | 0.15 | dependencies=9, outdated=0, vulnerable=1, has_lockfile=False |
+| Maintainability | `F` | 37.23 | 0.15 | avg_cognitive=6.59, max_cognitive=128, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 35.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.53) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.7) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (128.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (72.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 9 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 9 | **Vulnerabilities**: 1 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@apidevtools/swagger-parser` `12.1.0` (npm, `package.json`)
@@ -94,12 +98,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_348a47bb_7e01_46c8_8577_53d321087830["348a47bb-7e01-46c8-8577-53d321087830"]:::atlasCategory
+        mod_22e3840a_2bfa_4da0_9792_05049b4c559d["22e3840a-2bfa-4da0-9792-05049b4c559d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_beta_release_yml_beta_version["beta-release.yml#beta-version"]:::atlasJob
@@ -115,28 +120,29 @@ flowchart LR
     end
     job_beta_release_yml_publish -->|DEPLOYS_TO| env_npm_publish_beta
     job_release_yml_publish -->|DEPLOYS_TO| env_npm_publish
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|BUILT_BY| job_beta_release_yml_beta_version
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|BUILT_BY| job_ci_yml_conformance
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|DEPLOYED_BY| job_beta_release_yml_preparation
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|DEPLOYED_BY| job_beta_release_yml_publish
-    mod_348a47bb_7e01_46c8_8577_53d321087830 -->|DEPLOYED_BY| job_release_yml_publish
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|BUILT_BY| job_beta_release_yml_beta_version
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|BUILT_BY| job_ci_yml_conformance
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|DEPLOYED_BY| job_beta_release_yml_preparation
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|DEPLOYED_BY| job_beta_release_yml_publish
+    mod_22e3840a_2bfa_4da0_9792_05049b4c559d -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
 - `beta-release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish-beta` (environment)
 - `release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish` (environment)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
-- `348a47bb-7e01-46c8-8577-53d321087830` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
+- `22e3840a-2bfa-4da0-9792-05049b4c559d` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/langfuse-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

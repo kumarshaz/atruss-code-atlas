@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/zulipbot
 # Repository Architecture Analysis: zulip/zulipbot
 
 ## Metadata
-- **SHA**: `2e42a6b2f334734f28efbbef428e8bbf0c8a7344`
+- **SHA**: `abb73df186108c71b457d2a7216dce488179df6a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.58
-- **avg_cyclomatic_complexity**: 4.65
+- **avg_cognitive_complexity**: 3.43
+- **avg_cyclomatic_complexity**: 3.85
 - **component_count**: 2
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 79.71
+- **duplication_pct**: 75.95
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 33
+- **files_analyzed**: 38
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 3637
+- **loc**: 4576
 - **max_cognitive_complexity**: 26
 - **max_cyclomatic_complexity**: 19
-- **sloc**: 3036
-- **test_file_count**: 9
+- **sloc**: 3802
+- **test_file_count**: 12
 
 # Architecture: zulip/zulipbot
 
 ## Context
 - **Repository**: `zulip/zulipbot`
-- **SHA**: `2e42a6b2f334734f28efbbef428e8bbf0c8a7344`
+- **SHA**: `abb73df186108c71b457d2a7216dce488179df6a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for zulip/zulipbot
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — zulip/zulipbot
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -58,22 +59,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.48/100)
-- **Technical Debt Score**: 25.52
-- **Estimated Remediation Effort**: 30.82h
+- **Overall Grade**: `C` (75.12/100)
+- **Technical Debt Score**: 24.88
+- **Estimated Remediation Effort**: 29.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 62.40 | 0.20 | avg_cc=4.65, max_cc=19, duplication=79.71%, dead_code=0 |
+| Code Quality | `D` | 65.60 | 0.20 | avg_cc=3.85, max_cc=19, duplication=75.95%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=20, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `C` | 79.00 | 0.15 | avg_cognitive=4.58, max_cognitive=26, fitness_violations=2, oversized_files=0 |
+| Maintainability | `C` | 79.00 | 0.15 | avg_cognitive=3.43, max_cognitive=26, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=2, operational_antipatterns=2, parallel_branches=False |
 | Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (75.95) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (26.0) exceeds policy threshold (25.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -106,29 +107,31 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_12d337ca_2a71_4512_87cd_a0eb66592f66["12d337ca-2a71-4512-87cd-a0eb66592f66"]:::atlasCategory
+        mod_20705975_f06f_4997_94bb_fdb5ae79efe2["20705975-f06f-4997-94bb-fdb5ae79efe2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_node_js_yml_build["node.js.yml#build"]:::atlasJob
         job_zizmor_yml_zizmor["zizmor.yml#zizmor"]:::atlasJob
     end
-    mod_12d337ca_2a71_4512_87cd_a0eb66592f66 -->|BUILT_BY| job_node_js_yml_build
-    mod_12d337ca_2a71_4512_87cd_a0eb66592f66 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_20705975_f06f_4997_94bb_fdb5ae79efe2 -->|BUILT_BY| job_node_js_yml_build
+    mod_20705975_f06f_4997_94bb_fdb5ae79efe2 -->|BUILT_BY| job_zizmor_yml_zizmor
 ```
 
-- `12d337ca-2a71-4512-87cd-a0eb66592f66` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `12d337ca-2a71-4512-87cd-a0eb66592f66` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `20705975-f06f-4997-94bb-fdb5ae79efe2` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `20705975-f06f-4997-94bb-fdb5ae79efe2` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/zulipbot
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

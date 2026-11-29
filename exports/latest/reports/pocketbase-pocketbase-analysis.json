@@ -2597,10 +2597,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.11,
+    "overall_score": 45.66,
     "overall_grade": "F",
-    "technical_debt_score": 53.89,
-    "remediation_hours": 828.96,
+    "technical_debt_score": 54.34,
+    "remediation_hours": 850.08,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2614,7 +2614,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=379, pipeline_security_findings=2"
+        "details": "vulnerabilities=21, secrets=379, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2632,10 +2632,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 96.97,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=99, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=99, outdated=0, vulnerable=6, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2658,7 +2658,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-q7pp-wcgr-pffx"
+      ]
     },
     {
       "name": "github.com/domodwyer/mailyak/v3",
@@ -2840,7 +2842,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5932"
+      ]
     },
     {
       "name": "golang.org/x/image",
@@ -2866,7 +2870,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6860",
+        "GO-2026-6866"
+      ]
     },
     {
       "name": "golang.org/x/oauth2",
@@ -3854,7 +3861,9 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68fv-2mgg-jv7q"
+      ]
     },
     {
       "name": "tinyglobby",
@@ -3880,7 +3889,14 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-vfpm-58rq-9qcg"
+      ]
     },
     {
       "name": "leaflet",
@@ -3932,10 +3948,295 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p9ff-h696-f583",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v2wj-q39q-566r",
+        "GHSA-v6wh-96g9-6wx3"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-q7pp-wcgr-pffx",
+      "package": "github.com/disintegration/imaging",
+      "purl": "pkg:golang/github.com/disintegration/imaging@1.6.2",
+      "installed_version": "1.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 6
+    },
+    {
+      "id": "GO-2026-5932",
+      "package": "golang.org/x/crypto",
+      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 20
+    },
+    {
+      "id": "GO-2026-6860",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 22
+    },
+    {
+      "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 22
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "purl": "pkg:npm/source-map-js@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/package-lock.json",
+      "line": 936
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-vfpm-58rq-9qcg",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.2.1",
+      "installed_version": "8.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package-lock.json",
+      "line": 963
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-p9ff-h696-f583",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-v2wj-q39q-566r",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ui/package.json",
+      "line": 15
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",

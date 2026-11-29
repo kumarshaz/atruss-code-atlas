@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 # Repository Architecture Analysis: n8n-io/n8n-hosting
 
 ## Metadata
-- **SHA**: `1f1d7452db790fdec1e6e8e941d4f01f4341e4bd`
+- **SHA**: `54952bf45279555fa548a3955a5c8c06f76a1340`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 189
+- **component_count**: 190
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 189
+- **files_analyzed**: 190
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 11050
+- **loc**: 11175
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9276
-- **test_file_count**: 168
+- **sloc**: 9370
+- **test_file_count**: 169
 
 # Architecture: n8n-io/n8n-hosting
 
 ## Context
 - **Repository**: `n8n-io/n8n-hosting`
-- **SHA**: `1f1d7452db790fdec1e6e8e941d4f01f4341e4bd`
+- **SHA**: `54952bf45279555fa548a3955a5c8c06f76a1340`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — n8n-io/n8n-hosting
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["n8n-io/n8n-hosting (189 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts["charts (185)"]
+    repo_root(["n8n-io/n8n-hosting (190 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts["charts (186)"]
       direction TB
-      dir_0_charts["charts (185)"]:::atlasCategory
-      sub_0_0_n8n_tests["n8n/tests (129)"]:::atlasWorkflow
+      dir_0_charts["charts (186)"]:::atlasCategory
+      sub_0_0_n8n_tests["n8n/tests (130)"]:::atlasWorkflow
       dir_0_charts --> sub_0_0_n8n_tests
       sub_0_1_n8n_templates["n8n/templates (23)"]:::atlasWorkflow
       dir_0_charts --> sub_0_1_n8n_templates
@@ -70,9 +71,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 189 across 3 module group(s):
+Showing top 60 representative components out of 190 across 3 module group(s):
 
-- **Module `charts`** (185 components — module: 185)
+- **Module `charts`** (186 components — module: 186)
 - **Module `docker-compose`** (3 components — module: 3)
 - **Module `docker-caddy`** (1 components — module: 1)
 
@@ -141,14 +142,14 @@ Showing top 60 representative components out of 189 across 3 module group(s):
 
 - **Overall Grade**: `F` (59.00/100)
 - **Technical Debt Score**: 41.00
-- **Estimated Remediation Effort**: 62.75h
+- **Estimated Remediation Effort**: 64.25h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=26, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=28, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=16 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -163,6 +164,7 @@ Showing top 60 representative components out of 189 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -299,6 +301,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — n8n-io/n8n-hosting
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -331,7 +334,7 @@ graph TD;
     end
     pipeline_root --> wf_4_Preview_chart
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 11 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 12 jobs)"]
     direction TB
     subgraph sg_wf_1_Backport["Backport (1 jobs)"]
       direction TB
@@ -340,15 +343,15 @@ graph TD;
       wf_1_Backport --> job_1_backport
     end
     pipeline_root --> wf_1_Backport
-    subgraph sg_wf_3_CI["CI (10 jobs)"]
+    subgraph sg_wf_3_CI["CI (11 jobs)"]
       direction TB
       wf_3_CI(["Trigger: CI"]):::atlasWorkflow
       job_3_gate["gate"]:::atlasJob
       job_3_lint["lint"]:::atlasJob
-      job_3_unittest["unittest"]:::atlasJob
+      job_3_cfn_lint["cfn-lint"]:::atlasJob
       wf_3_CI --> job_3_gate
       wf_3_CI --> job_3_lint
-      wf_3_CI --> job_3_unittest
+      wf_3_CI --> job_3_cfn_lint
     end
     pipeline_root --> wf_3_CI
   end

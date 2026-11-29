@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 # Repository Architecture Analysis: grafana/grafana-zabbix
 
 ## Metadata
-- **SHA**: `4e486f090c036b2db61547da01eb60edc167095d`
+- **SHA**: `98bdadb40a386e4a3ab4f7de0a42fa28391bb98e`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.09
 - **avg_cyclomatic_complexity**: 1.77
-- **component_count**: 69
+- **component_count**: 72
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 1.99
+- **duplication_pct**: 1.89
 - **file_complexities**: 15 entry(ies)
-- **files_analyzed**: 84
+- **files_analyzed**: 87
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 49 entry(ies)
-- **loc**: 11513
+- **loc**: 12105
 - **max_cognitive_complexity**: 8
 - **max_cyclomatic_complexity**: 9
-- **sloc**: 8972
-- **test_file_count**: 65
+- **sloc**: 9434
+- **test_file_count**: 80
 
 # Architecture: grafana/grafana-zabbix
 
 ## Context
 - **Repository**: `grafana/grafana-zabbix`
-- **SHA**: `4e486f090c036b2db61547da01eb60edc167095d`
+- **SHA**: `98bdadb40a386e4a3ab4f7de0a42fa28391bb98e`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/grafana-zabbix
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,21 +49,21 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["grafana/grafana-zabbix (69 components)"]):::atlasRoot
-    subgraph sg_dir_0_pkg["pkg (63)"]
+    repo_root(["grafana/grafana-zabbix (72 components)"]):::atlasRoot
+    subgraph sg_dir_0_pkg["pkg (65)"]
       direction TB
-      dir_0_pkg["pkg (63)"]:::atlasCategory
+      dir_0_pkg["pkg (65)"]:::atlasCategory
       sub_0_0_datasource["datasource (20)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_0_datasource
-      sub_0_1_zabbix["zabbix (12)"]:::atlasWorkflow
+      sub_0_1_zabbix["zabbix (13)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_1_zabbix
-      sub_0_2_zabbixapi["zabbixapi (11)"]:::atlasWorkflow
+      sub_0_2_zabbixapi["zabbixapi (12)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_2_zabbixapi
       sub_0_more["+7 more submodules (20)"]:::atlasMore
       dir_0_pkg --> sub_0_more
     end
     repo_root --> dir_0_pkg
-    dir_1_devenv["devenv (5)"]:::atlasCategory
+    dir_1_devenv["devenv (6)"]:::atlasCategory
     repo_root --> dir_1_devenv
     dir_2__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_2__root_
@@ -70,10 +71,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 69 across 3 module group(s):
+Showing top 60 representative components out of 72 across 3 module group(s):
 
-- **Module `pkg`** (63 components — module: 63)
-- **Module `devenv`** (5 components — module: 5)
+- **Module `pkg`** (65 components — module: 65)
+- **Module `devenv`** (6 components — module: 6)
 - **Module `(root)`** (1 components — module: 1)
 
 - **Magefile** (`Magefile.go`): module
@@ -93,6 +94,7 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - **docker-compose** (`devenv/zabbix70/docker-compose.yml`): module
 - **docker-compose** (`devenv/zabbix72/docker-compose.yml`): module
 - **docker-compose** (`devenv/zabbix74/docker-compose.yml`): module
+- **docker-compose** (`devenv/zabbix80/docker-compose.yml`): module
 - **functions** (`pkg/datasource/functions.go`): module
 - **functions_test** (`pkg/datasource/functions_test.go`): module
 - **grpc_settings** (`pkg/grpc_settings.go`): module
@@ -110,6 +112,7 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - **models** (`pkg/settings/models.go`): module
 - **models** (`pkg/timeseries/models.go`): module
 - **models** (`pkg/zabbix/models.go`): module
+- **models_test** (`pkg/zabbix/models_test.go`): module
 - **moving_average** (`pkg/timeseries/moving_average.go`): module
 - **perusertoken_test** (`pkg/zabbix/perusertoken_test.go`): module
 - **plugin** (`pkg/plugin.go`): module
@@ -134,46 +137,53 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - **type_converters** (`pkg/zabbix/type_converters.go`): module
 - **utils** (`pkg/zabbix/utils.go`): module
 - **utils_test** (`pkg/zabbix/utils_test.go`): module
-- **zabbix** (`pkg/datasource/zabbix.go`): module
-- **zabbix** (`pkg/zabbix/zabbix.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (85.75/100)
-- **Technical Debt Score**: 14.25
-- **Estimated Remediation Effort**: 11.46h
+- **Overall Grade**: `C` (74.15/100)
+- **Technical Debt Score**: 25.85
+- **Estimated Remediation Effort**: 22.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 97.02 | 0.20 | avg_cc=1.77, max_cc=9, duplication=1.99%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1524, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `A` | 97.17 | 0.20 | avg_cc=1.77, max_cc=9, duplication=1.89%, dead_code=0 |
+| Dependency Health | `A` | 99.80 | 0.15 | dependencies=1484, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.09, max_cognitive=8, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 39.00 | 0.15 | workflows=7, operational_antipatterns=9, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `F` | 27.00 | 0.15 | workflows=8, operational_antipatterns=8, parallel_branches=True |
+| Security | `F` | 51.00 | 0.20 | vulnerabilities=7, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1524 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1484 | **Vulnerabilities**: 7 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.16.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `25.10.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `19.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/bitly/go-simplejson` `0.5.1` (golang, `go.mod`)
 - `github.com/dlclark/regexp2` `1.12.0` (golang, `go.mod`)
-- `github.com/grafana/grafana-plugin-sdk-go` `0.298.0` (golang, `go.mod`)
+- `github.com/grafana/grafana-plugin-sdk-go` `0.299.0` (golang, `go.mod`)
 - `github.com/patrickmn/go-cache` `2.1.0+incompatible` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `golang.org/x/net` `0.62.0` (golang, `go.mod`)
 - `golang.org/x/sync` `0.25.0` (golang, `go.mod`)
 - `gotest.tools` `2.2.0+incompatible` (golang, `go.mod`)
-- `@changesets/cli` `3.0.3` (npm, `package-lock.json`)
-- `@changesets/cli` `3.0.3` (npm, `package.json`)
 - `@emotion/css` `11.13.5` (npm, `package-lock.json`)
 - `@emotion/css` `11.13.5` (npm, `package.json`)
 - `@grafana/data` `13.1.9` (npm, `package-lock.json`)
 - `@grafana/data` `13.1.9` (npm, `package.json`)
 - `@grafana/eslint-config` `9.0.0` (npm, `package-lock.json`)
 - `@grafana/eslint-config` `9.0.0` (npm, `package.json`)
+- `@grafana/plugin-compat` `0.5.0` (npm, `package-lock.json`)
+- `@grafana/plugin-compat` `0.5.0` (npm, `package.json`)
 - `@grafana/plugin-e2e` `4.0.0` (npm, `package-lock.json`)
 - `@grafana/plugin-e2e` `4.0.0` (npm, `package.json`)
 - `@grafana/plugin-ui` `0.17.3` (npm, `package-lock.json`)
@@ -187,19 +197,19 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - `@grafana/tsconfig` `2.2.0` (npm, `package-lock.json`)
 - `@grafana/tsconfig` `2.2.0` (npm, `package.json`)
 - `@grafana/ui` `13.1.9` (npm, `package-lock.json`)
-- ... (+1494 more dependencies)
+- ... (+1454 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_39ef70e7_6540_4e14_b7de_419996ebf995["39ef70e7-6540-4e14-b7de-419996ebf995"]:::atlasCategory
         mod_devenv_zabbix50["devenv/zabbix50"]:::atlasCategory
         mod_devenv_zabbix50_bootstrap["devenv/zabbix50/bootstrap"]:::atlasCategory
         mod_devenv_zabbix60["devenv/zabbix60"]:::atlasCategory
@@ -210,7 +220,10 @@ flowchart LR
         mod_devenv_zabbix72_bootstrap["devenv/zabbix72/bootstrap"]:::atlasCategory
         mod_devenv_zabbix74["devenv/zabbix74"]:::atlasCategory
         mod_devenv_zabbix74_bootstrap["devenv/zabbix74/bootstrap"]:::atlasCategory
+        mod_devenv_zabbix80["devenv/zabbix80"]:::atlasCategory
+        mod_devenv_zabbix80_bootstrap["devenv/zabbix80/bootstrap"]:::atlasCategory
         mod_devenv_zas_agent["devenv/zas-agent"]:::atlasCategory
+        mod_e43d45c9_8835_41cb_bae8_a348a3046dd8["e43d45c9-8835-41cb-bae8-a348a3046dd8"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -225,6 +238,8 @@ flowchart LR
         art_devenv_zabbix72_docker_compose_yml["devenv/zabbix72/docker-compose.yml"]:::atlasWorkflow
         art_devenv_zabbix74_bootstrap_Dockerfile["devenv/zabbix74/bootstrap/Dockerfile"]:::atlasWorkflow
         art_devenv_zabbix74_docker_compose_yml["devenv/zabbix74/docker-compose.yml"]:::atlasWorkflow
+        art_devenv_zabbix80_bootstrap_Dockerfile["devenv/zabbix80/bootstrap/Dockerfile"]:::atlasWorkflow
+        art_devenv_zabbix80_docker_compose_yml["devenv/zabbix80/docker-compose.yml"]:::atlasWorkflow
         art_devenv_zas_agent_Dockerfile["devenv/zas-agent/Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
@@ -238,9 +253,8 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art_devenv_zabbix70_docker_compose_yml
     mod__config -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod__config -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod__config -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod__config -->|PACKAGED_BY| art_docker_compose_yml
-    mod_39ef70e7_6540_4e14_b7de_419996ebf995 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_39ef70e7_6540_4e14_b7de_419996ebf995 -->|PACKAGED_BY| art_docker_compose_yml
     mod_devenv_zabbix50 -->|PACKAGED_BY| art_devenv_zabbix50_docker_compose_yml
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -253,6 +267,8 @@ flowchart LR
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zabbix60 -->|PACKAGED_BY| art_devenv_zabbix60_docker_compose_yml
     mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -265,6 +281,8 @@ flowchart LR
     mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
     mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix60_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zabbix70 -->|PACKAGED_BY| art_devenv_zabbix70_docker_compose_yml
     mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -277,6 +295,8 @@ flowchart LR
     mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
     mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix70_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zabbix72 -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -289,6 +309,8 @@ flowchart LR
     mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
     mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix72_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zabbix74 -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
     mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -301,12 +323,31 @@ flowchart LR
     mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
     mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix74_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
+    mod_devenv_zabbix80 -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix60_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix60_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix70_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix70_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_bootstrap_Dockerfile
+    mod_devenv_zabbix80_bootstrap -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix50_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix60_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix70_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix72_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
+    mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zas_agent_Dockerfile
+    mod_e43d45c9_8835_41cb_bae8_a348a3046dd8 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_e43d45c9_8835_41cb_bae8_a348a3046dd8 -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_yml -->|BUILT_BY| job_integration_yml_integration
 ```
 
@@ -317,9 +358,8 @@ flowchart LR
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix70/docker-compose.yml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix72/docker-compose.yml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/docker-compose.yml` (container)
+- `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/docker-compose.yml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
-- `39ef70e7-6540-4e14-b7de-419996ebf995` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
-- `39ef70e7-6540-4e14-b7de-419996ebf995` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `devenv/zabbix50` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/docker-compose.yml` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/bootstrap/Dockerfile` (container)
@@ -332,6 +372,8 @@ flowchart LR
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix72/docker-compose.yml` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/bootstrap/Dockerfile` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/docker-compose.yml` (container)
+- `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/bootstrap/Dockerfile` (container)
+- `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/docker-compose.yml` (container)
 - `devenv/zabbix60` (code_module) --[PACKAGED_BY]--> `devenv/zabbix60/docker-compose.yml` (container)
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/bootstrap/Dockerfile` (container)
@@ -344,18 +386,18 @@ flowchart LR
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix72/docker-compose.yml` (container)
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/bootstrap/Dockerfile` (container)
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/docker-compose.yml` (container)
+- `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/bootstrap/Dockerfile` (container)
+- `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/docker-compose.yml` (container)
 - `devenv/zabbix70` (code_module) --[PACKAGED_BY]--> `devenv/zabbix70/docker-compose.yml` (container)
 - `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/bootstrap/Dockerfile` (container)
-- `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/docker-compose.yml` (container)
-- `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix60/bootstrap/Dockerfile` (container)
-- `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix60/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/grafana-zabbix
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -363,8 +405,34 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/grafana-zabbix (7 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 4 jobs)"]
+  pipeline_root(["grafana/grafana-zabbix (8 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 4 jobs)"]
+    direction TB
+    subgraph sg_wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project["Add issues & PRs to Grafana Data Source Plugins Squad project (1 jobs)"]
+      direction TB
+      wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project(["Trigger: Add issues & PRs to Grafana Data Source Plugins Squad project"]):::atlasWorkflow
+      job_0_add_to_project["add-to-project"]:::atlasJob
+      wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project --> job_0_add_to_project
+    end
+    pipeline_root --> wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project
+    subgraph sg_wf_3_PR_Title["PR Title (1 jobs)"]
+      direction TB
+      wf_3_PR_Title(["Trigger: PR Title"]):::atlasWorkflow
+      job_3_check_title["check-title"]:::atlasJob
+      wf_3_PR_Title --> job_3_check_title
+    end
+    pipeline_root --> wf_3_PR_Title
+    subgraph sg_wf_5_Plugins___CI_CD["Plugins - CI/CD (2 jobs)"]
+      direction TB
+      wf_5_Plugins___CI_CD(["Trigger: Plugins - CI/CD"]):::atlasWorkflow
+      job_5_ci["ci"]:::atlasJob
+      job_5_cicd["cicd"]:::atlasJob
+      wf_5_Plugins___CI_CD --> job_5_ci
+      wf_5_Plugins___CI_CD --> job_5_cicd
+    end
+    pipeline_root --> wf_5_Plugins___CI_CD
+  end
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
     direction TB
     subgraph sg_wf_1_Integration_tests["Integration tests (1 jobs)"]
       direction TB
@@ -380,46 +448,32 @@ graph TD;
       wf_2_Compatibility_check --> job_2_compatibilitycheck
     end
     pipeline_root --> wf_2_Compatibility_check
-    subgraph sg_wf_3_Plugins___CD["Plugins - CD (1 jobs)"]
+    subgraph sg_wf_7_Create_Plugin_Update["Create Plugin Update (1 jobs)"]
       direction TB
-      wf_3_Plugins___CD(["Trigger: Plugins - CD"]):::atlasWorkflow
-      job_3_cd["cd"]:::atlasJob
-      wf_3_Plugins___CD --> job_3_cd
+      wf_7_Create_Plugin_Update(["Trigger: Create Plugin Update"]):::atlasWorkflow
+      job_7_release["release"]:::atlasJob
+      wf_7_Create_Plugin_Update --> job_7_release
     end
-    pipeline_root --> wf_3_Plugins___CD
-    subgraph sg_wf_6_Create_Plugin_Update["Create Plugin Update (1 jobs)"]
-      direction TB
-      wf_6_Create_Plugin_Update(["Trigger: Create Plugin Update"]):::atlasWorkflow
-      job_6_release["release"]:::atlasJob
-      wf_6_Create_Plugin_Update --> job_6_release
-    end
-    pipeline_root --> wf_6_Create_Plugin_Update
+    pipeline_root --> wf_7_Create_Plugin_Update
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project["Add issues & PRs to Grafana Data Source Plugins Squad project (1 jobs)"]
+    subgraph sg_wf_4_Plugins___Publish_plugin["Plugins - Publish plugin (1 jobs)"]
       direction TB
-      wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project(["Trigger: Add issues & PRs to Grafana Data Source Plugins Squad project"]):::atlasWorkflow
-      job_0_add_to_project["add-to-project"]:::atlasJob
-      wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project --> job_0_add_to_project
+      wf_4_Plugins___Publish_plugin(["Trigger: Plugins - Publish plugin"]):::atlasWorkflow
+      job_4_publish["publish"]:::atlasJob
+      wf_4_Plugins___Publish_plugin --> job_4_publish
     end
-    pipeline_root --> wf_0_Add_issues___PRs_to_Grafana_Data_Source_Plugins_Squad_project
-    subgraph sg_wf_4_Plugins___CI["Plugins - CI (1 jobs)"]
-      direction TB
-      wf_4_Plugins___CI(["Trigger: Plugins - CI"]):::atlasWorkflow
-      job_4_ci["ci"]:::atlasJob
-      wf_4_Plugins___CI --> job_4_ci
-    end
-    pipeline_root --> wf_4_Plugins___CI
+    pipeline_root --> wf_4_Plugins___Publish_plugin
   end
-  subgraph sg_grp_2_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+  subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_5_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
+    subgraph sg_wf_6_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
       direction TB
-      wf_5_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
-      job_5_stale["stale"]:::atlasJob
-      wf_5_Close_stale_issues_and_PRs --> job_5_stale
+      wf_6_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
+      job_6_stale["stale"]:::atlasJob
+      wf_6_Close_stale_issues_and_PRs --> job_6_stale
     end
-    pipeline_root --> wf_5_Close_stale_issues_and_PRs
+    pipeline_root --> wf_6_Close_stale_issues_and_PRs
   end
 ```

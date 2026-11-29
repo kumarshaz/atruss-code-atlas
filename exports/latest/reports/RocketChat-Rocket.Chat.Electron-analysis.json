@@ -1,20 +1,25 @@
 {
   "repository": "RocketChat/Rocket.Chat.Electron",
-  "sha": "3464c10bff4cc615100b31c3fa5d82c084a8c7fe",
+  "sha": "3898414727e17fb889f474c8c4010cb23a5af3c9",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 743,
-    "loc": 122250,
-    "sloc": 101639,
+    "files_analyzed": 766,
+    "loc": 127766,
+    "sloc": 106220,
     "component_count": 178,
-    "avg_cyclomatic_complexity": 3.51,
+    "avg_cyclomatic_complexity": 3.5,
     "max_cyclomatic_complexity": 126,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.42,
     "max_cognitive_complexity": 199,
-    "duplication_pct": 86.22,
-    "dead_code_count": 27,
+    "duplication_pct": 85.93,
+    "dead_code_count": 28,
     "dead_code_symbols": [
+      {
+        "name": "constructor",
+        "file": "skills/dev-app-verify/scripts/cdp.mjs",
+        "line": 56
+      },
       {
         "name": "toMatchAppPath",
         "file": "src/.jest/setup.ts",
@@ -138,7 +143,7 @@
       {
         "name": "initialize",
         "file": "src/ui/main/menuBar.ts",
-        "line": 1398
+        "line": 1418
       },
       {
         "name": "initialize",
@@ -154,9 +159,9 @@
     "file_complexities": [
       {
         "file": "src/videoCallWindow/ipc.ts",
-        "loc": 1590,
-        "cyclomatic": 189,
-        "cognitive": 265
+        "loc": 1766,
+        "cyclomatic": 211,
+        "cognitive": 290
       },
       {
         "file": "src/outlookCalendar/ipc.ts",
@@ -178,9 +183,9 @@
       },
       {
         "file": "src/ui/main/rootWindow.ts",
-        "loc": 783,
-        "cyclomatic": 104,
-        "cognitive": 196
+        "loc": 798,
+        "cyclomatic": 105,
+        "cognitive": 197
       },
       {
         "file": "src/servers/supportedVersions/main.ts",
@@ -190,9 +195,15 @@
       },
       {
         "file": "src/ui/main/serverView/index.ts",
-        "loc": 1005,
-        "cyclomatic": 89,
-        "cognitive": 161
+        "loc": 1063,
+        "cyclomatic": 93,
+        "cognitive": 168
+      },
+      {
+        "file": "skills/dev-app-verify/scripts/cdp.mjs",
+        "loc": 944,
+        "cyclomatic": 142,
+        "cognitive": 165
       },
       {
         "file": "src/videoCallWindow/video-call-window.ts",
@@ -201,10 +212,22 @@
         "cognitive": 158
       },
       {
+        "file": "src/updates/main.ts",
+        "loc": 1062,
+        "cyclomatic": 97,
+        "cognitive": 140
+      },
+      {
         "file": "src/logViewerWindow/ipc.ts",
         "loc": 717,
         "cyclomatic": 71,
         "cognitive": 112
+      },
+      {
+        "file": "src/logging/index.ts",
+        "loc": 409,
+        "cyclomatic": 52,
+        "cognitive": 103
       },
       {
         "file": "src/app/main/app.ts",
@@ -213,20 +236,14 @@
         "cognitive": 97
       },
       {
-        "file": "src/updates/main.ts",
-        "loc": 714,
-        "cyclomatic": 67,
-        "cognitive": 93
-      },
-      {
-        "file": "src/logging/index.ts",
-        "loc": 399,
-        "cyclomatic": 49,
-        "cognitive": 93
+        "file": "scripts/docsLinks.lib.ts",
+        "loc": 239,
+        "cyclomatic": 52,
+        "cognitive": 84
       },
       {
         "file": "src/ui/components/ServersView/ServerPane.tsx",
-        "loc": 378,
+        "loc": 386,
         "cyclomatic": 41,
         "cognitive": 74
       },
@@ -289,18 +306,6 @@
         "loc": 414,
         "cyclomatic": 57,
         "cognitive": 58
-      },
-      {
-        "file": "src/telephony/main.ts",
-        "loc": 437,
-        "cyclomatic": 48,
-        "cognitive": 58
-      },
-      {
-        "file": "rollup.config.mjs",
-        "loc": 659,
-        "cyclomatic": 32,
-        "cognitive": 54
       }
     ],
     "import_edges": [
@@ -358,6 +363,11 @@
         "source_file": "jest.config.js",
         "target_symbol": "fs",
         "confidence": 0.5
+      },
+      {
+        "source_file": "jest.config.js",
+        "target_symbol": "options",
+        "confidence": 0.8
       },
       {
         "source_file": "jest.config.js",
@@ -605,6 +615,41 @@
         "confidence": 0.5
       },
       {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "checkCodePaths",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "checkLinks",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "existsSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "git",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "isAgentInstructionFile",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/check-docs-links.ts",
+        "target_symbol": "join",
+        "confidence": 0.5
+      },
+      {
         "source_file": "scripts/check-i18n-coverage.ts",
         "target_symbol": "checkI18nCoverage",
         "confidence": 1.0
@@ -620,192 +665,152 @@
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.spec.ts",
-        "target_symbol": "findIncompletePlurals",
+        "source_file": "scripts/check-ticket-keys.ts",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/check-ticket-keys.ts",
+        "target_symbol": "existsSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/check-ticket-keys.ts",
+        "target_symbol": "findTicketKeys",
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.spec.ts",
-        "target_symbol": "findUncoveredKeys",
+        "source_file": "scripts/check-ticket-keys.ts",
+        "target_symbol": "key",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/check-ticket-keys.ts",
+        "target_symbol": "readFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "checkCodePaths",
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.spec.ts",
-        "target_symbol": "flattenKeys",
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "checkLinks",
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.spec.ts",
-        "target_symbol": "formatCoverageReport",
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "existsSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "isAgentInstructionFile",
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.spec.ts",
-        "target_symbol": "parseLoadedLocales",
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "isIgnored",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "join",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "mkdirSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "mkdtempSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "slug",
         "confidence": 1.0
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.ts",
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "tmpdir",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.spec.ts",
+        "target_symbol": "writeFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
         "target_symbol": "add",
         "confidence": 0.8
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.ts",
-        "target_symbol": "execFileSync",
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "basename",
         "confidence": 0.5
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.ts",
-        "target_symbol": "parse",
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "dirname",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "exec",
         "confidence": 0.8
       },
       {
-        "source_file": "scripts/i18nCoverage.lib.ts",
-        "target_symbol": "value",
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "existsSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "extname",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "get",
         "confidence": 0.8
       },
       {
-        "source_file": "scripts/localeFiles.spec.ts",
-        "target_symbol": "findIncompletePlurals",
-        "confidence": 1.0
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "heading",
+        "confidence": 0.8
       },
       {
-        "source_file": "scripts/localeFiles.spec.ts",
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "isAbsolute",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "isIgnored",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/docsLinks.lib.ts",
         "target_symbol": "join",
         "confidence": 0.5
       },
       {
-        "source_file": "scripts/localeFiles.spec.ts",
-        "target_symbol": "parse",
-        "confidence": 0.8
+        "source_file": "scripts/docsLinks.lib.ts",
+        "target_symbol": "posix",
+        "confidence": 0.5
       },
       {
-        "source_file": "scripts/localeFiles.spec.ts",
-        "target_symbol": "parseLoadedLocales",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/localeFiles.spec.ts",
+        "source_file": "scripts/docsLinks.lib.ts",
         "target_symbol": "readFileSync",
         "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "SemVer",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "answer",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "channel",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "checkI18nCoverage",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "close",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "createInterface",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "evaluateTag",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "execFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "execSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "formatCoverageReport",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "getChannel",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "hasCoverageGaps",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "join",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "normalizeTag",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "parse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "parseFlags",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "printHelp",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/release-tag.ts",
-        "target_symbol": "readFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/releaseTag.lib.spec.ts",
-        "target_symbol": "evaluateTag",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/releaseTag.lib.spec.ts",
-        "target_symbol": "getChannel",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/releaseTag.lib.spec.ts",
-        "target_symbol": "getLatestTagForChannel",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/releaseTag.lib.spec.ts",
-        "target_symbol": "normalizeTag",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 284,
+    "test_file_count": 294,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 4
@@ -4529,24 +4534,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.44,
+    "overall_score": 46.91,
     "overall_grade": "F",
-    "technical_debt_score": 52.56,
-    "remediation_hours": 77.63,
+    "technical_debt_score": 53.09,
+    "remediation_hours": 139.96,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 27.96,
+        "score": 28.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.51, max_cc=126, duplication=86.22%, dead_code=27"
+        "details": "avg_cc=3.50, max_cc=126, duplication=85.93%, dead_code=28"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=8"
+        "details": "vulnerabilities=62, secrets=0, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4564,10 +4569,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 81.37,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=124, outdated=0, vulnerable=9, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4585,7 +4590,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40bugsnag/js@8.8.1",
       "manifest_file": "package.json",
-      "line": 59,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4598,7 +4603,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/css@11.11.2",
       "manifest_file": "package.json",
-      "line": 60,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4611,7 +4616,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/react@11.11.3",
       "manifest_file": "package.json",
-      "line": 61,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4624,7 +4629,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/styled@11.11.0",
       "manifest_file": "package.json",
-      "line": 62,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4637,7 +4642,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40ewsjs/xhr",
       "manifest_file": "package.json",
-      "line": 63,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4650,7 +4655,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/css-in-js@0.32.0",
       "manifest_file": "package.json",
-      "line": 64,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4663,7 +4668,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/desktop-api@1.1.0",
       "manifest_file": "package.json",
-      "line": 65,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4676,7 +4681,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/fuselage@0.80.0",
       "manifest_file": "package.json",
-      "line": 66,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4689,7 +4694,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/fuselage-hooks@0.42.0",
       "manifest_file": "package.json",
-      "line": 67,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4702,7 +4707,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/fuselage-polyfills@0.31.25",
       "manifest_file": "package.json",
-      "line": 68,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4715,7 +4720,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/icons@0.37.0",
       "manifest_file": "package.json",
-      "line": 69,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4728,7 +4733,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/archiver@7.0.1",
       "manifest_file": "package.json",
-      "line": 70,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4741,12 +4746,47 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/axios@1.13.6",
       "manifest_file": "package.json",
-      "line": 71,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-35jp-ww65-95wh",
+        "GHSA-3g43-6gmg-66jw",
+        "GHSA-3p68-rc4w-qgx5",
+        "GHSA-3pq3-5fj3-cg6v",
+        "GHSA-3w6x-2g7m-8v23",
+        "GHSA-42h9-826w-cgv3",
+        "GHSA-445q-vr5w-6q77",
+        "GHSA-4hqw-qxg8-jxx2",
+        "GHSA-542g-h47m-68v8",
+        "GHSA-5c9x-8gcm-mpgx",
+        "GHSA-62hf-57xw-28j9",
+        "GHSA-6chq-wfr3-2hj9",
+        "GHSA-777c-7fjr-54vf",
+        "GHSA-7q8q-rj6j-mhjq",
+        "GHSA-898c-q2cr-xwhg",
+        "GHSA-9fr6-4gfg-395g",
+        "GHSA-fvcv-3m26-pcqx",
+        "GHSA-hfxv-24rg-xrqf",
+        "GHSA-j5f8-grm9-p9fc",
+        "GHSA-j8rh-479h-cp32",
+        "GHSA-jqh4-m9w3-8hp9",
+        "GHSA-m7pr-hjqh-92cm",
+        "GHSA-mmx7-hfxf-jppx",
+        "GHSA-mwf2-3pr3-8698",
+        "GHSA-p92q-9vqr-4j8v",
+        "GHSA-pf86-5x62-jrwf",
+        "GHSA-pmv8-rq9r-6j72",
+        "GHSA-pmwg-cvhr-8vh7",
+        "GHSA-q8qp-cvcw-x6jj",
+        "GHSA-vf2m-468p-8v99",
+        "GHSA-vh66-26gq-q6x8",
+        "GHSA-w9j2-pvgh-6h63",
+        "GHSA-xhjh-pmcv-23jw",
+        "GHSA-xx6v-rp6x-q39c"
+      ]
     },
     {
       "name": "detect-browsers",
@@ -4754,7 +4794,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/detect-browsers@6.1.0",
       "manifest_file": "package.json",
-      "line": 72,
+      "line": 74,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4767,12 +4807,30 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/dompurify@3.3.3",
       "manifest_file": "package.json",
-      "line": 73,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-39q2-94rc-95cp",
+        "GHSA-55q2-fjhq-7xh7",
+        "GHSA-6688-9rhm-gjv2",
+        "GHSA-76mc-f452-cxcm",
+        "GHSA-c2j3-45gr-mqc4",
+        "GHSA-c6gr-qvv4-5v3f",
+        "GHSA-cmwh-pvxp-8882",
+        "GHSA-crv5-9vww-q3g8",
+        "GHSA-gvmj-g25r-r7wr",
+        "GHSA-h7mw-gpvr-xq4m",
+        "GHSA-hpcv-96wg-7vj8",
+        "GHSA-mrv2-3pqr-j5jr",
+        "GHSA-r47g-fvhr-h676",
+        "GHSA-rp9w-3fw7-7cwq",
+        "GHSA-v9jr-rg53-9pgp",
+        "GHSA-vxr8-fq34-vvx9",
+        "GHSA-x4vx-rjvf-j5p4"
+      ]
     },
     {
       "name": "electron-dl",
@@ -4780,7 +4838,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-dl@4.0.0",
       "manifest_file": "package.json",
-      "line": 74,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4793,7 +4851,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-log@5.4.3",
       "manifest_file": "package.json",
-      "line": 75,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4806,7 +4864,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-store@8.1.0",
       "manifest_file": "package.json",
-      "line": 76,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4819,7 +4877,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-updater@6.3.9",
       "manifest_file": "package.json",
-      "line": 77,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4832,7 +4890,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ews-javascript-api@0.13.2",
       "manifest_file": "package.json",
-      "line": 78,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4845,7 +4903,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/github-markdown-css@5.9.0",
       "manifest_file": "package.json",
-      "line": 79,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4858,7 +4916,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/highlight.js@11.11.1",
       "manifest_file": "package.json",
-      "line": 80,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4871,12 +4929,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/i18next@23.7.16",
       "manifest_file": "package.json",
-      "line": 81,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6jcc-5g8w-32mx"
+      ]
     },
     {
       "name": "jsonwebtoken",
@@ -4884,7 +4944,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonwebtoken@9.0.2",
       "manifest_file": "package.json",
-      "line": 82,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4897,7 +4957,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/marked@17.0.5",
       "manifest_file": "package.json",
-      "line": 83,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4910,7 +4970,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/marked-highlight@2.2.3",
       "manifest_file": "package.json",
-      "line": 84,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4923,12 +4983,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/moment@2.30.1",
       "manifest_file": "package.json",
-      "line": 85,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4p3w-j4w9-5jqw"
+      ]
     },
     {
       "name": "react",
@@ -4936,7 +4998,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react@19.2.7",
       "manifest_file": "package.json",
-      "line": 86,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4949,7 +5011,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom@19.2.7",
       "manifest_file": "package.json",
-      "line": 87,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4962,7 +5024,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-hook-form@7.80.0",
       "manifest_file": "package.json",
-      "line": 88,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4975,7 +5037,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-i18next@15.7.4",
       "manifest_file": "package.json",
-      "line": 89,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4988,7 +5050,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-keyed-flatten-children@3.0.0",
       "manifest_file": "package.json",
-      "line": 90,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5001,7 +5063,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-redux@9.3.0",
       "manifest_file": "package.json",
-      "line": 91,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5014,7 +5076,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-virtuoso@4.18.10",
       "manifest_file": "package.json",
-      "line": 92,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5027,7 +5089,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/redux@5.0.1",
       "manifest_file": "package.json",
-      "line": 93,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5040,7 +5102,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/reselect@5.0.1",
       "manifest_file": "package.json",
-      "line": 94,
+      "line": 96,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5053,7 +5115,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rimraf@5.0.7",
       "manifest_file": "package.json",
-      "line": 95,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5066,7 +5128,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/semver@7.5.4",
       "manifest_file": "package.json",
-      "line": 96,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5079,12 +5141,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/core@7.23.9",
       "manifest_file": "package.json",
-      "line": 99,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/eslint-parser",
@@ -5092,7 +5156,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/eslint-parser@7.23.3",
       "manifest_file": "package.json",
-      "line": 100,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5105,7 +5169,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/plugin-proposal-class-properties@7.18.6",
       "manifest_file": "package.json",
-      "line": 101,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5118,7 +5182,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/plugin-proposal-function-bind@7.23.3",
       "manifest_file": "package.json",
-      "line": 102,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5131,7 +5195,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-env@7.23.7",
       "manifest_file": "package.json",
-      "line": 103,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5144,7 +5208,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-react@7.23.3",
       "manifest_file": "package.json",
-      "line": 104,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5157,7 +5221,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-typescript@7.23.3",
       "manifest_file": "package.json",
-      "line": 105,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5170,7 +5234,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40electron/fuses@1.8.0",
       "manifest_file": "package.json",
-      "line": 106,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5183,7 +5247,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40fiahfy/icns-convert@0.0.12",
       "manifest_file": "package.json",
-      "line": 107,
+      "line": 109,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5196,7 +5260,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40fiahfy/ico-convert@0.0.12",
       "manifest_file": "package.json",
-      "line": 108,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5209,7 +5273,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40kayahr/jest-electron-runner@29.14.0",
       "manifest_file": "package.json",
-      "line": 109,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5222,7 +5286,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/eslint-config@0.7.0",
       "manifest_file": "package.json",
-      "line": 110,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5235,7 +5299,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/prettier-config@0.31.25",
       "manifest_file": "package.json",
-      "line": 111,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5248,7 +5312,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-babel@6.0.4",
       "manifest_file": "package.json",
-      "line": 112,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5261,7 +5325,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-commonjs@25.0.7",
       "manifest_file": "package.json",
-      "line": 113,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5274,7 +5338,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-json@6.1.0",
       "manifest_file": "package.json",
-      "line": 114,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5287,7 +5351,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-node-resolve@15.2.3",
       "manifest_file": "package.json",
-      "line": 115,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5300,7 +5364,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-replace@5.0.5",
       "manifest_file": "package.json",
-      "line": 116,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5313,7 +5377,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/dom@10.4.1",
       "manifest_file": "package.json",
-      "line": 117,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5326,7 +5390,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/jest-dom@6.9.1",
       "manifest_file": "package.json",
-      "line": 118,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5339,7 +5403,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/react@16.3.2",
       "manifest_file": "package.json",
-      "line": 119,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5352,7 +5416,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/user-event@14.5.2",
       "manifest_file": "package.json",
-      "line": 120,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5365,7 +5429,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/archiver@7.0.0",
       "manifest_file": "package.json",
-      "line": 121,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5378,7 +5442,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/dompurify@3.2.0",
       "manifest_file": "package.json",
-      "line": 122,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5391,7 +5455,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/electron-devtools-installer@2.2.5",
       "manifest_file": "package.json",
-      "line": 123,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5404,7 +5468,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jest@29.5.11",
       "manifest_file": "package.json",
-      "line": 124,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5417,7 +5481,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jsonwebtoken@9.0.5",
       "manifest_file": "package.json",
-      "line": 125,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5430,7 +5494,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@25.0.10",
       "manifest_file": "package.json",
-      "line": 126,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5443,7 +5507,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react@19.2.17",
       "manifest_file": "package.json",
-      "line": 127,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5456,7 +5520,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react-dom@19.2.3",
       "manifest_file": "package.json",
-      "line": 128,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5469,7 +5533,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@6.17.0",
       "manifest_file": "package.json",
-      "line": 129,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5482,7 +5546,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/parser@6.17.0",
       "manifest_file": "package.json",
-      "line": 130,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5495,7 +5559,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/builtin-modules@3.3.0",
       "manifest_file": "package.json",
-      "line": 131,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5508,7 +5572,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/chokidar@3.5.3",
       "manifest_file": "package.json",
-      "line": 132,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5521,7 +5585,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/conventional-changelog-cli@4.1.0",
       "manifest_file": "package.json",
-      "line": 133,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5534,7 +5598,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/convert-svg-to-png@0.6.4",
       "manifest_file": "package.json",
-      "line": 134,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5547,7 +5611,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron@43.8.1",
       "manifest_file": "package.json",
-      "line": 135,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5560,7 +5624,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-builder@26.0.3",
       "manifest_file": "package.json",
-      "line": 136,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5573,7 +5637,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-devtools-installer@3.2.0",
       "manifest_file": "package.json",
-      "line": 137,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5586,7 +5650,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-notarize@1.2.2",
       "manifest_file": "package.json",
-      "line": 138,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5599,7 +5663,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@8.56.0",
       "manifest_file": "package.json",
-      "line": 139,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5612,7 +5676,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-config-prettier@9.1.0",
       "manifest_file": "package.json",
-      "line": 140,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5625,7 +5689,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-import-resolver-typescript@3.6.1",
       "manifest_file": "package.json",
-      "line": 141,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5638,7 +5702,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-import@2.26.0",
       "manifest_file": "package.json",
-      "line": 142,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5651,7 +5715,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-prettier@5.1.2",
       "manifest_file": "package.json",
-      "line": 143,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5664,7 +5728,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react@7.33.2",
       "manifest_file": "package.json",
-      "line": 144,
+      "line": 146,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5677,7 +5741,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react-hooks@4.6.0",
       "manifest_file": "package.json",
-      "line": 145,
+      "line": 147,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5690,7 +5754,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@29.7.0",
       "manifest_file": "package.json",
-      "line": 146,
+      "line": 148,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5703,7 +5767,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest-environment-jsdom@29.7.0",
       "manifest_file": "package.json",
-      "line": 147,
+      "line": 149,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5716,7 +5780,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jimp@0.22.10",
       "manifest_file": "package.json",
-      "line": 148,
+      "line": 150,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5729,7 +5793,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nock@14.0.0",
       "manifest_file": "package.json",
-      "line": 149,
+      "line": 151,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5742,7 +5806,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/npm-run-all@4.1.5",
       "manifest_file": "package.json",
-      "line": 150,
+      "line": 152,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5755,7 +5819,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/patch-package@8.0.0",
       "manifest_file": "package.json",
-      "line": 151,
+      "line": 153,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5768,7 +5832,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.2.5",
       "manifest_file": "package.json",
-      "line": 152,
+      "line": 154,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5781,7 +5845,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/puppeteer@23.1.1",
       "manifest_file": "package.json",
-      "line": 153,
+      "line": 155,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5794,12 +5858,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup@4.32.0",
       "manifest_file": "package.json",
-      "line": 154,
+      "line": 156,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-copy",
@@ -5807,7 +5873,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-copy@3.5.0",
       "manifest_file": "package.json",
-      "line": 155,
+      "line": 157,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5820,7 +5886,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-jest@29.4.12",
       "manifest_file": "package.json",
-      "line": 156,
+      "line": 158,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5833,7 +5899,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-node@10.9.2",
       "manifest_file": "package.json",
-      "line": 157,
+      "line": 159,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5846,7 +5912,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.7.3",
       "manifest_file": "package.json",
-      "line": 158,
+      "line": 160,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5859,7 +5925,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/xvfb-maybe@0.2.1",
       "manifest_file": "package.json",
-      "line": 159,
+      "line": 161,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5872,12 +5938,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/yaml@1.10.2",
       "manifest_file": "package.json",
-      "line": 160,
+      "line": 162,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-48c2-rrv3-qjmp"
+      ]
     },
     {
       "name": "@rocket.chat/eslint-config",
@@ -6163,7 +6231,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "js-yaml",
@@ -6176,7 +6246,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68",
+        "GHSA-mh29-5h37-fv8m"
+      ]
     },
     {
       "name": "semver",
@@ -6192,7 +6268,814 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-35jp-ww65-95wh",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3g43-6gmg-66jw",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3p68-rc4w-qgx5",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3pq3-5fj3-cg6v",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3w6x-2g7m-8v23",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-42h9-826w-cgv3",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-445q-vr5w-6q77",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-4hqw-qxg8-jxx2",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-542g-h47m-68v8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-5c9x-8gcm-mpgx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-62hf-57xw-28j9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-6chq-wfr3-2hj9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-777c-7fjr-54vf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-7q8q-rj6j-mhjq",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-898c-q2cr-xwhg",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-9fr6-4gfg-395g",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-fvcv-3m26-pcqx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-hfxv-24rg-xrqf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-j5f8-grm9-p9fc",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-j8rh-479h-cp32",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-jqh4-m9w3-8hp9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-m7pr-hjqh-92cm",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-mmx7-hfxf-jppx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-mwf2-3pr3-8698",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-p92q-9vqr-4j8v",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pf86-5x62-jrwf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pmv8-rq9r-6j72",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pmwg-cvhr-8vh7",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-q8qp-cvcw-x6jj",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-vf2m-468p-8v99",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-vh66-26gq-q6x8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-w9j2-pvgh-6h63",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-xhjh-pmcv-23jw",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-xx6v-rp6x-q39c",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-39q2-94rc-95cp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-55q2-fjhq-7xh7",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-6688-9rhm-gjv2",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-76mc-f452-cxcm",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-c2j3-45gr-mqc4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-c6gr-qvv4-5v3f",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-cmwh-pvxp-8882",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-crv5-9vww-q3g8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-gvmj-g25r-r7wr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-h7mw-gpvr-xq4m",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-hpcv-96wg-7vj8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-mrv2-3pqr-j5jr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-r47g-fvhr-h676",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-rp9w-3fw7-7cwq",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-v9jr-rg53-9pgp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-vxr8-fq34-vvx9",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-x4vx-rjvf-j5p4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-6jcc-5g8w-32mx",
+      "package": "i18next",
+      "purl": "pkg:npm/i18next@23.7.16",
+      "installed_version": "23.7.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 83
+    },
+    {
+      "id": "GHSA-4p3w-j4w9-5jqw",
+      "package": "moment",
+      "purl": "pkg:npm/moment@2.30.1",
+      "installed_version": "2.30.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 87
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.23.9",
+      "installed_version": "7.23.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 101
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.32.0",
+      "installed_version": "4.32.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 156
+    },
+    {
+      "id": "GHSA-48c2-rrv3-qjmp",
+      "package": "yaml",
+      "purl": "pkg:npm/yaml@1.10.2",
+      "installed_version": "1.10.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 162
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@11.1.0",
+      "installed_version": "11.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 35
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.0",
+      "installed_version": "4.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.0",
+      "installed_version": "4.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.0",
+      "installed_version": "4.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.0",
+      "installed_version": "4.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-mh29-5h37-fv8m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.0",
+      "installed_version": "4.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 36
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -6212,7 +7095,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.22) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.93) exceeds policy threshold (15.0).",
       "source_component": "src/videoCallWindow/ipc.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

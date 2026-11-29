@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for grafana/alloy-scenarios
 # Repository Architecture Analysis: grafana/alloy-scenarios
 
 ## Metadata
-- **SHA**: `10a8373825acff859a35d2acaf1fbcdd884e1e1d`
+- **SHA**: `a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.83
-- **avg_cyclomatic_complexity**: 5.75
-- **component_count**: 10
+- **avg_cognitive_complexity**: 7.2
+- **avg_cyclomatic_complexity**: 6.58
+- **component_count**: 9
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 17.28
+- **duplication_pct**: 16.66
 - **file_complexities**: 4 entry(ies)
 - **files_analyzed**: 10
 - **fitness_passed**: False
-- **fitness_violation_count**: 1
+- **fitness_violation_count**: 2
 - **framework**: Flask
-- **import_edges**: 22 entry(ies)
-- **loc**: 823
-- **max_cognitive_complexity**: 11
-- **max_cyclomatic_complexity**: 8
-- **sloc**: 580
+- **import_edges**: 23 entry(ies)
+- **loc**: 941
+- **max_cognitive_complexity**: 38
+- **max_cyclomatic_complexity**: 20
+- **sloc**: 699
 
 # Architecture: grafana/alloy-scenarios
 
 ## Context
 - **Repository**: `grafana/alloy-scenarios`
-- **SHA**: `10a8373825acff859a35d2acaf1fbcdd884e1e1d`
+- **SHA**: `a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1`
 - **Ecosystem**: Python
 - **Framework**: Flask
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for grafana/alloy-scenarios
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/alloy-scenarios
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -55,11 +56,9 @@ graph TD;
     LoggingExample["LoggingExample : MODULE"]:::atlasJob
     orders_metrics["orders-metrics : MODULE"]:::atlasJob
     App["App : MODULE"]:::atlasJob
-    catalog_otel_metrics["catalog-otel-metrics : MODULE"]:::atlasJob
     repo_root(["grafana/alloy-scenarios"]):::atlasRoot
     repo_root --> App
     repo_root --> LoggingExample
-    repo_root --> catalog_otel_metrics
     repo_root --> dashboards
     repo_root --> datasources
     repo_root --> docker_compose
@@ -78,30 +77,72 @@ graph TD;
 - **orders-metrics** (`app-instrumentation/metrics/opentelemetry-sdk/java/pom.xml`): MODULE
 - **App** (`app-instrumentation/metrics/opentelemetry-sdk/csharp/App.csproj`): MODULE
 - **main** (`app-instrumentation/metrics/opentelemetry-sdk/go/main.go`): module
-- **catalog-otel-metrics** (`app-instrumentation/metrics/opentelemetry-sdk/node/package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (78.43/100)
-- **Technical Debt Score**: 21.57
-- **Estimated Remediation Effort**: 14.35h
+- **Overall Grade**: `F` (54.81/100)
+- **Technical Debt Score**: 45.19
+- **Estimated Remediation Effort**: 260.63h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 64.00 | 0.20 | avg_cc=5.75, max_cc=8, duplication=17.28%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=153, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `A` | 91.51 | 0.15 | avg_cognitive=5.83, max_cognitive=11, fitness_violations=1, oversized_files=0 |
-| Pipeline Health | `A` | 99.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=True |
-| Security | `D` | 69.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=1 |
+| Code Quality | `F` | 53.19 | 0.20 | avg_cc=6.58, max_cc=20, duplication=16.66%, dead_code=0 |
+| Dependency Health | `D` | 69.09 | 0.15 | dependencies=154, outdated=0, vulnerable=49, has_lockfile=False |
+| Maintainability | `F` | 56.40 | 0.15 | avg_cognitive=7.20, max_cognitive=38, fitness_violations=2, oversized_files=0 |
+| Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=1, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=239, secrets=1, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (17.28) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.66) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (38.0) exceeds policy threshold (25.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 153 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 154 | **Vulnerabilities**: 239 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3633-r77q-h3v3`** `ddtrace` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5wv5-4vpf-pj6m`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68rp-wp8r-4726`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `log-secret-filtering/app/main.py:8` (`'Setting API_KEY=ghp_***REDACTED***',`)
@@ -117,14 +158,15 @@ graph TD;
 - `io.opentelemetry:opentelemetry-sdk-extension-autoconfigure` `*` (Maven, `app-instrumentation/traces/opentelemetry-sdk/java/pom.xml`)
 - `io.prometheus:prometheus-metrics-core` `*` (Maven, `app-instrumentation/metrics/prometheus-client/java/pom.xml`)
 - `io.prometheus:prometheus-metrics-exporter-httpserver` `*` (Maven, `app-instrumentation/metrics/prometheus-client/java/pom.xml`)
-- `Microsoft.Extensions.Hosting` `10.0.11` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
-- `Microsoft.Extensions.Logging` `10.0.11` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
-- `Microsoft.Extensions.Logging.Console` `10.0.11` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
+- `Microsoft.Extensions.Hosting` `10.0.15` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
+- `Microsoft.Extensions.Logging` `10.0.15` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
+- `Microsoft.Extensions.Logging.Console` `10.0.15` (NuGet, `app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj`)
 - `OpenTelemetry` `1.17.0` (NuGet, `app-instrumentation/metrics/opentelemetry-sdk/csharp/App.csproj`)
 - `OpenTelemetry` `1.17.0` (NuGet, `app-instrumentation/traces/opentelemetry-sdk/csharp/App.csproj`)
 - `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.17.0` (NuGet, `app-instrumentation/metrics/opentelemetry-sdk/csharp/App.csproj`)
 - `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.17.0` (NuGet, `app-instrumentation/traces/opentelemetry-sdk/csharp/App.csproj`)
 - `prometheus-net.AspNetCore` `8.2.1` (NuGet, `app-instrumentation/metrics/prometheus-client/csharp/App.csproj`)
+- `PyYAML` `6.0.3` (PyPI, `.github/scripts/requirements.txt`)
 - `datadog` `*` (PyPI, `datadog-receiver-migration/generator/requirements.txt`)
 - `ddtrace` `*` (PyPI, `datadog-receiver-migration/generator/requirements.txt`)
 - `flask` `*` (PyPI, `otel-basic-tracing/app/requirements.txt`)
@@ -136,18 +178,19 @@ graph TD;
 - `flask` `*` (PyPI, `otel-examples/resource-enrichment/app/requirements.txt`)
 - `flask` `*` (PyPI, `otel-span-metrics/app/requirements.txt`)
 - `flask` `*` (PyPI, `otel-tail-sampling/app/requirements.txt`)
-- `flask` `*` (PyPI, `otel-tracing-service-graphs/app/requirements.txt`)
-- ... (+123 more dependencies)
+- ... (+124 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod__github_scripts[".github/scripts"]:::atlasCategory
         mod_alloy_clustering["alloy-clustering"]:::atlasCategory
         mod_app_instrumentation_logging_popular_logging_frameworks["app-instrumentation/logging/popular-logging-frameworks"]:::atlasCategory
         mod_app_instrumentation_logging_popular_logging_frameworks_cpp["app-instrumentation/logging/popular-logging-frameworks/cpp"]:::atlasCategory
@@ -453,6 +496,7 @@ flowchart LR
         art_windows_docker_compose_yml["windows/docker-compose.yml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
+        job_check_scenarios_docs_yml_check["check-scenarios-docs.yml#check"]:::atlasJob
         job_validate_k8s_scenarios_yml_kind_integration["validate-k8s-scenarios.yml#kind-integration"]:::atlasJob
         job_validate_k8s_scenarios_yml_validate["validate-k8s-scenarios.yml#validate"]:::atlasJob
         job_validate_scenarios_yml_scan["validate-scenarios.yml#scan"]:::atlasJob
@@ -463,6 +507,7 @@ flowchart LR
     end
     job_validate_k8s_scenarios_yml_kind_integration -->|DEPLOYS_TO| env_kubernetes
     job_validate_k8s_scenarios_yml_validate -->|DEPLOYS_TO| env_kubernetes
+    mod__github_scripts -->|BUILT_BY| job_check_scenarios_docs_yml_check
     mod_alloy_clustering -->|PACKAGED_BY| art_alloy_clustering_docker_compose_yml
     mod_app_instrumentation_logging_popular_logging_frameworks -->|PACKAGED_BY| art_app_instrumentation_logging_popular_logging_frameworks_docker_compose_coda_yml
     mod_app_instrumentation_logging_popular_logging_frameworks -->|PACKAGED_BY| art_app_instrumentation_logging_popular_logging_frameworks_docker_compose_yml
@@ -3926,6 +3971,7 @@ flowchart LR
 
 - `validate-k8s-scenarios.yml#kind-integration` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `validate-k8s-scenarios.yml#validate` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `.github/scripts` (code_module) --[BUILT_BY]--> `check-scenarios-docs.yml#check` (ci_job)
 - `alloy-clustering` (code_module) --[PACKAGED_BY]--> `alloy-clustering/docker-compose.yml` (container)
 - `app-instrumentation/logging/popular-logging-frameworks` (code_module) --[PACKAGED_BY]--> `app-instrumentation/logging/popular-logging-frameworks/docker-compose.coda.yml` (container)
 - `app-instrumentation/logging/popular-logging-frameworks` (code_module) --[PACKAGED_BY]--> `app-instrumentation/logging/popular-logging-frameworks/docker-compose.yml` (container)
@@ -3963,13 +4009,13 @@ flowchart LR
 - `app-instrumentation/logging/popular-logging-frameworks/go` (code_module) --[PACKAGED_BY]--> `ebpf-host-profiling/docker-compose.coda.yml` (container)
 - `app-instrumentation/logging/popular-logging-frameworks/go` (code_module) --[PACKAGED_BY]--> `ebpf-host-profiling/docker-compose.yml` (container)
 - `app-instrumentation/logging/popular-logging-frameworks/go` (code_module) --[PACKAGED_BY]--> `game-of-tracing/docker-compose.yml` (container)
-- `app-instrumentation/logging/popular-logging-frameworks/go` (code_module) --[PACKAGED_BY]--> `mongodb-monitoring/docker-compose.coda.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/alloy-scenarios
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -3977,26 +4023,46 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/alloy-scenarios"]):::atlasRoot
-  subgraph check_image_versions_0["check-image-versions"]
+  pipeline_root(["grafana/alloy-scenarios (4 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB
-    0_check["check"]:::atlasJob
+    subgraph sg_wf_0_check_image_versions["check-image-versions (1 jobs)"]
+      direction TB
+      wf_0_check_image_versions(["Trigger: check-image-versions"]):::atlasWorkflow
+      job_0_check["check"]:::atlasJob
+      wf_0_check_image_versions --> job_0_check
+    end
+    pipeline_root --> wf_0_check_image_versions
+    subgraph sg_wf_1_check_scenarios_docs["check-scenarios-docs (1 jobs)"]
+      direction TB
+      wf_1_check_scenarios_docs(["Trigger: check-scenarios-docs"]):::atlasWorkflow
+      job_1_check["check"]:::atlasJob
+      wf_1_check_scenarios_docs --> job_1_check
+    end
+    pipeline_root --> wf_1_check_scenarios_docs
   end
-  pipeline_root --> 0_check
-  subgraph validate_k8s_scenarios_1["validate-k8s-scenarios"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 5 jobs)"]
     direction TB
-    1_validate["validate"]:::atlasJob
-    1_kind_integration["kind-integration"]:::atlasJob
+    subgraph sg_wf_2_validate_k8s_scenarios["validate-k8s-scenarios (2 jobs)"]
+      direction TB
+      wf_2_validate_k8s_scenarios(["Trigger: validate-k8s-scenarios"]):::atlasWorkflow
+      job_2_validate["validate"]:::atlasJob
+      job_2_kind_integration["kind-integration"]:::atlasJob
+      wf_2_validate_k8s_scenarios --> job_2_validate
+      wf_2_validate_k8s_scenarios --> job_2_kind_integration
+    end
+    pipeline_root --> wf_2_validate_k8s_scenarios
+    subgraph sg_wf_3_validate_scenarios["validate-scenarios (3 jobs)"]
+      direction TB
+      wf_3_validate_scenarios(["Trigger: validate-scenarios"]):::atlasWorkflow
+      job_3_detect["detect"]:::atlasJob
+      job_3_scan["scan"]:::atlasJob
+      job_3_smoke["smoke"]:::atlasJob
+      wf_3_validate_scenarios --> job_3_detect
+      job_3_detect --> job_3_scan
+      job_3_detect --> job_3_smoke
+      job_3_scan --> job_3_smoke
+    end
+    pipeline_root --> wf_3_validate_scenarios
   end
-  pipeline_root --> 1_validate
-  subgraph validate_scenarios_2["validate-scenarios"]
-    direction TB
-    2_detect["detect"]:::atlasJob
-    2_scan["scan"]:::atlasJob
-    2_detect --> 2_scan
-    2_smoke["smoke"]:::atlasJob
-    2_detect --> 2_smoke
-    2_scan --> 2_smoke
-  end
-  pipeline_root --> 2_detect
 ```

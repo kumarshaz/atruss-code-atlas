@@ -1,12 +1,12 @@
 {
   "repository": "PostHog/posthog-go",
-  "sha": "cde0aa1f97a1a4438f14597a2a2bd244b0cf5a17",
+  "sha": "197bb08cfb47ea1f3e37b545d2644af37dfcf688",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 208,
-    "loc": 65658,
-    "sloc": 54558,
-    "component_count": 208,
+    "files_analyzed": 235,
+    "loc": 78972,
+    "sloc": 65942,
+    "component_count": 235,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 112,
+    "test_file_count": 126,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -60,22 +60,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'call-flags-project' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-flags-project' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/call-flags-project-board.yml",
-          "start_line": 13,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/call-flags-project-board.yml",
@@ -137,11 +123,11 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "name": "Set up Go 1.21",
+              "name": "Set up Go",
               "if": "matrix.language == 'go'",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
-                "go-version": 1.21
+                "go-version": "1.25"
               }
             },
             {
@@ -191,7 +177,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 12,
-          "end_line": 46,
+          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -232,7 +218,7 @@
             },
             {
               "name": "Set up Go 1.21",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": 1.21
               }
@@ -253,7 +239,7 @@
             },
             {
               "name": "Set up Go 1.21",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": 1.21
               }
@@ -279,7 +265,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "otel/go.mod"
               }
@@ -309,7 +295,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "posthogmcpsdk/go.mod"
               }
@@ -339,7 +325,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "posthogmcpgo/go.mod"
               }
@@ -518,7 +504,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_GO_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_POSTHOG_GO_RELEASER_PRIVATE_KEY }}"
@@ -543,7 +529,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "1.x",
                 "cache": false
@@ -653,22 +639,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'lint-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-pr.yml",
-          "start_line": 16,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/lint-pr.yml",
@@ -724,7 +696,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "bin/hobby-installer/go.mod",
                 "cache-dependency-path": "bin/hobby-installer/go.sum"
@@ -732,6 +704,7 @@
             },
             {
               "name": "Install new package version in main repo",
+              "id": "install",
               "shell": "bash",
               "working-directory": "bin/hobby-installer",
               "env": {
@@ -739,23 +712,26 @@
                 "RETRY_WAIT_SECONDS": 5,
                 "PACKAGE_VERSION": "${{ github.event.inputs.package_version }}"
               },
-              "run": "set -euo pipefail\nfor i in $(seq 1 \"$RETRY_TIMES\"); do\n  if go get \"github.com/posthog/posthog-go@v${PACKAGE_VERSION}\"; then\n    break\n  fi\n  if [ \"$i\" -eq \"$RETRY_TIMES\" ]; then\n    exit 1\n  fi\n  sleep \"$RETRY_WAIT_SECONDS\"\ndone\ngo mod tidy\n"
+              "run": "set -euo pipefail\n\n# A new major is a different module path, so `go get` can never\n# succeed and crossing it is a reviewed source migration. Fail on\n# purpose: the failure event below is the alert that tells the team\n# the monorepo still needs that migration.\n# `|| true`: under `set -o pipefail` a non-matching grep would abort\n# the step with no output, since go's stderr is suppressed.\nCURRENT_PATH=$(go list -m -f '{{.Path}}' all 2>/dev/null | grep -E '^github\\.com/posthog/posthog-go(/v[0-9]+)?$' | head -1 || true)\nif [ -z \"$CURRENT_PATH\" ]; then\n  echo \"Could not resolve the posthog-go module path from the dependency graph.\" >&2\n  exit 1\nfi\nCURRENT_MAJOR=$(printf '%s' \"$CURRENT_PATH\" | sed -nE 's|.*/v([0-9]+)$|\\1|p' || true)\nCURRENT_MAJOR=${CURRENT_MAJOR:-1}\nNEW_MAJOR=${PACKAGE_VERSION%%.*}\n\nif [ \"$NEW_MAJOR\" != \"$CURRENT_MAJOR\" ]; then\n  echo \"skipped=true\" >> \"$GITHUB_OUTPUT\"\n  echo \"major_migration_needed=true\" >> \"$GITHUB_OUTPUT\"\n  {\n    echo \"### posthog-go ${PACKAGE_VERSION} needs a manual major upgrade\"\n    echo\n    echo \"\\`bin/hobby-installer\\` requires \\`${CURRENT_PATH}\\` (major ${CURRENT_MAJOR}), but\"\n    echo \"posthog-go ${PACKAGE_VERSION} is major ${NEW_MAJOR}, which Go treats as a different\"\n    echo \"module path. Update the import path and the \\`go.mod\\` require in a reviewed PR.\"\n    echo\n    echo \"No changes were made and nothing is broken: the installer keeps building\"\n    echo \"against \\`${CURRENT_PATH}\\`, whose tags remain available.\"\n  } >> \"$GITHUB_STEP_SUMMARY\"\n  echo \"Major version change detected (${CURRENT_MAJOR} -> ${NEW_MAJOR}); the monorepo needs a manual migration.\" >&2\n  exit 1\nfi\n\necho \"skipped=false\" >> \"$GITHUB_OUTPUT\"\necho \"module_path=${CURRENT_PATH}\" >> \"$GITHUB_OUTPUT\"\nfor i in $(seq 1 \"$RETRY_TIMES\"); do\n  if go get \"${CURRENT_PATH}@v${PACKAGE_VERSION}\"; then\n    break\n  fi\n  if [ \"$i\" -eq \"$RETRY_TIMES\" ]; then\n    exit 1\n  fi\n  sleep \"$RETRY_WAIT_SECONDS\"\ndone\ngo mod tidy\n"
             },
             {
               "name": "Generate pull request details",
               "id": "generate-pr-details",
+              "if": "steps.install.outputs.skipped != 'true'",
               "shell": "bash",
               "env": {
                 "GH_TOKEN": "${{ steps.upgrader.outputs.token }}",
                 "PACKAGE_NAME": "${{ github.event.inputs.package_name }}",
-                "PACKAGE_VERSION": "${{ github.event.inputs.package_version }}"
+                "PACKAGE_VERSION": "${{ github.event.inputs.package_version }}",
+                "MODULE_PATH": "${{ steps.install.outputs.module_path }}"
               },
-              "run": "TITLE_PREFIX=\"chore(deps): Update ${PACKAGE_NAME} to \"\nPR_TITLE=\"${TITLE_PREFIX}${PACKAGE_VERSION}\"\nEXISTING_BRANCH=$(gh pr list \\\n  --repo PostHog/posthog \\\n  --state open \\\n  --limit 100 \\\n  --json title,headRefName,headRepositoryOwner \\\n  --jq \".[] | select(.title | startswith(\\\"${TITLE_PREFIX}\\\")) | select(.headRepositoryOwner.login == \\\"PostHog\\\") | .headRefName\" | head -n 1)\n\nif [ -n \"$EXISTING_BRANCH\" ]; then\n  BRANCH_NAME=\"$EXISTING_BRANCH\"\nelse\n  BRANCH_NAME=\"${PACKAGE_NAME}-upgrade\"\nfi\n\n{\n  echo \"branch_name=$BRANCH_NAME\"\n  echo \"title=$PR_TITLE\"\n  echo 'body<<EOF'\n  echo '## Changes'\n  echo\n  echo \"$PACKAGE_NAME version $PACKAGE_VERSION has been released. This updates PostHog to use it.\"\n  echo\n  echo \"[GitHub releases](https://github.com/PostHog/posthog-go/releases) • [Go package](https://pkg.go.dev/github.com/posthog/posthog-go@v${PACKAGE_VERSION})\"\n  echo 'EOF'\n} >> \"$GITHUB_OUTPUT\"\n"
+              "run": "TITLE_PREFIX=\"chore(deps): Update ${PACKAGE_NAME} to \"\nPR_TITLE=\"${TITLE_PREFIX}${PACKAGE_VERSION}\"\nEXISTING_BRANCH=$(gh pr list \\\n  --repo PostHog/posthog \\\n  --state open \\\n  --limit 100 \\\n  --json title,headRefName,headRepositoryOwner \\\n  --jq \".[] | select(.title | startswith(\\\"${TITLE_PREFIX}\\\")) | select(.headRepositoryOwner.login == \\\"PostHog\\\") | .headRefName\" | head -n 1)\n\nif [ -n \"$EXISTING_BRANCH\" ]; then\n  BRANCH_NAME=\"$EXISTING_BRANCH\"\nelse\n  BRANCH_NAME=\"${PACKAGE_NAME}-upgrade\"\nfi\n\n{\n  echo \"branch_name=$BRANCH_NAME\"\n  echo \"title=$PR_TITLE\"\n  echo 'body<<EOF'\n  echo '## Changes'\n  echo\n  echo \"$PACKAGE_NAME version $PACKAGE_VERSION has been released. This updates PostHog to use it.\"\n  echo\n  echo \"[GitHub releases](https://github.com/PostHog/posthog-go/releases) • [Go package](https://pkg.go.dev/${MODULE_PATH}@v${PACKAGE_VERSION})\"\n  echo 'EOF'\n} >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Create main repo pull request",
+              "if": "steps.install.outputs.skipped != 'true'",
               "id": "main-repo-pr",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "env": {
                 "HUSKY": "0"
               },
@@ -808,7 +784,7 @@
               "with": {
                 "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
                 "event": "posthog-sdk-github-release-workflow-failure",
-                "properties": "{\n  \"commitSha\": \"${{ github.sha }}\",\n  \"jobStatus\": \"${{ job.status }}\",\n  \"ref\": \"${{ github.ref }}\",\n  \"repository\": \"${{ github.repository }}\",\n  \"sdk\": \"posthog-go\",\n  \"targetRepository\": \"PostHog/posthog\",\n  \"jobName\": \"posthog-upgrade\",\n  \"packageName\": \"${{ github.event.inputs.package_name }}\",\n  \"packageVersion\": \"${{ github.event.inputs.package_version || 'unknown' }}\",\n  \"actionUrl\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\",\n  \"alertText\": \":warning: Downstream PostHog/posthog dependency bump failed for ${{ github.event.inputs.package_name }}@${{ github.event.inputs.package_version }}\",\n  \"alertContext\": \"This is the monorepo upgrade workflow, not a posthog-go release failure.\"\n}"
+                "properties": "{\n  \"commitSha\": \"${{ github.sha }}\",\n  \"jobStatus\": \"${{ job.status }}\",\n  \"ref\": \"${{ github.ref }}\",\n  \"repository\": \"${{ github.repository }}\",\n  \"sdk\": \"posthog-go\",\n  \"targetRepository\": \"PostHog/posthog\",\n  \"jobName\": \"posthog-upgrade\",\n  \"packageName\": \"${{ github.event.inputs.package_name }}\",\n  \"packageVersion\": \"${{ github.event.inputs.package_version || 'unknown' }}\",\n  \"actionUrl\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\",\n  \"alertText\": \"${{ steps.install.outputs.major_migration_needed == 'true' && format(':warning: posthog-go {0} is a new major: PostHog/posthog needs a manual migration to the new module path', github.event.inputs.package_version) || format(':warning: Downstream PostHog/posthog dependency bump failed for {0}@{1}', github.event.inputs.package_name, github.event.inputs.package_version) }}\",\n  \"alertContext\": \"${{ steps.install.outputs.major_migration_needed == 'true' && 'Nothing is broken: the installer keeps building against the current module path. Open the migration PR described in the step summary.' || 'This is the monorepo upgrade workflow, not a posthog-go release failure.' }}\"\n}"
               }
             }
           ]
@@ -842,7 +818,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/posthog-upgrade.yml",
           "start_line": 21,
-          "end_line": 170,
+          "end_line": 209,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1068,7 +1044,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_GO_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_POSTHOG_GO_RELEASER_PRIVATE_KEY }}"
@@ -1089,7 +1065,7 @@
             },
             {
               "name": "Setup pnpm and Node.js",
-              "uses": "pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e",
+              "uses": "pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1",
               "with": {
                 "version": "11.7.0",
                 "runtime": "node@24",
@@ -1099,7 +1075,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "1.x",
                 "cache": false
@@ -1112,14 +1088,15 @@
             {
               "name": "Apply changesets and update version",
               "id": "apply-changesets",
-              "run": "pnpm changeset version\nNEW_VERSION=$(node -p \"require('./package.json').version\")\nCURRENT_VERSION=$(grep -oP 'const Version = \"\\K[^\"]+' version.go)\nsed -i \"s/const Version = \\\"${CURRENT_VERSION}\\\"/const Version = \\\"${NEW_VERSION}\\\"/\" version.go\necho \"new-version=$NEW_VERSION\" >> \"$GITHUB_OUTPUT\"\necho \"New version: $NEW_VERSION\"\n"
+              "run": "PREV_ROOT=$(node -p \"require('./package.json').version\")\n\npnpm changeset version\n\nROOT_VERSION=$(node -p \"require('./package.json').version\")\n\nif [ \"$ROOT_VERSION\" != \"$PREV_ROOT\" ]; then\n  # Patch from what version.go actually holds, not from package.json,\n  # so drift between the two cannot make this a silent no-op.\n  CURRENT_GO_VERSION=$(grep -oP 'const Version = \"\\K[^\"]+' version.go)\n  sed -i \"s/const Version = \\\"${CURRENT_GO_VERSION}\\\"/const Version = \\\"${ROOT_VERSION}\\\"/\" version.go\n  grep -q \"const Version = \\\"${ROOT_VERSION}\\\"\" version.go || {\n    echo \"version.go was not updated to ${ROOT_VERSION} (found: ${CURRENT_GO_VERSION})\" >&2\n    exit 1\n  }\n  echo \"root-changed=true\" >> \"$GITHUB_OUTPUT\"\nelse\n  echo \"root-changed=false\" >> \"$GITHUB_OUTPUT\"\nfi\n\necho \"new-version=$ROOT_VERSION\" >> \"$GITHUB_OUTPUT\"\necho \"Root: $PREV_ROOT -> $ROOT_VERSION\"\n"
             },
             {
               "name": "Synchronize nested module core minimums",
+              "if": "steps.apply-changesets.outputs.root-changed == 'true'",
               "env": {
                 "NEW_VERSION": "${{ steps.apply-changesets.outputs.new-version }}"
               },
-              "run": "for MODULE in otel posthogmcpsdk posthogmcpgo; do\n  (cd \"$MODULE\" && go mod edit \"-require=github.com/posthog/posthog-go@v${NEW_VERSION}\")\ndone\n"
+              "run": "for MODULE in otel posthogmcpsdk posthogmcpgo; do\n  (cd \"$MODULE\" && go mod edit \"-require=github.com/posthog/posthog-go/v2@v${NEW_VERSION}\")\ndone\n"
             },
             {
               "name": "Check out sdk-specs",
@@ -1163,27 +1140,27 @@
             },
             {
               "name": "Create GitHub release",
-              "if": "steps.commit-version-bump.outputs.commit-hash != ''",
+              "if": "steps.commit-version-bump.outputs.commit-hash != '' && steps.apply-changesets.outputs.root-changed == 'true'",
               "env": {
                 "GH_TOKEN": "${{ steps.releaser.outputs.token }}",
                 "NEW_VERSION": "${{ steps.apply-changesets.outputs.new-version }}",
                 "RELEASE_COMMIT": "${{ steps.commit-version-bump.outputs.commit-hash }}"
               },
-              "run": "CHANGELOG_ENTRY=$(awk -v defText=\"see CHANGELOG.md\" '/^## /{if (flag) exit; flag=1} flag && /^##$/{exit} flag; END{if (!flag) print defText}' CHANGELOG.md)\ngh release create \"v${NEW_VERSION}\" --target \"$RELEASE_COMMIT\" --title \"${NEW_VERSION}\" --notes \"$CHANGELOG_ENTRY\"\n"
+              "run": "# Take the section for this exact version. Matching the first \"## \"\n# heading instead picked up the \"## Unreleased\" placeholder that sits\n# above it, so every release shipped that as its notes.\nCHANGELOG_ENTRY=$(awk -v v=\"## ${NEW_VERSION}\" '$0==v{flag=1;next} flag&&/^## /{exit} flag' CHANGELOG.md)\nif [ -z \"$(printf '%s' \"$CHANGELOG_ENTRY\" | tr -d '[:space:]')\" ]; then\n  CHANGELOG_ENTRY=\"see CHANGELOG.md\"\nfi\ngh release create \"v${NEW_VERSION}\" --target \"$RELEASE_COMMIT\" --title \"${NEW_VERSION}\" --notes \"$CHANGELOG_ENTRY\"\n"
             },
             {
               "name": "Create nested module tags",
-              "if": "steps.commit-version-bump.outputs.commit-hash != ''",
+              "if": "steps.commit-version-bump.outputs.commit-hash != '' && steps.apply-changesets.outputs.root-changed == 'true'",
               "env": {
                 "GH_TOKEN": "${{ steps.releaser.outputs.token }}",
-                "NEW_VERSION": "${{ steps.apply-changesets.outputs.new-version }}",
+                "ROOT_VERSION": "${{ steps.apply-changesets.outputs.new-version }}",
                 "RELEASE_COMMIT": "${{ steps.commit-version-bump.outputs.commit-hash }}"
               },
-              "run": "for MODULE in otel posthogmcpsdk posthogmcpgo; do\n  TAG=\"${MODULE}/v${NEW_VERSION}\"\n  EXISTING_SHA=$(git ls-remote origin \"refs/tags/${TAG}\" | cut -f1)\n  if [ -n \"$EXISTING_SHA\" ]; then\n    if [ \"$EXISTING_SHA\" != \"$RELEASE_COMMIT\" ]; then\n      echo \"Tag ${TAG} already exists at ${EXISTING_SHA}, expected ${RELEASE_COMMIT}\" >&2\n      exit 1\n    fi\n    echo \"Tag ${TAG} already exists at the release commit\"\n  else\n    gh api --method POST \"repos/${GITHUB_REPOSITORY}/git/refs\" \\\n      -f ref=\"refs/tags/${TAG}\" \\\n      -f sha=\"$RELEASE_COMMIT\"\n  fi\ndone\n"
+              "run": "for TAG in \"otel/v${ROOT_VERSION}\" \"posthogmcpsdk/v${ROOT_VERSION}\" \"posthogmcpgo/v${ROOT_VERSION}\"; do\n  EXISTING_SHA=$(git ls-remote origin \"refs/tags/${TAG}\" | cut -f1)\n  if [ -n \"$EXISTING_SHA\" ]; then\n    if [ \"$EXISTING_SHA\" != \"$RELEASE_COMMIT\" ]; then\n      echo \"Tag ${TAG} already exists at ${EXISTING_SHA}, expected ${RELEASE_COMMIT}\" >&2\n      exit 1\n    fi\n    echo \"Tag ${TAG} already exists at the release commit\"\n  else\n    gh api --method POST \"repos/${GITHUB_REPOSITORY}/git/refs\" \\\n      -f ref=\"refs/tags/${TAG}\" \\\n      -f sha=\"$RELEASE_COMMIT\"\n  fi\ndone\n"
             },
             {
               "name": "Dispatch posthog upgrade for posthog-go",
-              "if": "steps.commit-version-bump.outputs.commit-hash != ''",
+              "if": "steps.commit-version-bump.outputs.commit-hash != '' && steps.apply-changesets.outputs.root-changed == 'true'",
               "env": {
                 "PACKAGE_VERSION": "${{ steps.apply-changesets.outputs.new-version }}",
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
@@ -1337,7 +1314,6 @@
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[LOW] NO_TIMEOUT: Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -1369,22 +1345,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 44,
-          "end_line": 54,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 76,
-          "end_line": 268,
+          "end_line": 292,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1394,8 +1359,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 269,
-          "end_line": 310,
+          "start_line": 293,
+          "end_line": 334,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1405,8 +1370,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 312,
-          "end_line": 328,
+          "start_line": 336,
+          "end_line": 352,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1478,108 +1443,120 @@
       ],
       "jobs": {
         "compliance": {
-          "name": "PostHog SDK compliance tests (capture v0)",
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@27806196fa5c5ac74e9e7500bc46b74db1869f3a",
-          "with": {
-            "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
-            "adapter-context": ".",
-            "test-harness-version": "0.10.0",
-            "report-name": "sdk-compliance-report-v0"
-          }
-        },
-        "compliance-v1": {
-          "name": "PostHog SDK compliance tests (capture v1)",
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@27806196fa5c5ac74e9e7500bc46b74db1869f3a",
-          "with": {
-            "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile.v1",
-            "adapter-context": ".",
-            "test-harness-version": "0.10.0",
-            "report-name": "sdk-compliance-report-v1"
-          }
+          "name": "PostHog SDK compliance tests (${{ matrix.compression }})",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 30,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "compression": [
+                "gzip",
+                "deflate",
+                "br",
+                "zstd"
+              ]
+            }
+          },
+          "concurrency": {
+            "group": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ matrix.compression }}",
+            "cancel-in-progress": "${{ github.event_name == 'pull_request' }}"
+          },
+          "env": {
+            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.33.0@sha256:c501156720c1f5a4daab18eabd6bd29507c340e8260c26d7bd7c87acac582c2f"
+          },
+          "steps": [
+            {
+              "name": "Check out source code",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+            },
+            {
+              "name": "Pull test harness",
+              "run": "docker pull \"$HARNESS_IMAGE\""
+            },
+            {
+              "name": "Build SDK adapter",
+              "run": "docker build -f sdk_compliance_adapter/Dockerfile -t sdk-adapter:test ."
+            },
+            {
+              "name": "Start SDK adapter",
+              "run": "docker network create test-network\ndocker run -d \\\n  --name sdk-adapter \\\n  --network test-network \\\n  -e COMPRESSION=${{ matrix.compression }} \\\n  sdk-adapter:test\n"
+            },
+            {
+              "name": "Run compliance suite",
+              "run": "mkdir -p report\ndocker run --rm \\\n  --name test-harness \\\n  --network test-network \\\n  -v \"${GITHUB_WORKSPACE}/report:/report\" \\\n  \"$HARNESS_IMAGE\" \\\n  run \\\n  --adapter-url http://sdk-adapter:8080 \\\n  --mock-url http://test-harness:8081 \\\n  --output text \\\n  --report /report/sdk-compliance-report.md \\\n  --sdk-type server\n"
+            },
+            {
+              "name": "Publish report to the job summary",
+              "if": "always()",
+              "run": "if [ -f report/sdk-compliance-report.md ]; then\n  cat report/sdk-compliance-report.md >> \"$GITHUB_STEP_SUMMARY\"\nfi\n"
+            },
+            {
+              "name": "Upload compliance report",
+              "if": "always()",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "sdk-compliance-report-${{ matrix.compression }}",
+                "path": "report/sdk-compliance-report.md"
+              }
+            },
+            {
+              "name": "Show adapter logs on failure",
+              "if": "failure()",
+              "run": "docker logs sdk-adapter || true"
+            },
+            {
+              "name": "Stop containers",
+              "if": "always()",
+              "run": "docker rm -f sdk-adapter || true\ndocker network rm test-network || true\n"
+            }
+          ]
         }
       },
       "job_nodes": [
         {
           "id": "compliance",
-          "name": "PostHog SDK compliance tests (capture v0)",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [],
-          "environment": null
-        },
-        {
-          "id": "compliance-v1",
-          "name": "PostHog SDK compliance tests (capture v1)",
-          "runner": "unspecified",
-          "steps_count": 0,
+          "name": "PostHog SDK compliance tests (${{ matrix.compression }})",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
           "needs": [],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
+        "node_count": 1,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'compliance' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'compliance-v1' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'compliance' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'compliance' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'compliance' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 15,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'compliance-v1' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 25,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 31,
+          "end_line": 31,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/sdk-compliance.yml",
-          "source_job": "compliance",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/sdk-compliance.yml",
-          "source_job": "compliance-v1",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
+      "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "compliance": 0.0,
-          "compliance-v1": 0.0
+          "compliance": 0.0
         },
         "pagerank": {
-          "compliance": 0.5,
-          "compliance-v1": 0.5
+          "compliance": 1.0
         },
         "downstream_impact": {
-          "compliance": [],
-          "compliance-v1": []
+          "compliance": []
         },
         "critical_nodes": [
-          "compliance",
-          "compliance-v1"
+          "compliance"
         ],
         "max_blast_radius": 0
       }
@@ -1700,7 +1677,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1730,7 +1707,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1739,6 +1716,10 @@
               "name": "Build, vet, and test",
               "working-directory": "otel",
               "run": "go build ./...\ngo vet ./...\ngo test -race -count=1 -timeout=5m ./...\n"
+            },
+            {
+              "name": "Build and vet against the pinned posthog-go",
+              "run": "bin/build-against-pinned-core otel"
             }
           ]
         },
@@ -1765,7 +1746,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1782,7 +1763,7 @@
             },
             {
               "name": "Build and vet against the pinned posthog-go",
-              "run": "cp -r posthogmcpsdk \"$RUNNER_TEMP/pinned\"\ncd \"$RUNNER_TEMP/pinned\"\ngo mod edit -dropreplace github.com/posthog/posthog-go\nGOFLAGS=-mod=mod go build ./...\nGOFLAGS=-mod=mod go vet ./...\n"
+              "run": "bin/build-against-pinned-core posthogmcpsdk"
             }
           ]
         },
@@ -1805,7 +1786,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1817,7 +1798,7 @@
             },
             {
               "name": "Build and vet against the pinned posthog-go",
-              "run": "cp -r posthogmcpgo \"$RUNNER_TEMP/pinned\"\ncd \"$RUNNER_TEMP/pinned\"\ngo mod edit -dropreplace github.com/posthog/posthog-go -dropreplace github.com/posthog/posthog-go/posthogmcpsdk\nGOFLAGS=-mod=mod go build ./...\nGOFLAGS=-mod=mod go vet ./...\n"
+              "run": "bin/build-against-pinned-core posthogmcpgo"
             }
           ]
         },
@@ -1831,7 +1812,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "1.21"
               }
@@ -1861,7 +1842,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1899,7 +1880,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1937,7 +1918,7 @@
             },
             {
               "name": "Set up Go ${{ matrix.go-version }}",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go-version }}"
               }
@@ -1962,7 +1943,7 @@
           "id": "otel-bridge",
           "name": "OTel bridge (Go ${{ matrix.go-version }})",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [],
           "environment": null
         },
@@ -2051,7 +2032,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
           "start_line": 38,
-          "end_line": 61,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2061,8 +2042,8 @@
           "message": "Job 'mcp-go-sdk' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 62,
-          "end_line": 101,
+          "start_line": 65,
+          "end_line": 96,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2072,8 +2053,8 @@
           "message": "Job 'mcp-go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 102,
-          "end_line": 135,
+          "start_line": 98,
+          "end_line": 125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2083,8 +2064,8 @@
           "message": "Job 'public-api' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 136,
-          "end_line": 149,
+          "start_line": 127,
+          "end_line": 140,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2094,8 +2075,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 151,
-          "end_line": 180,
+          "start_line": 142,
+          "end_line": 171,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2105,8 +2086,8 @@
           "message": "Job 'race' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 181,
-          "end_line": 210,
+          "start_line": 172,
+          "end_line": 201,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2116,8 +2097,8 @@
           "message": "Job 'vet' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 211,
-          "end_line": 229,
+          "start_line": 202,
+          "end_line": 220,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2223,63 +2204,69 @@
       "line": 1
     },
     {
+      "name": "capture_ai_test",
+      "type": "module",
+      "file": "capture_ai_test.go",
+      "line": 1
+    },
+    {
+      "name": "capture_errors",
+      "type": "module",
+      "file": "capture_errors.go",
+      "line": 1
+    },
+    {
+      "name": "capture_errors_test",
+      "type": "module",
+      "file": "capture_errors_test.go",
+      "line": 1
+    },
+    {
+      "name": "capture_event",
+      "type": "module",
+      "file": "capture_event.go",
+      "line": 1
+    },
+    {
+      "name": "capture_event_test",
+      "type": "module",
+      "file": "capture_event_test.go",
+      "line": 1
+    },
+    {
+      "name": "capture_integration_test",
+      "type": "module",
+      "file": "capture_integration_test.go",
+      "line": 1
+    },
+    {
+      "name": "capture_lane",
+      "type": "module",
+      "file": "capture_lane.go",
+      "line": 1
+    },
+    {
       "name": "capture_local_eval_test",
       "type": "module",
       "file": "capture_local_eval_test.go",
       "line": 1
     },
     {
+      "name": "capture_send",
+      "type": "module",
+      "file": "capture_send.go",
+      "line": 1
+    },
+    {
+      "name": "capture_send_test",
+      "type": "module",
+      "file": "capture_send_test.go",
+      "line": 1
+    },
+    {
       "name": "capture_test",
       "type": "module",
       "file": "capture_test.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1",
-      "type": "module",
-      "file": "capture_v1.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_errors",
-      "type": "module",
-      "file": "capture_v1_errors.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_errors_test",
-      "type": "module",
-      "file": "capture_v1_errors_test.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_integration_test",
-      "type": "module",
-      "file": "capture_v1_integration_test.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_send",
-      "type": "module",
-      "file": "capture_v1_send.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_send_test",
-      "type": "module",
-      "file": "capture_v1_send_test.go",
-      "line": 1
-    },
-    {
-      "name": "capture_v1_test",
-      "type": "module",
-      "file": "capture_v1_test.go",
-      "line": 1
-    },
-    {
-      "name": "capturer",
-      "type": "module",
-      "file": "capturer.go",
       "line": 1
     },
     {
@@ -2583,6 +2570,12 @@
       "line": 1
     },
     {
+      "name": "featureflags_enrollment_test",
+      "type": "module",
+      "file": "featureflags_enrollment_test.go",
+      "line": 1
+    },
+    {
       "name": "featureflags_etag_test",
       "type": "module",
       "file": "featureflags_etag_test.go",
@@ -2598,6 +2591,12 @@
       "name": "featureflags_matching_version_test",
       "type": "module",
       "file": "featureflags_matching_version_test.go",
+      "line": 1
+    },
+    {
+      "name": "featureflags_person_metadata_test",
+      "type": "module",
+      "file": "featureflags_person_metadata_test.go",
       "line": 1
     },
     {
@@ -2721,6 +2720,12 @@
       "line": 1
     },
     {
+      "name": "lib_identity_test",
+      "type": "module",
+      "file": "lib_identity_test.go",
+      "line": 1
+    },
+    {
       "name": "logger",
       "type": "module",
       "file": "logger.go",
@@ -2766,6 +2771,12 @@
       "name": "noop_posthog",
       "type": "module",
       "file": "noop_posthog.go",
+      "line": 1
+    },
+    {
+      "name": "options",
+      "type": "module",
+      "file": "options.go",
       "line": 1
     },
     {
@@ -2925,6 +2936,108 @@
       "line": 1
     },
     {
+      "name": "version_test_override_test",
+      "type": "module",
+      "file": "version_test_override_test.go",
+      "line": 1
+    },
+    {
+      "name": "client",
+      "type": "module",
+      "file": "ai/evaluations/client.go",
+      "line": 1
+    },
+    {
+      "name": "datasets",
+      "type": "module",
+      "file": "ai/evaluations/datasets.go",
+      "line": 1
+    },
+    {
+      "name": "declarations",
+      "type": "module",
+      "file": "ai/evaluations/declarations.go",
+      "line": 1
+    },
+    {
+      "name": "docs_integration_test",
+      "type": "module",
+      "file": "ai/evaluations/docs_integration_test.go",
+      "line": 1
+    },
+    {
+      "name": "evaluations_test",
+      "type": "module",
+      "file": "ai/evaluations/evaluations_test.go",
+      "line": 1
+    },
+    {
+      "name": "example_test",
+      "type": "module",
+      "file": "ai/evaluations/example_test.go",
+      "line": 1
+    },
+    {
+      "name": "experiment",
+      "type": "module",
+      "file": "ai/evaluations/experiment.go",
+      "line": 1
+    },
+    {
+      "name": "json",
+      "type": "module",
+      "file": "ai/evaluations/json.go",
+      "line": 1
+    },
+    {
+      "name": "mutations",
+      "type": "module",
+      "file": "ai/evaluations/mutations.go",
+      "line": 1
+    },
+    {
+      "name": "pages",
+      "type": "module",
+      "file": "ai/evaluations/pages.go",
+      "line": 1
+    },
+    {
+      "name": "resources_test",
+      "type": "module",
+      "file": "ai/evaluations/resources_test.go",
+      "line": 1
+    },
+    {
+      "name": "scorer_config",
+      "type": "module",
+      "file": "ai/evaluations/scorer_config.go",
+      "line": 1
+    },
+    {
+      "name": "scorers",
+      "type": "module",
+      "file": "ai/evaluations/scorers.go",
+      "line": 1
+    },
+    {
+      "name": "snapshot",
+      "type": "module",
+      "file": "ai/evaluations/snapshot.go",
+      "line": 1
+    },
+    {
+      "name": "upload",
+      "type": "module",
+      "file": "ai/evaluations/upload.go",
+      "line": 1
+    },
+    {
+      "name": "upload_test",
+      "type": "module",
+      "file": "ai/evaluations/upload_test.go",
+      "line": 1
+    },
+    {
       "name": "main",
       "type": "module",
       "file": "cmd/cli/main.go",
@@ -3006,6 +3119,12 @@
       "name": "main",
       "type": "module",
       "file": "internal/cmd/reference/main.go",
+      "line": 1
+    },
+    {
+      "name": "main_test",
+      "type": "module",
+      "file": "internal/cmd/reference/main_test.go",
       "line": 1
     },
     {
@@ -3141,6 +3260,12 @@
       "line": 1
     },
     {
+      "name": "lib_test",
+      "type": "module",
+      "file": "posthogmcp/lib_test.go",
+      "line": 1
+    },
+    {
       "name": "optional_event",
       "type": "module",
       "file": "posthogmcp/optional_event.go",
@@ -3249,6 +3374,12 @@
       "line": 1
     },
     {
+      "name": "client_conversation_test",
+      "type": "module",
+      "file": "posthogmcpgo/client_conversation_test.go",
+      "line": 1
+    },
+    {
       "name": "doc",
       "type": "module",
       "file": "posthogmcpgo/doc.go",
@@ -3315,9 +3446,21 @@
       "line": 1
     },
     {
+      "name": "client_conversation_test",
+      "type": "module",
+      "file": "posthogmcpsdk/client_conversation_test.go",
+      "line": 1
+    },
+    {
       "name": "conversation_test",
       "type": "module",
       "file": "posthogmcpsdk/conversation_test.go",
+      "line": 1
+    },
+    {
+      "name": "disabled",
+      "type": "module",
+      "file": "posthogmcpsdk/disabled.go",
       "line": 1
     },
     {
@@ -3418,10 +3561,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.45,
+    "overall_score": 64.51,
     "overall_grade": "D",
-    "technical_debt_score": 33.55,
-    "remediation_hours": 30.39,
+    "technical_debt_score": 35.49,
+    "remediation_hours": 65.37,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3432,10 +3575,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 14.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=4, pipeline_security_findings=0"
+        "details": "vulnerabilities=36, secrets=4, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3453,17 +3596,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 90.73,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=124, outdated=0, vulnerable=23, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 21.0,
+        "score": 36.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=11, operational_antipatterns=27, parallel_branches=True"
+        "details": "workflows=11, operational_antipatterns=22, parallel_branches=True"
       }
     }
   },
@@ -3479,7 +3622,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6888"
+      ]
     },
     {
       "name": "github.com/goccy/go-json",
@@ -3557,7 +3702,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-259r-337f-4rfw",
+        "GO-2026-5841",
+        "GO-2026-6865"
+      ]
     },
     {
       "name": "github.com/orian/flakyhttp",
@@ -3609,7 +3758,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5024"
+      ]
     },
     {
       "name": "golang.org/x/text",
@@ -3622,7 +3773,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5970",
+        "GO-2026-6629"
+      ]
     },
     {
       "name": "github.com/cpuguy83/go-md2man/v2",
@@ -3690,10 +3844,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/posthog/posthog-go",
-      "version": "1.44.1",
+      "name": "github.com/posthog/posthog-go/v2",
+      "version": "2.6.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
       "manifest_file": "otel/go.mod",
       "line": 6,
       "is_direct": true,
@@ -3713,7 +3867,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6975"
+      ]
     },
     {
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
@@ -3739,7 +3895,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-q7gw-24fr-5p69",
+        "GO-2026-6974"
+      ]
     },
     {
       "name": "go.opentelemetry.io/otel/trace",
@@ -3752,7 +3911,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-q7gw-24fr-5p69",
+        "GO-2026-6974"
+      ]
     },
     {
       "name": "go.opentelemetry.io/proto/otlp",
@@ -3791,7 +3953,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6888"
+      ]
     },
     {
       "name": "github.com/goccy/go-json",
@@ -3830,7 +3994,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6865"
+      ]
     },
     {
       "name": "github.com/cenkalti/backoff/v5",
@@ -3960,7 +4126,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6603",
+        "GO-2026-6610",
+        "GO-2026-6611",
+        "GO-2026-6612",
+        "GO-2026-6617",
+        "GO-2026-6860",
+        "GO-2026-6866"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -4441,7 +4615,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-r825-w8mm-5pxw"
+      ]
     },
     {
       "name": "package-manager-detector",
@@ -4506,7 +4684,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-pqg4-j6r4-53mv"
+      ]
     },
     {
       "name": "sisteransi",
@@ -4584,7 +4764,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6911"
+      ]
     },
     {
       "name": "github.com/modelcontextprotocol/go-sdk",
@@ -4600,10 +4782,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/posthog/posthog-go",
-      "version": "1.44.1",
+      "name": "github.com/posthog/posthog-go/posthogmcpsdk/v2",
+      "version": "2.0.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
       "manifest_file": "posthogmcpgo/go.mod",
       "line": 9,
       "is_direct": true,
@@ -4613,10 +4795,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/posthog/posthog-go/posthogmcpsdk",
-      "version": "1.39.0",
+      "name": "github.com/posthog/posthog-go/v2",
+      "version": "2.6.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk@1.39.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
       "manifest_file": "posthogmcpgo/go.mod",
       "line": 10,
       "is_direct": true,
@@ -4649,7 +4831,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6888"
+      ]
     },
     {
       "name": "github.com/davecgh/go-spew",
@@ -4714,7 +4898,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6865"
+      ]
     },
     {
       "name": "github.com/pmezard/go-difflib",
@@ -4818,7 +5004,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5024"
+      ]
     },
     {
       "name": "golang.org/x/text",
@@ -4831,7 +5019,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5970",
+        "GO-2026-6629"
+      ]
     },
     {
       "name": "gopkg.in/yaml.v3",
@@ -4873,10 +5064,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/posthog/posthog-go",
-      "version": "1.44.1",
+      "name": "github.com/posthog/posthog-go/v2",
+      "version": "2.6.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
       "manifest_file": "posthogmcpsdk/go.mod",
       "line": 8,
       "is_direct": true,
@@ -4909,7 +5100,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6888"
+      ]
     },
     {
       "name": "github.com/davecgh/go-spew",
@@ -4974,7 +5167,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6865"
+      ]
     },
     {
       "name": "github.com/pmezard/go-difflib",
@@ -5052,7 +5247,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5024"
+      ]
     },
     {
       "name": "golang.org/x/text",
@@ -5065,7 +5262,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5970",
+        "GO-2026-6629"
+      ]
     },
     {
       "name": "gopkg.in/yaml.v3",
@@ -5081,15 +5281,484 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6888",
+      "package": "github.com/andybalholm/brotli",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "installed_version": "1.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 6
+    },
+    {
+      "id": "GHSA-259r-337f-4rfw",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.17.11",
+      "installed_version": "1.17.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 12
+    },
+    {
+      "id": "GO-2026-5841",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.17.11",
+      "installed_version": "1.17.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 12
+    },
+    {
+      "id": "GO-2026-6865",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.17.11",
+      "installed_version": "1.17.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 12
+    },
+    {
+      "id": "GO-2026-5024",
+      "package": "golang.org/x/sys",
+      "purl": "pkg:golang/golang.org/x/sys@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 16
+    },
+    {
+      "id": "GO-2026-5970",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 17
+    },
+    {
+      "id": "GO-2026-6629",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 17
+    },
+    {
+      "id": "GO-2026-6975",
+      "package": "go.opentelemetry.io/otel",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+      "installed_version": "1.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 7
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "package": "go.opentelemetry.io/otel/sdk",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "installed_version": "1.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 9
+    },
+    {
+      "id": "GO-2026-6974",
+      "package": "go.opentelemetry.io/otel/sdk",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "installed_version": "1.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 9
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "package": "go.opentelemetry.io/otel/trace",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "installed_version": "1.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 10
+    },
+    {
+      "id": "GO-2026-6974",
+      "package": "go.opentelemetry.io/otel/trace",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "installed_version": "1.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 10
+    },
+    {
+      "id": "GO-2026-6888",
+      "package": "github.com/andybalholm/brotli",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "installed_version": "1.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 16
+    },
+    {
+      "id": "GO-2026-6865",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "installed_version": "1.18.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 19
+    },
+    {
+      "id": "GO-2026-6603",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6610",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6611",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6612",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6617",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6860",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/go.mod",
+      "line": 32
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 137
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 137
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "launch-editor",
+      "purl": "pkg:npm/launch-editor@2.14.1",
+      "installed_version": "2.14.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 137
+    },
+    {
+      "id": "GHSA-pqg4-j6r4-53mv",
+      "package": "shell-quote",
+      "purl": "pkg:npm/shell-quote@1.10.0",
+      "installed_version": "1.10.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 155
+    },
+    {
+      "id": "GO-2026-6911",
+      "package": "github.com/mark3labs/mcp-go",
+      "purl": "pkg:golang/github.com/mark3labs/mcp-go@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 7
+    },
+    {
+      "id": "GO-2026-6888",
+      "package": "github.com/andybalholm/brotli",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "installed_version": "1.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 15
+    },
+    {
+      "id": "GO-2026-6865",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "installed_version": "1.18.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 20
+    },
+    {
+      "id": "GO-2026-5024",
+      "package": "golang.org/x/sys",
+      "purl": "pkg:golang/golang.org/x/sys@0.41.0",
+      "installed_version": "0.41.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 28
+    },
+    {
+      "id": "GO-2026-5970",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 29
+    },
+    {
+      "id": "GO-2026-6629",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpgo/go.mod",
+      "line": 29
+    },
+    {
+      "id": "GO-2026-6888",
+      "package": "github.com/andybalholm/brotli",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "installed_version": "1.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpsdk/go.mod",
+      "line": 13
+    },
+    {
+      "id": "GO-2026-6865",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "installed_version": "1.18.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpsdk/go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-5024",
+      "package": "golang.org/x/sys",
+      "purl": "pkg:golang/golang.org/x/sys@0.41.0",
+      "installed_version": "0.41.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpsdk/go.mod",
+      "line": 24
+    },
+    {
+      "id": "GO-2026-5970",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpsdk/go.mod",
+      "line": 25
+    },
+    {
+      "id": "GO-2026-6629",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.21.0",
+      "installed_version": "0.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "posthogmcpsdk/go.mod",
+      "line": 25
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthogmcp/analytics_test.go",
-      "start_line": 282,
-      "end_line": 282,
+      "start_line": 364,
+      "end_line": 364,
       "redacted_snippet": "token := \"phc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -5136,6 +5805,13 @@
       "target": "Release",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "0b086a86-712e-40d8-8511-38d0b0acb25f",
+      "source_type": "code_module",
+      "target": "sdk-compliance.yml#compliance",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "otel",
@@ -5189,13 +5865,6 @@
     {
       "source": "posthogmcpsdk",
       "source_type": "code_module",
-      "target": "unit-tests.yml#mcp-go",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "posthogmcpsdk",
-      "source_type": "code_module",
       "target": "unit-tests.yml#mcp-go-sdk",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
@@ -5210,14 +5879,14 @@
     {
       "source": "sdk_compliance_adapter",
       "source_type": "code_module",
-      "target": "sdk_compliance_adapter/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
+      "target": "sdk-compliance.yml#compliance",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "sdk_compliance_adapter",
       "source_type": "code_module",
-      "target": "sdk_compliance_adapter/Dockerfile.v1",
+      "target": "sdk_compliance_adapter/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -5227,6 +5896,20 @@
       "target": "sdk_compliance_adapter/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "sdk_compliance_adapter/Dockerfile",
+      "source_type": "container",
+      "target": "sdk-compliance.yml#compliance",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "sdk_compliance_adapter/docker-compose.yml",
+      "source_type": "container",
+      "target": "sdk-compliance.yml#compliance",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     }
   ],
   "workspace_packages": [],

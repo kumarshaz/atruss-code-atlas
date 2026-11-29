@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "cayenne",
-  "sha": "db4e883ee1caa7ab343b7f638f8c0b1ee923af8a",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "63a5b8b219500c9f5187d0483916998736459cf4",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "build-mac.yml",
@@ -188,17 +188,6 @@
           "start_line": 98,
           "end_line": 114,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-dist.yml",
-          "start_line": 204,
-          "end_line": 212,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

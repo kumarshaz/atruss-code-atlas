@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for saleor/saleor-platform
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — saleor/saleor-platform
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -74,12 +75,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4ebb4501_6ce2_4f68_89ab_03b2f18490e6["4ebb4501-6ce2-4f68-89ab-03b2f18490e6"]:::atlasCategory
+        mod_b7279971_f648_489f_b655_5499418e6c03["b7279971-f648-489f-b655-5499418e6c03"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
@@ -87,18 +89,19 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_platform_yml_verify_pull_request["test-platform.yml#verify_pull_request"]:::atlasJob
     end
-    mod_4ebb4501_6ce2_4f68_89ab_03b2f18490e6 -->|BUILT_BY| job_test_platform_yml_verify_pull_request
-    mod_4ebb4501_6ce2_4f68_89ab_03b2f18490e6 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_b7279971_f648_489f_b655_5499418e6c03 -->|BUILT_BY| job_test_platform_yml_verify_pull_request
+    mod_b7279971_f648_489f_b655_5499418e6c03 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `4ebb4501-6ce2-4f68-89ab-03b2f18490e6` (code_module) --[BUILT_BY]--> `test-platform.yml#verify_pull_request` (ci_job)
-- `4ebb4501-6ce2-4f68-89ab-03b2f18490e6` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `b7279971-f648-489f-b655-5499418e6c03` (code_module) --[BUILT_BY]--> `test-platform.yml#verify_pull_request` (ci_job)
+- `b7279971-f648-489f-b655-5499418e6c03` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — saleor/saleor-platform
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-calls
 # Repository Architecture Analysis: mattermost/mattermost-plugin-calls
 
 ## Metadata
-- **SHA**: `8471c9814ce905bb42851bbf197716a8e3df5488`
+- **SHA**: `fc54f17ec647757b35ec2da7b4186b1158220884`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.96
 - **avg_cyclomatic_complexity**: 3.21
-- **component_count**: 311
+- **component_count**: 312
 - **dead_code_count**: 75
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 87.16
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 323
+- **files_analyzed**: 324
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 51084
+- **loc**: 51097
 - **max_cognitive_complexity**: 172
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 41339
-- **test_file_count**: 221
+- **sloc**: 41345
+- **test_file_count**: 222
 
 # Architecture: mattermost/mattermost-plugin-calls
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-calls`
-- **SHA**: `8471c9814ce905bb42851bbf197716a8e3df5488`
+- **SHA**: `fc54f17ec647757b35ec2da7b4186b1158220884`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-calls
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/mattermost-plugin-calls
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost-plugin-calls (311 components)"]):::atlasRoot
-    subgraph sg_dir_0_webapp["webapp (291)"]
+    repo_root(["mattermost/mattermost-plugin-calls (312 components)"]):::atlasRoot
+    subgraph sg_dir_0_webapp["webapp (292)"]
       direction TB
-      dir_0_webapp["webapp (291)"]:::atlasCategory
-      sub_0_0_src["src (290)"]:::atlasWorkflow
+      dir_0_webapp["webapp (292)"]:::atlasCategory
+      sub_0_0_src["src (291)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_1__module_root_
@@ -70,9 +71,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 311 across 5 module group(s):
+Showing top 60 representative components out of 312 across 5 module group(s):
 
-- **Module `webapp`** (291 components — UI_COMPONENT: 288, SERVICE: 2, MODULE: 1)
+- **Module `webapp`** (292 components — UI_COMPONENT: 289, SERVICE: 2, MODULE: 1)
 - **Module `server`** (11 components — module: 11)
 - **Module `lt`** (6 components — module: 6)
 - **Module `e2e`** (2 components — MODULE: 1, module: 1)
@@ -141,17 +142,17 @@ Showing top 60 representative components out of 311 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.43/100)
-- **Technical Debt Score**: 46.57
-- **Estimated Remediation Effort**: 87.32h
+- **Overall Grade**: `F` (45.14/100)
+- **Technical Debt Score**: 54.86
+- **Estimated Remediation Effort**: 534.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 29.16 | 0.20 | avg_cc=3.21, max_cc=110, duplication=87.16%, dead_code=75 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=3980, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.04 | 0.15 | dependencies=3976, outdated=0, vulnerable=235, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.96, max_cognitive=172, fitness_violations=3, oversized_files=13 |
-| Pipeline Health | `F` | 49.00 | 0.15 | workflows=5, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 46.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=6 |
+| Pipeline Health | `F` | 58.00 | 0.15 | workflows=5, operational_antipatterns=9, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=447, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -162,54 +163,97 @@ Showing top 60 representative components out of 311 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 3980 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 3976 | **Vulnerabilities**: 447 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34rh-wp3j-6cxc`** `github.com/pion/stun/v3` `3.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34rh-wp3j-6cxc`** `github.com/pion/stun/v3` `3.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `5.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.74.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.74.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.74.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.74.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `2.4.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Masterminds/semver` `1.5.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go` `1.50.3` (golang, `lt/go.mod`)
+- `github.com/aws/aws-sdk-go` `1.55.8` (golang, `lt/go.mod`)
 - `github.com/gorilla/mux` `1.8.1` (golang, `go.mod`)
-- `github.com/grafana/pyroscope-go/godeltaprof` `0.1.8` (golang, `go.mod`)
+- `github.com/grafana/pyroscope-go/godeltaprof` `0.1.12` (golang, `go.mod`)
 - `github.com/hajimehoshi/go-mp3` `0.3.4` (golang, `lt/go.mod`)
-- `github.com/jmoiron/sqlx` `1.3.5` (golang, `go.mod`)
+- `github.com/jmoiron/sqlx` `1.4.0` (golang, `go.mod`)
 - `github.com/lib/pq` `1.12.3` (golang, `go.mod`)
-- `github.com/mattermost/calls-offloader` `0.9.4` (golang, `go.mod`)
-- `github.com/mattermost/calls-recorder` `0.8.8` (golang, `go.mod`)
-- `github.com/mattermost/calls-transcriber` `0.7.1` (golang, `go.mod`)
-- `github.com/mattermost/logr/v2` `2.0.22` (golang, `go.mod`)
+- `github.com/mattermost/calls-offloader` `0.9.6` (golang, `go.mod`)
+- `github.com/mattermost/calls-recorder` `0.8.13` (golang, `go.mod`)
+- `github.com/mattermost/calls-transcriber` `1.0.1` (golang, `go.mod`)
+- `github.com/mattermost/logr/v2` `2.0.25` (golang, `go.mod`)
 - `github.com/mattermost/mattermost-plugin-calls/server/public` `0.0.3` (golang, `go.mod`)
 - `github.com/mattermost/mattermost/server/public` `0.1.10` (golang, `lt/go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.4.2` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.0` (golang, `go.mod`)
 - `github.com/mattermost/morph` `1.1.0` (golang, `go.mod`)
-- `github.com/mattermost/rtcd` `1.2.2` (golang, `lt/go.mod`)
 - `github.com/mattermost/rtcd` `1.2.6` (golang, `go.mod`)
-- `github.com/mattermost/squirrel` `0.2.0` (golang, `go.mod`)
+- `github.com/mattermost/rtcd` `1.2.6` (golang, `lt/go.mod`)
+- `github.com/mattermost/squirrel` `0.5.0` (golang, `go.mod`)
 - `github.com/pion/rtp` `1.10.1` (golang, `lt/go.mod`)
 - `github.com/pion/webrtc/v4` `4.2.6` (golang, `lt/go.mod`)
 - `github.com/pkg/errors` `0.9.1` (golang, `go.mod`)
-- `github.com/prometheus/client_golang` `1.16.0` (golang, `go.mod`)
-- `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
+- `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
+- `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.8.4` (golang, `server/public/go.mod`)
-- `github.com/testcontainers/testcontainers-go` `0.34.0` (golang, `go.mod`)
-- `github.com/testcontainers/testcontainers-go/modules/postgres` `0.34.0` (golang, `go.mod`)
-- `golang.org/x/time` `0.10.0` (golang, `go.mod`)
+- `github.com/testcontainers/testcontainers-go` `0.45.0` (golang, `go.mod`)
+- `github.com/testcontainers/testcontainers-go/modules/postgres` `0.45.0` (golang, `go.mod`)
+- `golang.org/x/time` `0.16.0` (golang, `go.mod`)
 - `gopkg.in/hraban/opus.v2` `2.0.0-20230925203106-0188a62cb302` (golang, `lt/go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
 - `@babel/core` `7.16.0` (npm, `standalone/package-lock.json`)
-- ... (+3950 more dependencies)
+- ... (+3946 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
+        mod_447a9ba1_6d92_4dc6_a26c_0d74aa3a488a["447a9ba1-6d92-4dc6-a26c-0d74aa3a488a"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_e2e_docker["e2e/docker"]:::atlasCategory
-        mod_ef7f3e1b_61a3_4e74_a478_bd97f8e6236c["ef7f3e1b-61a3-4e74-a478-bd97f8e6236c"]:::atlasCategory
         mod_lt["lt"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -227,13 +271,13 @@ flowchart LR
     end
     job_generate_e2e_report_yml_generate_report -->|DEPLOYS_TO| env_aws
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
+    mod_447a9ba1_6d92_4dc6_a26c_0d74aa3a488a -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|DEPLOYED_BY| job_e2e_yml_build_rtcd_image
     mod_e2e -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_e2e -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art_e2e_docker_docker_compose_yaml
-    mod_ef7f3e1b_61a3_4e74_a478_bd97f8e6236c -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_lt -->|BUILT_BY| job_ci_yml_lt
     mod_lt -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_lt -->|PACKAGED_BY| art__cursor_Dockerfile
@@ -243,13 +287,13 @@ flowchart LR
 
 - `generate-e2e-report.yml#generate-report` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
+- `447a9ba1-6d92-4dc6-a26c-0d74aa3a488a` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `e2e.yml#build-rtcd-image` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `e2e` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `e2e/docker/docker-compose.yaml` (container)
-- `ef7f3e1b-61a3-4e74-a478-bd97f8e6236c` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `lt` (code_module) --[BUILT_BY]--> `ci.yml#lt` (ci_job)
 - `lt` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `lt` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
@@ -261,6 +305,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/mattermost-plugin-calls
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for grafana/alloy-modules
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/alloy-modules
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -85,12 +86,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885["a7319cb2-b1aa-4783-b43f-b3f0b948c885"]:::atlasCategory
+        mod_fb090291_025a_48f9_92e0_68c82e2613d7["fb090291-025a-48f9-92e0-68c82e2613d7"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_auto_approve_dependabot_yml_dependabot["auto-approve-dependabot.yml#dependabot"]:::atlasJob
@@ -100,26 +102,27 @@ flowchart LR
         job_pr_labeler_yml_triage["pr-labeler.yml#triage"]:::atlasJob
         job_stale_branches_yml_stale_branches["stale-branches.yml#stale_branches"]:::atlasJob
     end
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_auto_approve_dependabot_yml_dependabot
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_auto_merge_yml_automerge
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_auto_tag_yml_build
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_issue_labeler_yml_triage
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_pr_labeler_yml_triage
-    mod_a7319cb2_b1aa_4783_b43f_b3f0b948c885 -->|BUILT_BY| job_stale_branches_yml_stale_branches
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_auto_approve_dependabot_yml_dependabot
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_auto_merge_yml_automerge
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_auto_tag_yml_build
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_issue_labeler_yml_triage
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_pr_labeler_yml_triage
+    mod_fb090291_025a_48f9_92e0_68c82e2613d7 -->|BUILT_BY| job_stale_branches_yml_stale_branches
 ```
 
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `auto-approve-dependabot.yml#dependabot` (ci_job)
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `auto-merge.yml#automerge` (ci_job)
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `auto-tag.yml#build` (ci_job)
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `issue-labeler.yml#triage` (ci_job)
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `pr-labeler.yml#triage` (ci_job)
-- `a7319cb2-b1aa-4783-b43f-b3f0b948c885` (code_module) --[BUILT_BY]--> `stale-branches.yml#stale_branches` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `auto-approve-dependabot.yml#dependabot` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `auto-merge.yml#automerge` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `auto-tag.yml#build` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `issue-labeler.yml#triage` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `pr-labeler.yml#triage` (ci_job)
+- `fb090291-025a-48f9-92e0-68c82e2613d7` (code_module) --[BUILT_BY]--> `stale-branches.yml#stale_branches` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/alloy-modules
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

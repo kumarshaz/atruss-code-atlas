@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 # Repository Architecture Analysis: mastodon/mastodon
 
 ## Metadata
-- **SHA**: `296ca2874f3b7c02e79d2041b54f352a392f17ba`
+- **SHA**: `b883ea22f980049fbcde03bd4e4e82a7bc22470f`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.43
 - **file_complexities**: 9 entry(ies)
-- **files_analyzed**: 3369
+- **files_analyzed**: 3380
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Ruby on Rails
 - **import_edges**: 40 entry(ies)
-- **loc**: 198442
+- **loc**: 199029
 - **max_cognitive_complexity**: 287
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 148598
+- **sloc**: 149038
 - **test_file_count**: 34
 
 # Architecture: mastodon/mastodon
 
 ## Context
 - **Repository**: `mastodon/mastodon`
-- **SHA**: `296ca2874f3b7c02e79d2041b54f352a392f17ba`
+- **SHA**: `b883ea22f980049fbcde03bd4e4e82a7bc22470f`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mastodon/mastodon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -78,7 +79,6 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **GET_metrics** (`streaming/index.js`): API_ROUTE
 - **about_controller** (`app/controllers/about_controller.rb`): module
 - **about_controller** (`app/controllers/admin/settings/about_controller.rb`): module
-- **account_actions_controller** (`app/controllers/admin/account_actions_controller.rb`): module
 - **account_actions_controller** (`app/controllers/api/v1/admin/account_actions_controller.rb`): module
 - **account_moderation_notes_controller** (`app/controllers/admin/account_moderation_notes_controller.rb`): module
 - **accounts_controller** (`app/controllers/accounts_controller.rb`): module
@@ -132,20 +132,21 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **content_retention_controller** (`app/controllers/admin/settings/content_retention_controller.rb`): module
 - **contexts_controller** (`app/controllers/activitypub/contexts_controller.rb`): module
 - **contexts_controller** (`app/controllers/api/v1/statuses/contexts_controller.rb`): module
+- **continuations_controller** (`app/controllers/api/fasp/data_sharing/v0/continuations_controller.rb`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.78/100)
-- **Technical Debt Score**: 55.22
-- **Estimated Remediation Effort**: 62.89h
+- **Overall Grade**: `F` (48.81/100)
+- **Technical Debt Score**: 51.19
+- **Estimated Remediation Effort**: 133.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 64.16 | 0.20 | avg_cc=5.55, max_cc=110, duplication=0.43%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=316, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.85 | 0.15 | dependencies=317, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `F` | 33.00 | 0.15 | avg_cognitive=14.35, max_cognitive=287, fitness_violations=2, oversized_files=1 |
-| Pipeline Health | `F` | 25.00 | 0.15 | workflows=22, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=4, pipeline_security_findings=17 |
+| Pipeline Health | `F` | 55.00 | 0.15 | workflows=22, operational_antipatterns=11, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=77, secrets=4, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -158,13 +159,55 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 316 | **Vulnerabilities**: 0 | **Secrets**: 4
+- **Dependencies Parsed**: 317 | **Vulnerabilities**: 77 | **Secrets**: 4
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2j9c-9vmv-7m39`** `rack-cors` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vqw-3mp8-cgmx`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2x63-gw47-w4mm`** `websocket-driver` `0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xgq-q749-89fq`** `aws-sdk-s3` `1.123` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-33ph-fccm-39pj`** `websocket-driver` `0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-33vf-4xgg-9r58`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34hf-g744-jw64`** `i18n` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-353f-x4gh-cqq8`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3w22-6jfg-527w`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-47m2-wp7j-p9vc`** `rubyzip` `3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48w2-rm65-62xx`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4p39-36wj-23h4`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-539f-xcgw-2gjg`** `addressable` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-57hq-95w6-v4fc`** `devise` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5prr-v3j2-97mh`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5v8h-3h3q-446p`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5w6v-399v-w3cc`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68xg-gqqm-vgj8`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6wx8-w4f5-wwcr`** `concurrent-ruby` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73rf-6mrf-759q`** `devise` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-746g-3gfp-hfhw`** `devise` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-785g-282q-pwvx`** `rack-cors` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7w2c-w47h-789w`** `doorkeeper` `5.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7xx3-m584-x994`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-84j7-475p-hp8v`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8678-w3jw-xfc2`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8gmh-2hhj-2hv9`** `addressable` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8j3g-f24p-4mpw`** `websocket-driver` `0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9crm-g4mf-wc5j`** `addressable` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9cv2-cfxc-v4v2`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9f42-57jx-vpp3`** `addressable` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9hf4-67fc-4vf4`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2f4-cvqm-65w2`** `puma` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c4rq-3m3g-8wgx`** `nokogiri` `1.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cmh9-rx85-xj38`** `sidekiq-unique-jobs` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cvp8-5r8g-fhvq`** `omniauth-saml` `2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fcjw-8rhj-gwwc`** `devise` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fhx8-5c23-x7x5`** `sidekiq-unique-jobs` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghhp-3qvg-889p`** `websocket-driver` `0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h27x-rffw-24p4`** `addressable` `2.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:2` (`ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=fkSx***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:3` (`ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=r0hv***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:4` (`ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=PhdF***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:417` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:415` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
 
 ### Inventory Sample
 - `active_model_serializers` `0.10` (gem, `Gemfile`)
@@ -197,19 +240,20 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - `devise-two-factor` `*` (gem, `Gemfile`)
 - `devise_pam_authenticatable2` `9.2` (gem, `Gemfile`)
 - `discard` `2.0` (gem, `Gemfile`)
-- ... (+286 more dependencies)
+- ... (+287 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_70293a41_3f23_45a7_8cdf_ea568d8d99f3["70293a41-3f23-45a7-8cdf-ea568d8d99f3"]:::atlasCategory
+        mod_904822e8_46de_4255_a224_2b2cb282bd6c["904822e8-46de-4255-a224-2b2cb282bd6c"]:::atlasCategory
         mod_streaming["streaming"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -224,10 +268,10 @@ flowchart LR
         job_test_ruby_yml_test_e2e["test-ruby.yml#test-e2e"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_70293a41_3f23_45a7_8cdf_ea568d8d99f3 -->|BUILT_BY| job_build_container_image_yml_build_image
-    mod_70293a41_3f23_45a7_8cdf_ea568d8d99f3 -->|PACKAGED_BY| art_____inputs_file_to_build___
-    mod_70293a41_3f23_45a7_8cdf_ea568d8d99f3 -->|PACKAGED_BY| art_Dockerfile
-    mod_70293a41_3f23_45a7_8cdf_ea568d8d99f3 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_904822e8_46de_4255_a224_2b2cb282bd6c -->|BUILT_BY| job_build_container_image_yml_build_image
+    mod_904822e8_46de_4255_a224_2b2cb282bd6c -->|PACKAGED_BY| art_____inputs_file_to_build___
+    mod_904822e8_46de_4255_a224_2b2cb282bd6c -->|PACKAGED_BY| art_Dockerfile
+    mod_904822e8_46de_4255_a224_2b2cb282bd6c -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|BUILT_BY| job_test_ruby_yml_test_e2e
     mod_streaming -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|PACKAGED_BY| art_streaming_Dockerfile
@@ -235,10 +279,10 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `70293a41-3f23-45a7-8cdf-ea568d8d99f3` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
-- `70293a41-3f23-45a7-8cdf-ea568d8d99f3` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
-- `70293a41-3f23-45a7-8cdf-ea568d8d99f3` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `70293a41-3f23-45a7-8cdf-ea568d8d99f3` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `904822e8-46de-4255-a224-2b2cb282bd6c` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
+- `904822e8-46de-4255-a224-2b2cb282bd6c` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
+- `904822e8-46de-4255-a224-2b2cb282bd6c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `904822e8-46de-4255-a224-2b2cb282bd6c` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[BUILT_BY]--> `test-ruby.yml#test-e2e` (ci_job)
 - `streaming` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[PACKAGED_BY]--> `streaming/Dockerfile` (container)
@@ -249,6 +293,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mastodon/mastodon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

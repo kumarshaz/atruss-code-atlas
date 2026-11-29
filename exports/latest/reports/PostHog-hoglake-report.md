@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/hoglake
 # Repository Architecture Analysis: PostHog/hoglake
 
 ## Metadata
-- **SHA**: `91bd3373eaf9271227506f7436ff4bc3ed2f4811`
+- **SHA**: `b51cf162c79b4db7e651a1797140f5ecd42eb940`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.47
-- **avg_cyclomatic_complexity**: 7.43
-- **component_count**: 57
+- **avg_cognitive_complexity**: 6.17
+- **avg_cyclomatic_complexity**: 7.85
+- **component_count**: 59
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 79.91
+- **duplication_pct**: 80.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 927
+- **files_analyzed**: 1020
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 366534
-- **max_cognitive_complexity**: 460
-- **max_cyclomatic_complexity**: 690
-- **sloc**: 273588
-- **test_file_count**: 1708
+- **loc**: 408387
+- **max_cognitive_complexity**: 503
+- **max_cyclomatic_complexity**: 655
+- **sloc**: 309077
+- **test_file_count**: 1791
 
 # Architecture: PostHog/hoglake
 
 ## Context
 - **Repository**: `PostHog/hoglake`
-- **SHA**: `91bd3373eaf9271227506f7436ff4bc3ed2f4811`
+- **SHA**: `b51cf162c79b4db7e651a1797140f5ecd42eb940`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/hoglake
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/hoglake
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/hoglake (57 components)"]):::atlasRoot
-    subgraph sg_dir_0_webui["webui (34)"]
+    repo_root(["PostHog/hoglake (59 components)"]):::atlasRoot
+    subgraph sg_dir_0_webui["webui (36)"]
       direction TB
-      dir_0_webui["webui (34)"]:::atlasCategory
-      sub_0_0_src["src (33)"]:::atlasWorkflow
+      dir_0_webui["webui (36)"]:::atlasCategory
+      sub_0_0_src["src (35)"]:::atlasWorkflow
       dir_0_webui --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webui --> sub_0_1__module_root_
@@ -110,7 +111,7 @@ graph TD;
 - **CopyButton** (`webui/src/components/CopyButton.tsx`): UI_COMPONENT
 - **ErrorBox** (`webui/src/components/ErrorBox.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **Layout** (`webui/src/components/Layout.tsx`): UI_COMPONENT (deps: AuthStatus, OperatorTokenNotice, SignInPanel)
-- **PartitionLookupPanel** (`webui/src/components/PartitionLookupPanel.tsx`): UI_COMPONENT (deps: ChangeBadge, CopyButton, ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
+- **PartitionLookupPanel** (`webui/src/components/PartitionLookupPanel.tsx`): UI_COMPONENT (deps: ChangeBadge, CopyButton, ErrorBox, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
 - **SkeletonRows** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
 - **SkeletonBlock** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
 - **SnapshotId** (`webui/src/components/SnapshotId.tsx`): UI_COMPONENT
@@ -118,6 +119,8 @@ graph TD;
 - **TimeSeriesChart** (`webui/src/components/TimeSeriesChart.tsx`): UI_COMPONENT
 - **StatsStateBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
 - **ChangeBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **RemoteBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **RemoteLine** (`webui/src/components/badges.tsx`): UI_COMPONENT
 - **RunStateBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **RunOutcomeBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **RunSummary** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
@@ -125,37 +128,37 @@ graph TD;
 - **RunsTable** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **LedgerUnavailableNotice** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **EXPIRY_WARNING_SECONDS** (`webui/src/lib/auth.ts`): UI_COMPONENT
-- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
+- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RemoteBadge, RemoteLine, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
 - **CatalogsPage** (`webui/src/pages/CatalogsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
 - **CentralMaintenancePage** (`webui/src/pages/CentralMaintenancePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows)
 - **ConsumersPage** (`webui/src/pages/ConsumersPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
 - **DatabasePage** (`webui/src/pages/DatabasePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, SignInPanel, SkeletonBlock, SkeletonRows, SortableTh)
 - **MaintenancePage** (`webui/src/pages/MaintenancePage.tsx`): UI_COMPONENT (deps: ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId)
 - **MetricsPage** (`webui/src/pages/MetricsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, SignInPanel, SkeletonBlock, SkeletonRows, TimeSeriesChart)
-- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: ClampedText, ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
+- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, ErrorBox, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
 - **PartitionsPage** (`webui/src/pages/PartitionsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SortableTh)
-- **TablePage** (`webui/src/pages/TablePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, CopyButton, ErrorBox, PartitionLookupPanel, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
+- **TablePage** (`webui/src/pages/TablePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, CopyButton, ErrorBox, PartitionLookupPanel, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.89/100)
-- **Technical Debt Score**: 63.11
-- **Estimated Remediation Effort**: 130.01h
+- **Overall Grade**: `F` (36.07/100)
+- **Technical Debt Score**: 63.93
+- **Estimated Remediation Effort**: 253.32h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.28 | 0.20 | avg_cc=7.43, max_cc=690, duplication=79.91%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=565, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 35.59 | 0.15 | avg_cognitive=5.47, max_cognitive=460, fitness_violations=3, oversized_files=25 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=26, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=14, pipeline_security_findings=1 |
+| Code Quality | `F` | 28.60 | 0.20 | avg_cc=7.85, max_cc=655, duplication=80.45%, dead_code=1 |
+| Dependency Health | `A` | 98.87 | 0.15 | dependencies=531, outdated=0, vulnerable=12, has_lockfile=True |
+| Maintainability | `F` | 33.49 | 0.15 | avg_cognitive=6.17, max_cognitive=503, fitness_violations=3, oversized_files=25 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=68, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.91) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (460.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (690.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.45) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (503.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (655.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **hoglake-bench** (`bench`, python, uv) -> internal deps: `pyhoglake`
@@ -166,35 +169,82 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 565 | **Vulnerabilities**: 0 | **Secrets**: 14
+- **Dependencies Parsed**: 531 | **Vulnerabilities**: 19 | **Secrets**: 68
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-6pjx-3pjc-mrj8`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8wv5-x4w7-5gww`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hwrj-9rr4-24xh`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1845`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1845`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1845`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1845`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3925`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3926`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-3927`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:62` (`private const val KEY_X = "DJAd***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:63` (`private const val KEY_Y = "HIhw***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:45` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:85` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:126` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:163` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:205` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:258` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:317` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:377` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:426` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:471` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:515` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:557` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:641` (`private const val TOKEN = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:642` (`private const val OTHER_TOKEN = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:46` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:86` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:127` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:164` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:206` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:259` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:318` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:378` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:427` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:472` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:516` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:558` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:606` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:671` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:718` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:754` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:790` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:123` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:229` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:335` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:439` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:541` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:645` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:749` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:854` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:960` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1068` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1176` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1281` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1383` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1484` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1585` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1685` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1786` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1886` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1987` (`"token": "eyJh***REDACTED***",`)
 
 ### Inventory Sample
 - `ch.qos.logback:logback-classic` `1.6.6` (Maven, `server/build.gradle.kts`)
 - `com.code-intelligence:jazzer-junit` `0.30.0` (Maven, `server/build.gradle.kts`)
-- `com.fasterxml.jackson.core:jackson-databind` `2.22.4` (Maven, `server/trino/build.gradle.kts`)
-- `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` `2.22.4` (Maven, `server/build.gradle.kts`)
-- `com.fasterxml.jackson.module:jackson-module-kotlin` `2.22.4` (Maven, `server/build.gradle.kts`)
+- `com.fasterxml.jackson.core:jackson-databind` `2.23.0` (Maven, `server/trino/build.gradle.kts`)
+- `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` `2.23.0` (Maven, `server/build.gradle.kts`)
+- `com.fasterxml.jackson.module:jackson-module-kotlin` `2.23.0` (Maven, `server/build.gradle.kts`)
 - `com.zaxxer:HikariCP` `7.1.0` (Maven, `server/build.gradle.kts`)
 - `com.zaxxer:HikariCP` `7.1.0` (Maven, `server/trino/build.gradle.kts`)
 - `dev.hardwood:hardwood-core` `1.1.0.Beta3` (Maven, `server/trino/build.gradle.kts`)
-- `io.github.oshai:kotlin-logging-jvm` `8.0.4` (Maven, `server/build.gradle.kts`)
-- `io.kotest:kotest-property` `6.2.6` (Maven, `server/build.gradle.kts`)
+- `io.github.oshai:kotlin-logging-jvm` `8.0.7` (Maven, `server/build.gradle.kts`)
+- `io.kotest:kotest-property` `6.2.7` (Maven, `server/build.gradle.kts`)
 - `io.ktor:ktor-client-content-negotiation` `3.6.1` (Maven, `server/build.gradle.kts`)
 - `io.ktor:ktor-serialization-jackson` `3.6.1` (Maven, `server/build.gradle.kts`)
 - `io.ktor:ktor-server-call-logging` `3.6.1` (Maven, `server/build.gradle.kts`)
@@ -211,22 +261,23 @@ graph TD;
 - `net.logstash.logback:logstash-logback-encoder` `8.1` (Maven, `server/build.gradle.kts`)
 - `org.apache.hadoop:hadoop-client-api` `3.5.0` (Maven, `server/build.gradle.kts`)
 - `org.apache.hadoop:hadoop-client-runtime` `3.5.0` (Maven, `server/build.gradle.kts`)
-- `org.apache.parquet:parquet-hadoop` `1.18.1` (Maven, `server/build.gradle.kts`)
+- `org.apache.parquet:parquet-hadoop` `1.18.2` (Maven, `server/build.gradle.kts`)
 - `org.assertj:assertj-core` `3.27.7` (Maven, `server/build.gradle.kts`)
 - `org.assertj:assertj-core` `3.27.7` (Maven, `server/trino/build.gradle.kts`)
 - `org.awaitility:awaitility` `4.3.0` (Maven, `server/build.gradle.kts`)
-- ... (+535 more dependencies)
+- ... (+501 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0["982c8ecb-4a51-4c52-906d-bc6506c36ae0"]:::atlasCategory
+        mod_5cab3d73_9d64_4471_b749_d450a2ac872f["5cab3d73-9d64-4471-b749-d450a2ac872f"]:::atlasCategory
         mod_bench["bench"]:::atlasCategory
         mod_ci["ci"]:::atlasCategory
         mod_hedgerow["hedgerow"]:::atlasCategory
@@ -249,6 +300,7 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_bench_image_yml_image["bench-image.yml#image"]:::atlasJob
         job_bench_image_yml_publish["bench-image.yml#publish"]:::atlasJob
+        job_changeset_hygiene_yml_check["changeset-hygiene.yml#check"]:::atlasJob
         job_ci_python_yml_codec_version["ci-python.yml#codec-version"]:::atlasJob
         job_ci_python_yml_millrace["ci-python.yml#millrace"]:::atlasJob
         job_ecr_release_yml_publish["ecr-release.yml#publish"]:::atlasJob
@@ -269,6 +321,10 @@ flowchart LR
         job_pyhoglake_checks_yml_variant_codec["pyhoglake-checks.yml#variant-codec"]:::atlasJob
         job_python_live_yml_live["python-live.yml#live"]:::atlasJob
         job_python_live_yml_live_millrace["python-live.yml#live-millrace"]:::atlasJob
+        job_release_yml_dry_run["release.yml#dry-run"]:::atlasJob
+        job_release_yml_tag_and_release["release.yml#tag-and-release"]:::atlasJob
+        job_release_yml_tag_pyhoglake["release.yml#tag-pyhoglake"]:::atlasJob
+        job_release_yml_version_bump["release.yml#version-bump"]:::atlasJob
         job_semgrep_yml_semgrep_general["semgrep.yml#semgrep-general"]:::atlasJob
         job_semgrep_yml_semgrep_jvm["semgrep.yml#semgrep-jvm"]:::atlasJob
         job_semgrep_yml_semgrep_python["semgrep.yml#semgrep-python"]:::atlasJob
@@ -283,16 +339,21 @@ flowchart LR
         job_webui_yml_webui_test["webui.yml#webui-test"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
+        env_Release["Release"]:::atlasTarget
         env_pypi["pypi"]:::atlasTarget
+        env_release_tags["release-tags"]:::atlasTarget
     end
     job_publish_pyhoglake_variant_codec_yml_publish -->|DEPLOYS_TO| env_pypi
     job_publish_pyhoglake_yml_publish -->|DEPLOYS_TO| env_pypi
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|BUILT_BY| job_bench_image_yml_image
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|BUILT_BY| job_millrace_image_yml_image
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|BUILT_BY| job_webui_yml_webui_test
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|DEPLOYED_BY| job_bench_image_yml_publish
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|DEPLOYED_BY| job_millrace_image_yml_publish
-    mod_982c8ecb_4a51_4c52_906d_bc6506c36ae0 -->|PACKAGED_BY| art_server_docker_compose_yml
+    job_release_yml_tag_and_release -->|DEPLOYS_TO| env_release_tags
+    job_release_yml_tag_pyhoglake -->|DEPLOYS_TO| env_release_tags
+    job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_bench_image_yml_image
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_millrace_image_yml_image
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_webui_yml_webui_test
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|DEPLOYED_BY| job_bench_image_yml_publish
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|DEPLOYED_BY| job_millrace_image_yml_publish
+    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_bench -->|BUILT_BY| job_bench_image_yml_image
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_python
@@ -300,18 +361,24 @@ flowchart LR
     mod_bench -->|PACKAGED_BY| art_bench_Dockerfile
     mod_bench -->|PACKAGED_BY| art_millrace_Dockerfile
     mod_ci -->|BUILT_BY| job_bench_image_yml_image
+    mod_ci -->|BUILT_BY| job_changeset_hygiene_yml_check
+    mod_ci -->|BUILT_BY| job_ci_python_yml_codec_version
     mod_ci -->|BUILT_BY| job_millrace_image_yml_image
     mod_ci -->|BUILT_BY| job_publish_pyhoglake_yml_codec
     mod_ci -->|BUILT_BY| job_pyhoglake_checks_yml_lint
     mod_ci -->|BUILT_BY| job_pyhoglake_checks_yml_pyarrow
     mod_ci -->|BUILT_BY| job_python_live_yml_live
     mod_ci -->|BUILT_BY| job_python_live_yml_live_millrace
+    mod_ci -->|BUILT_BY| job_release_yml_dry_run
     mod_ci -->|BUILT_BY| job_server_yml_hoglite_live
     mod_ci -->|BUILT_BY| job_server_yml_image
     mod_ci -->|BUILT_BY| job_variant_codec_wheels_yml_manylinux
     mod_ci -->|BUILT_BY| job_variant_codec_wheels_yml_others
     mod_ci -->|BUILT_BY| job_webui_yml_webui_test
     mod_ci -->|DEPLOYED_BY| job_millrace_image_yml_publish
+    mod_ci -->|DEPLOYED_BY| job_release_yml_tag_and_release
+    mod_ci -->|DEPLOYED_BY| job_release_yml_tag_pyhoglake
+    mod_ci -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_ci -->|PACKAGED_BY| art_bench_Dockerfile
     mod_ci -->|PACKAGED_BY| art_ci_docker_compose_live_millrace_yml
     mod_ci -->|PACKAGED_BY| art_millrace_Dockerfile
@@ -338,25 +405,34 @@ flowchart LR
     mod_pyhoglake -->|BUILT_BY| job_pyhoglake_checks_yml_pyarrow
     mod_pyhoglake -->|BUILT_BY| job_pyhoglake_checks_yml_test
     mod_pyhoglake -->|BUILT_BY| job_pyhoglake_checks_yml_variant_codec
+    mod_pyhoglake -->|BUILT_BY| job_release_yml_dry_run
     mod_pyhoglake -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_pyhoglake -->|BUILT_BY| job_semgrep_yml_semgrep_python
     mod_pyhoglake -->|BUILT_BY| job_variant_codec_wheels_yml_manylinux
     mod_pyhoglake -->|BUILT_BY| job_variant_codec_wheels_yml_others
     mod_pyhoglake -->|DEPLOYED_BY| job_publish_pyhoglake_variant_codec_yml_github_release
     mod_pyhoglake -->|DEPLOYED_BY| job_publish_pyhoglake_yml_github_release
+    mod_pyhoglake -->|DEPLOYED_BY| job_release_yml_tag_and_release
+    mod_pyhoglake -->|DEPLOYED_BY| job_release_yml_tag_pyhoglake
+    mod_pyhoglake -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_pyhoglake -->|PACKAGED_BY| art_bench_Dockerfile
     mod_pyhoglake -->|PACKAGED_BY| art_millrace_Dockerfile
     mod_pyhoglake_variant_codec -->|BUILT_BY| job_ci_python_yml_codec_version
     mod_pyhoglake_variant_codec -->|BUILT_BY| job_publish_pyhoglake_yml_codec
     mod_pyhoglake_variant_codec -->|BUILT_BY| job_pyhoglake_checks_yml_variant_codec
+    mod_pyhoglake_variant_codec -->|BUILT_BY| job_release_yml_dry_run
     mod_pyhoglake_variant_codec -->|BUILT_BY| job_variant_codec_wheels_yml_manylinux
     mod_pyhoglake_variant_codec -->|BUILT_BY| job_variant_codec_wheels_yml_others
     mod_pyhoglake_variant_codec -->|DEPLOYED_BY| job_publish_pyhoglake_variant_codec_yml_github_release
+    mod_pyhoglake_variant_codec -->|DEPLOYED_BY| job_release_yml_tag_and_release
+    mod_pyhoglake_variant_codec -->|DEPLOYED_BY| job_release_yml_tag_pyhoglake
+    mod_pyhoglake_variant_codec -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_pyhoglake_variant_codec -->|PACKAGED_BY| art_bench_Dockerfile
     mod_pyhoglake_variant_codec -->|PACKAGED_BY| art_millrace_Dockerfile
     mod_pyhoglake_variant_codec_fuzz -->|BUILT_BY| job_fuzz_yml_variant_codec
     mod_server -->|BUILT_BY| job_fuzz_yml_fuzz
     mod_server -->|BUILT_BY| job_migration_chain_yml_migration_chain
+    mod_server -->|BUILT_BY| job_release_yml_dry_run
     mod_server -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_server -->|BUILT_BY| job_semgrep_yml_semgrep_jvm
     mod_server -->|BUILT_BY| job_server_yml_hoglite_live
@@ -384,18 +460,25 @@ flowchart LR
     art_bench_Dockerfile -->|BUILT_BY| job_bench_image_yml_publish
     art_bench_Dockerfile -->|BUILT_BY| job_semgrep_yml_semgrep_general
     art_bench_Dockerfile -->|BUILT_BY| job_semgrep_yml_semgrep_python
+    art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_changeset_hygiene_yml_check
+    art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_ci_python_yml_codec_version
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_millrace_image_yml_image
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_publish_pyhoglake_yml_codec
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_python_live_yml_live
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_python_live_yml_live_millrace
+    art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_release_yml_dry_run
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_server_yml_hoglite_live
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_variant_codec_wheels_yml_manylinux
     art_ci_docker_compose_live_millrace_yml -->|BUILT_BY| job_variant_codec_wheels_yml_others
+    art_ci_docker_compose_live_millrace_yml -->|DEPLOYED_BY| job_release_yml_tag_and_release
+    art_ci_docker_compose_live_millrace_yml -->|DEPLOYED_BY| job_release_yml_tag_pyhoglake
+    art_ci_docker_compose_live_millrace_yml -->|DEPLOYED_BY| job_release_yml_version_bump
     art_millrace_Dockerfile -->|BUILT_BY| job_millrace_image_yml_image
     art_millrace_Dockerfile -->|BUILT_BY| job_millrace_image_yml_publish
     art_server_Dockerfile -->|BUILT_BY| job_ecr_release_yml_publish
     art_server_Dockerfile -->|BUILT_BY| job_fuzz_yml_fuzz
     art_server_Dockerfile -->|BUILT_BY| job_migration_chain_yml_migration_chain
+    art_server_Dockerfile -->|BUILT_BY| job_release_yml_dry_run
     art_server_Dockerfile -->|BUILT_BY| job_semgrep_yml_semgrep_general
     art_server_Dockerfile -->|BUILT_BY| job_semgrep_yml_semgrep_jvm
     art_server_Dockerfile -->|BUILT_BY| job_server_yml_deploy
@@ -405,6 +488,7 @@ flowchart LR
     art_server_Dockerfile -->|BUILT_BY| job_server_yml_trino_test
     art_server_docker_compose_yml -->|BUILT_BY| job_fuzz_yml_fuzz
     art_server_docker_compose_yml -->|BUILT_BY| job_migration_chain_yml_migration_chain
+    art_server_docker_compose_yml -->|BUILT_BY| job_release_yml_dry_run
     art_server_docker_compose_yml -->|BUILT_BY| job_semgrep_yml_semgrep_general
     art_server_docker_compose_yml -->|BUILT_BY| job_semgrep_yml_semgrep_jvm
     art_server_docker_compose_yml -->|BUILT_BY| job_server_yml_hoglite_live
@@ -417,12 +501,15 @@ flowchart LR
 
 - `publish-pyhoglake-variant-codec.yml#publish` (ci_job) --[DEPLOYS_TO]--> `pypi` (environment)
 - `publish-pyhoglake.yml#publish` (ci_job) --[DEPLOYS_TO]--> `pypi` (environment)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
-- `982c8ecb-4a51-4c52-906d-bc6506c36ae0` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
+- `release.yml#tag-and-release` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
+- `release.yml#tag-pyhoglake` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
+- `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
+- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
 - `bench` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-general` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-python` (ci_job)
@@ -430,37 +517,35 @@ flowchart LR
 - `bench` (code_module) --[PACKAGED_BY]--> `bench/Dockerfile` (container)
 - `bench` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
 - `ci` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
+- `ci` (code_module) --[BUILT_BY]--> `changeset-hygiene.yml#check` (ci_job)
+- `ci` (code_module) --[BUILT_BY]--> `ci-python.yml#codec-version` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `publish-pyhoglake.yml#codec` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `pyhoglake-checks.yml#lint` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `pyhoglake-checks.yml#pyarrow` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `python-live.yml#live` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `python-live.yml#live-millrace` (ci_job)
+- `ci` (code_module) --[BUILT_BY]--> `release.yml#dry-run` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `server.yml#hoglite-live` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `server.yml#image` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `variant-codec-wheels.yml#manylinux` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `variant-codec-wheels.yml#others` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
 - `ci` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
+- `ci` (code_module) --[DEPLOYED_BY]--> `release.yml#tag-and-release` (ci_job)
+- `ci` (code_module) --[DEPLOYED_BY]--> `release.yml#tag-pyhoglake` (ci_job)
+- `ci` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `ci` (code_module) --[PACKAGED_BY]--> `bench/Dockerfile` (container)
 - `ci` (code_module) --[PACKAGED_BY]--> `ci/docker-compose.live-millrace.yml` (container)
 - `ci` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
 - `ci` (code_module) --[PACKAGED_BY]--> `server/Dockerfile` (container)
-- `ci` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
-- `ci` (code_module) --[PACKAGED_BY]--> `webui/Dockerfile` (container)
-- `hedgerow` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-general` (ci_job)
-- `hedgerow` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-python` (ci_job)
-- `hedgerow` (code_module) --[PACKAGED_BY]--> `bench/Dockerfile` (container)
-- `hedgerow` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
-- `millrace` (code_module) --[BUILT_BY]--> `ci-python.yml#millrace` (ci_job)
-- `millrace` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
-- `millrace` (code_module) --[BUILT_BY]--> `python-live.yml#live-millrace` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/hoglake
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -468,8 +553,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["PostHog/hoglake (16 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (11 workflows · 38 jobs)"]
+  pipeline_root(["PostHog/hoglake (19 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (12 workflows · 39 jobs)"]
     direction TB
     subgraph sg_wf_0_Bench_image["Bench image (3 jobs)"]
       direction TB
@@ -483,78 +568,77 @@ graph TD;
       job_0_python_live --> job_0_publish
     end
     pipeline_root --> wf_0_Bench_image
-    subgraph sg_wf_1_CI_python["CI python (7 jobs)"]
+    subgraph sg_wf_2_CI_python["CI python (7 jobs)"]
       direction TB
-      wf_1_CI_python(["Trigger: CI python"]):::atlasWorkflow
-      job_1_changes["changes"]:::atlasJob
-      job_1_python_checks["python-checks"]:::atlasJob
-      job_1_pyhoglake["pyhoglake"]:::atlasJob
-      wf_1_CI_python --> job_1_changes
-      job_1_changes --> job_1_python_checks
-      job_1_pyhoglake --> job_1_python_checks
-      job_1_changes --> job_1_pyhoglake
+      wf_2_CI_python(["Trigger: CI python"]):::atlasWorkflow
+      job_2_changes["changes"]:::atlasJob
+      job_2_python_checks["python-checks"]:::atlasJob
+      job_2_pyhoglake["pyhoglake"]:::atlasJob
+      wf_2_CI_python --> job_2_changes
+      job_2_changes --> job_2_python_checks
+      job_2_pyhoglake --> job_2_python_checks
+      job_2_changes --> job_2_pyhoglake
     end
-    pipeline_root --> wf_1_CI_python
-    subgraph sg_wf_6_Millrace_image["Millrace image (3 jobs)"]
+    pipeline_root --> wf_2_CI_python
+    subgraph sg_wf_10_pyhoglake_checks["pyhoglake checks (6 jobs)"]
       direction TB
-      wf_6_Millrace_image(["Trigger: Millrace image"]):::atlasWorkflow
-      job_6_python_live["python-live"]:::atlasJob
-      job_6_image["image"]:::atlasJob
-      job_6_publish["publish"]:::atlasJob
-      wf_6_Millrace_image --> job_6_python_live
-      wf_6_Millrace_image --> job_6_image
-      job_6_image --> job_6_publish
-      job_6_python_live --> job_6_publish
+      wf_10_pyhoglake_checks(["Trigger: pyhoglake checks"]):::atlasWorkflow
+      job_10_python_live["python-live"]:::atlasJob
+      job_10_lint["lint"]:::atlasJob
+      job_10_test["test"]:::atlasJob
+      wf_10_pyhoglake_checks --> job_10_python_live
+      wf_10_pyhoglake_checks --> job_10_lint
+      wf_10_pyhoglake_checks --> job_10_test
     end
-    pipeline_root --> wf_6_Millrace_image
-    subgraph sg_wf_9_pyhoglake_checks["pyhoglake checks (6 jobs)"]
+    pipeline_root --> wf_10_pyhoglake_checks
+    subgraph sg_wf_15_Server["Server (8 jobs)"]
       direction TB
-      wf_9_pyhoglake_checks(["Trigger: pyhoglake checks"]):::atlasWorkflow
-      job_9_python_live["python-live"]:::atlasJob
-      job_9_lint["lint"]:::atlasJob
-      job_9_test["test"]:::atlasJob
-      wf_9_pyhoglake_checks --> job_9_python_live
-      wf_9_pyhoglake_checks --> job_9_lint
-      wf_9_pyhoglake_checks --> job_9_test
+      wf_15_Server(["Trigger: Server"]):::atlasWorkflow
+      job_15_changes["changes"]:::atlasJob
+      job_15_python_live["python-live"]:::atlasJob
+      job_15_server_checks["server-checks"]:::atlasJob
+      wf_15_Server --> job_15_changes
+      job_15_changes --> job_15_python_live
+      job_15_changes --> job_15_server_checks
+      job_15_python_live --> job_15_server_checks
     end
-    pipeline_root --> wf_9_pyhoglake_checks
-    subgraph sg_wf_12_Server["Server (8 jobs)"]
-      direction TB
-      wf_12_Server(["Trigger: Server"]):::atlasWorkflow
-      job_12_changes["changes"]:::atlasJob
-      job_12_python_live["python-live"]:::atlasJob
-      job_12_server_checks["server-checks"]:::atlasJob
-      wf_12_Server --> job_12_changes
-      job_12_changes --> job_12_python_live
-      job_12_changes --> job_12_server_checks
-      job_12_python_live --> job_12_server_checks
-    end
-    pipeline_root --> wf_12_Server
+    pipeline_root --> wf_15_Server
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (3 workflows · 9 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (5 workflows · 19 jobs)"]
     direction TB
-    subgraph sg_wf_3_ECR_release["ECR release (2 jobs)"]
+    subgraph sg_wf_4_ECR_release["ECR release (2 jobs)"]
       direction TB
-      wf_3_ECR_release(["Trigger: ECR release"]):::atlasWorkflow
-      job_3_gate["gate"]:::atlasJob
-      wf_3_ECR_release --> job_3_gate
+      wf_4_ECR_release(["Trigger: ECR release"]):::atlasWorkflow
+      job_4_gate["gate"]:::atlasJob
+      job_4_publish["publish"]:::atlasJob
+      wf_4_ECR_release --> job_4_gate
+      job_4_gate --> job_4_publish
     end
-    pipeline_root --> wf_3_ECR_release
-    wf_7_Publish_pyhoglake_variant_codec["Publish pyhoglake-variant-codec (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_7_Publish_pyhoglake_variant_codec
-    wf_8_Publish_pyhoglake["Publish pyhoglake (4 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_8_Publish_pyhoglake
+    pipeline_root --> wf_4_ECR_release
+    subgraph sg_wf_8_Publish_pyhoglake_variant_codec["Publish pyhoglake-variant-codec (3 jobs)"]
+      direction TB
+      wf_8_Publish_pyhoglake_variant_codec(["Trigger: Publish pyhoglake-variant-codec"]):::atlasWorkflow
+      job_8_wheels["wheels"]:::atlasJob
+      job_8_publish["publish"]:::atlasJob
+      wf_8_Publish_pyhoglake_variant_codec --> job_8_wheels
+      job_8_wheels --> job_8_publish
+    end
+    pipeline_root --> wf_8_Publish_pyhoglake_variant_codec
+    wf_9_Publish_pyhoglake["Publish pyhoglake (4 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_9_Publish_pyhoglake
+    wf_13_Release["Release (9 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_13_Release
   end
   subgraph sg_grp_2_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
     direction TB
-    wf_14_Variant_codec_wheels["Variant codec wheels (2 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_14_Variant_codec_wheels
+    wf_17_Variant_codec_wheels["Variant codec wheels (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_17_Variant_codec_wheels
   end
   subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (1 workflows · 3 jobs)"]
     direction TB
-    wf_4_Fuzz_nightly["Fuzz nightly (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_4_Fuzz_nightly
+    wf_5_Fuzz_nightly["Fuzz nightly (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_5_Fuzz_nightly
   end
-  wf_more["+6 more workflows"]:::atlasMore
+  wf_more["+9 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

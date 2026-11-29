@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj
 # Repository Architecture Analysis: argoproj/argoproj
 
 ## Metadata
-- **SHA**: `2d1d41a6984fc34626052280b0fbc83eeb0a206f`
+- **SHA**: `26bb77681b5990fe78522aabf99f92fae5efe6b4`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -52,6 +52,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argoproj
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

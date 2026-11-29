@@ -511,10 +511,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 89.35,
+    "overall_score": 84.95,
     "overall_grade": "B",
-    "technical_debt_score": 10.65,
-    "remediation_hours": 5.66,
+    "technical_debt_score": 15.05,
+    "remediation_hours": 9.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -525,10 +525,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 79.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=3, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -546,10 +546,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 83.67,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=75, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=75, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1404,7 +1404,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6975"
+      ]
     },
     {
       "name": "go.opentelemetry.io/otel/metric",
@@ -1430,7 +1432,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-q7gw-24fr-5p69",
+        "GO-2026-6974"
+      ]
     },
     {
       "name": "golang.org/x/crypto",
@@ -1537,26 +1542,66 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6975",
+      "package": "go.opentelemetry.io/otel",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 75
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "package": "go.opentelemetry.io/otel/trace",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 77
+    },
+    {
+      "id": "GO-2026-6974",
+      "package": "go.opentelemetry.io/otel/trace",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 77
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "05e1b349-97cb-4d8e-9f76-57259e527b13",
+      "source": "6331dffb-3f35-474e-9ce2-825adec85375",
       "source_type": "code_module",
       "target": "go.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "05e1b349-97cb-4d8e-9f76-57259e527b13",
+      "source": "6331dffb-3f35-474e-9ce2-825adec85375",
       "source_type": "code_module",
       "target": "publish.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "05e1b349-97cb-4d8e-9f76-57259e527b13",
+      "source": "6331dffb-3f35-474e-9ce2-825adec85375",
       "source_type": "code_module",
       "target": "Dockerfile.exporter",
       "target_type": "container",

@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-go",
-  "sha": "bd76d5242520430b83311fba3175f9e4e133e981",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "a09c1a6a8be29c7fd66ac60a8de966114339e2bf",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "codeql.yml",
@@ -155,6 +155,46 @@
       "anti_patterns": []
     },
     {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "release.yml",
       "path": ".github/workflows/release.yml",
       "name": "Prepare Release",
@@ -257,58 +297,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": []
-    },
-    {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
     }
   ]
 }

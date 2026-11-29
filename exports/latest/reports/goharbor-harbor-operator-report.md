@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-operator
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/harbor-operator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -176,22 +177,64 @@ Showing top 60 representative components out of 362 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (58.25/100)
-- **Technical Debt Score**: 41.75
-- **Estimated Remediation Effort**: 116.94h
+- **Overall Grade**: `F` (57.23/100)
+- **Technical Debt Score**: 42.77
+- **Estimated Remediation Effort**: 244.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=147, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 78.20 | 0.15 | dependencies=147, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=28, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=7, pipeline_security_findings=44 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=127, secrets=7, pipeline_security_findings=44 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 147 | **Vulnerabilities**: 0 | **Secrets**: 7
+- **Dependencies Parsed**: 147 | **Vulnerabilities**: 127 | **Secrets**: 7
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-28r6-jm5h-mrgg`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j42-h78h-q4fg`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v6v-q994-xvxx`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wrh-6pvc-2jm9`** `golang.org/x/net` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4374-p667-p6c8`** `golang.org/x/net` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45x7-px36-x8w8`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4f99-4q7p-p3gh`** `github.com/sirupsen/logrus` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v7x-pqxf-cx7m`** `golang.org/x/net` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-685w-q87j-wqw3`** `github.com/docker/distribution` `2.8.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6v2p-p543-phr9`** `golang.org/x/oauth2` `0.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6wvf-f2vw-3425`** `github.com/containers/image/v5` `5.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7jwh-3vrq-q3m8`** `github.com/jackc/pgproto3/v2` `2.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89gr-r52h-f8rx`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8r3f-844c-mc37`** `google.golang.org/protobuf` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/exporters/otlp/otlptrace` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/sdk` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-95f9-94vc-665h`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j3m-fr7q-jxfw`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9m57-25v3-79x9`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cp6g-7hqx-qxhp`** `go.mongodb.org/mongo-driver` `1.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f5wc-c3c7-36mc`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f6x5-jh6r-wrfv`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ffjp-66mx-3qpj`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hcg3-q754-cr77`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxh-6v49-42gf`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j5w8-q4qc-rx2x`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jppx-rxg9-jmrx`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jqcq-xjh3-6g23`** `github.com/jackc/pgproto3/v2` `2.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m425-mq94-257g`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p77j-4mvh-x3m3`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p9f8-wvj8-2fg8`** `go.opentelemetry.io/otel/sdk` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pc3f-x583-g7j2`** `github.com/moby/spdystream` `0.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q4h4-gmj2-qvw2`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qc2q-p7wx-3px3`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/samples/harborcluster-minimal/https.yaml:7` (`tls.key: LS0t***REDACTED***`)
@@ -239,12 +282,13 @@ Showing top 60 representative components out of 362 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_167129f2_d375_45e7_ae4f_76c380bc603c["167129f2-d375-45e7-ae4f-76c380bc603c"]:::atlasCategory
+        mod_a75b878c_97d7_48bf_bf30_6c075273fb99["a75b878c-97d7-48bf-bf30-6c075273fb99"]:::atlasCategory
         mod_config_helm_crds["config/helm/crds"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_samples_harborcluster_minimal["config/samples/harborcluster-minimal"]:::atlasCategory
@@ -280,10 +324,10 @@ flowchart LR
     job_tests_yml_go_tests -->|DEPLOYS_TO| env_kubernetes
     job_tests_yml_kubernetes_resources -->|DEPLOYS_TO| env_azure
     job_tests_yml_operator_kubernetes_resources -->|DEPLOYS_TO| env_azure
-    mod_167129f2_d375_45e7_ae4f_76c380bc603c -->|BUILT_BY| job_build_dev_yml_docker
-    mod_167129f2_d375_45e7_ae4f_76c380bc603c -->|BUILT_BY| job_release_yml_docker
-    mod_167129f2_d375_45e7_ae4f_76c380bc603c -->|PACKAGED_BY| art_Dockerfile
-    mod_167129f2_d375_45e7_ae4f_76c380bc603c -->|PACKAGED_BY| art_docker_compose_yml
+    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|BUILT_BY| job_build_dev_yml_docker
+    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|BUILT_BY| job_release_yml_docker
+    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|PACKAGED_BY| art_Dockerfile
+    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|PACKAGED_BY| art_docker_compose_yml
     mod_config_helm_crds -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_samples_harborcluster_minimal -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
@@ -304,10 +348,10 @@ flowchart LR
 - `tests.yml#go-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `tests.yml#kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `tests.yml#operator-kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
-- `167129f2-d375-45e7-ae4f-76c380bc603c` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
-- `167129f2-d375-45e7-ae4f-76c380bc603c` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
-- `167129f2-d375-45e7-ae4f-76c380bc603c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `167129f2-d375-45e7-ae4f-76c380bc603c` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
+- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
+- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `config/helm/crds` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/samples/harborcluster-minimal` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
@@ -322,6 +366,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/harbor-operator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

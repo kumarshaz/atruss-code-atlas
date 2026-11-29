@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-js
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — keycloak/keycloak-js
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -60,17 +61,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.38/100)
-- **Technical Debt Score**: 48.62
-- **Estimated Remediation Effort**: 51.78h
+- **Overall Grade**: `F` (46.48/100)
+- **Technical Debt Score**: 53.52
+- **Estimated Remediation Effort**: 56.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.88 | 0.20 | avg_cc=3.53, max_cc=41, duplication=63.10%, dead_code=10 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=117, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 98.72 | 0.15 | dependencies=117, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=4.61, max_cognitive=142, fitness_violations=3, oversized_files=3 |
-| Pipeline Health | `F` | 24.00 | 0.15 | workflows=4, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 52.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Pipeline Health | `F` | 30.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=True |
+| Security | `F` | 24.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -84,7 +85,13 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 117 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 117 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27v5-c462-wpq7`** `path-to-regexp` `8.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j3q9-mxjg-w52f`** `path-to-regexp` `8.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@keycloak/keycloak-admin-client` `26.8.1` (npm, `test/package.json`)
@@ -123,6 +130,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -146,6 +154,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — keycloak/keycloak-js
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

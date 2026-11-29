@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 # Repository Architecture Analysis: discourse/discourse-activity-pub
 
 ## Metadata
-- **SHA**: `d89d1b0131bbce4dc4102b1409f797be39b41961`
+- **SHA**: `bc08202aa94cdb74159c0aec1e3d2c47b88a8f66`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 - **fitness_violation_count**: 0
 - **framework**: Ruby on Rails
 - **import_edges**: 0 entry(ies)
-- **loc**: 29942
+- **loc**: 30716
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 25094
+- **sloc**: 25752
 - **test_file_count**: 19
 
 # Architecture: discourse/discourse-activity-pub
 
 ## Context
 - **Repository**: `discourse/discourse-activity-pub`
-- **SHA**: `d89d1b0131bbce4dc4102b1409f797be39b41961`
+- **SHA**: `bc08202aa94cdb74159c0aec1e3d2c47b88a8f66`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — discourse/discourse-activity-pub
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -170,22 +171,64 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (89.80/100)
-- **Technical Debt Score**: 10.20
-- **Estimated Remediation Effort**: 6.55h
+- **Overall Grade**: `C` (75.30/100)
+- **Technical Debt Score**: 24.70
+- **Estimated Remediation Effort**: 50.17h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=477, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 98.64 | 0.15 | dependencies=477, outdated=0, vulnerable=13, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `A` | 94.00 | 0.15 | workflows=2, operational_antipatterns=2, parallel_branches=False |
-| Security | `C` | 76.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=2 |
+| Pipeline Health | `A` | 100.00 | 0.15 | workflows=2, operational_antipatterns=0, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=41, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 477 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 477 | **Vulnerabilities**: 41 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7p8r-x3mc-p8w7`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f65p-4m7j-42xc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrr3-gc8f-f4qj`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jqff-g426-hqxp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p498-v437-472g`** `@humanfs/node` `0.16.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q3j6-qgpj-74h6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qw65-cvwx-89v3`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rj75-hqrm-r3gf`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v2hh-gcrm-f6hx`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v39h-62p7-jpjc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w5vr-8v7q-w6rv`** `baseline-browser-mapping` `2.10.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w74x-v6f9-j3xg`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w7jw-789q-3m8p`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w9m9-85wc-3x92`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xhq7-xmqj-769h`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `rubocop-discourse` `*` (gem, `Gemfile`)
@@ -224,29 +267,31 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2e7ecc81_bc41_41e2_8140_dc4b6cbb95e2["2e7ecc81-bc41-41e2-8140-dc4b6cbb95e2"]:::atlasCategory
+        mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1["74985f00-5dcf-4153-8d65-1d7faa4eeab1"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_d_compat_branch_yml_ci["d-compat-branch.yml#ci"]:::atlasJob
         job_discourse_plugin_yml_ci["discourse-plugin.yml#ci"]:::atlasJob
     end
-    mod_2e7ecc81_bc41_41e2_8140_dc4b6cbb95e2 -->|BUILT_BY| job_d_compat_branch_yml_ci
-    mod_2e7ecc81_bc41_41e2_8140_dc4b6cbb95e2 -->|BUILT_BY| job_discourse_plugin_yml_ci
+    mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1 -->|BUILT_BY| job_d_compat_branch_yml_ci
+    mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1 -->|BUILT_BY| job_discourse_plugin_yml_ci
 ```
 
-- `2e7ecc81-bc41-41e2-8140-dc4b6cbb95e2` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
-- `2e7ecc81-bc41-41e2-8140-dc4b6cbb95e2` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
+- `74985f00-5dcf-4153-8d65-1d7faa4eeab1` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
+- `74985f00-5dcf-4153-8d65-1d7faa4eeab1` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — discourse/discourse-activity-pub
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

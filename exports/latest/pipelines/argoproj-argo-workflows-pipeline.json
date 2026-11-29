@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-workflows",
-  "sha": "5ecc44fcf0139214ee3c6d0fdfe5f9dca0eaf424",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "f5d19ed0d37d22545bd40627e1949a032219871f",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "changelog.yaml",
@@ -15,7 +15,7 @@
         {
           "id": "generate_changelog",
           "name": "Generate changelog",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         }
@@ -67,7 +67,7 @@
         {
           "id": "cherry-pick",
           "name": "Cherry Pick to ${{ inputs.version_number }}",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-26.04",
           "steps_count": 7,
           "needs": []
         }
@@ -119,7 +119,7 @@
         {
           "id": "find-labels",
           "name": "Find Cherry Pick Labels",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         },
@@ -179,17 +179,6 @@
           "start_line": 17,
           "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'cherry-pick' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cherry-pick.yml",
-          "start_line": 56,
-          "end_line": 72,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -205,14 +194,14 @@
         {
           "id": "changed-files",
           "name": "Get changed files",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "tests",
           "name": "Unit Tests",
-          "runner": "ubuntu-24.04",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-8-32-x86' || 'ubuntu-26.04' }}",
           "steps_count": 6,
           "needs": [
             "changed-files"
@@ -230,7 +219,7 @@
         {
           "id": "e2e-tools",
           "name": "E2E Tools",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": [
             "changed-files"
@@ -239,7 +228,7 @@
         {
           "id": "e2e-tests",
           "name": "E2E Tests",
-          "runner": "ubuntu-24.04",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-4-16-x86' || 'ubuntu-26.04' }}",
           "steps_count": 14,
           "needs": [
             "changed-files",
@@ -249,7 +238,7 @@
         {
           "id": "e2e-tests-composite-result",
           "name": "E2E Tests - Composite result",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": [
             "e2e-tools",
@@ -260,7 +249,7 @@
         {
           "id": "codegen",
           "name": "Codegen",
-          "runner": "ubuntu-24.04",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-4-16-x86' || 'ubuntu-26.04' }}",
           "steps_count": 8,
           "needs": [
             "changed-files"
@@ -269,7 +258,7 @@
         {
           "id": "lint",
           "name": "Lint",
-          "runner": "ubuntu-24.04",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-8-32-x86' || 'ubuntu-26.04' }}",
           "steps_count": 6,
           "needs": [
             "changed-files"
@@ -278,8 +267,8 @@
         {
           "id": "ui",
           "name": "UI build and unit tests",
-          "runner": "ubuntu-24.04",
-          "steps_count": 9,
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-4-16-x86' || 'ubuntu-26.04' }}",
+          "steps_count": 11,
           "needs": [
             "changed-files"
           ]
@@ -287,7 +276,7 @@
         {
           "id": "e2e-ui",
           "name": "E2E UI (${{ matrix.name }})",
-          "runner": "ubuntu-24.04",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-4-16-x86' || 'ubuntu-26.04' }}",
           "steps_count": 14,
           "needs": [
             "changed-files",
@@ -390,8 +379,8 @@
           "message": "Job 'e2e-tests-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 461,
-          "end_line": 487,
+          "start_line": 478,
+          "end_line": 504,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -401,8 +390,8 @@
           "message": "Job 'tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 157,
-          "end_line": 157,
+          "start_line": 166,
+          "end_line": 166,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -412,8 +401,8 @@
           "message": "Job 'e2e-tools' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 227,
-          "end_line": 227,
+          "start_line": 243,
+          "end_line": 243,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -423,8 +412,8 @@
           "message": "Job 'e2e-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 372,
-          "end_line": 372,
+          "start_line": 389,
+          "end_line": 389,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -434,8 +423,8 @@
           "message": "Job 'e2e-ui' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 623,
-          "end_line": 623,
+          "start_line": 649,
+          "end_line": 649,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -451,7 +440,7 @@
         {
           "id": "review",
           "name": "review",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         }
@@ -504,7 +493,7 @@
         {
           "id": "build",
           "name": "build",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         }
@@ -540,7 +529,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/devcontainer.yaml",
           "start_line": 30,
-          "end_line": 61,
+          "end_line": 62,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -557,7 +546,7 @@
         {
           "id": "docs",
           "name": "docs",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 9,
           "needs": []
         }
@@ -620,7 +609,7 @@
         {
           "id": "feature-pr-handling",
           "name": "feature-pr-handling",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 7,
           "needs": []
         }
@@ -672,7 +661,7 @@
         {
           "id": "test",
           "name": "Type-check and unit test",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         }
@@ -718,13 +707,14 @@
       "path": ".github/workflows/pr-readiness.yaml",
       "name": "PR Readiness Helper",
       "triggers": [
-        "workflow_run"
+        "workflow_run",
+        "pull_request_target"
       ],
       "jobs": [
         {
           "id": "assess",
           "name": "Assess PR readiness",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         }
@@ -784,8 +774,8 @@
           "message": "Job 'assess' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-readiness.yaml",
-          "start_line": 36,
-          "end_line": 69,
+          "start_line": 41,
+          "end_line": 82,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -801,7 +791,7 @@
         {
           "id": "title-check",
           "name": "title-check",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         }
@@ -1193,7 +1183,7 @@
         {
           "id": "retest",
           "name": "retest",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         }
@@ -1245,7 +1235,7 @@
         {
           "id": "sdks",
           "name": "Publish SDKs",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 3,
           "needs": []
         }
@@ -1309,14 +1299,14 @@
         {
           "id": "golang",
           "name": "Scan Go deps",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "node",
           "name": "Scan Node deps",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": []
         }
@@ -1384,7 +1374,7 @@
         {
           "id": "stale",
           "name": "stale",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         }
@@ -1436,7 +1426,7 @@
         {
           "id": "gomod2nix",
           "name": "gomod2nix",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-26.04",
           "steps_count": 7,
           "needs": []
         }
@@ -1471,8 +1461,8 @@
           "message": "Job 'gomod2nix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-gomod2nix.yml",
-          "start_line": 20,
-          "end_line": 62,
+          "start_line": 21,
+          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

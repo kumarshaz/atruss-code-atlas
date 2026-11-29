@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for medusajs/nextjs-starter-medusa
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/nextjs-starter-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -112,17 +113,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.16/100)
-- **Technical Debt Score**: 36.84
-- **Estimated Remediation Effort**: 28.90h
+- **Overall Grade**: `F` (41.88/100)
+- **Technical Debt Score**: 58.12
+- **Estimated Remediation Effort**: 84.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 49.32 | 0.20 | avg_cc=3.17, max_cc=35, duplication=75.93%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=35, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 76.43 | 0.15 | dependencies=35, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=2.56, max_cognitive=41, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -133,7 +134,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 35 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 35 | **Vulnerabilities**: 50 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g8h-86w9-wvmq`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x4c-7xq6-9pq8`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4342-x723-ch2f`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4633-3j49-mh5q`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-4ccg-62r3`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jqv-mc3x-m676`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vvj-4cpr-p986`** `webpack` `5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68g3-v927-f742`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6rw7-vpxm-498p`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-89xv-2m56-2m9x`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8h8q-6873-q5fj`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-955p-x3mx-jcvp`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9g9p-9gw9-jx7f`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c4j6-fc7j-m34r`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ffhc-5mcf-pf4q`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g5qg-72qw-gw5v`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ggv3-7p47-pfv8`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gx5p-jg67-6x7h`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h64f-5h5j-jqjh`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hc6q-2mpp-qw7j`** `webpack` `5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m99w-x7hq-7vfj`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mcj8-r9mp-w47p`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mg66-mrh9-m8jx`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p293-qw3h-jr36`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p3m5-59mp-jv5r`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p9j2-gv94-2wf4`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pc58-hwjq-p385`** `next` `15.3.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@babel/core` `7.17.5` (npm, `package.json`)
@@ -173,6 +216,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/nextjs-starter-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

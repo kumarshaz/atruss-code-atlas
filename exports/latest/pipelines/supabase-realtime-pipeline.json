@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "realtime",
-  "sha": "da941e1a64a2937a4d06147172c2d3b6f6d2f2a9",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "ccb1bf8c47e34fc3d29710935972244d2437086d",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "bump-db-images.yml",
@@ -420,17 +420,6 @@
           "file_source": ".github/workflows/flaky-digest.yml",
           "start_line": 22,
           "end_line": 250,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/flaky-digest.yml",
-          "start_line": 251,
-          "end_line": 261,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1664,17 +1653,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'dispatch-deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/prod_build.yml",
-          "start_line": 187,
-          "end_line": 194,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'update-branch-name' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/prod_build.yml",
@@ -1831,17 +1809,6 @@
           "file_source": ".github/workflows/security-audit.yml",
           "start_line": 26,
           "end_line": 98,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/security-audit.yml",
-          "start_line": 100,
-          "end_line": 111,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

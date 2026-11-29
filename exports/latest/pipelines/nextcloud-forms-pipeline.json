@@ -1,9 +1,83 @@
 {
   "org": "nextcloud",
   "repository": "forms",
-  "sha": "721c146513097c1d6d1c0a716ec20c2e9514edc1",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "07b94189848b5e28e66b18422a625c078752fe40",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
+    {
+      "id": "ai-policy.yml",
+      "path": ".github/workflows/ai-policy.yml",
+      "name": "AI Policy",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "check-ai-trailers",
+          "name": "check-ai-trailers",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 8,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check-ai-trailers": 0.0
+        },
+        "pagerank": {
+          "check-ai-trailers": 1.0
+        },
+        "downstream_impact": {
+          "check-ai-trailers": []
+        },
+        "critical_nodes": [
+          "check-ai-trailers"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'check-ai-trailers' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ai-policy.yml",
+          "start_line": 47,
+          "end_line": 75,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'check-ai-trailers' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ai-policy.yml",
+          "start_line": 150,
+          "end_line": 155,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-ai-trailers' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ai-policy.yml",
+          "start_line": 29,
+          "end_line": 181,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "appstore-build-publish.yml",
       "path": ".github/workflows/appstore-build-publish.yml",

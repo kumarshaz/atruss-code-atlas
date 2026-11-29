@@ -1,18 +1,18 @@
 {
   "repository": "appwrite/mcp",
-  "sha": "8d00c24a6b77d912631a5dd29c932b6a73dabc97",
+  "sha": "462baa9c85caf4ef6e4fe8420ab7440d77f39483",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 90,
-    "loc": 29428,
-    "sloc": 24730,
+    "files_analyzed": 92,
+    "loc": 30478,
+    "sloc": 25652,
     "component_count": 17,
-    "avg_cyclomatic_complexity": 2.51,
+    "avg_cyclomatic_complexity": 2.52,
     "max_cyclomatic_complexity": 89,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.0,
+    "avg_cognitive_complexity": 2.03,
     "max_cognitive_complexity": 122,
-    "duplication_pct": 71.25,
+    "duplication_pct": 71.54,
     "dead_code_count": 5,
     "dead_code_symbols": [
       {
@@ -28,12 +28,12 @@
       {
         "name": "_has_schema_property",
         "file": "src/mcp_server_appwrite/operator.py",
-        "line": 975
+        "line": 1057
       },
       {
         "name": "_validate_fetch_url",
         "file": "src/mcp_server_appwrite/server.py",
-        "line": 626
+        "line": 631
       },
       {
         "name": "is_enabled",
@@ -44,9 +44,9 @@
     "file_complexities": [
       {
         "file": "src/mcp_server_appwrite/server.py",
-        "loc": 1993,
-        "cyclomatic": 294,
-        "cognitive": 348
+        "loc": 2027,
+        "cyclomatic": 301,
+        "cognitive": 362
       },
       {
         "file": "tests/e2e/support.py",
@@ -56,9 +56,9 @@
       },
       {
         "file": "src/mcp_server_appwrite/operator.py",
-        "loc": 1286,
-        "cyclomatic": 164,
-        "cognitive": 185
+        "loc": 1370,
+        "cyclomatic": 183,
+        "cognitive": 205
       },
       {
         "file": "src/mcp_server_appwrite/context.py",
@@ -101,6 +101,12 @@
         "loc": 556,
         "cyclomatic": 55,
         "cognitive": 57
+      },
+      {
+        "file": "tests/unit/test_server.py",
+        "loc": 2496,
+        "cyclomatic": 50,
+        "cognitive": 56
       },
       {
         "file": "src/mcp_server_appwrite/events/ingress.py",
@@ -149,12 +155,6 @@
         "loc": 210,
         "cyclomatic": 40,
         "cognitive": 44
-      },
-      {
-        "file": "tests/unit/test_server.py",
-        "loc": 2148,
-        "cyclomatic": 37,
-        "cognitive": 41
       },
       {
         "file": "src/mcp_server_appwrite/events/envelope.py",
@@ -1934,31 +1934,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 45.85,
+    "overall_score": 38.06,
     "overall_grade": "F",
-    "technical_debt_score": 54.15,
-    "remediation_hours": 79.04,
+    "technical_debt_score": 61.94,
+    "remediation_hours": 151.04,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 40.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.51, max_cc=89, duplication=71.25%, dead_code=5"
+        "details": "avg_cc=2.52, max_cc=89, duplication=71.54%, dead_code=5"
       },
       "security": {
         "name": "Security",
-        "score": 34.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=3, pipeline_security_findings=1"
+        "details": "vulnerabilities=70, secrets=3, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.00, max_cognitive=122, fitness_violations=3, oversized_files=12"
+        "details": "avg_cognitive=2.03, max_cognitive=122, fitness_violations=3, oversized_files=12"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1969,10 +1969,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 93.42,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=114, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=114, outdated=0, vulnerable=15, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1995,13 +1995,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5p39-cfhj-2xmp",
+        "GHSA-82r6-8w77-94w6",
+        "PYSEC-2026-4024",
+        "PYSEC-2026-4025"
+      ]
     },
     {
       "name": "appwrite-console",
-      "version": "0.16.0",
+      "version": "0.19.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/appwrite-console@0.16.0",
+      "purl": "pkg:pypi/appwrite-console@0.19.0",
       "manifest_file": "pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -2047,7 +2052,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf9w-mj56-hr94",
+        "PYSEC-2026-2270"
+      ]
     },
     {
       "name": "starlette",
@@ -2060,7 +2068,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2c2j-9gv5-cj73",
+        "GHSA-7f5h-v6xp-fcq8",
+        "GHSA-82w8-qh3p-5jfq",
+        "GHSA-86qp-5c8j-p5mr",
+        "GHSA-jp82-jpqv-5vv3",
+        "GHSA-wqp7-x3pw-xc5r",
+        "GHSA-x746-7m8f-x49c",
+        "PYSEC-2026-161",
+        "PYSEC-2026-1941",
+        "PYSEC-2026-1942",
+        "PYSEC-2026-2280",
+        "PYSEC-2026-2281",
+        "PYSEC-2026-248",
+        "PYSEC-2026-249"
+      ]
     },
     {
       "name": "uvicorn",
@@ -2099,7 +2122,20 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-537c-gmf6-5ccf",
+        "GHSA-79v4-65xg-pq4g",
+        "GHSA-g6cj-pr64-35w5",
+        "GHSA-jwv3-5hgf-82ww",
+        "GHSA-m959-cc7f-wv43",
+        "GHSA-r6ph-v2qm-q3c2",
+        "PYSEC-2026-1284",
+        "PYSEC-2026-2141",
+        "PYSEC-2026-35",
+        "PYSEC-2026-3552",
+        "PYSEC-2026-3553",
+        "PYSEC-2026-3554"
+      ]
     },
     {
       "name": "httpcore",
@@ -2138,7 +2174,40 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2gx3-rcp4-g85q",
+        "GHSA-42vr-xj54-vc7v",
+        "GHSA-752w-5fwx-jx9f",
+        "GHSA-993g-76c3-p5m4",
+        "GHSA-9v7f-9g4p-ffgj",
+        "GHSA-ffc3-869f-jxw9",
+        "GHSA-fhv5-28vv-h8m8",
+        "GHSA-hxm8-2xgr-2p9m",
+        "GHSA-jq35-7prp-9v3f",
+        "GHSA-jwrc-g2q2-pq5p",
+        "GHSA-p4g4-x82p-q773",
+        "GHSA-pxh4-856f-4h89",
+        "GHSA-w6j9-cwv2-h6wq",
+        "GHSA-w7vc-732c-9m39",
+        "GHSA-x33g-cr3x-6449",
+        "GHSA-xgmm-8j9v-c9wx",
+        "PYSEC-2025-183",
+        "PYSEC-2026-120",
+        "PYSEC-2026-175",
+        "PYSEC-2026-176",
+        "PYSEC-2026-177",
+        "PYSEC-2026-178",
+        "PYSEC-2026-179",
+        "PYSEC-2026-4140",
+        "PYSEC-2026-4141",
+        "PYSEC-2026-4144",
+        "PYSEC-2026-4145",
+        "PYSEC-2026-4147",
+        "PYSEC-2026-4148",
+        "PYSEC-2026-4149",
+        "PYSEC-2026-4152",
+        "PYSEC-2026-4183"
+      ]
     },
     {
       "name": "redis",
@@ -2190,7 +2259,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2229,7 +2301,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g92j-qhmh-64v2",
+        "PYSEC-2026-1917"
+      ]
     },
     {
       "name": "argon2-cffi",
@@ -2389,9 +2464,9 @@
     },
     {
       "name": "appwrite-console",
-      "version": "0.16.0",
+      "version": "0.19.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/appwrite-console@0.16.0",
+      "purl": "pkg:pypi/appwrite-console@0.19.0",
       "manifest_file": "uv.lock",
       "line": 41,
       "is_direct": true,
@@ -2476,7 +2551,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6q48-6c7w-9gw2",
+        "PYSEC-2026-4320"
+      ]
     },
     {
       "name": "cffi",
@@ -3078,9 +3156,9 @@
     },
     {
       "name": "pygments",
-      "version": "2.19.1",
+      "version": "2.20.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pygments@2.19.1",
+      "purl": "pkg:pypi/pygments@2.20.0",
       "manifest_file": "uv.lock",
       "line": 1194,
       "is_direct": false,
@@ -3467,7 +3545,918 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5p39-cfhj-2xmp",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 8
+    },
+    {
+      "id": "GHSA-82r6-8w77-94w6",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 8
+    },
+    {
+      "id": "PYSEC-2026-4024",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 8
+    },
+    {
+      "id": "PYSEC-2026-4025",
+      "package": "anyio",
+      "purl": "pkg:pypi/anyio@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 8
+    },
+    {
+      "id": "GHSA-mf9w-mj56-hr94",
+      "package": "python-dotenv",
+      "purl": "pkg:pypi/python-dotenv@1.0.1",
+      "installed_version": "1.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "PYSEC-2026-2270",
+      "package": "python-dotenv",
+      "purl": "pkg:pypi/python-dotenv@1.0.1",
+      "installed_version": "1.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-2c2j-9gv5-cj73",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-7f5h-v6xp-fcq8",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-82w8-qh3p-5jfq",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-86qp-5c8j-p5mr",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-jp82-jpqv-5vv3",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-wqp7-x3pw-xc5r",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-x746-7m8f-x49c",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-161",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-1941",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-1942",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-2280",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-2281",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-248",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-249",
+      "package": "starlette",
+      "purl": "pkg:pypi/starlette@0.40.0",
+      "installed_version": "0.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 13
+    },
+    {
+      "id": "GHSA-537c-gmf6-5ccf",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-79v4-65xg-pq4g",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-g6cj-pr64-35w5",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-jwv3-5hgf-82ww",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-m959-cc7f-wv43",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-r6ph-v2qm-q3c2",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-1284",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-2141",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-35",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-3552",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-3553",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "PYSEC-2026-3554",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@44.0.0",
+      "installed_version": "44.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 16
+    },
+    {
+      "id": "GHSA-2gx3-rcp4-g85q",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-42vr-xj54-vc7v",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-752w-5fwx-jx9f",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-993g-76c3-p5m4",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-fhv5-28vv-h8m8",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-hxm8-2xgr-2p9m",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-jq35-7prp-9v3f",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-jwrc-g2q2-pq5p",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-p4g4-x82p-q773",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-w6j9-cwv2-h6wq",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-w7vc-732c-9m39",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-x33g-cr3x-6449",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2025-183",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-120",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-175",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-176",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-177",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-178",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-179",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4140",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4141",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4144",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4145",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4147",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4148",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4149",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4152",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "PYSEC-2026-4183",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.9.0",
+      "installed_version": "2.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 19
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.28",
+      "installed_version": "1.28",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 23
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.28",
+      "installed_version": "1.28",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 23
+    },
+    {
+      "id": "GHSA-g92j-qhmh-64v2",
+      "package": "sentry-sdk",
+      "purl": "pkg:pypi/sentry-sdk@2.0",
+      "installed_version": "2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 26
+    },
+    {
+      "id": "PYSEC-2026-1917",
+      "package": "sentry-sdk",
+      "purl": "pkg:pypi/sentry-sdk@2.0",
+      "installed_version": "2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 26
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "package": "certifi",
+      "purl": "pkg:pypi/certifi@2025.1.31",
+      "installed_version": "2025.1.31",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 205
+    },
+    {
+      "id": "PYSEC-2026-4320",
+      "package": "certifi",
+      "purl": "pkg:pypi/certifi@2025.1.31",
+      "installed_version": "2025.1.31",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 205
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -3508,7 +4497,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (71.25) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (71.54) exceeds policy threshold (15.0).",
       "source_component": "src/mcp_server_appwrite/server.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3546,91 +4535,91 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "ci.yml#docker",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "ci.yml#e2e",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "ci.yml#integration",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "ci.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "ci.yml#unit",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "production.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "staging.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "update-docs-index.yml#update",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "production.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "publish.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "publish.yml#publish-mcp-registry",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "staging.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7",
+      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

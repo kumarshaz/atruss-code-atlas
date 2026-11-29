@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 # Repository Architecture Analysis: argoproj/argo-rollouts
 
 ## Metadata
-- **SHA**: `1147bc34b4ee737e1a6a40d17fff13a73909da4b`
+- **SHA**: `b8d4cc3e1d79f1545702bf79d366d36d54214183`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 229681
+- **loc**: 229844
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 205463
+- **sloc**: 205609
 - **test_file_count**: 272
 
 # Architecture: argoproj/argo-rollouts
 
 ## Context
 - **Repository**: `argoproj/argo-rollouts`
-- **SHA**: `1147bc34b4ee737e1a6a40d17fff13a73909da4b`
+- **SHA**: `b8d4cc3e1d79f1545702bf79d366d36d54214183`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argo-rollouts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -194,22 +195,64 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 73.38h
+- **Overall Grade**: `D` (60.14/100)
+- **Technical Debt Score**: 39.86
+- **Estimated Remediation Effort**: 295.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1997, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.62 | 0.15 | dependencies=1997, outdated=0, vulnerable=95, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=39, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=6, pipeline_security_findings=17 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=31, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=226, secrets=6, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1997 | **Vulnerabilities**: 0 | **Secrets**: 6
+- **Dependencies Parsed**: 1997 | **Vulnerabilities**: 226 | **Secrets**: 6
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jfq-g458-7qm9`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.29.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.29.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5239-wwwm-4pmq`** `pygments` `2.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/generated/notification-services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -228,15 +271,15 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - `pygments` `2.13.0` (PyPI, `docs/requirements.txt`)
 - `github.com/argoproj/notifications-engine` `0.5.1-0.20260503100631-0cff13b8a717` (golang, `go.mod`)
 - `github.com/argoproj/pkg` `0.13.6` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.47.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.9` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/cloudwatch` `1.73.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2` `1.63.4` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.48.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.18` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/cloudwatch` `1.76.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2` `1.64.0` (golang, `go.mod`)
 - `github.com/aws/smithy-go` `1.28.9` (golang, `go.mod`)
 - `github.com/blang/semver` `3.5.1+incompatible` (golang, `go.mod`)
 - `github.com/bombsimon/logrusr/v4` `4.2.0` (golang, `go.mod`)
 - `github.com/evanphx/json-patch/v5` `5.9.11` (golang, `go.mod`)
-- `github.com/expr-lang/expr` `1.17.8` (golang, `go.mod`)
+- `github.com/expr-lang/expr` `1.18.0` (golang, `go.mod`)
 - `github.com/gogo/protobuf` `1.3.2` (golang, `go.mod`)
 - `github.com/golang/mock` `1.6.0` (golang, `go.mod`)
 - `github.com/golang/protobuf` `1.5.4` (golang, `go.mod`)
@@ -256,12 +299,13 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fcccb900_0da2_4301_a2f5_68f45cacfc20["fcccb900-0da2-4301-a2f5-68f45cacfc20"]:::atlasCategory
+        mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861["5d277f39-a3a7-4dc1-99c3-d8681ac85861"]:::atlasCategory
         mod_manifests_crds["manifests/crds"]:::atlasCategory
         mod_manifests_role["manifests/role"]:::atlasCategory
         mod_test_kustomize_rollout["test/kustomize/rollout"]:::atlasCategory
@@ -282,9 +326,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_testing_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_fcccb900_0da2_4301_a2f5_68f45cacfc20 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_fcccb900_0da2_4301_a2f5_68f45cacfc20 -->|PACKAGED_BY| art_Dockerfile
-    mod_fcccb900_0da2_4301_a2f5_68f45cacfc20 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|PACKAGED_BY| art_Dockerfile
+    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|PACKAGED_BY| art_Dockerfile_dev
     mod_manifests_crds -->|DEPLOYED_BY| job_testing_yaml_test_e2e
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile_dev
@@ -300,9 +344,9 @@ flowchart LR
 ```
 
 - `testing.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `fcccb900-0da2-4301-a2f5-68f45cacfc20` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `fcccb900-0da2-4301-a2f5-68f45cacfc20` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `fcccb900-0da2-4301-a2f5-68f45cacfc20` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `manifests/crds` (code_module) --[DEPLOYED_BY]--> `testing.yaml#test-e2e` (ci_job)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
@@ -321,6 +365,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argo-rollouts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

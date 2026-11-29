@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon-android
 # Repository Architecture Analysis: mastodon/mastodon-android
 
 ## Metadata
-- **SHA**: `9ae49ec403719a8894903e011a9ad71c91c71c0d`
+- **SHA**: `4f503d66bb5a67cd34895325ca41b5e5c6eb03dd`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,43 +16,49 @@ description: Arc42 and Pipeline report for mastodon/mastodon-android
 - **component_count**: 0
 - **dead_code_count**: 23
 - **dead_code_symbols**: 23 entry(ies)
-- **duplication_pct**: 85.45
+- **duplication_pct**: 85.46
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 588
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 72083
+- **loc**: 72084
 - **max_cognitive_complexity**: 136
 - **max_cyclomatic_complexity**: 63
-- **sloc**: 60539
+- **sloc**: 60540
 - **test_file_count**: 3
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.20/100)
-- **Technical Debt Score**: 59.80
-- **Estimated Remediation Effort**: 91.79h
+- **Overall Grade**: `F` (39.52/100)
+- **Technical Debt Score**: 60.48
+- **Estimated Remediation Effort**: 95.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.33, max_cc=63, duplication=85.45%, dead_code=23 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=22, outdated=0, vulnerable=0, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.33, max_cc=63, duplication=85.46%, dead_code=23 |
+| Dependency Health | `B` | 80.45 | 0.15 | dependencies=22, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.43, max_cognitive=136, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 36.00 | 0.15 | workflows=4, operational_antipatterns=8, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.45) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.46) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (63.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 22 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 22 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3cqm-mf7h-prrj`** `com.squareup.okhttp3:okhttp` `3.14.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-65r4-943x-97jj`** `org.jsoup:jsoup` `1.14.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gp7f-rwcx-9369`** `org.jsoup:jsoup` `1.14.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pmhh-3w7g-xqp8`** `org.jsoup:jsoup` `1.14.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `androidx.annotation:annotation` `1.3.0` (Maven, `mastodon/build.gradle`)
@@ -82,6 +88,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon-android
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -105,6 +112,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mastodon/mastodon-android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

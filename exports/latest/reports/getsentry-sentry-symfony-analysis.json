@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/sentry-symfony",
-  "sha": "8b63bb688c6023cac2bf9ceb3f837ae9bb20cb25",
+  "sha": "df9ace9c927411fde8f0008a216dd65a113a128d",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 222,
-    "loc": 24528,
-    "sloc": 16851,
-    "component_count": 222,
+    "files_analyzed": 223,
+    "loc": 25210,
+    "sloc": 17309,
+    "component_count": 223,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 233,
+    "test_file_count": 234,
     "framework": "Symfony",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -901,79 +901,6 @@
           "runtime-tests-frankenphp",
           "runtime-tests-roadrunner",
           "tests"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": {
-        "validate-pr": {
-          "runs-on": "ubuntu-24.04",
-          "permissions": {
-            "pull-requests": "write"
-          },
-          "steps": [
-            {
-              "uses": "getsentry/github-workflows/validate-pr@01bcb7fe69bb48bacd83e675840e3dc95b33c730",
-              "with": {
-                "app-id": "${{ vars.SDK_MAINTAINER_BOT_APP_ID }}",
-                "private-key": "${{ secrets.SDK_MAINTAINER_BOT_PRIVATE_KEY }}"
-              }
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
         ],
         "max_blast_radius": 0
       }
@@ -2001,6 +1928,12 @@
       "line": 1
     },
     {
+      "name": "SubRequestController",
+      "type": "module",
+      "file": "tests/End2End/App/Controller/SubRequestController.php",
+      "line": 1
+    },
+    {
       "name": "TracingCacheController",
       "type": "module",
       "file": "tests/End2End/App/Controller/TracingCacheController.php",
@@ -2314,10 +2247,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 76.4,
-    "overall_grade": "C",
-    "technical_debt_score": 23.6,
-    "remediation_hours": 19.4,
+    "overall_score": 67.66,
+    "overall_grade": "D",
+    "technical_debt_score": 32.34,
+    "remediation_hours": 40.09,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2328,10 +2261,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 36.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=19, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2349,17 +2282,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
-        "grade": "A",
+        "score": 86.76,
+        "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=34, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=34, outdated=0, vulnerable=9, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 58.0,
-        "grade": "F",
+        "score": 61.0,
+        "grade": "D",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=10, parallel_branches=True"
+        "details": "workflows=3, operational_antipatterns=9, parallel_branches=True"
       }
     }
   },
@@ -2375,7 +2308,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-34xg-wgjx-8xph",
+        "GHSA-c2w2-prh8-qm98",
+        "GHSA-hq7v-mx3g-29hw",
+        "GHSA-q7rv-6hp3-vh96",
+        "GHSA-vm85-hxw5-5432",
+        "GHSA-wxmh-65f7-jcvw"
+      ]
     },
     {
       "name": "jean85/pretty-package-versions",
@@ -2392,9 +2332,9 @@
     },
     {
       "name": "sentry/sentry",
-      "version": "4.35.0",
+      "version": "4.38.0",
       "ecosystem": "composer",
-      "purl": "pkg:composer/sentry/sentry@4.35.0",
+      "purl": "pkg:composer/sentry/sentry@4.38.0",
       "manifest_file": "composer.json",
       "line": 18,
       "is_direct": true,
@@ -2479,7 +2419,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-h7vf-5wrv-9fhv"
+      ]
     },
     {
       "name": "symfony/polyfill-php80",
@@ -2518,7 +2460,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2v3c-qxhr-7vpv",
+        "GHSA-4qpc-3hr4-r2p4",
+        "GHSA-9frc-8383-795m",
+        "GHSA-c2p3-7m5p-cv8x"
+      ]
     },
     {
       "name": "doctrine/dbal",
@@ -2661,7 +2608,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6qh9-h6wf-jgqc"
+      ]
     },
     {
       "name": "symfony/dom-crawler",
@@ -2674,7 +2623,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-x6g4-fwcc-jj8w"
+      ]
     },
     {
       "name": "symfony/framework-bundle",
@@ -2700,7 +2651,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-9c3x-r3wp-mgxm"
+      ]
     },
     {
       "name": "symfony/messenger",
@@ -2752,7 +2705,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qq5c-677p-737q",
+        "GHSA-r39x-jcww-82v6"
+      ]
     },
     {
       "name": "symfony/security-core",
@@ -2765,7 +2721,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5pv8-ppvj-4h68"
+      ]
     },
     {
       "name": "symfony/security-http",
@@ -2778,7 +2736,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6h46-9jf5-q59x",
+        "GHSA-ph86-p8f6-f9r2"
+      ]
     },
     {
       "name": "symfony/twig-bundle",
@@ -2807,68 +2768,309 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-34xg-wgjx-8xph",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-c2w2-prh8-qm98",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-hq7v-mx3g-29hw",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-q7rv-6hp3-vh96",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-vm85-hxw5-5432",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-wxmh-65f7-jcvw",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-h7vf-5wrv-9fhv",
+      "package": "symfony/http-kernel",
+      "purl": "pkg:composer/symfony/http-kernel@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-2v3c-qxhr-7vpv",
+      "package": "symfony/yaml",
+      "purl": "pkg:composer/symfony/yaml@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-4qpc-3hr4-r2p4",
+      "package": "symfony/yaml",
+      "purl": "pkg:composer/symfony/yaml@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-9frc-8383-795m",
+      "package": "symfony/yaml",
+      "purl": "pkg:composer/symfony/yaml@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-c2p3-7m5p-cv8x",
+      "package": "symfony/yaml",
+      "purl": "pkg:composer/symfony/yaml@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-6qh9-h6wf-jgqc",
+      "package": "symfony/cache",
+      "purl": "pkg:composer/symfony/cache@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 40
+    },
+    {
+      "id": "GHSA-x6g4-fwcc-jj8w",
+      "package": "symfony/dom-crawler",
+      "purl": "pkg:composer/symfony/dom-crawler@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 41
+    },
+    {
+      "id": "GHSA-9c3x-r3wp-mgxm",
+      "package": "symfony/http-client",
+      "purl": "pkg:composer/symfony/http-client@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-qq5c-677p-737q",
+      "package": "symfony/process",
+      "purl": "pkg:composer/symfony/process@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-r39x-jcww-82v6",
+      "package": "symfony/process",
+      "purl": "pkg:composer/symfony/process@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-5pv8-ppvj-4h68",
+      "package": "symfony/security-core",
+      "purl": "pkg:composer/symfony/security-core@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 48
+    },
+    {
+      "id": "GHSA-6h46-9jf5-q59x",
+      "package": "symfony/security-http",
+      "purl": "pkg:composer/symfony/security-http@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-ph86-p8f6-f9r2",
+      "package": "symfony/security-http",
+      "purl": "pkg:composer/symfony/security-http@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 49
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "static-analysis.yaml#php-cs-fixer",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "static-analysis.yaml#phpstan",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "static-analysis.yaml#psalm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "tests.yaml#missing-optional-packages-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-frankenphp",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-roadrunner",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "tests.yaml#tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
-      "source_type": "code_module",
-      "target": "validate-pr.yml#validate-pr",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "713f81ac-dc60-471d-acd2-45d146fba297",
+      "source": "b5026235-86cf-45af-b026-e90d87785bed",
       "source_type": "code_module",
       "target": "publish-release.yaml#release",
       "target_type": "ci_job",

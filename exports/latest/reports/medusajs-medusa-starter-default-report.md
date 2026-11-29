@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for medusajs/medusa-starter-default
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/medusa-starter-default
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -59,17 +60,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (64.65/100)
-- **Technical Debt Score**: 35.35
-- **Estimated Remediation Effort**: 49.14h
+- **Overall Grade**: `D` (64.26/100)
+- **Technical Debt Score**: 35.74
+- **Estimated Remediation Effort**: 65.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.10, max_cc=6, duplication=81.50%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=19, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 82.37 | 0.15 | dependencies=19, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=1.10, max_cognitive=5, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 87.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,7 +79,25 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 19 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 19 | **Vulnerabilities**: 16 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jqfw-vq24-v9c3`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v6wh-96g9-6wx3`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x574-m823-4x7w`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xcj6-pq6g-qj4x`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@medusajs/admin-sdk` `2.18.0` (npm, `package.json`)
@@ -106,6 +125,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/medusa-starter-default
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

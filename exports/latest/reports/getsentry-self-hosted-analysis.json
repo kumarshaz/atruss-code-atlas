@@ -1,10 +1,10 @@
 {
   "repository": "getsentry/self-hosted",
-  "sha": "2c7379ea6ca9ce199d34e2c737758a0e034168b1",
+  "sha": "835245951d6023dd4a7dd47466c455967a1c732b",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 13,
-    "loc": 1871,
+    "loc": 1830,
     "sloc": 1184,
     "component_count": 3,
     "avg_cyclomatic_complexity": 1.38,
@@ -12,7 +12,7 @@
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.97,
     "max_cognitive_complexity": 12,
-    "duplication_pct": 52.14,
+    "duplication_pct": 52.0,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -48,7 +48,7 @@
       },
       {
         "file": "sentry/sentry.conf.example.py",
-        "loc": 582,
+        "loc": 541,
         "cyclomatic": 5,
         "cognitive": 1
       },
@@ -548,7 +548,7 @@
             {
               "name": "fast-revert bot token",
               "id": "fast-revert-bot-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ vars.GETSENTRY_FAST_REVERT_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.GETSENTRY_FAST_REVERT_BOT_PRIVATE_KEY }}"
@@ -767,7 +767,7 @@
               }
             },
             {
-              "uses": "j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d"
+              "uses": "j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3"
             }
           ]
         }
@@ -838,7 +838,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -1318,24 +1318,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 59.6,
+    "overall_score": 56.05,
     "overall_grade": "F",
-    "technical_debt_score": 40.4,
-    "remediation_hours": 44.78,
+    "technical_debt_score": 43.95,
+    "remediation_hours": 63.64,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 73.0,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.38, max_cc=10, duplication=52.14%, dead_code=1"
+        "details": "avg_cc=1.38, max_cc=10, duplication=52.00%, dead_code=1"
       },
       "security": {
         "name": "Security",
-        "score": 15.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=5"
+        "details": "vulnerabilities=18, secrets=1, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1353,10 +1353,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 96.36,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=55, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=55, outdated=0, vulnerable=4, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1665,7 +1665,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g6cj-pr64-35w5",
+        "GHSA-jwv3-5hgf-82ww",
+        "GHSA-m2h6-j472-rp4c",
+        "PYSEC-2026-3552",
+        "PYSEC-2026-3553",
+        "PYSEC-2026-3554"
+      ]
     },
     {
       "name": "httpx",
@@ -1834,7 +1841,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g6cj-pr64-35w5",
+        "GHSA-jwv3-5hgf-82ww",
+        "GHSA-m2h6-j472-rp4c",
+        "PYSEC-2026-3552",
+        "PYSEC-2026-3553",
+        "PYSEC-2026-3554"
+      ]
     },
     {
       "name": "h11",
@@ -1886,7 +1900,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-65pc-fj4g-8rjx",
+        "PYSEC-2026-215"
+      ]
     },
     {
       "name": "iniconfig",
@@ -2029,7 +2046,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4j63-6c4x-wfg4",
+        "GHSA-6655-6qjp-jx7x",
+        "GHSA-7g44-g9rc-x53w",
+        "GHSA-mmhr-3c5m-f64f"
+      ]
     },
     {
       "name": "tomli",
@@ -2084,7 +2106,242 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-g6cj-pr64-35w5",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-jwv3-5hgf-82ww",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-m2h6-j472-rp4c",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "PYSEC-2026-3552",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "PYSEC-2026-3553",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "PYSEC-2026-3554",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 12
+    },
+    {
+      "id": "GHSA-g6cj-pr64-35w5",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "GHSA-jwv3-5hgf-82ww",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "GHSA-m2h6-j472-rp4c",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "PYSEC-2026-3552",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "PYSEC-2026-3553",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "PYSEC-2026-3554",
+      "package": "cryptography",
+      "purl": "pkg:pypi/cryptography@48.0.1",
+      "installed_version": "48.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 212
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "package": "idna",
+      "purl": "pkg:pypi/idna@3.11",
+      "installed_version": "3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 308
+    },
+    {
+      "id": "PYSEC-2026-215",
+      "package": "idna",
+      "purl": "pkg:pypi/idna@3.11",
+      "installed_version": "3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 308
+    },
+    {
+      "id": "GHSA-4j63-6c4x-wfg4",
+      "package": "soupsieve",
+      "purl": "pkg:pypi/soupsieve@2.9",
+      "installed_version": "2.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 463
+    },
+    {
+      "id": "GHSA-6655-6qjp-jx7x",
+      "package": "soupsieve",
+      "purl": "pkg:pypi/soupsieve@2.9",
+      "installed_version": "2.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 463
+    },
+    {
+      "id": "GHSA-7g44-g9rc-x53w",
+      "package": "soupsieve",
+      "purl": "pkg:pypi/soupsieve@2.9",
+      "installed_version": "2.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 463
+    },
+    {
+      "id": "GHSA-mmhr-3c5m-f64f",
+      "package": "soupsieve",
+      "purl": "pkg:pypi/soupsieve@2.9",
+      "installed_version": "2.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 463
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -2103,7 +2360,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (52.14) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (52.0) exceeds policy threshold (15.0).",
       "source_component": "scripts/recover_seaweedfs_kek.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2129,6 +2386,13 @@
       "relationship": "PACKAGED_BY"
     },
     {
+      "source": "a5b0c378-ca7a-46b4-9bee-d4c7bc15e2d6",
+      "source_type": "code_module",
+      "target": "docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
       "source": "clickhouse",
       "source_type": "code_module",
       "target": "clickhouse/Dockerfile",
@@ -2146,13 +2410,6 @@
       "source": "cron",
       "source_type": "code_module",
       "target": "cron/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e812dfff-95b8-4b5a-87f0-e9f284e5f7b5",
-      "source_type": "code_module",
-      "target": "docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

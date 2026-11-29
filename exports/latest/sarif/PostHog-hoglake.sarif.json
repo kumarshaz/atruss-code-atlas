@@ -157,38 +157,171 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-6pjx-3pjc-mrj8",
+              "name": "VULNERABILITY_GHSA-6pjx-3pjc-mrj8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6pjx-3pjc-mrj8 affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6w46-j5rx-g56g",
+              "name": "VULNERABILITY_GHSA-6w46-j5rx-g56g",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6w46-j5rx-g56g affecting pytest."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-8wv5-x4w7-5gww",
+              "name": "VULNERABILITY_GHSA-8wv5-x4w7-5gww",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-8wv5-x4w7-5gww affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-hwrj-9rr4-24xh",
+              "name": "VULNERABILITY_GHSA-hwrj-9rr4-24xh",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-hwrj-9rr4-24xh affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-1845",
+              "name": "VULNERABILITY_PYSEC-2026-1845",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-1845 affecting pytest."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-3925",
+              "name": "VULNERABILITY_PYSEC-2026-3925",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-3925 affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-3926",
+              "name": "VULNERABILITY_PYSEC-2026-3926",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-3926 affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-3927",
+              "name": "VULNERABILITY_PYSEC-2026-3927",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-3927 affecting thrift."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0543",
+              "name": "VULNERABILITY_RUSTSEC-2026-0543",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0543 affecting chrono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0555",
+              "name": "VULNERABILITY_RUSTSEC-2026-0555",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0555 affecting chrono-tz."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
       },
       "results": [
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bench-image.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 47,
-                  "endLine": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
         {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
@@ -204,7 +337,7 @@
                 },
                 "region": {
                   "startLine": 54,
-                  "endLine": 125
+                  "endLine": 126
                 }
               }
             }
@@ -230,8 +363,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 126,
-                  "endLine": 189
+                  "startLine": 127,
+                  "endLine": 190
                 }
               }
             }
@@ -271,60 +404,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'pyhoglake' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci-python.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 127,
-                  "endLine": 130
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'variant-codec-wheels' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci-python.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 136,
-                  "endLine": 141
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-002",
           "level": "warning",
           "message": {
@@ -338,8 +417,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 192,
-                  "endLine": 192
+                  "startLine": 206,
+                  "endLine": 206
                 }
               }
             }
@@ -376,33 +455,6 @@
             "category": "pipeline",
             "repository": "PostHog/hoglake",
             "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/millrace-image.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 52,
-                  "endLine": 53
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -487,33 +539,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'wheels' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-pyhoglake-variant-codec.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 38,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -595,33 +620,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'pyhoglake' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-pyhoglake.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 36,
-                  "endLine": 37
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -635,8 +633,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 69,
-                  "endLine": 95
+                  "startLine": 71,
+                  "endLine": 97
                 }
               }
             }
@@ -662,8 +660,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 69,
-                  "endLine": 95
+                  "startLine": 71,
+                  "endLine": 97
                 }
               }
             }
@@ -689,8 +687,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 97,
-                  "endLine": 128
+                  "startLine": 99,
+                  "endLine": 130
                 }
               }
             }
@@ -700,33 +698,6 @@
             "category": "pipeline",
             "repository": "PostHog/hoglake",
             "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pyhoglake-checks.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 14,
-                  "endLine": 15
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -787,33 +758,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/server.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 49,
-                  "endLine": 52
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/hoglake",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'server-checks' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -851,8 +795,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 208,
-                  "endLine": 261
+                  "startLine": 201,
+                  "endLine": 254
                 }
               }
             }
@@ -892,10 +836,504 @@
           }
         },
         {
+          "ruleId": "GHSA-6w46-j5rx-g56g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6w46-j5rx-g56g] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bench/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-1845",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-1845] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bench/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-6w46-j5rx-g56g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6w46-j5rx-g56g] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hedgerow/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-1845",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-1845] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hedgerow/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-6w46-j5rx-g56g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6w46-j5rx-g56g] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "millrace/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-1845",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-1845] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "millrace/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake-variant-codec/Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0555",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0555] chrono-tz 0.10.4: Vulnerable package chrono-tz"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake-variant-codec/Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake-variant-codec/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake-variant-codec/fuzz/Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake-variant-codec/fuzz/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-6pjx-3pjc-mrj8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6pjx-3pjc-mrj8] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-8wv5-x4w7-5gww",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8wv5-x4w7-5gww] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-hwrj-9rr4-24xh",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-hwrj-9rr4-24xh] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-3925",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-3925] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-3926",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-3926] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-3927",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-3927] thrift 0.22.0: Vulnerable package thrift"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "GHSA-6w46-j5rx-g56g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6w46-j5rx-g56g] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "endLine": 79
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
+          "ruleId": "PYSEC-2026-1845",
+          "level": "warning",
+          "message": {
+            "text": "[PYSEC-2026-1845] pytest 8.0: Vulnerable package pytest"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyhoglake/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "endLine": 79
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/hoglake"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (79.91) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (80.45) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -921,7 +1359,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (460.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (503.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -947,7 +1385,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (690.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (655.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1027,18 +1465,18 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=4.64 > 4.5) detected. Snippet: private const val TOKEN = \"eyJh***REDACTED***\""
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uri": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 45,
-                  "endLine": 45
+                  "startLine": 641,
+                  "endLine": 641
                 }
               }
             }
@@ -1054,18 +1492,18 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=4.59 > 4.5) detected. Snippet: private const val OTHER_TOKEN = \"eyJh***REDACTED***\""
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uri": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 85,
-                  "endLine": 85
+                  "startLine": 642,
+                  "endLine": 642
                 }
               }
             }
@@ -1081,7 +1519,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.60 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=5.59 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
           },
           "locations": [
             {
@@ -1091,89 +1529,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 126,
-                  "endLine": 126
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "PostHog/hoglake",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.64 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 163,
-                  "endLine": 163
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "PostHog/hoglake",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.57 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 205,
-                  "endLine": 205
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "PostHog/hoglake",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.60 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 258,
-                  "endLine": 258
+                  "startLine": 46,
+                  "endLine": 46
                 }
               }
             }
@@ -1199,8 +1556,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 317,
-                  "endLine": 317
+                  "startLine": 86,
+                  "endLine": 86
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "endLine": 127
                 }
               }
             }
@@ -1226,8 +1610,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 377,
-                  "endLine": 377
+                  "startLine": 164,
+                  "endLine": 164
                 }
               }
             }
@@ -1243,7 +1627,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.60 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=5.56 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
           },
           "locations": [
             {
@@ -1253,8 +1637,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 426,
-                  "endLine": 426
+                  "startLine": 206,
+                  "endLine": 206
                 }
               }
             }
@@ -1270,7 +1654,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.55 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
           },
           "locations": [
             {
@@ -1280,8 +1664,116 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 471,
-                  "endLine": 471
+                  "startLine": 259,
+                  "endLine": 259
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.56 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 318,
+                  "endLine": 318
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.66 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 378,
+                  "endLine": 378
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.56 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 427,
+                  "endLine": 427
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.58 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 472,
+                  "endLine": 472
                 }
               }
             }
@@ -1307,8 +1799,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 515,
-                  "endLine": 515
+                  "startLine": 516,
+                  "endLine": 516
                 }
               }
             }
@@ -1324,7 +1816,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.58 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+            "text": "High-entropy credential candidate (H=5.53 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
           },
           "locations": [
             {
@@ -1334,8 +1826,1412 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 557,
-                  "endLine": 557
+                  "startLine": 558,
+                  "endLine": 558
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.67 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 606,
+                  "endLine": 606
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 671,
+                  "endLine": 671
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 718,
+                  "endLine": 718
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.67 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 754,
+                  "endLine": 754
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/contract-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 790,
+                  "endLine": 790
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "endLine": 123
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 229,
+                  "endLine": 229
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 335,
+                  "endLine": 335
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 439,
+                  "endLine": 439
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 541,
+                  "endLine": 541
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 645,
+                  "endLine": 645
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 749,
+                  "endLine": 749
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 854,
+                  "endLine": 854
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 960,
+                  "endLine": 960
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1068,
+                  "endLine": 1068
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1176,
+                  "endLine": 1176
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1281,
+                  "endLine": 1281
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1383,
+                  "endLine": 1383
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1484,
+                  "endLine": 1484
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1585,
+                  "endLine": 1585
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1685,
+                  "endLine": 1685
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1786,
+                  "endLine": 1786
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1886,
+                  "endLine": 1886
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.59 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1987,
+                  "endLine": 1987
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2088,
+                  "endLine": 2088
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2189,
+                  "endLine": 2189
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2290,
+                  "endLine": 2290
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2391,
+                  "endLine": 2391
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2492,
+                  "endLine": 2492
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2593,
+                  "endLine": 2593
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2696,
+                  "endLine": 2696
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2801,
+                  "endLine": 2801
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2906,
+                  "endLine": 2906
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3011,
+                  "endLine": 3011
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.60 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3116,
+                  "endLine": 3116
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.60 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3221,
+                  "endLine": 3221
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3326,
+                  "endLine": 3326
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3435,
+                  "endLine": 3435
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/read-session-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3544,
+                  "endLine": 3544
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.67 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 119,
+                  "endLine": 119
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.66 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 194,
+                  "endLine": 194
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.66 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 254,
+                  "endLine": 254
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.69 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 312,
+                  "endLine": 312
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 372,
+                  "endLine": 372
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.64 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 430,
+                  "endLine": 430
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.63 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 498,
+                  "endLine": 498
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.61 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 567,
+                  "endLine": 567
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.62 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 642,
+                  "endLine": 642
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.65 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 707,
+                  "endLine": 707
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.65 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 764,
+                  "endLine": 764
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/hoglake",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.69 > 4.5) detected. Snippet: \"token\": \"eyJh***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/test/resources/oauth/session-profile-vectors.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 821,
+                  "endLine": 821
                 }
               }
             }

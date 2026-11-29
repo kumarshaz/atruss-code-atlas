@@ -46,6 +46,54 @@
               "help": {
                 "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
               }
+            },
+            {
+              "id": "GHSA-q7gw-24fr-5p69",
+              "name": "VULNERABILITY_GHSA-q7gw-24fr-5p69",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-q7gw-24fr-5p69 affecting go.opentelemetry.io/otel/trace."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6974",
+              "name": "VULNERABILITY_GO-2026-6974",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6974 affecting go.opentelemetry.io/otel/trace."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6975",
+              "name": "VULNERABILITY_GO-2026-6975",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6975 affecting go.opentelemetry.io/otel."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -217,33 +265,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'scan-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/osv-scanner-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 24
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/grafana-kiosk",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -265,6 +286,84 @@
             "category": "pipeline",
             "repository": "grafana/grafana-kiosk",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GO-2026-6975",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6975] go.opentelemetry.io/otel 1.46.0: Vulnerable package go.opentelemetry.io/otel"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "endLine": 76
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-kiosk"
+          }
+        },
+        {
+          "ruleId": "GHSA-q7gw-24fr-5p69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q7gw-24fr-5p69] go.opentelemetry.io/otel/trace 1.46.0: Vulnerable package go.opentelemetry.io/otel/trace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-kiosk"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6974",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6974] go.opentelemetry.io/otel/trace 1.46.0: Vulnerable package go.opentelemetry.io/otel/trace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-kiosk"
           }
         }
       ]

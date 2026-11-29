@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e2994845-5689-4308-b8b6-20d59bbe3534",
+  "serialNumber": "urn:uuid:7afc26a2-9136-456d-b10e-1026aef92964",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mastodon/mastodon-android@9ae49ec403719a8894903e011a9ad71c91c71c0d",
+      "bom-ref": "pkg:github/mastodon/mastodon-android@4f503d66bb5a67cd34895325ca41b5e5c6eb03dd",
       "name": "mastodon/mastodon-android",
-      "version": "9ae49ec403719a8894903e011a9ad71c91c71c0d"
+      "version": "4f503d66bb5a67cd34895325ca41b5e5c6eb03dd"
     }
   },
   "components": [
@@ -508,7 +508,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mastodon/mastodon-android@9ae49ec403719a8894903e011a9ad71c91c71c0d",
+      "ref": "pkg:github/mastodon/mastodon-android@4f503d66bb5a67cd34895325ca41b5e5c6eb03dd",
       "dependsOn": [
         "pkg:gem/fastlane",
         "pkg:maven/androidx.annotation/annotation@1.3.0",
@@ -623,5 +623,138 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3cqm-mf7h-prrj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/com.squareup.okhttp3/okhttp@3.14.9",
+          "versions": [
+            {
+              "version": "3.14.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mastodon/build.gradle"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-65r4-943x-97jj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-65r4-943x-97jj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.jsoup/jsoup@1.14.3",
+          "versions": [
+            {
+              "version": "1.14.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mastodon/build.gradle"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gp7f-rwcx-9369",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gp7f-rwcx-9369"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.jsoup/jsoup@1.14.3",
+          "versions": [
+            {
+              "version": "1.14.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mastodon/build.gradle"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pmhh-3w7g-xqp8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pmhh-3w7g-xqp8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.jsoup/jsoup@1.14.3",
+          "versions": [
+            {
+              "version": "1.14.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mastodon/build.gradle"
+        }
+      ]
+    }
+  ]
 }

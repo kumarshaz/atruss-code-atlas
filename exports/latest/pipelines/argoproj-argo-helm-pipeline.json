@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-helm",
-  "sha": "c947077fd0de0259fc932f996a4e4acb6763b926",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "4cc80e4b7ca264085e942f12e1aa7af9916d8498",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "actions-lint.yaml",
@@ -428,19 +428,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'results' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-results.yml",
-          "start_line": 25,
-          "end_line": 58,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "publish.yml",

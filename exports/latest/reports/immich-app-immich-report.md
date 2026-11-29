@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for immich-app/immich
 # Repository Architecture Analysis: immich-app/immich
 
 ## Metadata
-- **SHA**: `e5d6eb7be67834f59d90e4b7a86f5dec7ac9af86`
+- **SHA**: `b4b0f78a5955200a0cbb0c210abed17579f74695`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.72
-- **avg_cyclomatic_complexity**: 7.2
-- **component_count**: 238
-- **dead_code_count**: 232
+- **avg_cognitive_complexity**: 6.7
+- **avg_cyclomatic_complexity**: 7.19
+- **component_count**: 252
+- **dead_code_count**: 239
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 86.63
+- **duplication_pct**: 86.52
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1280
+- **files_analyzed**: 1379
 - **fitness_passed**: False
-- **fitness_violation_count**: 3
+- **fitness_violation_count**: 6
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 195859
+- **loc**: 211764
 - **max_cognitive_complexity**: 142
 - **max_cyclomatic_complexity**: 101
-- **sloc**: 166179
-- **test_file_count**: 568
+- **sloc**: 179560
+- **test_file_count**: 644
 
 # Architecture: immich-app/immich
 
 ## Context
 - **Repository**: `immich-app/immich`
-- **SHA**: `e5d6eb7be67834f59d90e4b7a86f5dec7ac9af86`
+- **SHA**: `b4b0f78a5955200a0cbb0c210abed17579f74695`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for immich-app/immich
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — immich-app/immich
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["immich-app/immich (238 components)"]):::atlasRoot
+    repo_root(["immich-app/immich (252 components)"]):::atlasRoot
     subgraph sg_dir_0_server["server (180)"]
       direction TB
       dir_0_server["server (180)"]:::atlasCategory
@@ -58,56 +59,69 @@ graph TD;
       dir_0_server --> sub_0_1__module_root_
     end
     repo_root --> dir_0_server
-    subgraph sg_dir_1_native["native (23)"]
+    subgraph sg_dir_1_native["native (35)"]
       direction TB
-      dir_1_native["native (23)"]:::atlasCategory
-      sub_1_0_crates_codecs["crates/codecs (10)"]:::atlasWorkflow
-      dir_1_native --> sub_1_0_crates_codecs
-      sub_1_1_crates_native_core_ffi["crates/native_core_ffi (8)"]:::atlasWorkflow
-      dir_1_native --> sub_1_1_crates_native_core_ffi
-      sub_1_2_crates_native_core["crates/native_core (5)"]:::atlasWorkflow
-      dir_1_native --> sub_1_2_crates_native_core
+      dir_1_native["native (35)"]:::atlasCategory
+      sub_1_0_crates_native_core["crates/native_core (14)"]:::atlasWorkflow
+      dir_1_native --> sub_1_0_crates_native_core
+      sub_1_1_crates_codecs["crates/codecs (10)"]:::atlasWorkflow
+      dir_1_native --> sub_1_1_crates_codecs
+      sub_1_2_crates_native_core_ffi["crates/native_core_ffi (8)"]:::atlasWorkflow
+      dir_1_native --> sub_1_2_crates_native_core_ffi
+      sub_1_more["+1 more submodules (3)"]:::atlasMore
+      dir_1_native --> sub_1_more
     end
     repo_root --> dir_1_native
-    subgraph sg_dir_2_packages["packages (9)"]
+    subgraph sg_dir_2_machine_learning["machine-learning (10)"]
       direction TB
-      dir_2_packages["packages (9)"]:::atlasCategory
-      sub_2_0_scripts["scripts (4)"]:::atlasWorkflow
-      dir_2_packages --> sub_2_0_scripts
-      sub_2_1_cli["cli (1)"]:::atlasWorkflow
-      dir_2_packages --> sub_2_1_cli
-      sub_2_2_e2e_auth_server["e2e-auth-server (1)"]:::atlasWorkflow
-      dir_2_packages --> sub_2_2_e2e_auth_server
-      sub_2_more["+3 more submodules (3)"]:::atlasMore
-      dir_2_packages --> sub_2_more
+      dir_2_machine_learning["machine-learning (10)"]:::atlasCategory
+      sub_2_0_immich_ml["immich_ml (8)"]:::atlasWorkflow
+      dir_2_machine_learning --> sub_2_0_immich_ml
+      sub_2_1_immich_ml_sessions["immich_ml/sessions (2)"]:::atlasWorkflow
+      dir_2_machine_learning --> sub_2_1_immich_ml_sessions
     end
-    repo_root --> dir_2_packages
-    dir_3_docker["docker (7)"]:::atlasCategory
-    repo_root --> dir_3_docker
-    dir_4_machine_learning["machine-learning (7)"]:::atlasCategory
-    repo_root --> dir_4_machine_learning
-    dir_other_modules["+6 more modules (12)"]:::atlasMore
+    repo_root --> dir_2_machine_learning
+    subgraph sg_dir_3_packages["packages (9)"]
+      direction TB
+      dir_3_packages["packages (9)"]:::atlasCategory
+      sub_3_0_scripts["scripts (4)"]:::atlasWorkflow
+      dir_3_packages --> sub_3_0_scripts
+      sub_3_1_cli["cli (1)"]:::atlasWorkflow
+      dir_3_packages --> sub_3_1_cli
+      sub_3_2_e2e_auth_server["e2e-auth-server (1)"]:::atlasWorkflow
+      dir_3_packages --> sub_3_2_e2e_auth_server
+      sub_3_more["+3 more submodules (3)"]:::atlasMore
+      dir_3_packages --> sub_3_more
+    end
+    repo_root --> dir_3_packages
+    dir_4_docker["docker (7)"]:::atlasCategory
+    repo_root --> dir_4_docker
+    dir_other_modules["+6 more modules (11)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 238 across 11 module group(s):
+Showing top 60 representative components out of 252 across 11 module group(s):
 
-- **Module `server`** (180 components — DATA_ACCESS_LAYER: 62, SERVICE: 57, API_ROUTE: 51)
-- **Module `native`** (23 components — module: 23)
+- **Module `server`** (180 components — DATA_ACCESS_LAYER: 63, SERVICE: 57, API_ROUTE: 50)
+- **Module `native`** (35 components — module: 34, MODULE: 1)
+- **Module `machine-learning`** (10 components — DATA_ACCESS_LAYER: 7, API_ROUTE: 3)
 - **Module `packages`** (9 components — MODULE: 6, SERVICE: 3)
 - **Module `docker`** (7 components — module: 7)
-- **Module `machine-learning`** (7 components — DATA_ACCESS_LAYER: 7)
-- **Module `web`** (4 components — SERVICE: 2, MODULE: 1, UI_COMPONENT: 1)
 - **Module `docs`** (3 components — UI_COMPONENT: 2, MODULE: 1)
+- **Module `web`** (3 components — SERVICE: 2, MODULE: 1)
 - **Module `.mise`** (2 components — MODULE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `.github`** (1 components — MODULE: 1)
 - **Module `e2e`** (1 components — MODULE: 1)
 
+- **ping** (`machine-learning/immich_ml/main.py`): API_ROUTE (deps: PreloadModelData)
+- **predict** (`machine-learning/immich_ml/main.py`): API_ROUTE (deps: PreloadModelData)
+- **root** (`machine-learning/immich_ml/main.py`): API_ROUTE (deps: PreloadModelData)
 - **@immich/cli** (`packages/cli/package.json`): MODULE
 - **@immich/e2e-auth-server** (`packages/e2e-auth-server/package.json`): MODULE
+- **@immich/native-core** (`native/crates/native_core_node/package.json`): MODULE
 - **@immich/plugin-core** (`packages/plugin-core/package.json`): MODULE
 - **@immich/plugin-sdk** (`packages/plugin-sdk/package.json`): MODULE
 - **@immich/scripts** (`packages/scripts/package.json`): MODULE
@@ -156,53 +170,95 @@ Showing top 60 representative components out of 238 across 11 module group(s):
 - **ConfigUserController** (`server/src/controllers/config-user.controller.ts`): API_ROUTE
 - **CronRepository** (`server/src/repositories/cron.repository.ts`): DATA_ACCESS_LAYER
 - **CryptoRepository** (`server/src/repositories/crypto.repository.ts`): DATA_ACCESS_LAYER
-- **DEFAULT_DECODING_INFO** (`web/src/lib/managers/media-capabilities-manager.svelte.ts`): UI_COMPONENT
 - **DatabaseBackupController** (`server/src/controllers/database-backup.controller.ts`): API_ROUTE
 - **DatabaseBackupService** (`server/src/services/database-backup.service.ts`): SERVICE
 - **DatabaseRepository** (`server/src/repositories/database.repository.ts`): DATA_ACCESS_LAYER
 - **DatabaseService** (`server/src/services/database.service.ts`): SERVICE
 - **DownloadController** (`server/src/controllers/download.controller.ts`): API_ROUTE
 - **DownloadRepository** (`server/src/repositories/download.repository.ts`): DATA_ACCESS_LAYER
-- **DownloadService** (`server/src/services/download.service.ts`): SERVICE
-- **DuplicateController** (`server/src/controllers/duplicate.controller.ts`): API_ROUTE
-- **DuplicateRepository** (`server/src/repositories/duplicate.repository.ts`): DATA_ACCESS_LAYER
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.92/100)
-- **Technical Debt Score**: 67.08
-- **Estimated Remediation Effort**: 282.60h
+- **Overall Grade**: `F` (27.68/100)
+- **Technical Debt Score**: 72.32
+- **Estimated Remediation Effort**: 437.63h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 13.20 | 0.20 | avg_cc=7.20, max_cc=101, duplication=86.63%, dead_code=232 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=634, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 31.84 | 0.15 | avg_cognitive=6.72, max_cognitive=142, fitness_violations=3, oversized_files=20 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=88, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=49, pipeline_security_findings=1 |
+| Code Quality | `F` | 13.24 | 0.20 | avg_cc=7.19, max_cc=101, duplication=86.52%, dead_code=239 |
+| Dependency Health | `A` | 96.88 | 0.15 | dependencies=672, outdated=0, vulnerable=42, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=6.70, max_cognitive=142, fitness_violations=6, oversized_files=21 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=82, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=142, secrets=51, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.63) exceeds policy threshold (15.0).
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (ping -> PreloadModelData)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (predict -> PreloadModelData)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (root -> PreloadModelData)
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.52) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (142.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **documentation** (`docs`, react_ts_js, pnpm)
 - **immich-e2e** (`e2e`, react_ts_js, pnpm) -> internal deps: `@immich/cli, @immich/e2e-auth-server, @immich/sdk`
+- **@immich/native-core** (`native/crates/native_core_node`, react_ts_js, pnpm)
 - **@immich/cli** (`packages/cli`, react_ts_js, pnpm) -> internal deps: `@immich/sdk`
 - **@immich/e2e-auth-server** (`packages/e2e-auth-server`, react_ts_js, pnpm)
 - **@immich/plugin-core** (`packages/plugin-core`, react_ts_js, pnpm) -> internal deps: `@immich/plugin-sdk, @immich/sdk`
 - **@immich/plugin-sdk** (`packages/plugin-sdk`, react_ts_js, pnpm) -> internal deps: `@immich/sdk`
 - **@immich/scripts** (`packages/scripts`, react_ts_js, pnpm)
 - **@immich/sdk** (`packages/sdk`, react_ts_js, pnpm)
-- **immich** (`server`, react_ts_js, pnpm) -> internal deps: `@immich/plugin-sdk`
+- **immich** (`server`, react_ts_js, pnpm) -> internal deps: `@immich/native-core, @immich/plugin-sdk`
 - **immich-web** (`web`, react_ts_js, pnpm) -> internal deps: `@immich/sdk`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 634 | **Vulnerabilities**: 0 | **Secrets**: 49
+- **Dependencies Parsed**: 672 | **Vulnerabilities**: 142 | **Secrets**: 51
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27x4-j476-jp5f`** `setuptools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jv5-9r88-3w3p`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39m8-27wv-hr27`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3mfm-83xf-c92r`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3p4h-7m6x-2hcm`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3r8g-jcqq-3p5j`** `@sveltejs/kit` `3.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-442j-39wm-28r2`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4ffr-jq9g-5ffx`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4g23-2xm8-66gc`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-535w-7cp7-47q4`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5528-5vmv-3xc2`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-59g5-xgcq-4qw3`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5rjg-fvgr-3xxf`** `setuptools` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5rvq-cxj2-64vf`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6cf5-gc4q-fm3x`** `@sveltejs/kit` `3.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.25` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jv3-5f52-599m`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6vj9-mwq6-2f5v`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-724g-mxrg-4qvm`** `js-yaml` `5.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-72gw-mp4g-v24j`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.25` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rx3-28cr-v5wh`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-85x2-q946-cp5h`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8c8m-p3m8-cjg8`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r5x-fm3f-whwj`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8rrh-rw8j-w5fx`** `wheel` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8rrh-rw8j-w5fx`** `wheel` `0.45.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8vvx-rff5-p5rq`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/docs/administration/oauth.md:161` (`client_secret: '$pbk***REDACTED***'`)
@@ -222,32 +278,32 @@ Showing top 60 representative components out of 238 across 11 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:491` (`"user_password_reset_description": "ユーザー***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:715` (`"change_password_form_log_out_description": "他のすべ***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:982` (`"enable_biometric_auth_description": "生体認証***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:1365` (`"login_form_failed_get_oauth_server_config": "OAut***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:1855` (`"reset_pin_code_with_password": "PINコ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:2084` (`"sharing_enter_password": "このペー***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:283` (`"notification_email_password_description": "รหัส***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:316` (`"oauth_storage_label_claim": "สิทธ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:317` (`"oauth_storage_label_claim_description": "ตั้ง***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:318` (`"oauth_storage_quota_claim": "สิทธ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:319` (`"oauth_storage_quota_claim_description": "ตั้ง***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:340` (`"require_password_change_on_login": "บังค***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:477` (`"user_password_reset_description": "รหัส***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:659` (`"biometric_auth_enabled": "การพ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:700` (`"change_password_form_log_out_description": "แนะน***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:1748` (`"purchase_remove_product_key_prompt": "คุณแ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:1750` (`"purchase_remove_server_product_key_prompt": "คุณแ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:2040` (`"shared_link_password_description": "ต้อง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:1360` (`"login_form_failed_get_oauth_server_config": "OAut***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:1850` (`"reset_pin_code_with_password": "PINコ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:2079` (`"sharing_enter_password": "このペー***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:286` (`"notification_email_password_description": "รหัส***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:319` (`"oauth_storage_label_claim": "สิทธ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:320` (`"oauth_storage_label_claim_description": "ตั้ง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:321` (`"oauth_storage_quota_claim": "สิทธ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:322` (`"oauth_storage_quota_claim_description": "ตั้ง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:346` (`"require_password_change_on_login": "บังค***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:483` (`"user_password_reset_description": "รหัส***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:665` (`"biometric_auth_enabled": "การพ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:706` (`"change_password_form_log_out_description": "แนะน***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:875` (`"delete_passkey_prompt": "คุณต***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:1758` (`"purchase_remove_product_key_prompt": "คุณแ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:1760` (`"purchase_remove_server_product_key_prompt": "คุณแ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/th.json:2050` (`"shared_link_password_description": "ต้อง***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/yue_Hant.json:327` (`"passkey_additional_domains_description": "新增受信***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/yue_Hant.json:491` (`"user_password_reset_description": "請將臨時***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/yue_Hant.json:572` (`"api_key_description": "呢個密匙***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/yue_Hant.json:711` (`"change_password_description": "呢個一喺***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:297` (`"oauth_account_management_url_description": "外部身份***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:299` (`"oauth_allow_insecure_requests_description": "警告：这***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:313` (`"oauth_role_claim_description": "根据此声***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:327` (`"passkey_additional_domains_description": "追加受信***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:303` (`"oauth_account_management_url_description": "外部身份***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:305` (`"oauth_allow_insecure_requests_description": "警告：这***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:319` (`"oauth_role_claim_description": "根据此声***REDACTED***",`)
 
 ### Inventory Sample
-- `fastapi` `0.162.0` (PyPI, `machine-learning/uv.lock`)
+- `fastapi` `0.163.1` (PyPI, `machine-learning/uv.lock`)
 - `fastapi` `0.95.2` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `21.1.0` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `26.2.0` (PyPI, `machine-learning/uv.lock`)
@@ -277,12 +333,13 @@ Showing top 60 representative components out of 238 across 11 module group(s):
 - `nvidia-curand-cu12` `10.3.3.141` (PyPI, `machine-learning/uv.lock`)
 - `onnx` `1.22.0` (PyPI, `machine-learning/pyproject.toml`)
 - `onnx` `1.23.2` (PyPI, `machine-learning/uv.lock`)
-- ... (+604 more dependencies)
+- ... (+642 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -297,6 +354,8 @@ flowchart LR
         mod_mobile_android_app["mobile/android/app"]:::atlasCategory
         mod_mobile_ios["mobile/ios"]:::atlasCategory
         mod_native["native"]:::atlasCategory
+        mod_native_crates_native_core["native/crates/native_core"]:::atlasCategory
+        mod_native_crates_native_core_node["native/crates/native_core_node"]:::atlasCategory
         mod_packages_cli["packages/cli"]:::atlasCategory
         mod_packages_e2e_auth_server["packages/e2e-auth-server"]:::atlasCategory
         mod_packages_plugin_core["packages/plugin-core"]:::atlasCategory
@@ -409,6 +468,7 @@ flowchart LR
     mod_e2e -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_e2e -->|PACKAGED_BY| art_e2e_docker_compose_dev_yml
     mod_e2e -->|PACKAGED_BY| art_e2e_docker_compose_yml
+    mod_e2e -->|PACKAGED_BY| art_machine_learning_Dockerfile
     mod_e2e -->|PACKAGED_BY| art_packages_e2e_auth_server_Dockerfile
     mod_e2e -->|PACKAGED_BY| art_server_Dockerfile_dev
     mod_machine_learning -->|BUILT_BY| job_test_yml_e2e_tests_ml
@@ -446,6 +506,14 @@ flowchart LR
     mod_mobile_ios -->|BUILT_BY| job_check_openapi_yml_check_mobile_patches
     mod_mobile_ios -->|BUILT_BY| job_static_analysis_yml_mobile_dart_analyze
     mod_native -->|BUILT_BY| job_test_yml_native_tests
+    mod_native -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
+    mod_native -->|PACKAGED_BY| art_e2e_docker_compose_dev_yml
+    mod_native -->|PACKAGED_BY| art_server_Dockerfile
+    mod_native -->|PACKAGED_BY| art_server_Dockerfile_dev
+    mod_native_crates_native_core -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
+    mod_native_crates_native_core -->|PACKAGED_BY| art_server_Dockerfile
+    mod_native_crates_native_core_node -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
+    mod_native_crates_native_core_node -->|PACKAGED_BY| art_server_Dockerfile
     mod_packages_cli -->|BUILT_BY| job_cli_yml_docker
     mod_packages_cli -->|BUILT_BY| job_test_yml_cli_unit_tests
     mod_packages_cli -->|BUILT_BY| job_test_yml_cli_unit_tests_win
@@ -457,6 +525,7 @@ flowchart LR
     mod_packages_e2e_auth_server -->|PACKAGED_BY| art_packages_e2e_auth_server_Dockerfile
     mod_packages_plugin_core -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_packages_plugin_core -->|PACKAGED_BY| art_server_Dockerfile
+    mod_packages_plugin_sdk -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_packages_plugin_sdk -->|PACKAGED_BY| art_server_Dockerfile
     mod_packages_sdk -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_packages_sdk -->|PACKAGED_BY| art_packages_cli_Dockerfile
@@ -570,14 +639,15 @@ flowchart LR
 - `e2e` (code_module) --[PACKAGED_BY]--> `docker/docker-compose.dev.yml` (container)
 - `e2e` (code_module) --[PACKAGED_BY]--> `e2e/docker-compose.dev.yml` (container)
 - `e2e` (code_module) --[PACKAGED_BY]--> `e2e/docker-compose.yml` (container)
+- `e2e` (code_module) --[PACKAGED_BY]--> `machine-learning/Dockerfile` (container)
 - `e2e` (code_module) --[PACKAGED_BY]--> `packages/e2e-auth-server/Dockerfile` (container)
-- `e2e` (code_module) --[PACKAGED_BY]--> `server/Dockerfile.dev` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — immich-app/immich
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

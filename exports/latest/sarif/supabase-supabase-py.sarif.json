@@ -81,6 +81,38 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-mr82-8j83-vxmv",
+              "name": "VULNERABILITY_GHSA-mr82-8j83-vxmv",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mr82-8j83-vxmv affecting pydantic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "PYSEC-2026-1812",
+              "name": "VULNERABILITY_PYSEC-2026-1812",
+              "shortDescription": {
+                "text": "Known vulnerability PYSEC-2026-1812 affecting pydantic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -100,8 +132,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 46
+                  "startLine": 21,
+                  "endLine": 45
                 }
               }
             }
@@ -127,8 +159,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 47,
-                  "endLine": 63
+                  "startLine": 46,
+                  "endLine": 68
                 }
               }
             }
@@ -154,8 +186,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 65,
-                  "endLine": 93
+                  "startLine": 70,
+                  "endLine": 98
                 }
               }
             }
@@ -181,8 +213,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 94,
-                  "endLine": 110
+                  "startLine": 99,
+                  "endLine": 115
                 }
               }
             }
@@ -208,8 +240,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 194,
-                  "endLine": 208
+                  "startLine": 199,
+                  "endLine": 213
                 }
               }
             }
@@ -235,8 +267,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 210,
-                  "endLine": 228
+                  "startLine": 215,
+                  "endLine": 233
                 }
               }
             }
@@ -262,8 +294,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 229,
-                  "endLine": 253
+                  "startLine": 234,
+                  "endLine": 258
                 }
               }
             }
@@ -289,8 +321,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 229,
-                  "endLine": 253
+                  "startLine": 234,
+                  "endLine": 258
                 }
               }
             }
@@ -316,8 +348,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 254,
-                  "endLine": 278
+                  "startLine": 259,
+                  "endLine": 283
                 }
               }
             }
@@ -397,8 +429,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 13,
-                  "endLine": 30
+                  "startLine": 12,
+                  "endLine": 25
                 }
               }
             }
@@ -411,64 +443,88 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "GHSA-mr82-8j83-vxmv",
+          "level": "warning",
           "message": {
-            "text": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "[GHSA-mr82-8j83-vxmv] pydantic 2: Vulnerable package pydantic"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/sync-compliance.yml",
+                  "uri": "src/auth/pyproject.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9,
-                  "endLine": 16
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/supabase-py",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-py"
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "PYSEC-2026-1812",
+          "level": "warning",
           "message": {
-            "text": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "[PYSEC-2026-1812] pydantic 2: Vulnerable package pydantic"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/validate-capabilities.yml",
+                  "uri": "src/auth/pyproject.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 14,
-                  "endLine": 15
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "supabase/supabase-py",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-py"
           }
         },
         {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (86.93) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (87.71) exceeds policy threshold (15.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/src/supabase_auth/client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -504,8 +560,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 83,
-                  "endLine": 83
+                  "startLine": 104,
+                  "endLine": 104
                 }
               }
             }
@@ -531,8 +587,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 83,
-                  "endLine": 83
+                  "startLine": 100,
+                  "endLine": 100
                 }
               }
             }

@@ -192,6 +192,38 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-4625-4j76-fww9",
+              "name": "VULNERABILITY_GHSA-4625-4j76-fww9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4625-4j76-fww9 affecting OpenTelemetry.Exporter.OpenTelemetryProtocol."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4f7c-pmjv-c25w",
+              "name": "VULNERABILITY_GHSA-4f7c-pmjv-c25w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4f7c-pmjv-c25w affecting log4net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -320,7 +352,7 @@
                 },
                 "region": {
                   "startLine": 92,
-                  "endLine": 393
+                  "endLine": 382
                 }
               }
             }
@@ -373,8 +405,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 401,
-                  "endLine": 485
+                  "startLine": 390,
+                  "endLine": 459
                 }
               }
             }
@@ -400,8 +432,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 487,
-                  "endLine": 539
+                  "startLine": 461,
+                  "endLine": 513
                 }
               }
             }
@@ -427,8 +459,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 494,
-                  "endLine": 494
+                  "startLine": 468,
+                  "endLine": 468
                 }
               }
             }
@@ -454,8 +486,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 541,
-                  "endLine": 576
+                  "startLine": 515,
+                  "endLine": 571
                 }
               }
             }
@@ -481,8 +513,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 586,
-                  "endLine": 662
+                  "startLine": 574,
+                  "endLine": 634
                 }
               }
             }
@@ -508,8 +540,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 609,
-                  "endLine": 609
+                  "startLine": 597,
+                  "endLine": 597
                 }
               }
             }
@@ -535,8 +567,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 664,
-                  "endLine": 679
+                  "startLine": 636,
+                  "endLine": 651
                 }
               }
             }
@@ -591,33 +623,6 @@
                 "region": {
                   "startLine": 13,
                   "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-dotnet",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/changelog-preview.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 20
                 }
               }
             }
@@ -941,7 +946,7 @@
                 },
                 "region": {
                   "startLine": 60,
-                  "endLine": 120
+                  "endLine": 107
                 }
               }
             }
@@ -994,8 +999,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 123,
-                  "endLine": 183
+                  "startLine": 110,
+                  "endLine": 158
                 }
               }
             }
@@ -1048,8 +1053,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11,
-                  "endLine": 81
+                  "startLine": 15,
+                  "endLine": 85
                 }
               }
             }
@@ -1075,8 +1080,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 24
+                  "startLine": 28,
+                  "endLine": 28
                 }
               }
             }
@@ -1102,8 +1107,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 35,
-                  "endLine": 35
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -1129,8 +1134,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 71,
-                  "endLine": 81
+                  "startLine": 75,
+                  "endLine": 85
                 }
               }
             }
@@ -1140,6 +1145,60 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-dotnet",
             "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'mutation-testing' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mutation-testing.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'comment' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/mutation-testing.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 91,
+                  "endLine": 122
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -1278,60 +1337,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'risk' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-risk.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 36
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-dotnet",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'risk' step 1 uses unpinned action 'getsentry/pr-risk-action@v0'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-risk.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 24,
-                  "endLine": 24
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-dotnet",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -1443,33 +1448,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/validate-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 8,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-dotnet",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'run-api-tests' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1480,8 +1458,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11,
-                  "endLine": 124
+                  "startLine": 16,
+                  "endLine": 129
                 }
               }
             }
@@ -1507,8 +1485,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 37,
-                  "endLine": 37
+                  "startLine": 42,
+                  "endLine": 42
                 }
               }
             }
@@ -1534,8 +1512,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
-                  "endLine": 202
+                  "startLine": 130,
+                  "endLine": 207
                 }
               }
             }
@@ -1561,8 +1539,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 202,
-                  "endLine": 202
+                  "startLine": 207,
+                  "endLine": 207
                 }
               }
             }
@@ -1670,7 +1648,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 56
+                  "endLine": 51
                 }
               }
             }
@@ -1871,16 +1849,68 @@
           }
         },
         {
-          "ruleId": "ATRUSS-ARCH-005",
+          "ruleId": "GHSA-4f7c-pmjv-c25w",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (88.68) exceeds policy threshold (15.0)."
+            "text": "[GHSA-4f7c-pmjv-c25w] log4net 2.0.12: Vulnerable package log4net"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/Sentry/Internal/Hub.cs",
+                  "uri": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-dotnet"
+          }
+        },
+        {
+          "ruleId": "GHSA-4625-4j76-fww9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4625-4j76-fww9] OpenTelemetry.Exporter.OpenTelemetryProtocol 1.12.0: Vulnerable package OpenTelemetry.Exporter.OpenTelemetryProtocol"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Sentry.OpenTelemetry.Exporter/Sentry.OpenTelemetry.Exporter.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-dotnet"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository duplication_pct (88.77) exceeds policy threshold (15.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -1906,7 +1936,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/Sentry/Internal/Hub.cs",
+                  "uri": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -1932,7 +1962,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/Sentry/Internal/Hub.cs",
+                  "uri": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -1998,6 +2028,32 @@
           "properties": {
             "severity": "HIGH",
             "category": "architecture",
+            "repository": "getsentry/sentry-dotnet"
+          }
+        },
+        {
+          "ruleId": "GHSA-4f7c-pmjv-c25w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4f7c-pmjv-c25w] log4net 2.0.15: Vulnerable package log4net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "getsentry/sentry-dotnet"
           }
         }

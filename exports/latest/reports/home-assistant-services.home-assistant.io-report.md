@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for home-assistant/services.home-assistan
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/services.home-assistant.io
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_7381bcf9_5be1_461c_8e8b_68cc9760b5a7["7381bcf9-5be1-461c-8e8b-68cc9760b5a7 : MODULE"]:::atlasJob
+    n_7fa73577_ca65_451c_a7a6_380d8c5950ab["7fa73577-ca65-451c-a7a6-380d8c5950ab : MODULE"]:::atlasJob
 ```
 
 ## Component Details
-- **7381bcf9-5be1-461c-8e8b-68cc9760b5a7** (`package.json`): MODULE
+- **7fa73577-ca65-451c-a7a6-380d8c5950ab** (`package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
@@ -94,12 +95,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7381bcf9_5be1_461c_8e8b_68cc9760b5a7["7381bcf9-5be1-461c-8e8b-68cc9760b5a7"]:::atlasCategory
+        mod_7fa73577_ca65_451c_a7a6_380d8c5950ab["7fa73577-ca65-451c-a7a6-380d8c5950ab"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_publish_yaml_publish["publish.yaml#publish"]:::atlasJob
@@ -107,22 +109,23 @@ flowchart LR
         job_test_yaml_build["test.yaml#build"]:::atlasJob
         job_test_yaml_test["test.yaml#test"]:::atlasJob
     end
-    mod_7381bcf9_5be1_461c_8e8b_68cc9760b5a7 -->|BUILT_BY| job_test_yaml_build
-    mod_7381bcf9_5be1_461c_8e8b_68cc9760b5a7 -->|BUILT_BY| job_test_yaml_test
-    mod_7381bcf9_5be1_461c_8e8b_68cc9760b5a7 -->|DEPLOYED_BY| job_publish_yaml_publish
-    mod_7381bcf9_5be1_461c_8e8b_68cc9760b5a7 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|BUILT_BY| job_test_yaml_build
+    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|BUILT_BY| job_test_yaml_test
+    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|DEPLOYED_BY| job_publish_yaml_publish
+    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `7381bcf9-5be1-461c-8e8b-68cc9760b5a7` (code_module) --[BUILT_BY]--> `test.yaml#build` (ci_job)
-- `7381bcf9-5be1-461c-8e8b-68cc9760b5a7` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
-- `7381bcf9-5be1-461c-8e8b-68cc9760b5a7` (code_module) --[DEPLOYED_BY]--> `publish.yaml#publish` (ci_job)
-- `7381bcf9-5be1-461c-8e8b-68cc9760b5a7` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[BUILT_BY]--> `test.yaml#build` (ci_job)
+- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
+- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[DEPLOYED_BY]--> `publish.yaml#publish` (ci_job)
+- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/services.home-assistant.io
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

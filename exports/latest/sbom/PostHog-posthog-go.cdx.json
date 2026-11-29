@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a22492cd-79c9-4044-b0e3-78bce86cf473",
+  "serialNumber": "urn:uuid:f9fccc1e-9673-4da1-93cf-905c615a54c8",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/posthog-go@cde0aa1f97a1a4438f14597a2a2bd244b0cf5a17",
+      "bom-ref": "pkg:github/PostHog/posthog-go@197bb08cfb47ea1f3e37b545d2644af37dfcf688",
       "name": "PostHog/posthog-go",
-      "version": "cde0aa1f97a1a4438f14597a2a2bd244b0cf5a17"
+      "version": "197bb08cfb47ea1f3e37b545d2644af37dfcf688"
     }
   },
   "components": [
@@ -464,10 +464,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk@1.39.0",
-      "name": "github.com/posthog/posthog-go/posthogmcpsdk",
-      "version": "1.39.0",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk@1.39.0",
+      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
+      "name": "github.com/posthog/posthog-go/posthogmcpsdk/v2",
+      "version": "2.0.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
       "scope": "required",
       "properties": [
         {
@@ -486,10 +486,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
-      "name": "github.com/posthog/posthog-go",
-      "version": "1.44.1",
-      "purl": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
+      "name": "github.com/posthog/posthog-go/v2",
+      "version": "2.6.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
       "scope": "required",
       "properties": [
         {
@@ -2005,7 +2005,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/posthog-go@cde0aa1f97a1a4438f14597a2a2bd244b0cf5a17",
+      "ref": "pkg:github/PostHog/posthog-go@197bb08cfb47ea1f3e37b545d2644af37dfcf688",
       "dependsOn": [
         "pkg:golang/github.com/andybalholm/brotli@1.1.1",
         "pkg:golang/github.com/goccy/go-json@0.10.6",
@@ -2017,8 +2017,8 @@
         "pkg:golang/github.com/mark3labs/mcp-go@0.58.0",
         "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.6.1",
         "pkg:golang/github.com/orian/flakyhttp@0.1.1",
-        "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk@1.39.0",
-        "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+        "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
+        "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
         "pkg:golang/github.com/stretchr/testify@1.11.1",
         "pkg:golang/github.com/urfave/cli@1.22.17",
         "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
@@ -2113,11 +2113,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk@1.39.0",
+      "ref": "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/posthog/posthog-go@1.44.1",
+      "ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
       "dependsOn": []
     },
     {
@@ -2393,5 +2393,864 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-259r-337f-4rfw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-259r-337f-4rfw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/klauspost/compress@1.17.11",
+          "versions": [
+            {
+              "version": "1.17.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pqg4-j6r4-53mv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pqg4-j6r4-53mv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/shell-quote@1.10.0",
+          "versions": [
+            {
+              "version": "1.10.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5024",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5024"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/sys@0.21.0",
+          "versions": [
+            {
+              "version": "0.21.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5024",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5024"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/sys@0.41.0",
+          "versions": [
+            {
+              "version": "0.41.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthogmcpgo/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5841",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5841"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/klauspost/compress@1.17.11",
+          "versions": [
+            {
+              "version": "1.17.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5970",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5970"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/text@0.21.0",
+          "versions": [
+            {
+              "version": "0.21.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6603",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6603"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6610",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6610"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6611",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6611"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6612",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6612"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6617",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6617"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6629",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6629"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/text@0.21.0",
+          "versions": [
+            {
+              "version": "0.21.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6860",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6860"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6865",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6865"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/klauspost/compress@1.17.11",
+          "versions": [
+            {
+              "version": "1.17.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6865",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6865"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/klauspost/compress@1.18.7",
+          "versions": [
+            {
+              "version": "1.18.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6866",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6866"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6888",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6888"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+          "versions": [
+            {
+              "version": "1.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6911",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6911"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/mark3labs/mcp-go@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthogmcpgo/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6975",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6975"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "otel/go.mod"
+        }
+      ]
+    }
+  ]
 }

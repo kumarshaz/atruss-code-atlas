@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 # Repository Architecture Analysis: medusajs/dtc-starter
 
 ## Metadata
-- **SHA**: `44f2979627d8b9dac3336ee039a99a433f4c3123`
+- **SHA**: `2e5004fbb3e053869566f093532aac65a6797fbc`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 
 ## Context
 - **Repository**: `medusajs/dtc-starter`
-- **SHA**: `44f2979627d8b9dac3336ee039a99a433f4c3123`
+- **SHA**: `2e5004fbb3e053869566f093532aac65a6797fbc`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/dtc-starter
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -113,17 +114,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.31/100)
-- **Technical Debt Score**: 29.69
-- **Estimated Remediation Effort**: 30.01h
+- **Overall Grade**: `F` (52.59/100)
+- **Technical Debt Score**: 47.41
+- **Estimated Remediation Effort**: 82.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 46.80 | 0.20 | avg_cc=3.30, max_cc=35, duplication=71.70%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1730, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.17 | 0.15 | dependencies=1737, outdated=0, vulnerable=29, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.60, max_cognitive=46, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -138,7 +139,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1730 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1737 | **Vulnerabilities**: 48 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6rw7-vpxm-498p`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r9p-f939-6h3c`** `follow-redirects` `1.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hcf7-66rw-9f5r`** `turbo` `2.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mfr8-8qww-v76h`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mfr8-8qww-v76h`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrwp-f3q8-3g9p`** `follow-redirects` `1.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p3m5-59mp-jv5r`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p3m5-59mp-jv5r`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pc58-hwjq-p385`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pc58-hwjq-p385`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q3jh-wrc6-jgq8`** `follow-redirects` `1.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q8mj-m7cp-5q26`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.21` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@adyen/adyen-web` `6.46.0` (npm, `apps/storefront/package.json`)
@@ -147,37 +190,38 @@ graph TD;
 - `@babel/core` `7.29.7` (npm, `pnpm-lock.yaml`)
 - `@headlessui/react` `2.2.0` (npm, `apps/storefront/package.json`)
 - `@headlessui/react` `2.2.10` (npm, `pnpm-lock.yaml`)
-- `@medusajs/admin-sdk` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/admin-sdk` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/admin-shared` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/admin-shared` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/caching` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/caching` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/cli` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/cli` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/dashboard` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/dashboard` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/draft-order` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/draft-order` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/eslint-plugin` `2.22.7` (npm, `package.json`)
-- `@medusajs/eslint-plugin` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/framework` `2.22.7` (npm, `apps/backend/package.json`)
-- `@medusajs/framework` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/icons` `2.22.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/icons` `2.22.7` (npm, `apps/storefront/package.json`)
-- `@medusajs/icons` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/instantsearch-adapter` `2.22.7` (npm, `apps/storefront/package.json`)
-- `@medusajs/instantsearch-adapter` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/js-sdk` `2.22.7` (npm, `apps/storefront/package.json`)
-- `@medusajs/js-sdk` `2.22.7` (npm, `pnpm-lock.yaml`)
-- `@medusajs/medusa` `2.22.7` (npm, `apps/backend/package.json`)
-- ... (+1700 more dependencies)
+- `@medusajs/admin-sdk` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/admin-sdk` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/admin-shared` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/admin-shared` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/caching` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/caching` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/cli` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/cli` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/dashboard` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/dashboard` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/draft-order` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/draft-order` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/eslint-plugin` `2.23.1` (npm, `package.json`)
+- `@medusajs/eslint-plugin` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/framework` `2.23.1` (npm, `apps/backend/package.json`)
+- `@medusajs/framework` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/icons` `2.23.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/icons` `2.23.1` (npm, `apps/storefront/package.json`)
+- `@medusajs/icons` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/instantsearch-adapter` `2.23.1` (npm, `apps/storefront/package.json`)
+- `@medusajs/instantsearch-adapter` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/js-sdk` `2.23.1` (npm, `apps/storefront/package.json`)
+- `@medusajs/js-sdk` `2.23.1` (npm, `pnpm-lock.yaml`)
+- `@medusajs/medusa` `2.23.1` (npm, `apps/backend/package.json`)
+- ... (+1707 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/dtc-starter
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

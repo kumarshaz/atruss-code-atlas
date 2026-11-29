@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for backstage/demo
 # Repository Architecture Analysis: backstage/demo
 
 ## Metadata
-- **SHA**: `5c798227dd84439b7ebc7454321e29a5eb3200ec`
+- **SHA**: `d0e2fdbc659445546ff2718c3a51c478f7aef232`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.63
-- **avg_cyclomatic_complexity**: 1.56
+- **avg_cognitive_complexity**: 0.65
+- **avg_cyclomatic_complexity**: 1.58
 - **component_count**: 15
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 58.75
+- **duplication_pct**: 54.42
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 49
+- **files_analyzed**: 46
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1784
+- **loc**: 1578
 - **max_cognitive_complexity**: 5
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 1514
+- **sloc**: 1331
 - **test_file_count**: 2
 
 # Architecture: backstage/demo
 
 ## Context
 - **Repository**: `backstage/demo`
-- **SHA**: `5c798227dd84439b7ebc7454321e29a5eb3200ec`
+- **SHA**: `d0e2fdbc659445546ff2718c3a51c478f7aef232`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for backstage/demo
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — backstage/demo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -99,22 +100,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.60/100)
-- **Technical Debt Score**: 31.40
-- **Estimated Remediation Effort**: 34.60h
+- **Overall Grade**: `F` (57.20/100)
+- **Technical Debt Score**: 42.80
+- **Estimated Remediation Effort**: 98.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.56, max_cc=6, duplication=58.75%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=124, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.63, max_cognitive=5, fitness_violations=1, oversized_files=0 |
+| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.58, max_cc=6, duplication=54.42%, dead_code=0 |
+| Dependency Health | `C` | 78.33 | 0.15 | dependencies=120, outdated=0, vulnerable=16, has_lockfile=False |
+| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.65, max_cognitive=5, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 39.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=False |
-| Security | `F` | 52.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (58.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.42) exceeds policy threshold (15.0).
 
 ### Workspace Packages
 - **app** (`packages/app`, react_ts_js, yarn)
@@ -124,16 +125,57 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 120 | **Vulnerabilities**: 62 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-29gx-h2m3-xw44`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29gx-h2m3-xw44`** `@backstage/plugin-scaffolder-backend-module-github` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g8g-63j4-9w3r`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38hq-7x33-php4`** `@backstage/plugin-auth-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39v3-f278-vj3g`** `@backstage/plugin-techdocs-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x3f-jcp3-g22j`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x3q-ghcp-whf7`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3xr5-8w6c-p5gw`** `@backstage/backend-defaults` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4488-j8vj-vqqv`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-472h-9c5j-prrr`** `@backstage/plugin-proxy-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jqc-jvh2-pxg9`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4xvq-3m68-h444`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5j94-f3mf-8685`** `@backstage/plugin-techdocs-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6jr7-99pf-8vgf`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7649-wm97-w3j3`** `@backstage/backend-defaults` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7hfw-grcm-cqm6`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/catalog-model` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/core-components` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7mfx-xg57-53c9`** `@backstage/plugin-techdocs-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8qp7-fhr9-fw53`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8w7q-29mw-gf5c`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8wq8-6859-qx77`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-928r-fm4v-mvrw`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9325-vq29-gp3v`** `@backstage/plugin-search-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-95p4-vv4g-jxxm`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9ghw-48h5-v2w5`** `@backstage/plugin-proxy-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jcx-v3wj-wh4m`** `react-router` `6.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cm77-ch27-6w6v`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cq7v-rfgc-5c7v`** `@backstage/backend-defaults` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f7v3-xhm6-w245`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g2v8-7jhw-pp8p`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gg96-f8wr-p89f`** `@backstage/plugin-techdocs` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h53x-hjx6-25gr`** `@backstage/plugin-kubernetes-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hmp2-4m7g-22cv`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mfvq-x7vr-rgqg`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mg3m-f475-28hv`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p75x-jh7p-ppcx`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p795-mqf2-36mf`** `@backstage/plugin-kubernetes-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pcmq-25r3-5w9v`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@backstage-community/plugin-badges` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-badges-backend` `0.28.0` (npm, `packages/backend/package.json`)
-- `@backstage-community/plugin-cost-insights` `0.32.0` (npm, `packages/app/package.json`)
+- `@backstage-community/plugin-badges-backend` `0.29.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-cost-insights` `0.33.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-explore` `1.0.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-explore-backend` `0.16.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-github-actions` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-graphiql` `0.21.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-search-backend-module-explore` `0.11.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-tech-radar` `1.6.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-todo` `0.26.0` (npm, `packages/app/package.json`)
@@ -150,25 +192,27 @@ graph TD;
 - `@backstage/cli` `*` (npm, `plugins/notifications-tester-backend/package.json`)
 - `@backstage/cli-defaults` `*` (npm, `package.json`)
 - `@backstage/config` `*` (npm, `plugins/notifications-tester-backend/package.json`)
-- `@backstage/core-app-api` `*` (npm, `packages/app/package.json`)
 - `@backstage/core-compat-api` `*` (npm, `packages/app/package.json`)
 - `@backstage/core-components` `*` (npm, `packages/app/package.json`)
-- `@backstage/core-plugin-api` `*` (npm, `packages/app/package.json`)
 - `@backstage/e2e-test-utils` `*` (npm, `package.json`)
 - `@backstage/frontend-defaults` `*` (npm, `packages/app/package.json`)
 - `@backstage/frontend-plugin-api` `*` (npm, `packages/app/package.json`)
-- ... (+94 more dependencies)
+- `@backstage/plugin-api-docs` `*` (npm, `packages/app/package.json`)
+- `@backstage/plugin-app` `*` (npm, `packages/app/package.json`)
+- `@backstage/plugin-app-backend` `*` (npm, `packages/backend/package.json`)
+- ... (+90 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8ab86fc0_d7fd_4ce5_9892_4f044a7c8571["8ab86fc0-d7fd-4ce5-9892-4f044a7c8571"]:::atlasCategory
+        mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b["d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b"]:::atlasCategory
         mod_open_telemetry["open-telemetry"]:::atlasCategory
         mod_packages_app["packages/app"]:::atlasCategory
         mod_packages_backend["packages/backend"]:::atlasCategory
@@ -185,16 +229,16 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_8ab86fc0_d7fd_4ce5_9892_4f044a7c8571 -->|BUILT_BY| job_pull_yml_build
-    mod_8ab86fc0_d7fd_4ce5_9892_4f044a7c8571 -->|PACKAGED_BY| art_Dockerfile
+    mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b -->|BUILT_BY| job_pull_yml_build
+    mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b -->|PACKAGED_BY| art_Dockerfile
     mod_open_telemetry -->|PACKAGED_BY| art_open_telemetry_docker_compose_yaml
     mod_packages_app -->|PACKAGED_BY| art_Dockerfile
     mod_packages_backend -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `8ab86fc0-d7fd-4ce5-9892-4f044a7c8571` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
-- `8ab86fc0-d7fd-4ce5-9892-4f044a7c8571` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
+- `d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `open-telemetry` (code_module) --[PACKAGED_BY]--> `open-telemetry/docker-compose.yaml` (container)
 - `packages/app` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/backend` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -204,6 +248,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — backstage/demo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

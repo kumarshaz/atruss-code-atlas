@@ -1,8 +1,8 @@
 {
   "org": "chatwoot",
   "repository": "chatwoot",
-  "sha": "1ef1d2b45ae0a17a35c5f1bd055e4ddf04dadabf",
-  "analyzed_at": "2026-11-15T05:22:49Z",
+  "sha": "06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0",
+  "analyzed_at": "2026-11-29T16:13:05Z",
   "workflows": [
     {
       "id": "auto-assign-pr.yml",
@@ -611,18 +611,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_codespace_image.yml",
           "start_line": 11,
-          "end_line": 27,
+          "end_line": 29,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-code-space-image' step 2 uses unpinned action 'docker/login-action@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-code-space-image' step 2 uses unpinned action 'docker/login-action@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_codespace_image.yml",
-          "start_line": 18,
-          "end_line": 18,
+          "start_line": 20,
+          "end_line": 20,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -633,7 +633,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_codespace_image.yml",
           "start_line": 11,
-          "end_line": 27,
+          "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1058,7 +1058,7 @@
           "id": "backend-tests",
           "name": "backend-tests",
           "runner": "ubuntu-24.04",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -1219,7 +1219,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/run_foss_spec.yml",
           "start_line": 72,
-          "end_line": 164,
+          "end_line": 167,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

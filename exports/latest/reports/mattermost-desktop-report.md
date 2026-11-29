@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/desktop
 # Repository Architecture Analysis: mattermost/desktop
 
 ## Metadata
-- **SHA**: `da9e5ada4051cef83e0f6ed1bd05c1c9e23d849e`
+- **SHA**: `55f90bf85a7ea92ca579083503b0bbee9896a5df`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.32
-- **avg_cyclomatic_complexity**: 3.4
+- **avg_cognitive_complexity**: 3.35
+- **avg_cyclomatic_complexity**: 3.42
 - **component_count**: 230
 - **dead_code_count**: 22
 - **dead_code_symbols**: 22 entry(ies)
-- **duplication_pct**: 86.4
+- **duplication_pct**: 86.37
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 548
+- **files_analyzed**: 549
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 89923
+- **loc**: 90464
 - **max_cognitive_complexity**: 108
 - **max_cyclomatic_complexity**: 107
-- **sloc**: 73755
-- **test_file_count**: 201
+- **sloc**: 74202
+- **test_file_count**: 202
 
 # Architecture: mattermost/desktop
 
 ## Context
 - **Repository**: `mattermost/desktop`
-- **SHA**: `da9e5ada4051cef83e0f6ed1bd05c1c9e23d849e`
+- **SHA**: `55f90bf85a7ea92ca579083503b0bbee9896a5df`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/desktop
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/desktop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -140,28 +141,70 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.73/100)
-- **Technical Debt Score**: 63.27
-- **Estimated Remediation Effort**: 172.10h
+- **Overall Grade**: `F` (36.26/100)
+- **Technical Debt Score**: 63.74
+- **Estimated Remediation Effort**: 552.21h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.40 | 0.20 | avg_cc=3.40, max_cc=107, duplication=86.40%, dead_code=22 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1819, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.32, max_cognitive=108, fitness_violations=3, oversized_files=8 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=69, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=4, pipeline_security_findings=48 |
+| Code Quality | `F` | 28.32 | 0.20 | avg_cc=3.42, max_cc=107, duplication=86.37%, dead_code=22 |
+| Dependency Health | `A` | 97.00 | 0.15 | dependencies=1819, outdated=0, vulnerable=109, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.35, max_cognitive=108, fitness_violations=3, oversized_files=8 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=48, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=389, secrets=4, pipeline_security_findings=49 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.4) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.37) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (108.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (107.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1819 | **Vulnerabilities**: 0 | **Secrets**: 4
+- **Dependencies Parsed**: 1819 | **Vulnerabilities**: 389 | **Secrets**: 4
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27p8-2357-5qqv`** `@xmldom/xmldom` `0.8.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `8.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `7.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `8.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `7.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `@xmldom/xmldom` `0.8.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.100.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.100.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:200` (`"renderer.components.configureServer.error.basicAuthRequired": "このサー***REDACTED***",`)
@@ -206,6 +249,7 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -265,6 +309,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/desktop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -272,8 +317,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["mattermost/desktop (26 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (10 workflows · 45 jobs)"]
+  pipeline_root(["mattermost/desktop (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 45 jobs)"]
     direction TB
     subgraph sg_wf_4_Compatibility_Matrix_Testing["Compatibility Matrix Testing (11 jobs)"]
       direction TB
@@ -286,18 +331,18 @@ graph TD;
       job_4_calculate_commit_hash --> job_4_update_initial_status
     end
     pipeline_root --> wf_4_Compatibility_Matrix_Testing
-    subgraph sg_wf_8_Electron_Playwright_Tests["Electron Playwright Tests (17 jobs)"]
+    subgraph sg_wf_7_Electron_Playwright_Tests["Electron Playwright Tests (18 jobs)"]
       direction TB
-      wf_8_Electron_Playwright_Tests(["Trigger: Electron Playwright Tests"]):::atlasWorkflow
-      job_8_prepare_matrix["prepare-matrix"]:::atlasJob
-      job_8_update_initial_status["update-initial-status"]:::atlasJob
-      job_8_e2e_linux_install["e2e-linux-install"]:::atlasJob
-      wf_8_Electron_Playwright_Tests --> job_8_prepare_matrix
-      job_8_prepare_matrix --> job_8_update_initial_status
-      job_8_prepare_matrix --> job_8_e2e_linux_install
-      job_8_update_initial_status --> job_8_e2e_linux_install
+      wf_7_Electron_Playwright_Tests(["Trigger: Electron Playwright Tests"]):::atlasWorkflow
+      job_7_prepare_matrix["prepare-matrix"]:::atlasJob
+      job_7_update_initial_status["update-initial-status"]:::atlasJob
+      job_7_e2e_linux_install["e2e-linux-install"]:::atlasJob
+      wf_7_Electron_Playwright_Tests --> job_7_prepare_matrix
+      job_7_prepare_matrix --> job_7_update_initial_status
+      job_7_prepare_matrix --> job_7_e2e_linux_install
+      job_7_update_initial_status --> job_7_e2e_linux_install
     end
-    pipeline_root --> wf_8_Electron_Playwright_Tests
+    pipeline_root --> wf_7_Electron_Playwright_Tests
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (7 workflows · 14 jobs)"]
     direction TB
@@ -326,39 +371,39 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (4 workflows · 10 jobs)"]
     direction TB
-    subgraph sg_wf_21_release["release (7 jobs)"]
+    subgraph sg_wf_20_release["release (7 jobs)"]
       direction TB
-      wf_21_release(["Trigger: release"]):::atlasWorkflow
-      job_21_begin_notification["begin-notification"]:::atlasJob
-      job_21_build_linux["build-linux"]:::atlasJob
-      job_21_build_msi_installer["build-msi-installer"]:::atlasJob
-      wf_21_release --> job_21_begin_notification
-      job_21_begin_notification --> job_21_build_linux
-      job_21_begin_notification --> job_21_build_msi_installer
+      wf_20_release(["Trigger: release"]):::atlasWorkflow
+      job_20_begin_notification["begin-notification"]:::atlasJob
+      job_20_build_linux["build-linux"]:::atlasJob
+      job_20_build_msi_installer["build-msi-installer"]:::atlasJob
+      wf_20_release --> job_20_begin_notification
+      job_20_begin_notification --> job_20_build_linux
+      job_20_begin_notification --> job_20_build_msi_installer
     end
-    pipeline_root --> wf_21_release
-    subgraph sg_wf_22_Run_Release_Script["Run Release Script (1 jobs)"]
+    pipeline_root --> wf_20_release
+    subgraph sg_wf_21_Run_Release_Script["Run Release Script (1 jobs)"]
       direction TB
-      wf_22_Run_Release_Script(["Trigger: Run Release Script"]):::atlasWorkflow
-      job_22_run_release["run-release"]:::atlasJob
-      wf_22_Run_Release_Script --> job_22_run_release
+      wf_21_Run_Release_Script(["Trigger: Run Release Script"]):::atlasWorkflow
+      job_21_run_release["run-release"]:::atlasJob
+      wf_21_Run_Release_Script --> job_21_run_release
     end
-    pipeline_root --> wf_22_Run_Release_Script
+    pipeline_root --> wf_21_Run_Release_Script
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (3 workflows · 3 jobs)"]
     direction TB
-    wf_10_E2E_Label_Cleanup["E2E Label Cleanup (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_10_E2E_Label_Cleanup
-    wf_12_E2E_post_OS_commit_status["E2E post OS commit status (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_12_E2E_post_OS_commit_status
+    wf_9_E2E_Label_Cleanup["E2E Label Cleanup (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_9_E2E_Label_Cleanup
+    wf_11_E2E_post_OS_commit_status["E2E post OS commit status (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_11_E2E_post_OS_commit_status
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
     wf_3_CodeQL["CodeQL (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3_CodeQL
-    wf_23_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_23_Scorecards_supply_chain_security
+    wf_22_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_22_Scorecards_supply_chain_security
   end
-  wf_more["+16 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

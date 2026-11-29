@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/helm-charts
 # Repository Architecture Analysis: grafana/helm-charts
 
 ## Metadata
-- **SHA**: `89a1e8bb7dcd6307d1cc927008c1cafb10aecceb`
+- **SHA**: `ad2fee9aacc7dff1933959939c1d548c736ec88f`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/helm-charts
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 25215
+- **loc**: 25225
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 22482
+- **sloc**: 22489
 - **test_file_count**: 4
 
 # Architecture: grafana/helm-charts
 
 ## Context
 - **Repository**: `grafana/helm-charts`
-- **SHA**: `89a1e8bb7dcd6307d1cc927008c1cafb10aecceb`
+- **SHA**: `ad2fee9aacc7dff1933959939c1d548c736ec88f`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/helm-charts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/helm-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -190,14 +191,14 @@ Showing top 60 representative components out of 253 across 12 module group(s):
 
 - **Overall Grade**: `D` (65.40/100)
 - **Technical Debt Score**: 34.60
-- **Estimated Remediation Effort**: 32.65h
+- **Estimated Remediation Effort**: 31.15h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=19, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=16, parallel_branches=True |
 | Security | `F` | 32.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -205,6 +206,7 @@ Showing top 60 representative components out of 253 across 12 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -217,6 +219,7 @@ flowchart LR
         job_lint_test_yaml_lint_test_matrix["lint-test.yaml#lint-test-matrix"]:::atlasJob
         job_release_yaml_release["release.yaml#release"]:::atlasJob
         job_update_helm_repo_yaml_release["update-helm-repo.yaml#release"]:::atlasJob
+        job_update_helm_repo_yaml_setup["update-helm-repo.yaml#setup"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_azure["azure"]:::atlasTarget
@@ -228,6 +231,7 @@ flowchart LR
     job_release_yaml_release -->|DEPLOYS_TO| env_kubernetes
     job_update_helm_repo_yaml_release -->|DEPLOYS_TO| env_azure
     job_update_helm_repo_yaml_release -->|DEPLOYS_TO| env_kubernetes
+    job_update_helm_repo_yaml_setup -->|DEPLOYS_TO| env_kubernetes
     mod_charts_enterprise_metrics -->|DEPLOYED_BY| job_lint_test_yaml_lint_test_matrix
     mod_charts_snyk_exporter -->|DEPLOYED_BY| job_lint_test_yaml_lint_test_matrix
 ```
@@ -238,6 +242,7 @@ flowchart LR
 - `release.yaml#release` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `update-helm-repo.yaml#release` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `update-helm-repo.yaml#release` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `update-helm-repo.yaml#setup` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `charts/enterprise-metrics` (code_module) --[DEPLOYED_BY]--> `lint-test.yaml#lint-test-matrix` (ci_job)
 - `charts/snyk-exporter` (code_module) --[DEPLOYED_BY]--> `lint-test.yaml#lint-test-matrix` (ci_job)
 
@@ -246,6 +251,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/helm-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

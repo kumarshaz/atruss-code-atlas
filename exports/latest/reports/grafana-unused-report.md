@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/unused
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/unused
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -126,22 +127,27 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (89.35/100)
-- **Technical Debt Score**: 10.65
-- **Estimated Remediation Effort**: 5.66h
+- **Overall Grade**: `B` (84.95/100)
+- **Technical Debt Score**: 15.05
+- **Estimated Remediation Effort**: 9.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=75, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.67 | 0.15 | dependencies=75, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 74.00 | 0.15 | workflows=2, operational_antipatterns=3, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `C` | 79.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 75 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 75 | **Vulnerabilities**: 3 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `charm.land/bubbles/v2` `2.1.1` (golang, `go.mod`)
@@ -180,12 +186,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_05e1b349_97cb_4d8e_9f76_57259e527b13["05e1b349-97cb-4d8e-9f76-57259e527b13"]:::atlasCategory
+        mod_6331dffb_3f35_474e_9ce2_825adec85375["6331dffb-3f35-474e-9ce2-825adec85375"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile_exporter["Dockerfile.exporter"]:::atlasWorkflow
@@ -194,15 +201,15 @@ flowchart LR
         job_go_yml_build["go.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_05e1b349_97cb_4d8e_9f76_57259e527b13 -->|BUILT_BY| job_go_yml_build
-    mod_05e1b349_97cb_4d8e_9f76_57259e527b13 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_05e1b349_97cb_4d8e_9f76_57259e527b13 -->|PACKAGED_BY| art_Dockerfile_exporter
+    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|BUILT_BY| job_go_yml_build
+    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|PACKAGED_BY| art_Dockerfile_exporter
     art_Dockerfile_exporter -->|BUILT_BY| job_publish_yml_publish
 ```
 
-- `05e1b349-97cb-4d8e-9f76-57259e527b13` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
-- `05e1b349-97cb-4d8e-9f76-57259e527b13` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `05e1b349-97cb-4d8e-9f76-57259e527b13` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
+- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
+- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
 - `Dockerfile.exporter` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
 
 
@@ -210,6 +217,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/unused
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

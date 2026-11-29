@@ -1,32 +1,32 @@
 {
   "repository": "grafana/grafana-ansible-collection",
-  "sha": "1f32a13821386f28f9cebafd5e1b6c8f786df33d",
+  "sha": "a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 16,
-    "loc": 2364,
-    "sloc": 1943,
+    "loc": 2909,
+    "sloc": 2465,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 3.33,
+    "avg_cyclomatic_complexity": 3.55,
     "max_cyclomatic_complexity": 16,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.87,
+    "avg_cognitive_complexity": 4.16,
     "max_cognitive_complexity": 41,
-    "duplication_pct": 93.42,
+    "duplication_pct": 88.1,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "plugins/modules/cloud_stack.py",
-        "loc": 289,
-        "cyclomatic": 23,
-        "cognitive": 49
+        "loc": 828,
+        "cyclomatic": 42,
+        "cognitive": 76
       },
       {
         "file": "plugins/modules/alert_contact_point.py",
         "loc": 257,
-        "cyclomatic": 24,
-        "cognitive": 42
+        "cyclomatic": 25,
+        "cognitive": 43
       },
       {
         "file": "plugins/modules/folder.py",
@@ -36,7 +36,7 @@
       },
       {
         "file": "plugins/modules/user.py",
-        "loc": 284,
+        "loc": 290,
         "cyclomatic": 21,
         "cognitive": 20
       },
@@ -215,6 +215,11 @@
         "confidence": 0.5
       },
       {
+        "source_file": "plugins/modules/cloud_stack.py",
+        "target_symbol": "time",
+        "confidence": 0.5
+      },
+      {
         "source_file": "plugins/modules/dashboard.py",
         "target_symbol": "AnsibleModule",
         "confidence": 0.5
@@ -365,7 +370,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 20,
+    "test_file_count": 19,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -451,8 +456,8 @@
           "message": "Job 'molecule' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/alloy-molecule.yml",
-          "start_line": 24,
-          "end_line": 54,
+          "start_line": 25,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -483,7 +488,7 @@
       ],
       "jobs": {
         "integration": {
-          "runs-on": "ubuntu-20.04",
+          "runs-on": "ubuntu-latest",
           "name": "${{ matrix.ansible }}-py${{ matrix.python }}",
           "permissions": {
             "contents": "read",
@@ -494,24 +499,20 @@
             "max-parallel": 1,
             "matrix": {
               "ansible": [
-                "stable-2.11",
-                "stable-2.12",
-                "stable-2.13",
+                "stable-2.20",
+                "stable-2.21",
+                "stable-2.22",
                 "devel"
               ],
               "python": [
-                "2.7",
-                "3.5",
-                "3.6",
-                "3.7",
-                "3.8",
-                "3.9",
-                "3.10"
+                "3.13",
+                "3.14",
+                "3.15"
               ],
               "exclude": [
                 {
-                  "ansible": "stable-2.11",
-                  "python": "3.10"
+                  "ansible": "stable-2.20",
+                  "python": "3.15"
                 }
               ]
             }
@@ -530,7 +531,7 @@
               "id": "secrets",
               "uses": "grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3",
               "with": {
-                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
+                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
               }
             },
             {
@@ -539,11 +540,11 @@
               "env": {
                 "ANSIBLE_TEST_CLOUD_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_CLOUD_API_KEY }}",
                 "ANSIBLE_TEST_GRAFANA_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_GRAFANA_API_KEY }}",
-                "ANSIBLE_TEST_ORG_NAME": "${{ variables.ANSIBLE_TEST_ORG_NAME }}",
-                "ANSIBLE_TEST_STACK_NAME": "${{ variables.ANSIBLE_TEST_STACK_NAME }}",
-                "ANSIBLE_GRAFANA_URL": "${{ variables.ANSIBLE_GRAFANA_URL }}"
+                "ANSIBLE_TEST_ORG_NAME": "${{ vars.ANSIBLE_TEST_ORG_NAME }}",
+                "ANSIBLE_TEST_STACK_NAME": "${{ vars.ANSIBLE_TEST_STACK_NAME }}",
+                "ANSIBLE_GRAFANA_URL": "${{ vars.ANSIBLE_GRAFANA_URL }}"
               },
-              "run": "cat <<EOF > integration_config.yml\norg_name: ${ ANSIBLE_TEST_ORG_NAME }\ngrafana_cloud_api_key: ${ ANSIBLE_TEST_CLOUD_API_KEY }\ngrafana_api_key: ${ ANSIBLE_TEST_GRAFANA_API_KEY }\ngrafana_url: ${ ANSIBLE_GRAFANA_URL }\ntest_stack_name: ${ ANSIBLE_TEST_STACK_NAME }\nEOF\n"
+              "run": "cat <<EOF > integration_config.yml\norg_name: ${ANSIBLE_TEST_ORG_NAME}\ngrafana_cloud_api_key: ${ANSIBLE_TEST_CLOUD_API_KEY}\ngrafana_api_key: ${ANSIBLE_TEST_GRAFANA_API_KEY}\ngrafana_url: ${ANSIBLE_GRAFANA_URL}\ntest_stack_name: ${ANSIBLE_TEST_STACK_NAME}\nEOF\n"
             },
             {
               "name": "Set up Python",
@@ -572,7 +573,7 @@
         {
           "id": "integration",
           "name": "${{ matrix.ansible }}-py${{ matrix.python }}",
-          "runner": "ubuntu-20.04",
+          "runner": "ubuntu-latest",
           "steps_count": 7,
           "needs": [],
           "environment": null
@@ -596,8 +597,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/full-integration-test.yml",
-          "start_line": 82,
-          "end_line": 82,
+          "start_line": 77,
+          "end_line": 77,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -608,7 +609,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/full-integration-test.yml",
           "start_line": 17,
-          "end_line": 89,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -662,7 +663,7 @@
             {
               "uses": "actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c",
               "with": {
-                "python-version": "3.10"
+                "python-version": "3.15"
               }
             },
             {
@@ -824,8 +825,8 @@
           "message": "Job 'molecule' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/loki-molecule.yml",
-          "start_line": 24,
-          "end_line": 53,
+          "start_line": 25,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -862,7 +863,6 @@
             "matrix": {
               "distro": [
                 "rockylinux9",
-                "rockylinux8",
                 "ubuntu2204",
                 "debian12"
               ]
@@ -885,7 +885,7 @@
             },
             {
               "name": "Install test dependencies.",
-              "run": "pip3 install ansible-core==2.16 'molecule-plugins[docker]' pytest-testinfra jmespath selinux passlib"
+              "run": "pip3 install ansible-core==2.22 'molecule-plugins[docker]' pytest-testinfra jmespath selinux passlib"
             },
             {
               "name": "create docker network",
@@ -934,8 +934,8 @@
           "message": "Job 'molecule' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mimir-molecule.yml",
-          "start_line": 24,
-          "end_line": 60,
+          "start_line": 25,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -970,15 +970,27 @@
           "name": "Sanity (Ⓐ${{ matrix.ansible }})",
           "strategy": {
             "matrix": {
-              "ansible": [
-                "stable-2.12",
-                "stable-2.13",
-                "stable-2.14",
-                "devel"
+              "include": [
+                {
+                  "python": "3.14",
+                  "ansible": "stable-2.20"
+                },
+                {
+                  "python": "3.14",
+                  "ansible": "stable-2.21"
+                },
+                {
+                  "python": "3.15",
+                  "ansible": "stable-2.22"
+                },
+                {
+                  "python": "3.15",
+                  "ansible": "devel"
+                }
               ]
             }
           },
-          "runs-on": "ubuntu-20.04",
+          "runs-on": "ubuntu-latest",
           "steps": [
             {
               "name": "Check out code",
@@ -992,7 +1004,7 @@
               "name": "Set up Python",
               "uses": "actions/setup-python@3542bca2639a428e1796aaa6a2ffef0c0f575566",
               "with": {
-                "python-version": "3.10"
+                "python-version": "${{ matrix.python }}"
               }
             },
             {
@@ -1007,7 +1019,7 @@
           ]
         },
         "integration": {
-          "runs-on": "ubuntu-20.04",
+          "runs-on": "ubuntu-latest",
           "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
           "permissions": {
             "contents": "read",
@@ -1018,10 +1030,10 @@
             "max-parallel": 1,
             "matrix": {
               "ansible": [
-                "stable-2.13"
+                "stable-2.22"
               ],
               "python": [
-                "3.10"
+                "3.15"
               ]
             }
           },
@@ -1039,7 +1051,7 @@
               "id": "secrets",
               "uses": "grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3",
               "with": {
-                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
+                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
               }
             },
             {
@@ -1048,11 +1060,11 @@
               "env": {
                 "ANSIBLE_TEST_CLOUD_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_CLOUD_API_KEY }}",
                 "ANSIBLE_TEST_GRAFANA_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_GRAFANA_API_KEY }}",
-                "ANSIBLE_TEST_ORG_NAME": "${{ variables.ANSIBLE_TEST_ORG_NAME }}",
-                "ANSIBLE_TEST_STACK_NAME": "${{ variables.ANSIBLE_TEST_STACK_NAME }}",
-                "ANSIBLE_GRAFANA_URL": "${{ variables.ANSIBLE_GRAFANA_URL }}"
+                "ANSIBLE_TEST_ORG_NAME": "${{ vars.ANSIBLE_TEST_ORG_NAME }}",
+                "ANSIBLE_TEST_STACK_NAME": "${{ vars.ANSIBLE_TEST_STACK_NAME }}",
+                "ANSIBLE_GRAFANA_URL": "${{ vars.ANSIBLE_GRAFANA_URL }}"
               },
-              "run": "cat <<EOF > integration_config.yml\norg_name: ${ ANSIBLE_TEST_ORG_NAME }\ngrafana_cloud_api_key: ${ ANSIBLE_TEST_CLOUD_API_KEY }\ngrafana_api_key: ${ ANSIBLE_TEST_GRAFANA_API_KEY }\ngrafana_url: ${ ANSIBLE_GRAFANA_URL }\ntest_stack_name: ${ ANSIBLE_TEST_STACK_NAME }\nEOF\n"
+              "run": "cat <<EOF > integration_config.yml\norg_name: ${ANSIBLE_TEST_ORG_NAME}\ngrafana_cloud_api_key: ${ANSIBLE_TEST_CLOUD_API_KEY}\ngrafana_api_key: ${ANSIBLE_TEST_GRAFANA_API_KEY}\ngrafana_url: ${ANSIBLE_GRAFANA_URL}\ntest_stack_name: ${ANSIBLE_TEST_STACK_NAME}\nEOF\n"
             },
             {
               "name": "Set up Python",
@@ -1076,7 +1088,7 @@
             },
             {
               "name": "Test Modules",
-              "run": "ansible-test integration -v alert_contact_point alert_notification_policy cloud_api_key cloud_plugin dashboard datasource folder --color --retry-on-error --continue-on-error --diff --python ${{ matrix.python }} --coverage --docker",
+              "run": "ansible-test integration -v alert_contact_point alert_notification_policy cloud_plugin dashboard datasource folder --color --retry-on-error --continue-on-error --diff --python ${{ matrix.python }} --coverage --docker",
               "working-directory": "./ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}"
             },
             {
@@ -1092,7 +1104,7 @@
         {
           "id": "sanity",
           "name": "Sanity (Ⓐ${{ matrix.ansible }})",
-          "runner": "ubuntu-20.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1100,7 +1112,7 @@
         {
           "id": "integration",
           "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
-          "runner": "ubuntu-20.04",
+          "runner": "ubuntu-latest",
           "steps_count": 9,
           "needs": [],
           "environment": null
@@ -1125,8 +1137,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/modules-test.yml",
-          "start_line": 43,
-          "end_line": 43,
+          "start_line": 47,
+          "end_line": 47,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1137,7 +1149,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/modules-test.yml",
           "start_line": 20,
-          "end_line": 47,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1147,8 +1159,8 @@
           "message": "Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/modules-test.yml",
-          "start_line": 49,
-          "end_line": 118,
+          "start_line": 53,
+          "end_line": 125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1252,8 +1264,8 @@
           "message": "Job 'molecule' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/opentelemetry-collector-molecule.yml",
-          "start_line": 24,
-          "end_line": 53,
+          "start_line": 25,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1353,8 +1365,8 @@
           "message": "Job 'molecule' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/promtail-molecule.yml",
-          "start_line": 24,
-          "end_line": 53,
+          "start_line": 25,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1391,15 +1403,27 @@
           },
           "strategy": {
             "matrix": {
-              "ansible": [
-                "stable-2.12",
-                "stable-2.13",
-                "stable-2.14",
-                "devel"
+              "include": [
+                {
+                  "python": "3.14",
+                  "ansible": "stable-2.20"
+                },
+                {
+                  "python": "3.14",
+                  "ansible": "stable-2.21"
+                },
+                {
+                  "python": "3.15",
+                  "ansible": "stable-2.22"
+                },
+                {
+                  "python": "3.15",
+                  "ansible": "devel"
+                }
               ]
             }
           },
-          "runs-on": "ubuntu-20.04",
+          "runs-on": "ubuntu-latest",
           "steps": [
             {
               "name": "Check out code",
@@ -1413,7 +1437,7 @@
               "name": "Set up Python",
               "uses": "actions/setup-python@3542bca2639a428e1796aaa6a2ffef0c0f575566",
               "with": {
-                "python-version": "3.10"
+                "python-version": "${{ matrix.python }}"
               }
             },
             {
@@ -1428,7 +1452,7 @@
           ]
         },
         "integration": {
-          "runs-on": "ubuntu-20.04",
+          "runs-on": "ubuntu-latest",
           "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
           "permissions": {
             "contents": "read",
@@ -1439,10 +1463,10 @@
             "max-parallel": 1,
             "matrix": {
               "ansible": [
-                "stable-2.13"
+                "stable-2.22"
               ],
               "python": [
-                "3.10"
+                "3.15"
               ]
             }
           },
@@ -1460,7 +1484,7 @@
               "id": "secrets",
               "uses": "grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3",
               "with": {
-                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
+                "repo_secrets": "ANSIBLE_TEST_CLOUD_API_KEY=grafana-com:access-token\nANSIBLE_TEST_GRAFANA_API_KEY=grafana-serviceaccount:token\n"
               }
             },
             {
@@ -1469,11 +1493,11 @@
               "env": {
                 "ANSIBLE_TEST_CLOUD_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_CLOUD_API_KEY }}",
                 "ANSIBLE_TEST_GRAFANA_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_TEST_GRAFANA_API_KEY }}",
-                "ANSIBLE_TEST_ORG_NAME": "${{ variables.ANSIBLE_TEST_ORG_NAME }}",
-                "ANSIBLE_TEST_STACK_NAME": "${{ variables.ANSIBLE_TEST_STACK_NAME }}",
-                "ANSIBLE_GRAFANA_URL": "${{ variables.ANSIBLE_GRAFANA_URL }}"
+                "ANSIBLE_TEST_ORG_NAME": "${{ vars.ANSIBLE_TEST_ORG_NAME }}",
+                "ANSIBLE_TEST_STACK_NAME": "${{ vars.ANSIBLE_TEST_STACK_NAME }}",
+                "ANSIBLE_GRAFANA_URL": "${{ vars.ANSIBLE_GRAFANA_URL }}"
               },
-              "run": "cat <<EOF > integration_config.yml\norg_name: ${ ANSIBLE_TEST_ORG_NAME }\ngrafana_cloud_api_key: ${ ANSIBLE_TEST_CLOUD_API_KEY }\ngrafana_api_key: ${ ANSIBLE_TEST_GRAFANA_API_KEY }\ngrafana_url: ${ ANSIBLE_GRAFANA_URL }\ntest_stack_name: ${ ANSIBLE_TEST_STACK_NAME }\nEOF\n"
+              "run": "cat <<EOF > integration_config.yml\norg_name: ${ANSIBLE_TEST_ORG_NAME}\ngrafana_cloud_api_key: ${ANSIBLE_TEST_CLOUD_API_KEY}\ngrafana_api_key: ${ANSIBLE_TEST_GRAFANA_API_KEY}\ngrafana_url: ${ANSIBLE_GRAFANA_URL}\ntest_stack_name: ${ANSIBLE_TEST_STACK_NAME}\nEOF\n"
             },
             {
               "name": "Set up Python",
@@ -1497,7 +1521,7 @@
             },
             {
               "name": "Test Modules",
-              "run": "ansible-test integration -v alert_contact_point alert_notification_policy cloud_api_key cloud_plugin dashboard datasource folder --color --retry-on-error --continue-on-error --diff --python ${{ matrix.python }} --coverage --docker",
+              "run": "ansible-test integration -v alert_contact_point alert_notification_policy cloud_plugin dashboard datasource folder --color --retry-on-error --continue-on-error --diff --python ${{ matrix.python }} --coverage --docker",
               "working-directory": "./ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}"
             },
             {
@@ -1570,7 +1594,7 @@
                 "ANSIBLE_GALAXY_API_KEY": "${{ fromJSON(steps.secrets.outputs.secrets || '{}').ANSIBLE_GALAXY_API_KEY }}",
                 "ARCHIVE_PATH": "${{ steps.build.outputs.archive_path }}"
               },
-              "run": "ansible-galaxy collection publish --api-key ${ ANSIBLE_GALAXY_API_KEY } ${ARCHIVE_PATH}"
+              "run": "ansible-galaxy collection publish --api-key ${ANSIBLE_GALAXY_API_KEY} ${ARCHIVE_PATH}"
             }
           ]
         },
@@ -1581,9 +1605,7 @@
             "publish"
           ],
           "permissions": {
-            "contents": "read",
-            "packages": "write",
-            "id-token": "write"
+            "contents": "write"
           },
           "steps": [
             {
@@ -1625,7 +1647,7 @@
         {
           "id": "sanity",
           "name": "Sanity (Ⓐ${{ matrix.ansible }})",
-          "runner": "ubuntu-20.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1633,7 +1655,7 @@
         {
           "id": "integration",
           "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
-          "runner": "ubuntu-20.04",
+          "runner": "ubuntu-latest",
           "steps_count": 9,
           "needs": [],
           "environment": null
@@ -1683,8 +1705,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 121,
-          "end_line": 174,
+          "start_line": 128,
+          "end_line": 181,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1694,8 +1716,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 176,
-          "end_line": 206,
+          "start_line": 183,
+          "end_line": 211,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1705,8 +1727,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 44,
-          "end_line": 44,
+          "start_line": 48,
+          "end_line": 48,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1716,8 +1738,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 121,
-          "end_line": 174,
+          "start_line": 128,
+          "end_line": 181,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1728,7 +1750,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 18,
-          "end_line": 48,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1738,8 +1760,8 @@
           "message": "Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 50,
-          "end_line": 119,
+          "start_line": 54,
+          "end_line": 126,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1749,8 +1771,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 176,
-          "end_line": 206,
+          "start_line": 183,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1790,222 +1812,35 @@
         ],
         "max_blast_radius": 2
       }
-    },
-    {
-      "id": "roles-test.yml",
-      "path": ".github/workflows/roles-test.yml",
-      "name": "Roles Test",
-      "triggers": [
-        "push",
-        "pull_request",
-        "schedule"
-      ],
-      "jobs": {
-        "sanity": {
-          "name": "Sanity (Ⓐ${{ matrix.ansible }})",
-          "strategy": {
-            "matrix": {
-              "ansible": [
-                "stable-2.12",
-                "stable-2.13",
-                "stable-2.14",
-                "devel"
-              ]
-            }
-          },
-          "runs-on": "ubuntu-20.04",
-          "steps": [
-            {
-              "name": "Check out code",
-              "uses": "actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26",
-              "with": {
-                "path": "ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}",
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Set up Python",
-              "uses": "actions/setup-python@3542bca2639a428e1796aaa6a2ffef0c0f575566",
-              "with": {
-                "python-version": "3.10"
-              }
-            },
-            {
-              "name": "Install ansible-base (${{ matrix.ansible }})",
-              "run": "pip install https://github.com/ansible/ansible/archive/${{ matrix.ansible }}.tar.gz --disable-pip-version-check"
-            },
-            {
-              "name": "Run sanity tests",
-              "run": "ansible-test sanity -v --docker --color --coverage",
-              "working-directory": "./ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}"
-            }
-          ]
-        },
-        "integration": {
-          "runs-on": "ubuntu-20.04",
-          "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
-          "strategy": {
-            "fail-fast": true,
-            "max-parallel": 1,
-            "matrix": {
-              "ansible": [
-                "stable-2.13"
-              ],
-              "python": [
-                "3.10"
-              ]
-            }
-          },
-          "steps": [
-            {
-              "name": "Check out code",
-              "uses": "actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e",
-              "with": {
-                "path": "ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}",
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "create integration_config",
-              "working-directory": "ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}/tests/integration",
-              "run": "cat <<EOF > integration_config.yml\nstack_name: ${{ secrets.ANSIBLE_TEST_STACK_NAME }}\norg_name: ${{ secrets.ANSIBLE_TEST_ORG_NAME }}\ngrafana_cloud_api_key: ${{ secrets.ANSIBLE_TEST_CLOUD_API_KEY }}\ngrafana_api_key: ${{ secrets.ANSIBLE_TEST_GRAFANA_API_KEY }}\ngrafana_url: ${{ secrets.ANSIBLE_GRAFANA_URL }}\ntest_stack_name: ${{ secrets.ANSIBLE_TEST_CI_STACK }}\nEOF\n"
-            },
-            {
-              "name": "Set up Python",
-              "uses": "actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e",
-              "with": {
-                "python-version": "${{ matrix.python }}"
-              }
-            },
-            {
-              "name": "Install ansible-base (${{ matrix.ansible }})",
-              "run": "pip install https://github.com/ansible/ansible/archive/${{ matrix.ansible }}.tar.gz --disable-pip-version-check"
-            },
-            {
-              "name": "Install Requests",
-              "run": "pip install requests"
-            },
-            {
-              "name": "Test Roles",
-              "run": "ansible-test integration -v molecule-grafana-alternative molecule-grafana-default --color --retry-on-error --continue-on-error --diff --python ${{ matrix.python }} --coverage --docker",
-              "working-directory": "./ansible_collections/${{env.NAMESPACE}}/${{env.COLLECTION_NAME}}"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "sanity",
-          "name": "Sanity (Ⓐ${{ matrix.ansible }})",
-          "runner": "ubuntu-20.04",
-          "steps_count": 4,
-          "needs": [],
-          "environment": null
-        },
-        {
-          "id": "integration",
-          "name": "Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})",
-          "runner": "ubuntu-20.04",
-          "steps_count": 6,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'sanity' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/roles-test.yml",
-          "start_line": 43,
-          "end_line": 43,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sanity' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/roles-test.yml",
-          "start_line": 20,
-          "end_line": 47,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/roles-test.yml",
-          "start_line": 49,
-          "end_line": 93,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "integration": 0.0,
-          "sanity": 0.0
-        },
-        "pagerank": {
-          "integration": 0.5,
-          "sanity": 0.5
-        },
-        "downstream_impact": {
-          "integration": [],
-          "sanity": []
-        },
-        "critical_nodes": [
-          "integration",
-          "sanity"
-        ],
-        "max_blast_radius": 0
-      }
     }
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 68.49,
-    "overall_grade": "D",
-    "technical_debt_score": 31.51,
-    "remediation_hours": 44.56,
+    "overall_score": 47.86,
+    "overall_grade": "F",
+    "technical_debt_score": 52.14,
+    "remediation_hours": 65.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 72.18,
+        "score": 71.3,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=3.33, max_cc=16, duplication=93.42%, dead_code=0"
+        "details": "avg_cc=3.55, max_cc=16, duplication=88.10%, dead_code=0"
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=17, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 63.0,
-        "grade": "D",
+        "score": 58.0,
+        "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.87, max_cognitive=41, fitness_violations=2, oversized_files=0"
+        "details": "avg_cognitive=4.16, max_cognitive=41, fitness_violations=2, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2016,17 +1851,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 75.0,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=10, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=10, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 9.0,
+        "score": 21.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=21, parallel_branches=True"
+        "details": "workflows=9, operational_antipatterns=18, parallel_branches=True"
       }
     }
   },
@@ -2146,7 +1981,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-22qq-2fwx-7p67"
+      ]
     },
     {
       "name": "requests",
@@ -2159,17 +1996,256 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-22qq-2fwx-7p67",
+      "package": "pylint",
+      "purl": "pkg:pypi/pylint@2.16.2",
+      "installed_version": "2.16.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "tests/integration/requirements.txt",
+      "line": 1
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (93.42) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.1) exceeds policy threshold (15.0).",
       "source_component": "plugins/modules/cloud_stack.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

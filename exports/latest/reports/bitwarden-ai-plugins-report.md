@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 # Repository Architecture Analysis: bitwarden/ai-plugins
 
 ## Metadata
-- **SHA**: `c0fb6f6d22cefcef0311a47d5b5a6856297e94fa`
+- **SHA**: `80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.54
-- **avg_cyclomatic_complexity**: 4.3
-- **component_count**: 6
+- **avg_cognitive_complexity**: 5.01
+- **avg_cyclomatic_complexity**: 4.73
+- **component_count**: 5
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 83.43
+- **duplication_pct**: 86.12
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 72
+- **files_analyzed**: 54
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 14675
+- **loc**: 12825
 - **max_cognitive_complexity**: 137
 - **max_cyclomatic_complexity**: 98
-- **sloc**: 11670
-- **test_file_count**: 37
+- **sloc**: 10172
+- **test_file_count**: 29
 
 # Architecture: bitwarden/ai-plugins
 
 ## Context
 - **Repository**: `bitwarden/ai-plugins`
-- **SHA**: `c0fb6f6d22cefcef0311a47d5b5a6856297e94fa`
+- **SHA**: `80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/ai-plugins
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -51,7 +52,6 @@ graph TD;
     _bitwarden_ai_plugins["@bitwarden/ai-plugins : MODULE"]:::atlasJob
     _bitwarden_atlassian_tools_mcp["@bitwarden/atlassian-tools-mcp : MODULE"]:::atlasJob
     _bitwarden_auditing_external_claude_plugins_beautify["@bitwarden/auditing-external-claude-plugins-beautify : MODULE"]:::atlasJob
-    _bitwarden_test_automation_mcp["@bitwarden/test-automation-mcp : MODULE"]:::atlasJob
     ConfluenceClient["ConfluenceClient : SERVICE"]:::atlasJob
     JiraClient["JiraClient : SERVICE"]:::atlasJob
     repo_root(["bitwarden/ai-plugins"]):::atlasRoot
@@ -60,41 +60,43 @@ graph TD;
     repo_root --> _bitwarden_ai_plugins
     repo_root --> _bitwarden_atlassian_tools_mcp
     repo_root --> _bitwarden_auditing_external_claude_plugins_beautify
-    repo_root --> _bitwarden_test_automation_mcp
 ```
 
 ## Component Details
 - **@bitwarden/ai-plugins** (`package.json`): MODULE
 - **@bitwarden/atlassian-tools-mcp** (`plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`): MODULE
 - **@bitwarden/auditing-external-claude-plugins-beautify** (`plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package.json`): MODULE
-- **@bitwarden/test-automation-mcp** (`plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`): MODULE
 - **ConfluenceClient** (`plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/client.ts`): SERVICE
 - **JiraClient** (`plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/client.ts`): SERVICE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.56/100)
-- **Technical Debt Score**: 46.44
-- **Estimated Remediation Effort**: 53.05h
+- **Overall Grade**: `F` (55.01/100)
+- **Technical Debt Score**: 44.99
+- **Estimated Remediation Effort**: 50.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.80 | 0.20 | avg_cc=4.30, max_cc=98, duplication=83.43%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=39, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=4.54, max_cognitive=137, fitness_violations=3, oversized_files=1 |
-| Pipeline Health | `C` | 78.00 | 0.15 | workflows=7, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=4 |
+| Code Quality | `F` | 41.08 | 0.20 | avg_cc=4.73, max_cc=98, duplication=86.12%, dead_code=1 |
+| Dependency Health | `A` | 96.97 | 0.15 | dependencies=33, outdated=0, vulnerable=2, has_lockfile=True |
+| Maintainability | `F` | 51.97 | 0.15 | avg_cognitive=5.01, max_cognitive=137, fitness_violations=3, oversized_files=1 |
+| Pipeline Health | `A` | 93.00 | 0.15 | workflows=6, operational_antipatterns=4, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=3, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.43) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.12) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (137.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (98.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 39 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 33 | **Vulnerabilities**: 2 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `plugins/bitwarden-security-engineer/skills/detecting-secrets/SKILL.md:16` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -103,13 +105,10 @@ graph TD;
 
 ### Inventory Sample
 - `@modelcontextprotocol/sdk` `1.32.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `@modelcontextprotocol/sdk` `1.32.0` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `@types/node` `24.13.3` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `@types/node` `24.13.3` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `axios` `1.20.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
 - `corepack` `0.36.0` (npm, `package.json`)
 - `corepack` `0.36.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `corepack` `0.36.0` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `cspell` `10.2.2` (npm, `package.json`)
 - `husky` `9.1.7` (npm, `package.json`)
 - `js-beautify` `2.0.3` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
@@ -119,11 +118,8 @@ graph TD;
 - `marklassian` `1.2.1` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
 - `prettier` `3.9.6` (npm, `package.json`)
 - `typescript` `7.0.2` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `typescript` `7.0.2` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `vitest` `5.0.2` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `vitest` `5.0.2` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `zod` `4.6.6` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `zod` `4.6.6` (npm, `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json`)
 - `@one-ini/wasm` `0.2.1` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `abbrev` `5.0.0` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `balanced-match` `4.0.4` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
@@ -132,36 +128,40 @@ graph TD;
 - `config-chain` `1.1.13` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `editorconfig` `3.0.2` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `glob` `13.0.6` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
-- ... (+9 more dependencies)
+- `ini` `1.3.8` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `js-cookie` `3.0.8` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `lru-cache` `11.5.3` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `minimatch` `10.2.6` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `minipass` `7.1.3` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `nopt` `10.0.1` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- ... (+3 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod_plugins_bitwarden_atlassian_tools_mcp_bitwarden_atlassian_mcp_server["plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server"]:::atlasCategory
-        mod_plugins_bitwarden_testing_tools_mcp_bitwarden_test_automation_mcp_server["plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_atlassian_mcp_server_test_yml_launch["atlassian-mcp-server-test.yml#launch"]:::atlasJob
-        job_test_automation_mcp_server_test_yml_launch["test-automation-mcp-server-test.yml#launch"]:::atlasJob
     end
     mod_plugins_bitwarden_atlassian_tools_mcp_bitwarden_atlassian_mcp_server -->|BUILT_BY| job_atlassian_mcp_server_test_yml_launch
-    mod_plugins_bitwarden_testing_tools_mcp_bitwarden_test_automation_mcp_server -->|BUILT_BY| job_test_automation_mcp_server_test_yml_launch
 ```
 
 - `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server` (code_module) --[BUILT_BY]--> `atlassian-mcp-server-test.yml#launch` (ci_job)
-- `plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server` (code_module) --[BUILT_BY]--> `test-automation-mcp-server-test.yml#launch` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/ai-plugins
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -169,8 +169,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["bitwarden/ai-plugins (7 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 6 jobs)"]
+  pipeline_root(["bitwarden/ai-plugins (6 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 4 jobs)"]
     direction TB
     subgraph sg_wf_0_Atlassian_MCP_Server_Build["Atlassian MCP Server Build (1 jobs)"]
       direction TB
@@ -195,15 +195,6 @@ graph TD;
       wf_3_Lint --> job_3_lint
     end
     pipeline_root --> wf_3_Lint
-    subgraph sg_wf_6_Test_Automation_MCP_Server_Testing["Test Automation MCP Server Testing (2 jobs)"]
-      direction TB
-      wf_6_Test_Automation_MCP_Server_Testing(["Trigger: Test Automation MCP Server Testing"]):::atlasWorkflow
-      job_6_testing["testing"]:::atlasJob
-      job_6_launch["launch"]:::atlasJob
-      wf_6_Test_Automation_MCP_Server_Testing --> job_6_testing
-      wf_6_Test_Automation_MCP_Server_Testing --> job_6_launch
-    end
-    pipeline_root --> wf_6_Test_Automation_MCP_Server_Testing
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB

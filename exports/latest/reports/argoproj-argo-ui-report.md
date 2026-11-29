@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-ui
 # Repository Architecture Analysis: argoproj/argo-ui
 
 ## Metadata
-- **SHA**: `6fe731e4088e0dcf3cc33e9681baa4f088c30805`
+- **SHA**: `b179d542ad350b0727ad03c2fe393f5b708f7ea8`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,7 +16,7 @@ description: Arc42 and Pipeline report for argoproj/argo-ui
 - **component_count**: 102
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 61.67
+- **duplication_pct**: 61.66
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 107
 - **fitness_passed**: False
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for argoproj/argo-ui
 
 ## Context
 - **Repository**: `argoproj/argo-ui`
-- **SHA**: `6fe731e4088e0dcf3cc33e9681baa4f088c30805`
+- **SHA**: `b179d542ad350b0727ad03c2fe393f5b708f7ea8`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for argoproj/argo-ui
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/argo-ui
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -152,28 +153,70 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.63/100)
-- **Technical Debt Score**: 44.37
-- **Estimated Remediation Effort**: 44.93h
+- **Overall Grade**: `F` (47.28/100)
+- **Technical Debt Score**: 52.72
+- **Estimated Remediation Effort**: 206.01h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 45.40 | 0.20 | avg_cc=3.15, max_cc=47, duplication=61.67%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1204, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 45.40 | 0.20 | avg_cc=3.15, max_cc=47, duplication=61.66%, dead_code=2 |
+| Dependency Health | `A` | 97.67 | 0.15 | dependencies=1204, outdated=0, vulnerable=56, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.58, max_cognitive=100, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 30.00 | 0.15 | workflows=6, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 40.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=159, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.67) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.66) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (100.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (47.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 159 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27p8-2357-5qqv`** `xmldom` `0.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `xmldom` `0.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.103.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3mfm-83xf-c92r`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `5.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-442j-39wm-28r2`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vvj-4cpr-p986`** `webpack` `5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w3w-2rp5-g8jm`** `xmldom` `0.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `1.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5fg8-2547-mr8q`** `xmldom` `0.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.21.3` (npm, `package.json`)
@@ -212,12 +255,13 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c["afbfeb62-6f64-4a27-b147-102a07ee7d2c"]:::atlasCategory
+        mod_77fce15e_ec57_4962_8da5_5eb515af1669["77fce15e-ec57-4962-8da5-5eb515af1669"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_docs_yml_build_docs["build-docs.yml#build-docs"]:::atlasJob
@@ -227,26 +271,27 @@ flowchart LR
         job_npm_publish_yml_publish["npm-publish.yml#publish"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|BUILT_BY| job_build_docs_yml_build_docs
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|BUILT_BY| job_build_v1_yml_build
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|BUILT_BY| job_dependabot_reviewer_yml_review
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|BUILT_BY| job_stale_yml_stale
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
-    mod_afbfeb62_6f64_4a27_b147_102a07ee7d2c -->|DEPLOYED_BY| job_npm_publish_yml_publish
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_build_docs_yml_build_docs
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_build_v1_yml_build
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_dependabot_reviewer_yml_review
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_stale_yml_stale
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
+    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|DEPLOYED_BY| job_npm_publish_yml_publish
 ```
 
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
-- `afbfeb62-6f64-4a27-b147-102a07ee7d2c` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
+- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/argo-ui
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

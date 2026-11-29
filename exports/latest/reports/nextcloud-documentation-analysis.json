@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/documentation",
-  "sha": "962d63ba78cb757f0c50f2c0b97e4b42983768f1",
+  "sha": "a38b55526313b4b773362ebed66aec3f518a5df2",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 5,
@@ -443,7 +443,7 @@
             {
               "name": "Login to GitHub Container Registry",
               "if": "steps.changed.outputs.dockerfile_changed == 'true'",
-              "uses": "docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6",
+              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.actor }}",
@@ -849,7 +849,7 @@
             },
             {
               "name": "Run script",
-              "run": "RST_FILE=\"$(find ./ -name '*.rst')\"\nmapfile -t RST_FILE <<< \"$RST_FILE\"\nfor file in \"${RST_FILE[@]}\"; do\n  if [ \"$(grep \"php occ\" \"$file\" | grep -v \"sudo -E -u www-data php occ\" | grep -v \"docker\" | wc -l)\" -gt 0 ]; then\n    printf \"%b%s%b\\n\" \"\\e[0;31m\" \"$file does not use the 'sudo -E -u www-data php occ' syntax in some places which is required.\" \"\\e[0m\"\n    echo \"See $(grep \"php occ\" \"$file\" | grep -v \"sudo -E -u www-data php occ\" | grep -v \"docker\")\"\n    FAIL=1\n  fi\ndone\nif [ -n \"$FAIL\" ]; then\n  exit 1\nfi\n"
+              "run": "RST_FILE=\"$(find ./ -name '*.rst')\"\nmapfile -t RST_FILE <<< \"$RST_FILE\"\nfor file in \"${RST_FILE[@]}\"; do\n  if [ \"$(grep \"php occ\" \"$file\" | grep -v \"sudo -E -u www-data php occ\" | grep -v \"docker\" | grep -v \"ExecStart=\" | wc -l)\" -gt 0 ]; then\n    printf \"%b%s%b\\n\" \"\\e[0;31m\" \"$file does not use the 'sudo -E -u www-data php occ' syntax in some places which is required.\" \"\\e[0m\"\n    echo \"See $(grep \"php occ\" \"$file\" | grep -v \"sudo -E -u www-data php occ\" | grep -v \"docker\" | grep -v \"ExecStart=\")\"\n    FAIL=1\n  fi\ndone\nif [ -n \"$FAIL\" ]; then\n  exit 1\nfi\n"
             }
           ]
         }
@@ -1232,7 +1232,7 @@
             },
             {
               "name": "Create Pull Request for documentation deployment",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "id": "cpr",
               "if": "steps.apply.outputs.has_changes == 'true'",
               "with": {
@@ -1332,7 +1332,6 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'summary' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -1379,17 +1378,6 @@
           "file_source": ".github/workflows/deploy-docs.yml",
           "start_line": 33,
           "end_line": 81,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-docs.yml",
-          "start_line": 85,
-          "end_line": 96,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1485,7 +1473,7 @@
             {
               "name": "Login to GitHub Container Registry",
               "if": "github.event_name != 'pull_request'",
-              "uses": "docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6",
+              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.actor }}",
@@ -1713,7 +1701,7 @@
             },
             {
               "name": "Create Pull Request for index deployment",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "id": "cpr",
               "if": "github.event_name == 'push'",
               "with": {
@@ -1836,7 +1824,7 @@
               "run": "cd user_manual && make gettext"
             },
             {
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "id": "cpr",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_PAT }}",
@@ -2549,7 +2537,6 @@
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'netlify-preview' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'link-check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'netlify-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -2598,17 +2585,6 @@
           "start_line": 181,
           "end_line": 198,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sphinxbuild.yml",
-          "start_line": 27,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2858,8 +2834,7 @@
       "path": ".github/workflows/sync-workflow-templates.yml",
       "name": "Update workflows",
       "triggers": [
-        "workflow_dispatch",
-        "schedule"
+        "workflow_dispatch"
       ],
       "jobs": {
         "dispatch": {
@@ -2922,7 +2897,7 @@
             {
               "name": "Create Pull Request",
               "if": "steps.freeze.outputs.active != 'true'",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_WORKFLOWS }}",
                 "commit-message": "ci(actions): Update workflow templates from organization template repository",
@@ -2969,8 +2944,8 @@
           "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 85,
-          "end_line": 147,
+          "start_line": 83,
+          "end_line": 145,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -2980,8 +2955,8 @@
           "message": "Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 21,
-          "end_line": 167,
+          "start_line": 19,
+          "end_line": 165,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3134,7 +3109,7 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_WORKFLOWS }}",
                 "commit-message": "chore: update ${{ inputs.file_path }} from master branch",
@@ -3219,7 +3194,7 @@
     "overall_score": 51.55,
     "overall_grade": "F",
     "technical_debt_score": 48.45,
-    "remediation_hours": 72.73,
+    "remediation_hours": 71.73,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3261,7 +3236,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=19, operational_antipatterns=43, parallel_branches=True"
+        "details": "workflows=19, operational_antipatterns=41, parallel_branches=True"
       }
     }
   },
@@ -3359,9 +3334,9 @@
     },
     {
       "name": "importlib-metadata",
-      "version": "10.1.0",
+      "version": "10.2.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/importlib-metadata@10.1.0",
+      "purl": "pkg:pypi/importlib-metadata@10.2.0",
       "manifest_file": "requirements.txt",
       "line": 8,
       "is_direct": true,
@@ -3502,9 +3477,9 @@
     },
     {
       "name": "svglib",
-      "version": "2.3.2",
+      "version": "2.4.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/svglib@2.3.2",
+      "purl": "pkg:pypi/svglib@2.4.0",
       "manifest_file": "requirements.txt",
       "line": 19,
       "is_direct": true,

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:704dce88-c50e-4eb6-bbf7-ee273b082ef1",
+  "serialNumber": "urn:uuid:bd02f34a-e9bc-4262-8969-fd05a8b9e35a",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/posthog-android@9621c396b6d22a03a5f0f653bddc3605ba7fefbb",
+      "bom-ref": "pkg:github/PostHog/posthog-android@2096bec469e8d9bb8bbb47d667954a20cc206fdd",
       "name": "PostHog/posthog-android",
-      "version": "9621c396b6d22a03a5f0f653bddc3605ba7fefbb"
+      "version": "2096bec469e8d9bb8bbb47d667954a20cc206fdd"
     }
   },
   "components": [
@@ -526,6 +526,49 @@
         {
           "name": "atruss:manifest_files",
           "value": "posthog-android/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/com.posthog/posthog-android",
+      "name": "com.posthog:posthog-android",
+      "purl": "pkg:maven/com.posthog/posthog-android",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "posthog/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/com.posthog/posthog-server@2.26.0",
+      "name": "com.posthog:posthog-server",
+      "version": "2.26.0",
+      "purl": "pkg:maven/com.posthog/posthog-server@2.26.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "posthog/build.gradle.kts"
         }
       ]
     },
@@ -2009,7 +2052,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/posthog-android@9621c396b6d22a03a5f0f653bddc3605ba7fefbb",
+      "ref": "pkg:github/PostHog/posthog-android@2096bec469e8d9bb8bbb47d667954a20cc206fdd",
       "dependsOn": [
         "pkg:maven/androidx.activity/activity",
         "pkg:maven/androidx.activity/activity-compose@1.13.0",
@@ -2035,6 +2078,8 @@
         "pkg:maven/com.android.tools.build/gradle@8.0.2",
         "pkg:maven/com.google.code.gson/gson",
         "pkg:maven/com.google.firebase/firebase-messaging",
+        "pkg:maven/com.posthog/posthog-android",
+        "pkg:maven/com.posthog/posthog-server@2.26.0",
         "pkg:maven/com.squareup.curtains/curtains",
         "pkg:maven/com.squareup.leakcanary/leakcanary-android@2.14",
         "pkg:maven/com.squareup.okhttp3/mockwebserver",
@@ -2160,6 +2205,14 @@
     },
     {
       "ref": "pkg:maven/com.google.firebase/firebase-messaging",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.posthog/posthog-android",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.posthog/posthog-server@2.26.0",
       "dependsOn": []
     },
     {
@@ -2435,5 +2488,327 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-269g-pwp5-87pp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-269g-pwp5-87pp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/junit/junit"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog-android-surveys-compose/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-36p3-wjmg-h94x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-36p3-wjmg-h94x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework.boot/spring-boot-starter-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog-samples/posthog-spring-sample/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3cqm-mf7h-prrj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/com.squareup.okhttp3/okhttp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog-samples/posthog-android-sample/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4hc2-jh7r-wrc3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4hc2-jh7r-wrc3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/com.squareup.okhttp3/okhttp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog-samples/posthog-android-sample/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4jrv-ppp4-jm57",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4jrv-ppp4-jm57"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/com.google.code.gson/gson"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog-android/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pqg4-j6r4-53mv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pqg4-j6r4-53mv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/shell-quote@1.10.0",
+          "versions": [
+            {
+              "version": "1.10.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/launch-editor@2.14.1",
+          "versions": [
+            {
+              "version": "2.14.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r937-wjx7-w2jp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r937-wjx7-w2jp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "buildSrc/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w33c-445m-f8w7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w33c-445m-f8w7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/com.squareup.okio/okio"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "posthog/build.gradle.kts"
+        }
+      ]
+    }
+  ]
 }

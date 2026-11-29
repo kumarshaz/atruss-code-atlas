@@ -100,6 +100,22 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-2g4f-4pwh-qvx6",
+              "name": "VULNERABILITY_GHSA-2g4f-4pwh-qvx6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2g4f-4pwh-qvx6 affecting ajv."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -592,10 +608,36 @@
           }
         },
         {
+          "ruleId": "GHSA-2g4f-4pwh-qvx6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2g4f-4pwh-qvx6] ajv 8.17.1: Vulnerable package ajv"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "langfuse/langfuse-cli"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (65.53) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (65.7) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

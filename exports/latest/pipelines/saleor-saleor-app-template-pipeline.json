@@ -2,7 +2,7 @@
   "org": "saleor",
   "repository": "saleor-app-template",
   "sha": "9c5a2a52c4b392ec3ecfac371331a819e8bb27ed",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "assign-pr.yml",
@@ -101,19 +101,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'default' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-licenses.yaml",
-          "start_line": 25,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "main.yml",

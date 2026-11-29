@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for harness/mcp-server
 # Repository Architecture Analysis: harness/mcp-server
 
 ## Metadata
-- **SHA**: `c9c4c89ae2acf039498bbf5bda46eb6137feefd7`
+- **SHA**: `e1d53380ff486ddaeee78a5a8b9c56729f5f661a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.01
-- **avg_cyclomatic_complexity**: 5.04
+- **avg_cognitive_complexity**: 4.88
+- **avg_cyclomatic_complexity**: 4.95
 - **component_count**: 25
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 96.21
+- **duplication_pct**: 96.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 471
+- **files_analyzed**: 485
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 537311
+- **loc**: 545256
 - **max_cognitive_complexity**: 492
-- **max_cyclomatic_complexity**: 230
-- **sloc**: 515368
-- **test_file_count**: 450
+- **max_cyclomatic_complexity**: 231
+- **sloc**: 522041
+- **test_file_count**: 459
 
 # Architecture: harness/mcp-server
 
 ## Context
 - **Repository**: `harness/mcp-server`
-- **SHA**: `c9c4c89ae2acf039498bbf5bda46eb6137feefd7`
+- **SHA**: `e1d53380ff486ddaeee78a5a8b9c56729f5f661a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for harness/mcp-server
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — harness/mcp-server
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -118,37 +119,43 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.31/100)
-- **Technical Debt Score**: 55.69
-- **Estimated Remediation Effort**: 101.16h
+- **Overall Grade**: `F` (44.39/100)
+- **Technical Debt Score**: 55.61
+- **Estimated Remediation Effort**: 102.61h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.84 | 0.20 | avg_cc=5.04, max_cc=230, duplication=96.21%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=329, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 36.97 | 0.15 | avg_cognitive=5.01, max_cognitive=492, fitness_violations=3, oversized_files=22 |
+| Code Quality | `F` | 38.20 | 0.20 | avg_cc=4.95, max_cc=231, duplication=96.05%, dead_code=2 |
+| Dependency Health | `A` | 100.00 | 0.15 | dependencies=326, outdated=0, vulnerable=0, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.88, max_cognitive=492, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 38.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=14 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (96.21) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (96.05) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (492.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (230.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (231.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 329 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 326 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `@hono/node-server` `2.1.6` (npm, `package.json`)
 - `@hono/node-server` `2.1.8` (npm, `pnpm-lock.yaml`)
 - `@huggingface/transformers` `4.3.0` (npm, `pnpm-lock.yaml`)
-- `@modelcontextprotocol/ext-apps` `1.7.5` (npm, `package.json`)
-- `@modelcontextprotocol/ext-apps` `1.7.5` (npm, `pnpm-lock.yaml`)
-- `@modelcontextprotocol/sdk` `1.31.0` (npm, `package.json`)
-- `@modelcontextprotocol/sdk` `1.32.1` (npm, `pnpm-lock.yaml`)
+- `@modelcontextprotocol/client` `2.4.0` (npm, `package.json`)
+- `@modelcontextprotocol/client` `2.4.0` (npm, `pnpm-lock.yaml`)
+- `@modelcontextprotocol/express` `2.0.2` (npm, `package.json`)
+- `@modelcontextprotocol/express` `2.0.2` (npm, `pnpm-lock.yaml`)
+- `@modelcontextprotocol/ext-apps` `2.0.4` (npm, `package.json`)
+- `@modelcontextprotocol/ext-apps` `2.0.4` (npm, `pnpm-lock.yaml`)
+- `@modelcontextprotocol/node` `2.1.2` (npm, `package.json`)
+- `@modelcontextprotocol/node` `2.1.2` (npm, `pnpm-lock.yaml`)
+- `@modelcontextprotocol/server` `2.4.0` (npm, `package.json`)
+- `@modelcontextprotocol/server` `2.4.0` (npm, `pnpm-lock.yaml`)
 - `@opentelemetry/api` `1.9.1` (npm, `package.json`)
 - `@opentelemetry/api` `1.9.1` (npm, `pnpm-lock.yaml`)
 - `@opentelemetry/exporter-trace-otlp-http` `0.220.0` (npm, `package.json`)
@@ -166,24 +173,19 @@ graph TD;
 - `adm-zip` `0.6.1` (npm, `package.json`)
 - `adm-zip` `0.6.1` (npm, `pnpm-lock.yaml`)
 - `chart.js` `4.6.1` (npm, `package.json`)
-- `chart.js` `4.6.1` (npm, `pnpm-lock.yaml`)
-- `dotenv` `17.3.1` (npm, `package.json`)
-- `dotenv` `17.3.1` (npm, `pnpm-lock.yaml`)
-- `express` `5.2.1` (npm, `package.json`)
-- `express` `5.2.1` (npm, `pnpm-lock.yaml`)
-- `hono` `4.13.16` (npm, `package.json`)
-- ... (+299 more dependencies)
+- ... (+296 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_407ede35_3553_4a95_87c3_653ba7015dbe["407ede35-3553-4a95-87c3-653ba7015dbe"]:::atlasCategory
+        mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314["ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -191,13 +193,13 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_container_build["ci.yml#container-build"]:::atlasJob
     end
-    mod_407ede35_3553_4a95_87c3_653ba7015dbe -->|BUILT_BY| job_ci_yml_container_build
-    mod_407ede35_3553_4a95_87c3_653ba7015dbe -->|PACKAGED_BY| art_Dockerfile
+    mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314 -->|BUILT_BY| job_ci_yml_container_build
+    mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_ci_yml_container_build
 ```
 
-- `407ede35-3553-4a95-87c3-653ba7015dbe` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
-- `407ede35-3553-4a95-87c3-653ba7015dbe` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
+- `ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
 
 
@@ -205,6 +207,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — harness/mcp-server
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

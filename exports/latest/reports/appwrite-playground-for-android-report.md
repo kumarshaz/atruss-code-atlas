@@ -30,17 +30,17 @@ description: Arc42 and Pipeline report for appwrite/playground-for-android
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.55/100)
-- **Technical Debt Score**: 26.45
-- **Estimated Remediation Effort**: 22.82h
+- **Overall Grade**: `D` (67.68/100)
+- **Technical Debt Score**: 32.32
+- **Estimated Remediation Effort**: 27.28h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 33.00 | 0.20 | avg_cc=10.67, max_cc=23, duplication=66.02%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=9, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 73.89 | 0.15 | dependencies=9, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `B` | 88.00 | 0.15 | avg_cognitive=3.33, max_cognitive=9, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=1, operational_antipatterns=0, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `C` | 79.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -50,7 +50,12 @@ description: Arc42 and Pipeline report for appwrite/playground-for-android
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 9 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 9 | **Vulnerabilities**: 3 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2qp4-g3q3-f92w`** `org.jetbrains.kotlin:kotlin-stdlib` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cqj8-47ch-rvvq`** `org.jetbrains.kotlin:kotlin-stdlib` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r937-wjx7-w2jp`** `org.jetbrains.kotlin:kotlin-gradle-plugin` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `androidx.appcompat:appcompat` `1.5.0` (Maven, `app/build.gradle`)
@@ -68,6 +73,7 @@ description: Arc42 and Pipeline report for appwrite/playground-for-android
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/playground-for-android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

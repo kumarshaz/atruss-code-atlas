@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for directus/directus
 # Repository Architecture Analysis: directus/directus
 
 ## Metadata
-- **SHA**: `ed30e578b2c29b5b64159ef54e0a4739628144fd`
+- **SHA**: `4856582eec1ea426f115b79a875c44c819fe0b9d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.26
-- **avg_cyclomatic_complexity**: 4.28
+- **avg_cognitive_complexity**: 5.16
+- **avg_cyclomatic_complexity**: 4.24
 - **component_count**: 437
 - **dead_code_count**: 65
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.72
+- **duplication_pct**: 87.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3435
+- **files_analyzed**: 3487
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 416820
+- **loc**: 425901
 - **max_cognitive_complexity**: 348
 - **max_cyclomatic_complexity**: 81
-- **sloc**: 329890
-- **test_file_count**: 1348
+- **sloc**: 336702
+- **test_file_count**: 1379
 
 # Architecture: directus/directus
 
 ## Context
 - **Repository**: `directus/directus`
-- **SHA**: `ed30e578b2c29b5b64159ef54e0a4739628144fd`
+- **SHA**: `4856582eec1ea426f115b79a875c44c819fe0b9d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for directus/directus
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — directus/directus
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -156,22 +157,22 @@ Showing top 60 representative components out of 437 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.61/100)
-- **Technical Debt Score**: 64.39
-- **Estimated Remediation Effort**: 146.89h
+- **Overall Grade**: `F` (34.37/100)
+- **Technical Debt Score**: 65.63
+- **Estimated Remediation Effort**: 1271.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 24.88 | 0.20 | avg_cc=4.28, max_cc=81, duplication=87.72%, dead_code=65 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=747, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 36.22 | 0.15 | avg_cognitive=5.26, max_cognitive=348, fitness_violations=3, oversized_files=17 |
-| Pipeline Health | `F` | 13.00 | 0.15 | workflows=18, operational_antipatterns=25, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=36 |
+| Code Quality | `F` | 25.04 | 0.20 | avg_cc=4.24, max_cc=81, duplication=87.74%, dead_code=65 |
+| Dependency Health | `C` | 73.20 | 0.15 | dependencies=763, outdated=0, vulnerable=180, has_lockfile=False |
+| Maintainability | `F` | 36.52 | 0.15 | avg_cognitive=5.16, max_cognitive=348, fitness_violations=3, oversized_files=17 |
+| Pipeline Health | `F` | 16.00 | 0.15 | workflows=18, operational_antipatterns=24, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1125, secrets=0, pipeline_security_findings=36 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.72) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.74) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (348.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (81.0) exceeds policy threshold (20.0).
 
@@ -218,7 +219,49 @@ Showing top 60 representative components out of 437 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 747 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 763 | **Vulnerabilities**: 1125 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22rr-f3p8-5gf8`** `directus` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash-es` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29xp-372q-xqph`** `tar` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2ccr-g2rv-h677`** `directus` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2j2x-2gpw-g8fm`** `flat` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2j2x-2gpw-g8fm`** `flat` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2jjq-x548-rhpv`** `isolated-vm` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mhh-w6q8-5hxw`** `ws` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@ai-sdk/anthropic` `*` (npm, `api/package.json`)
@@ -251,20 +294,21 @@ Showing top 60 representative components out of 437 across 7 module group(s):
 - `@directus/constants` `*` (npm, `packages/extensions-registry/package.json`)
 - `@directus/constants` `*` (npm, `packages/extensions-sdk/package.json`)
 - `@directus/constants` `*` (npm, `packages/extensions/package.json`)
-- ... (+717 more dependencies)
+- ... (+733 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_795525ae_abce_44b8_a52c_1daaf77ac69c["795525ae-abce-44b8-a52c-1daaf77ac69c"]:::atlasCategory
         mod_api["api"]:::atlasCategory
         mod_app["app"]:::atlasCategory
-        mod_beb24171_53b7_4b6d_bd7d_d7afb3253163["beb24171-53b7-4b6d-bd7d-d7afb3253163"]:::atlasCategory
         mod_directus["directus"]:::atlasCategory
         mod_packages_extensions_sdk_templates_common_typescript_config["packages/extensions-sdk/templates/common/typescript/config"]:::atlasCategory
         mod_packages_extensions_src_node["packages/extensions/src/node"]:::atlasCategory
@@ -285,15 +329,15 @@ flowchart LR
         job_release_yml_build_images["release.yml#build-images"]:::atlasJob
         job_release_yml_generate_sbom["release.yml#generate-sbom"]:::atlasJob
     end
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|BUILT_BY| job_release_yml_build_images
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|BUILT_BY| job_release_yml_generate_sbom
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|PACKAGED_BY| art_____matrix_variant_file___
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|PACKAGED_BY| art_Dockerfile
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|PACKAGED_BY| art_Dockerfile_dhi
+    mod_795525ae_abce_44b8_a52c_1daaf77ac69c -->|PACKAGED_BY| art_docker_compose_yml
     mod_api -->|DEPLOYED_BY| job_prepare_release_yml_prepare_release
     mod_app -->|DEPLOYED_BY| job_prepare_release_yml_prepare_release
     mod_app -->|PACKAGED_BY| art_packages_memory_test_docker_compose_yml
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|BUILT_BY| job_release_yml_build_images
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|BUILT_BY| job_release_yml_generate_sbom
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|PACKAGED_BY| art_____matrix_variant_file___
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|PACKAGED_BY| art_Dockerfile
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|PACKAGED_BY| art_Dockerfile_dhi
-    mod_beb24171_53b7_4b6d_bd7d_d7afb3253163 -->|PACKAGED_BY| art_docker_compose_yml
     mod_directus -->|BUILT_BY| job_release_yml_generate_sbom
     mod_directus -->|DEPLOYED_BY| job_prepare_release_yml_prepare_release
     mod_directus -->|PACKAGED_BY| art_Dockerfile
@@ -317,15 +361,15 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_release_yml_generate_sbom
 ```
 
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
+- `795525ae-abce-44b8-a52c-1daaf77ac69c` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `api` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare-release` (ci_job)
 - `app` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare-release` (ci_job)
 - `app` (code_module) --[PACKAGED_BY]--> `packages/memory/test/docker-compose.yml` (container)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
-- `beb24171-53b7-4b6d-bd7d-d7afb3253163` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `directus` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
 - `directus` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare-release` (ci_job)
 - `directus` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -353,6 +397,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — directus/directus
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

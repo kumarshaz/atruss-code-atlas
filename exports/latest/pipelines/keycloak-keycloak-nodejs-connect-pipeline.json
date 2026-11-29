@@ -2,7 +2,7 @@
   "org": "keycloak",
   "repository": "keycloak-nodejs-connect",
   "sha": "b50534c40bbdc58e117c39e53a0103fbe7ff3896",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "main.yml",
@@ -136,17 +136,6 @@
           "start_line": 3,
           "end_line": 6,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-nightly' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-nightly.yml",
-          "start_line": 10,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -217,17 +206,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 12,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

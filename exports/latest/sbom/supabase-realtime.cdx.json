@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e77cee18-8dc0-4e5a-9795-37e741c480de",
+  "serialNumber": "urn:uuid:46f81eca-55d1-4e87-a0f2-d020c4b2d8e9",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/realtime@da941e1a64a2937a4d06147172c2d3b6f6d2f2a9",
+      "bom-ref": "pkg:github/supabase/realtime@ccb1bf8c47e34fc3d29710935972244d2437086d",
       "name": "supabase/realtime",
-      "version": "da941e1a64a2937a4d06147172c2d3b6f6d2f2a9"
+      "version": "ccb1bf8c47e34fc3d29710935972244d2437086d"
     }
   },
   "components": [
@@ -314,6 +314,28 @@
       "name": "floki",
       "version": "0.30.0",
       "purl": "pkg:hex/floki@0.30.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "hex"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:hex/gen_stage@1.3",
+      "name": "gen_stage",
+      "version": "1.3",
+      "purl": "pkg:hex/gen_stage@1.3",
       "scope": "required",
       "properties": [
         {
@@ -2672,10 +2694,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40supabase/realtime-js@2.114.0",
+      "bom-ref": "pkg:npm/%40supabase/realtime-js@2.119.2",
       "name": "@supabase/realtime-js",
-      "version": "2.114.0",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.114.0",
+      "version": "2.119.2",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.119.2",
       "scope": "required",
       "licenses": [
         {
@@ -2701,10 +2723,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40supabase/supabase-js@2.119.0",
+      "bom-ref": "pkg:npm/%40supabase/supabase-js@2.119.2",
       "name": "@supabase/supabase-js",
-      "version": "2.119.0",
-      "purl": "pkg:npm/%40supabase/supabase-js@2.119.0",
+      "version": "2.119.2",
+      "purl": "pkg:npm/%40supabase/supabase-js@2.119.2",
       "scope": "required",
       "properties": [
         {
@@ -2927,7 +2949,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/realtime@da941e1a64a2937a4d06147172c2d3b6f6d2f2a9",
+      "ref": "pkg:github/supabase/realtime@ccb1bf8c47e34fc3d29710935972244d2437086d",
       "dependsOn": [
         "pkg:hex/benchee@1.5.1",
         "pkg:hex/cachex@4.0",
@@ -2943,6 +2965,7 @@
         "pkg:hex/ex_json_schema@0.11",
         "pkg:hex/excoveralls@0.18",
         "pkg:hex/floki@0.30.0",
+        "pkg:hex/gen_stage@1.3",
         "pkg:hex/gettext@1.0",
         "pkg:hex/jason@1.3",
         "pkg:hex/joken@2.6",
@@ -2998,8 +3021,8 @@
         "pkg:npm/%40opentelemetry/resources@2.7.1",
         "pkg:npm/%40opentelemetry/sdk-trace-base@2.7.1",
         "pkg:npm/%40opentelemetry/semantic-conventions@1.41.1",
-        "pkg:npm/%40supabase/realtime-js@2.114.0",
-        "pkg:npm/%40supabase/supabase-js@2.119.0",
+        "pkg:npm/%40supabase/realtime-js@2.119.2",
+        "pkg:npm/%40supabase/supabase-js@2.119.2",
         "pkg:npm/%40types/bun",
         "pkg:npm/commander@14.0.3",
         "pkg:npm/kleur@4.1.5",
@@ -3062,6 +3085,10 @@
     },
     {
       "ref": "pkg:hex/floki@0.30.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:hex/gen_stage@1.3",
       "dependsOn": []
     },
     {
@@ -3441,11 +3468,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40supabase/realtime-js@2.114.0",
+      "ref": "pkg:npm/%40supabase/realtime-js@2.119.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40supabase/supabase-js@2.119.0",
+      "ref": "pkg:npm/%40supabase/supabase-js@2.119.2",
       "dependsOn": []
     },
     {
@@ -3481,5 +3508,1194 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "EEF-CVE-2026-117645",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-117645"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix_html@3.2",
+          "versions": [
+            {
+              "version": "3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-126334",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-126334"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix_live_view@1.0",
+          "versions": [
+            {
+              "version": "1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-128361",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-128361"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-129344",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-129344"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-133555",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-133555"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/db_connection@2.10",
+          "versions": [
+            {
+              "version": "2.10",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-32687",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32687"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22",
+          "versions": [
+            {
+              "version": "0.22",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-32688",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32688"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/plug_cowboy@2.8",
+          "versions": [
+            {
+              "version": "2.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-32689",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32689"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-48861",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-48861"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-48862",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-48862"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-49753",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-49753"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-49754",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-49754"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-56810",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-56810"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-56811",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-56811"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-56812",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-56812"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-58225",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-58225"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22",
+          "versions": [
+            {
+              "version": "0.22",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-58229",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-58229"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-59246",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-59246"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-59249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-59249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-64941",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-64941"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix_live_view@1.0",
+          "versions": [
+            {
+              "version": "1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-66838",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-66838"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22",
+          "versions": [
+            {
+              "version": "0.22",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-82672",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-82672"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-82728",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-82728"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-91043",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-91043"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-92103",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-92103"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-92106",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-92106"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/lazy_html@0.1.0",
+          "versions": [
+            {
+              "version": "0.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-94194",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-94194"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2p26-p43x-fhp8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2p26-p43x-fhp8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2pg6-44cx-c49v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2pg6-44cx-c49v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-628h-q48j-jr6q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-628h-q48j-jr6q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-63mc-hw7g-86rr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-63mc-hw7g-86rr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6983-jfq8-485w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6983-jfq8-485w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g586-ccqf-7x4r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g586-ccqf-7x4r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mjqx-c6f6-7rc2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mjqx-c6f6-7rc2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q8x4-x7mp-5vg2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q8x4-x7mp-5vg2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/plug_cowboy@2.8",
+          "versions": [
+            {
+              "version": "2.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r73h-97w8-m54h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r73h-97w8-m54h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22",
+          "versions": [
+            {
+              "version": "0.22",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    }
+  ]
 }

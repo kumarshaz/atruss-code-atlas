@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "richdocuments",
-  "sha": "4e8b9888284103007f1021dfbb3e84070f674122",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "ecaeada95f3904ed3a7a259518c5ba61723dbe48",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "appstore-build-publish.yml",
@@ -113,7 +113,7 @@
           "id": "cypress",
           "name": "runner ${{ matrix.code-image}}-${{ matrix.containers }}",
           "runner": "ubuntu-latest",
-          "steps_count": 20,
+          "steps_count": 21,
           "needs": []
         },
         {
@@ -170,11 +170,11 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'cypress' step 16 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'cypress' step 17 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cypress-e2e.yml",
-          "start_line": 190,
-          "end_line": 193,
+          "start_line": 199,
+          "end_line": 202,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]

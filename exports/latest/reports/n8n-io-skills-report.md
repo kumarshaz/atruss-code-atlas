@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for n8n-io/skills
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — n8n-io/skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -115,26 +116,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b990ad5b_f2ff_4661_b56d_29cb8d691557["b990ad5b-f2ff-4661-b56d-29cb8d691557"]:::atlasCategory
+        mod_333c134a_82bd_4e1f_ba50_f5e52081f112["333c134a-82bd-4e1f-ba50-f5e52081f112"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_b990ad5b_f2ff_4661_b56d_29cb8d691557 -->|BUILT_BY| job_test_yml_test
+    mod_333c134a_82bd_4e1f_ba50_f5e52081f112 -->|BUILT_BY| job_test_yml_test
 ```
 
-- `b990ad5b-f2ff-4661-b56d-29cb8d691557` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `333c134a-82bd-4e1f-ba50-f5e52081f112` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — n8n-io/skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

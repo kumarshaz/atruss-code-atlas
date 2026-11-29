@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/self-host",
-  "sha": "03e222b23f5fe89e8cd4036976044c859324fb44",
+  "sha": "c814dedc18a8a345a45750245b93abc84551f54e",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 2,
@@ -120,131 +120,6 @@
       }
     },
     {
-      "id": "build-bitwarden-lite-workflow-target.yml",
-      "path": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-      "name": "Build Bitwarden lite (fork PR)",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": {
-        "check-run": {
-          "name": "Check PR run approval",
-          "uses": "bitwarden/gh-actions/.github/workflows/check-run.yml@main",
-          "permissions": {
-            "contents": "read"
-          }
-        },
-        "build": {
-          "name": "Build Docker image (fork PR)",
-          "needs": "check-run",
-          "if": "github.event.pull_request.head.repo.full_name != github.repository",
-          "uses": "./.github/workflows/build-bitwarden-lite.yml",
-          "permissions": {
-            "contents": "read",
-            "id-token": "write",
-            "packages": "write"
-          },
-          "secrets": {
-            "AZURE_CLIENT_ID": "${{ secrets.AZURE_CLIENT_ID }}",
-            "AZURE_SUBSCRIPTION_ID": "${{ secrets.AZURE_SUBSCRIPTION_ID }}",
-            "AZURE_TENANT_ID": "${{ secrets.AZURE_TENANT_ID }}"
-          },
-          "with": {
-            "self_host_repo_ref": "${{ github.event.pull_request.head.sha }}"
-          }
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "check-run",
-          "name": "Check PR run approval",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [],
-          "environment": null
-        },
-        {
-          "id": "build",
-          "name": "Build Docker image (fork PR)",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "check-run"
-          ],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'check-run' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-run' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "start_line": 15,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "start_line": 21,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "source_job": "build",
-          "target_workflow": ".github/workflows/build-bitwarden-lite.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/build-bitwarden-lite-workflow-target.yml",
-          "source_job": "check-run",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/check-run.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build": 0.0,
-          "check-run": 0.0
-        },
-        "pagerank": {
-          "build": 0.649123,
-          "check-run": 0.350877
-        },
-        "downstream_impact": {
-          "build": [],
-          "check-run": [
-            "build"
-          ]
-        },
-        "critical_nodes": [
-          "build",
-          "check-run"
-        ],
-        "max_blast_radius": 1
-      }
-    },
-    {
       "id": "build-bitwarden-lite.yml",
       "path": ".github/workflows/build-bitwarden-lite.yml",
       "name": "Build Bitwarden lite",
@@ -252,28 +127,12 @@
         "push",
         "repository_dispatch",
         "workflow_dispatch",
-        "workflow_call",
         "pull_request"
       ],
       "jobs": {
-        "check-event-source": {
-          "name": "Check event and source",
-          "runs-on": "ubuntu-24.04",
-          "permissions": {
-            "contents": "read"
-          },
-          "if": "github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository",
-          "steps": [
-            {
-              "name": "Check PR event and source",
-              "run": "echo \"Internal PR, push, dispatch, or workflow_call — proceeding\""
-            }
-          ]
-        },
         "setup": {
           "name": "Setup",
           "runs-on": "ubuntu-24.04",
-          "needs": "check-event-source",
           "permissions": {
             "contents": "read"
           },
@@ -293,8 +152,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "ref": "${{ inputs.self_host_repo_ref || github.event.client_payload.self_host_repo_ref || github.ref }}",
-                "persist-credentials": false,
-                "allow-unsafe-pr-checkout": true
+                "persist-credentials": false
               }
             },
             {
@@ -339,9 +197,10 @@
                 "SERVER_TAG_OVERRIDE": "${{ inputs.server_tag || github.event.client_payload.server_tag }}",
                 "WEB_TAG_OVERRIDE": "${{ inputs.web_tag || github.event.client_payload.web_tag }}",
                 "SERVER_TAG_FROM_ACTION": "${{ steps.sanitize-server.outputs.tag }}",
-                "WEB_TAG_FROM_ACTION": "${{ steps.sanitize-web.outputs.tag }}"
+                "WEB_TAG_FROM_ACTION": "${{ steps.sanitize-web.outputs.tag }}",
+                "IS_FORK_PR": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
               },
-              "run": "SERVER_TAG=\"${SERVER_TAG_OVERRIDE:-$SERVER_TAG_FROM_ACTION}\"\nWEB_TAG=\"${WEB_TAG_OVERRIDE:-$WEB_TAG_FROM_ACTION}\"\n\n# Web image: release goes to GHCR `web`; reserved tags (dev/rc/hotfix-rc-web) go to\n# GHCR `web-dev`; everything else (feature branches) is ACR-only at `web`.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web\"\nelif [[ \"$WEB_TAG\" == \"dev\" || \"$WEB_TAG\" == \"rc\" || \"$WEB_TAG\" == \"hotfix-rc-web\" ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web-dev\"\nelse\n  WEB_IMAGE=\"bitwardenprod.azurecr.io/web\"\nfi\n\n# Bitwarden Lite image tag: override > version > branch agreement.\n# `use_latest_core_version` selects which upstream server code to consume; it does not\n# name the output image. A non-blank override_tag is always honored.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  IMAGE_TAG=\"$OVERRIDE_TAG\"\nelif [[ \"$SERVER_REF\" =~ ^refs/tags/v(.+)$ ]]; then\n  IMAGE_TAG=\"${BASH_REMATCH[1]}\"\nelif [[ \"$SERVER_BRANCH\" == \"$WEB_BRANCH\" ]]; then\n  case \"$SERVER_BRANCH\" in\n    main) IMAGE_TAG=dev ;;\n    rc) IMAGE_TAG=rc ;;\n    hotfix-rc) IMAGE_TAG=hotfix-rc ;;\n    *)\n      echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n      exit 1\n      ;;\n  esac\nelse\n  echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n  exit 1\nfi\n\n# Upstream server registry: GHCR for rc/hotfix-rc/version, ACR otherwise\nif [[ \"$SERVER_TAG\" == \"rc\" || \"$SERVER_TAG\" == \"hotfix-rc\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nelse\n  SERVER_REGISTRY=\"bitwardenprod.azurecr.io\"\nfi\n\n# Always push Bitwarden Lite to ACR; also push to GHCR for reserved tags and version tags.\n# A custom override_tag stays ACR-only even when consuming released upstream code: it\n# names a one-off build, not a published artifact. Checked first, because SERVER_REF is\n# a version tag whenever use_latest_core_version=true.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  PUSH_TO_GHCR=false\nelif [[ \"$IMAGE_TAG\" == \"rc\" || \"$IMAGE_TAG\" == \"hotfix-rc\" || \"$IMAGE_TAG\" == \"dev\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  PUSH_TO_GHCR=true\nelse\n  PUSH_TO_GHCR=false\nfi\n\necho \"image_tag=$IMAGE_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_tag=$SERVER_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_tag=$WEB_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_image=$WEB_IMAGE\" >> \"$GITHUB_OUTPUT\"\necho \"server_registry=$SERVER_REGISTRY\" >> \"$GITHUB_OUTPUT\"\necho \"push_to_ghcr=$PUSH_TO_GHCR\" >> \"$GITHUB_OUTPUT\"\n\necho \"Lite tag: $IMAGE_TAG\"\necho \"Server: $SERVER_REGISTRY/*:$SERVER_TAG\"\necho \"Web: $WEB_IMAGE:$WEB_TAG\"\necho \"Push to GHCR: $PUSH_TO_GHCR\"\n"
+              "run": "SERVER_TAG=\"${SERVER_TAG_OVERRIDE:-$SERVER_TAG_FROM_ACTION}\"\nWEB_TAG=\"${WEB_TAG_OVERRIDE:-$WEB_TAG_FROM_ACTION}\"\n\n# Web image: release goes to GHCR `web`; reserved tags (dev/rc/hotfix-rc-web) go to\n# GHCR `web-dev`; everything else (feature branches) is ACR-only at `web`.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web\"\nelif [[ \"$WEB_TAG\" == \"dev\" || \"$WEB_TAG\" == \"rc\" || \"$WEB_TAG\" == \"hotfix-rc-web\" ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web-dev\"\nelse\n  WEB_IMAGE=\"bitwardenprod.azurecr.io/web\"\nfi\n\n# Bitwarden Lite image tag: override > version > branch agreement.\n# `use_latest_core_version` selects which upstream server code to consume; it does not\n# name the output image. A non-blank override_tag is always honored.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  IMAGE_TAG=\"$OVERRIDE_TAG\"\nelif [[ \"$SERVER_REF\" =~ ^refs/tags/v(.+)$ ]]; then\n  IMAGE_TAG=\"${BASH_REMATCH[1]}\"\nelif [[ \"$SERVER_BRANCH\" == \"$WEB_BRANCH\" ]]; then\n  case \"$SERVER_BRANCH\" in\n    main) IMAGE_TAG=dev ;;\n    rc) IMAGE_TAG=rc ;;\n    hotfix-rc) IMAGE_TAG=hotfix-rc ;;\n    *)\n      echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n      exit 1\n      ;;\n  esac\nelse\n  echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n  exit 1\nfi\n\n# Upstream server registry: GHCR for rc/hotfix-rc/version, ACR otherwise\nif [[ \"$SERVER_TAG\" == \"rc\" || \"$SERVER_TAG\" == \"hotfix-rc\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nelse\n  SERVER_REGISTRY=\"bitwardenprod.azurecr.io\"\nfi\n\n# Fork PRs get no secrets, so they can't log in to ACR. Pull the public GHCR server images\n# instead. Web already comes from GHCR, since PR builds always use the `dev` web tag.\nif [[ \"$IS_FORK_PR\" == \"true\" ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nfi\n\n# Always push Bitwarden Lite to ACR; also push to GHCR for reserved tags and version tags.\n# A custom override_tag stays ACR-only even when consuming released upstream code: it\n# names a one-off build, not a published artifact. Checked first, because SERVER_REF is\n# a version tag whenever use_latest_core_version=true.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  PUSH_TO_GHCR=false\nelif [[ \"$IMAGE_TAG\" == \"rc\" || \"$IMAGE_TAG\" == \"hotfix-rc\" || \"$IMAGE_TAG\" == \"dev\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  PUSH_TO_GHCR=true\nelse\n  PUSH_TO_GHCR=false\nfi\n\necho \"image_tag=$IMAGE_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_tag=$SERVER_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_tag=$WEB_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_image=$WEB_IMAGE\" >> \"$GITHUB_OUTPUT\"\necho \"server_registry=$SERVER_REGISTRY\" >> \"$GITHUB_OUTPUT\"\necho \"push_to_ghcr=$PUSH_TO_GHCR\" >> \"$GITHUB_OUTPUT\"\n\necho \"Lite tag: $IMAGE_TAG\"\necho \"Server: $SERVER_REGISTRY/*:$SERVER_TAG\"\necho \"Web: $WEB_IMAGE:$WEB_TAG\"\necho \"Push to GHCR: $PUSH_TO_GHCR\"\n"
             }
           ]
         },
@@ -361,8 +220,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "ref": "${{ inputs.self_host_repo_ref || github.event.client_payload.self_host_repo_ref || github.ref }}",
-                "persist-credentials": false,
-                "allow-unsafe-pr-checkout": true
+                "persist-credentials": false
               }
             },
             {
@@ -507,21 +365,11 @@
       },
       "job_nodes": [
         {
-          "id": "check-event-source",
-          "name": "Check event and source",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "setup",
           "name": "Setup",
           "runner": "ubuntu-24.04",
           "steps_count": 5,
-          "needs": [
-            "check-event-source"
-          ],
+          "needs": [],
           "environment": null
         },
         {
@@ -536,30 +384,29 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "findings": [
-        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
         "[HIGH] UNPINNED_ACTION: Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'check-event-source' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-005",
-          "type": "SEQUENTIAL_ONLY",
-          "severity": "LOW",
-          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 119,
-          "end_line": 517,
-          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+          "start_line": 261,
+          "end_line": 468,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
@@ -568,8 +415,8 @@
           "message": "Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 219,
-          "end_line": 219,
+          "start_line": 164,
+          "end_line": 164,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -579,8 +426,8 @@
           "message": "Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 226,
-          "end_line": 226,
+          "start_line": 171,
+          "end_line": 171,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -590,20 +437,9 @@
           "message": "Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 345,
-          "end_line": 345,
+          "start_line": 296,
+          "end_line": 296,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-event-source' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 120,
-          "end_line": 128,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -612,8 +448,8 @@
           "message": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 130,
-          "end_line": 308,
+          "start_line": 77,
+          "end_line": 260,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -621,30 +457,23 @@
       "blast_radius": {
         "betweenness_centrality": {
           "build-docker": 0.0,
-          "check-event-source": 0.0,
-          "setup": 0.5
+          "setup": 0.0
         },
         "pagerank": {
-          "build-docker": 0.474412,
-          "check-event-source": 0.184417,
-          "setup": 0.341172
+          "build-docker": 0.649123,
+          "setup": 0.350877
         },
         "downstream_impact": {
           "build-docker": [],
-          "check-event-source": [
-            "build-docker",
-            "setup"
-          ],
           "setup": [
             "build-docker"
           ]
         },
         "critical_nodes": [
-          "setup",
           "build-docker",
-          "check-event-source"
+          "setup"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 1
       }
     },
     {
@@ -763,22 +592,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'enforce-label' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'enforce-label' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/enforce-pr-labels-sdlc.yml",
-          "start_line": 11,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/enforce-pr-labels-sdlc.yml",
@@ -843,22 +658,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'review' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/review-code.yml",
@@ -899,10 +700,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 80.35,
-    "overall_grade": "B",
-    "technical_debt_score": 19.65,
-    "remediation_hours": 15.41,
+    "overall_score": 76.75,
+    "overall_grade": "C",
+    "technical_debt_score": 23.25,
+    "remediation_hours": 14.81,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -927,10 +728,10 @@
       },
       "test_coverage": {
         "name": "Test Coverage",
-        "score": 70.0,
-        "grade": "C",
+        "score": 40.0,
+        "grade": "F",
         "weight": 0.15,
-        "details": "coverage=unavailable, ci_test_job=True, test_files_detected=False"
+        "details": "coverage=unavailable, ci_test_job=False, test_files_detected=False"
       },
       "dependency_health": {
         "name": "Dependency Health",
@@ -941,10 +742,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 73.0,
+        "score": 79.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "workflows=6, operational_antipatterns=9, parallel_branches=False"
+        "details": "workflows=5, operational_antipatterns=4, parallel_branches=False"
       }
     }
   },
@@ -957,27 +758,6 @@
       "source": "bitwarden-lite",
       "source_type": "code_module",
       "target": "auto-label-pr-sdlc.yml#label",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "bitwarden-lite",
-      "source_type": "code_module",
-      "target": "build-bitwarden-lite-workflow-target.yml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "bitwarden-lite",
-      "source_type": "code_module",
-      "target": "build-bitwarden-lite-workflow-target.yml#check-run",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "bitwarden-lite",
-      "source_type": "code_module",
-      "target": "build-bitwarden-lite.yml#check-event-source",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

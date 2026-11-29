@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 # Repository Architecture Analysis: keycloak/keycloak-client
 
 ## Metadata
-- **SHA**: `332a5deae89555d4d8adc1a7108def58fb405e65`
+- **SHA**: `4e8dc2a47cbf9151830c080c9ee07f2dc13fe8d2`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 
 ## Context
 - **Repository**: `keycloak/keycloak-client`
-- **SHA**: `332a5deae89555d4d8adc1a7108def58fb405e65`
+- **SHA**: `4e8dc2a47cbf9151830c080c9ee07f2dc13fe8d2`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — keycloak/keycloak-client
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -100,17 +101,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.25/100)
-- **Technical Debt Score**: 61.75
-- **Estimated Remediation Effort**: 91.25h
+- **Overall Grade**: `F` (36.03/100)
+- **Technical Debt Score**: 63.97
+- **Estimated Remediation Effort**: 429.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.51, max_cc=45, duplication=92.79%, dead_code=15 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=60, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `D` | 64.17 | 0.15 | dependencies=60, outdated=0, vulnerable=25, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.72, max_cognitive=82, fitness_violations=3, oversized_files=13 |
-| Pipeline Health | `F` | 23.00 | 0.15 | workflows=7, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=9 |
+| Pipeline Health | `F` | 29.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=339, secrets=2, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -121,7 +122,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 60 | **Vulnerabilities**: 0 | **Secrets**: 2
+- **Dependencies Parsed**: 60 | **Vulnerabilities**: 339 | **Secrets**: 2
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27j2-h3m2-8237`** `org.freemarker:freemarker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2c6g-pfx3-w7h8`** `org.jboss.resteasy:resteasy-multipart-provider` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2c6g-pfx3-w7h8`** `org.jboss.resteasy:resteasy-multipart-provider` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f88-5hg8-9x2x`** `org.apache.maven:maven-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2w73-fqqj-c92p`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2x83-r56g-cv47`** `org.apache.httpcomponents:httpclient` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-339q-62wm-c39w`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-33hj-rcmx-86mv`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38cg-gg9j-q9j9`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3f57-w2rp-72fc`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gg7-9q2x-79fc`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gv6-g396-9v4r`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3jrv-jgp8-45v3`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pjw-73gf-8qr5`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pjw-73gf-8qr5`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pjw-73gf-8qr5`** `tools.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3qh2-mccc-q5m6`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3w4v-rvc4-2xpw`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3wrr-7qpf-2prh`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3wrr-7qpf-2prh`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x3v-w654-m28m`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x7h-5hfr-hvjm`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x8x-79m2-3w2w`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x8x-79m2-3w2w`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-484q-784p-8m5h`** `org.keycloak:keycloak-server-spi-private` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4fgq-gq9g-3rw7`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gf2-xv97-63m2`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gq5-ch57-c2mg`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gq5-ch57-c2mg`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4q93-v92x-p89f`** `org.keycloak:keycloak-server-spi-private` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w82-r329-3q67`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w82-r329-3q67`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5565-3c98-g6jc`** `org.wildfly.security:wildfly-elytron-http-oidc` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-57j2-w4cx-62h2`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-57j2-w4cx-62h2`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-58pp-9c76-5625`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `client-common-synced/src/main/java/org/keycloak/common/util/PemUtils.java:41` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -164,6 +207,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -244,6 +288,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — keycloak/keycloak-client
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -270,15 +315,15 @@ graph TD;
       wf_4_Scheduled_nightly_workflows --> job_4_run_ci
     end
     pipeline_root --> wf_4_Scheduled_nightly_workflows
-    subgraph sg_wf_5_Keycloak_client_sync_nightly["Keycloak client sync nightly (2 jobs)"]
+    subgraph sg_wf_5_Keycloak_client_sync_nightly__main_["Keycloak client sync nightly (main) (2 jobs)"]
       direction TB
-      wf_5_Keycloak_client_sync_nightly(["Trigger: Keycloak client sync nightly"]):::atlasWorkflow
+      wf_5_Keycloak_client_sync_nightly__main_(["Trigger: Keycloak client sync nightly (main)"]):::atlasWorkflow
       job_5_build["build"]:::atlasJob
       job_5_client_tests["client-tests"]:::atlasJob
-      wf_5_Keycloak_client_sync_nightly --> job_5_build
+      wf_5_Keycloak_client_sync_nightly__main_ --> job_5_build
       job_5_build --> job_5_client_tests
     end
-    pipeline_root --> wf_5_Keycloak_client_sync_nightly
+    pipeline_root --> wf_5_Keycloak_client_sync_nightly__main_
     subgraph sg_wf_6_Sync_with_Keycloak_Server_and_send_PR_with_changes["Sync with Keycloak Server and send PR with changes (1 jobs)"]
       direction TB
       wf_6_Sync_with_Keycloak_Server_and_send_PR_with_changes(["Trigger: Sync with Keycloak Server and send PR with changes"]):::atlasWorkflow

@@ -1,18 +1,18 @@
 {
   "repository": "mastodon/mastodon-android",
-  "sha": "9ae49ec403719a8894903e011a9ad71c91c71c0d",
+  "sha": "4f503d66bb5a67cd34895325ca41b5e5c6eb03dd",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 588,
-    "loc": 72083,
-    "sloc": 60539,
+    "loc": 72084,
+    "sloc": 60540,
     "component_count": 0,
     "avg_cyclomatic_complexity": 2.33,
     "max_cyclomatic_complexity": 63,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.43,
     "max_cognitive_complexity": 136,
-    "duplication_pct": 85.45,
+    "duplication_pct": 85.46,
     "dead_code_count": 23,
     "dead_code_symbols": [
       {
@@ -153,7 +153,7 @@
       {
         "file": "mastodon/src/main/java/org/joinmastodon/android/fragments/HomeTimelineFragment.java",
         "loc": 1077,
-        "cyclomatic": 142,
+        "cyclomatic": 143,
         "cognitive": 323
       },
       {
@@ -1417,24 +1417,24 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 40.2,
+    "overall_score": 39.52,
     "overall_grade": "F",
-    "technical_debt_score": 59.8,
-    "remediation_hours": 91.79,
+    "technical_debt_score": 60.48,
+    "remediation_hours": 95.96,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.33, max_cc=63, duplication=85.45%, dead_code=23"
+        "details": "avg_cc=2.33, max_cc=63, duplication=85.46%, dead_code=23"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1452,10 +1452,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 80.45,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=22, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=22, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1530,7 +1530,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3cqm-mf7h-prrj"
+      ]
     },
     {
       "name": "me.grishka.litex:recyclerview",
@@ -1660,7 +1662,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-65r4-943x-97jj",
+        "GHSA-gp7f-rwcx-9369",
+        "GHSA-pmhh-3w7g-xqp8"
+      ]
     },
     {
       "name": "com.squareup:otto",
@@ -1754,14 +1760,67 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3cqm-mf7h-prrj",
+      "package": "com.squareup.okhttp3:okhttp",
+      "purl": "pkg:maven/com.squareup.okhttp3/okhttp@3.14.9",
+      "installed_version": "3.14.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mastodon/build.gradle",
+      "line": 83
+    },
+    {
+      "id": "GHSA-65r4-943x-97jj",
+      "package": "org.jsoup:jsoup",
+      "purl": "pkg:maven/org.jsoup/jsoup@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "mastodon/build.gradle",
+      "line": 93
+    },
+    {
+      "id": "GHSA-gp7f-rwcx-9369",
+      "package": "org.jsoup:jsoup",
+      "purl": "pkg:maven/org.jsoup/jsoup@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "mastodon/build.gradle",
+      "line": 93
+    },
+    {
+      "id": "GHSA-pmhh-3w7g-xqp8",
+      "package": "org.jsoup:jsoup",
+      "purl": "pkg:maven/org.jsoup/jsoup@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "mastodon/build.gradle",
+      "line": 93
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.45) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.46) exceeds policy threshold (15.0).",
       "source_component": "mastodon/src/main/java/org/joinmastodon/android/ui/tabs/TabLayout.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

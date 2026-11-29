@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for argoproj/rollouts-demo
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — argoproj/rollouts-demo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -129,12 +130,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_14360f96_ff6a_4e38_a2c9_26945842b540["14360f96-ff6a-4e38-a2c9-26945842b540"]:::atlasCategory
+        mod_d3047b3b_5178_4829_bf2b_6432fe99ccb7["d3047b3b-5178-4829-bf2b-6432fe99ccb7"]:::atlasCategory
         mod_examples_base["examples/base"]:::atlasCategory
         mod_load_tester["load-tester"]:::atlasCategory
     end
@@ -142,12 +144,12 @@ flowchart LR
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_load_tester_Dockerfile["load-tester/Dockerfile"]:::atlasWorkflow
     end
-    mod_14360f96_ff6a_4e38_a2c9_26945842b540 -->|PACKAGED_BY| art_Dockerfile
+    mod_d3047b3b_5178_4829_bf2b_6432fe99ccb7 -->|PACKAGED_BY| art_Dockerfile
     mod_examples_base -->|PACKAGED_BY| art_load_tester_Dockerfile
     mod_load_tester -->|PACKAGED_BY| art_load_tester_Dockerfile
 ```
 
-- `14360f96-ff6a-4e38-a2c9-26945842b540` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d3047b3b-5178-4829-bf2b-6432fe99ccb7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `examples/base` (code_module) --[PACKAGED_BY]--> `load-tester/Dockerfile` (container)
 - `load-tester` (code_module) --[PACKAGED_BY]--> `load-tester/Dockerfile` (container)
 
@@ -156,6 +158,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — argoproj/rollouts-demo
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

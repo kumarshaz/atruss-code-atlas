@@ -1,11 +1,11 @@
 {
   "repository": "plausible/ch",
-  "sha": "f673d1b65a71916995ff4ec25c451e94db3435c7",
+  "sha": "b53f4b5f40d02fa79b9ab7f372b1dde095cd1927",
   "ecosystem": "Elixir",
   "metrics": {
     "files_analyzed": 38,
-    "loc": 12504,
-    "sloc": 9788,
+    "loc": 12526,
+    "sloc": 9805,
     "component_count": 38,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -58,7 +58,7 @@
                 {
                   "elixir": "1.20.2",
                   "otp": "28.5.0.3",
-                  "clickhouse": "25.11.5.8"
+                  "clickhouse": "26.10.3.7"
                 }
               ]
             }
@@ -456,10 +456,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 87.85,
-    "overall_grade": "B",
-    "technical_debt_score": 12.15,
-    "remediation_hours": 8.04,
+    "overall_score": 71.72,
+    "overall_grade": "C",
+    "technical_debt_score": 28.28,
+    "remediation_hours": 32.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -470,10 +470,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=20, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -491,10 +491,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
-        "grade": "A",
+        "score": 77.78,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=4, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -517,7 +517,25 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-48861",
+        "EEF-CVE-2026-48862",
+        "EEF-CVE-2026-49753",
+        "EEF-CVE-2026-49754",
+        "EEF-CVE-2026-56810",
+        "EEF-CVE-2026-58229",
+        "EEF-CVE-2026-59246",
+        "EEF-CVE-2026-59249",
+        "EEF-CVE-2026-82672",
+        "EEF-CVE-2026-82728",
+        "EEF-CVE-2026-91043",
+        "EEF-CVE-2026-92103",
+        "EEF-CVE-2026-94194",
+        "GHSA-2p26-p43x-fhp8",
+        "GHSA-2pg6-44cx-c49v",
+        "GHSA-g586-ccqf-7x4r",
+        "GHSA-mjqx-c6f6-7rc2"
+      ]
     },
     {
       "name": "db_connection",
@@ -530,7 +548,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-133555"
+      ]
     },
     {
       "name": "jason",
@@ -556,7 +576,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-97853"
+      ]
     },
     {
       "name": "ecto",
@@ -569,7 +591,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-118391"
+      ]
     },
     {
       "name": "dialyxir",
@@ -624,12 +648,273 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "EEF-CVE-2026-48861",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-48862",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-49753",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-49754",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-56810",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-58229",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-59246",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-59249",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-82672",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-82728",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-91043",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-92103",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-94194",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "GHSA-2p26-p43x-fhp8",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "GHSA-2pg6-44cx-c49v",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "GHSA-g586-ccqf-7x4r",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "GHSA-mjqx-c6f6-7rc2",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 39
+    },
+    {
+      "id": "EEF-CVE-2026-133555",
+      "package": "db_connection",
+      "purl": "pkg:hex/db_connection@2.10.1",
+      "installed_version": "2.10.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 40
+    },
+    {
+      "id": "EEF-CVE-2026-97853",
+      "package": "decimal",
+      "purl": "pkg:hex/decimal@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 42
+    },
+    {
+      "id": "EEF-CVE-2026-118391",
+      "package": "ecto",
+      "purl": "pkg:hex/ecto@3.14.0",
+      "installed_version": "3.14.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 43
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "10ebc763-dfb4-490a-a5ae-56ef0d153471",
+      "source": "548bf20f-2351-4bbc-b927-c4a96b123165",
       "source_type": "code_module",
       "target": "ci.yml#test",
       "target_type": "ci_job",

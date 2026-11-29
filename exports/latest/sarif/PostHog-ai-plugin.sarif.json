@@ -90,18 +90,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'sync-skills' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/sync-skills.yml",
+                  "uri": ".github/workflows/sync-plugin-files.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 246
+                  "endLine": 136
                 }
               }
             }
@@ -128,7 +128,7 @@
                 },
                 "region": {
                   "startLine": 12,
-                  "endLine": 37
+                  "endLine": 34
                 }
               }
             }
@@ -154,8 +154,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 28,
+                  "endLine": 28
                 }
               }
             }
@@ -165,6 +165,33 @@
             "category": "pipeline",
             "repository": "PostHog/ai-plugin",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'tests-macos' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/ai-plugin",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -181,8 +208,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 50,
-                  "endLine": 57
+                  "startLine": 79,
+                  "endLine": 86
                 }
               }
             }
@@ -198,13 +225,13 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (66.3) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (68.04) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "skills/exploring-scouts/scripts/render_run_report.py",
+                  "uri": "telemetry/posthog_llma/parser.py",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -230,7 +257,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "skills/exploring-scouts/scripts/render_run_report.py",
+                  "uri": "telemetry/posthog_llma/parser.py",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -250,13 +277,13 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (31.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (30.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "skills/exploring-scouts/scripts/render_run_report.py",
+                  "uri": "telemetry/posthog_llma/parser.py",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {

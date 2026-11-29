@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/apps
 # Repository Architecture Analysis: home-assistant/apps
 
 ## Metadata
-- **SHA**: `c0f85bb9935683b4cdc0e9a871ed1853e1c69821`
+- **SHA**: `d812da545d64c8f4f2a0ed8ec265e4556c1ca955`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for home-assistant/apps
 
 ## Context
 - **Repository**: `home-assistant/apps`
-- **SHA**: `c0f85bb9935683b4cdc0e9a871ed1853e1c69821`
+- **SHA**: `d812da545d64c8f4f2a0ed8ec265e4556c1ca955`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for home-assistant/apps
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/apps
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -59,17 +60,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (78.45/100)
-- **Technical Debt Score**: 21.55
-- **Estimated Remediation Effort**: 14.39h
+- **Overall Grade**: `C` (72.05/100)
+- **Technical Debt Score**: 27.95
+- **Estimated Remediation Effort**: 20.49h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `B` | 87.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 32.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=0 |
+| Pipeline Health | `B` | 87.00 | 0.15 | workflows=5, operational_antipatterns=6, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -85,6 +86,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -96,6 +98,7 @@ flowchart LR
         art_assist_microphone_Dockerfile["assist_microphone/Dockerfile"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
+        job_actions_lock_yml_verify["actions-lock.yml#verify"]:::atlasJob
         job_lint_yml_hadolint["lint.yml#hadolint"]:::atlasJob
         job_lint_yml_shellcheck["lint.yml#shellcheck"]:::atlasJob
         job_lint_yml_yamllint["lint.yml#yamllint"]:::atlasJob
@@ -103,6 +106,7 @@ flowchart LR
         job_restrict_task_creation_yml_check_authorization["restrict-task-creation.yml#check-authorization"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
+    mod_assist_microphone -->|BUILT_BY| job_actions_lock_yml_verify
     mod_assist_microphone -->|BUILT_BY| job_lint_yml_hadolint
     mod_assist_microphone -->|BUILT_BY| job_lint_yml_shellcheck
     mod_assist_microphone -->|BUILT_BY| job_lint_yml_yamllint
@@ -112,6 +116,7 @@ flowchart LR
     mod_assist_microphone -->|PACKAGED_BY| art_assist_microphone_Dockerfile
 ```
 
+- `assist_microphone` (code_module) --[BUILT_BY]--> `actions-lock.yml#verify` (ci_job)
 - `assist_microphone` (code_module) --[BUILT_BY]--> `lint.yml#hadolint` (ci_job)
 - `assist_microphone` (code_module) --[BUILT_BY]--> `lint.yml#shellcheck` (ci_job)
 - `assist_microphone` (code_module) --[BUILT_BY]--> `lint.yml#yamllint` (ci_job)
@@ -125,6 +130,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/apps
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -132,46 +138,53 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["home-assistant/apps (4 workflows)"]):::atlasRoot
+  pipeline_root(["home-assistant/apps (5 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_1_Repository_updater["Repository updater (1 jobs)"]
+    subgraph sg_wf_2_Repository_updater["Repository updater (1 jobs)"]
       direction TB
-      wf_1_Repository_updater(["Trigger: Repository updater"]):::atlasWorkflow
-      job_1_update["update"]:::atlasJob
-      wf_1_Repository_updater --> job_1_update
+      wf_2_Repository_updater(["Trigger: Repository updater"]):::atlasWorkflow
+      job_2_update["update"]:::atlasJob
+      wf_2_Repository_updater --> job_2_update
     end
-    pipeline_root --> wf_1_Repository_updater
-    subgraph sg_wf_2_Restrict_task_creation["Restrict task creation (1 jobs)"]
+    pipeline_root --> wf_2_Repository_updater
+    subgraph sg_wf_3_Restrict_task_creation["Restrict task creation (1 jobs)"]
       direction TB
-      wf_2_Restrict_task_creation(["Trigger: Restrict task creation"]):::atlasWorkflow
-      job_2_check_authorization["check-authorization"]:::atlasJob
-      wf_2_Restrict_task_creation --> job_2_check_authorization
+      wf_3_Restrict_task_creation(["Trigger: Restrict task creation"]):::atlasWorkflow
+      job_3_check_authorization["check-authorization"]:::atlasJob
+      wf_3_Restrict_task_creation --> job_3_check_authorization
     end
-    pipeline_root --> wf_2_Restrict_task_creation
+    pipeline_root --> wf_3_Restrict_task_creation
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 3 jobs)"]
+  subgraph sg_grp_1_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_0_Lint["Lint (3 jobs)"]
+    subgraph sg_wf_0_Verify_actions_lockfile["Verify actions lockfile (1 jobs)"]
       direction TB
-      wf_0_Lint(["Trigger: Lint"]):::atlasWorkflow
-      job_0_hadolint["hadolint"]:::atlasJob
-      job_0_yamllint["yamllint"]:::atlasJob
-      job_0_shellcheck["shellcheck"]:::atlasJob
-      wf_0_Lint --> job_0_hadolint
-      wf_0_Lint --> job_0_yamllint
-      wf_0_Lint --> job_0_shellcheck
+      wf_0_Verify_actions_lockfile(["Trigger: Verify actions lockfile"]):::atlasWorkflow
+      job_0_verify["verify"]:::atlasJob
+      wf_0_Verify_actions_lockfile --> job_0_verify
     end
-    pipeline_root --> wf_0_Lint
+    pipeline_root --> wf_0_Verify_actions_lockfile
+    subgraph sg_wf_4_Stale["Stale (1 jobs)"]
+      direction TB
+      wf_4_Stale(["Trigger: Stale"]):::atlasWorkflow
+      job_4_stale["stale"]:::atlasJob
+      wf_4_Stale --> job_4_stale
+    end
+    pipeline_root --> wf_4_Stale
   end
-  subgraph sg_grp_2_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+  subgraph sg_grp_2_CI___Verification["CI & Verification (1 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_3_Stale["Stale (1 jobs)"]
+    subgraph sg_wf_1_Lint["Lint (3 jobs)"]
       direction TB
-      wf_3_Stale(["Trigger: Stale"]):::atlasWorkflow
-      job_3_stale["stale"]:::atlasJob
-      wf_3_Stale --> job_3_stale
+      wf_1_Lint(["Trigger: Lint"]):::atlasWorkflow
+      job_1_hadolint["hadolint"]:::atlasJob
+      job_1_yamllint["yamllint"]:::atlasJob
+      job_1_shellcheck["shellcheck"]:::atlasJob
+      wf_1_Lint --> job_1_hadolint
+      wf_1_Lint --> job_1_yamllint
+      wf_1_Lint --> job_1_shellcheck
     end
-    pipeline_root --> wf_3_Stale
+    pipeline_root --> wf_1_Lint
   end
 ```

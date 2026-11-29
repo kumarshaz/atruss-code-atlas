@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for goharbor/acceleration-service
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — goharbor/acceleration-service
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -119,22 +120,64 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.35/100)
-- **Technical Debt Score**: 39.65
-- **Estimated Remediation Effort**: 50.91h
+- **Overall Grade**: `F` (59.27/100)
+- **Technical Debt Score**: 40.73
+- **Estimated Remediation Effort**: 196.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=118, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 77.80 | 0.15 | dependencies=118, outdated=0, vulnerable=17, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 14.00 | 0.15 | workflows=6, operational_antipatterns=16, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=145, secrets=0, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 118 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 118 | **Vulnerabilities**: 145 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23wf-92cp-8pcj`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-246p-cpwv-v3jq`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-259r-337f-4rfw`** `github.com/klauspost/compress` `1.17.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-265r-hfxg-fhmg`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2ffq-g2xg-c22p`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.67.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-375p-5qhx-8wq4`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3pmx-cf9f-34xr`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v4` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-78h2-9frx-2jm8`** `github.com/go-jose/go-jose/v4` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7jxh-36q5-gcqv`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89gr-r52h-f8rx`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-99jh-6h7p-pp36`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9m57-25v3-79x9`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6gw-w398-hv78`** `github.com/go-jose/go-jose/v4` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cgrx-mc8f-2prm`** `github.com/opencontainers/selinux` `1.11.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cxf3-9h37-7rr8`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cxfp-7pvr-95ff`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f48p-c9v4-h7xv`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f5wc-c3c7-36mc`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f6x5-jh6r-wrfv`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h7wr-284f-5qvc`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h9g5-28mm-hx3g`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hcg3-q754-cr77`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxh-6v49-42gf`** `google.golang.org/grpc` `1.67.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j5w8-q4qc-rx2x`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jpcc-p29g-p8mq`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jppx-rxg9-jmrx`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6hq-p25p-ffr2`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mgcc-cww5-fp2q`** `github.com/go-jose/go-jose/v4` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh63-6h87-95cp`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mjcv-p78q-w5fw`** `github.com/moby/sys/user` `0.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p436-gjf2-799p`** `github.com/docker/cli` `27.3.1+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p77j-4mvh-x3m3`** `google.golang.org/grpc` `1.67.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pg57-6jwg-q645`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pwhc-rpq9-4c8w`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/containerd/containerd/v2` `2.0.2` (golang, `go.mod`)
@@ -173,12 +216,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3d5b7a4f_dcb8_4f89_ad72_9e39349138f0["3d5b7a4f-dcb8-4f89-ad72-9e39349138f0"]:::atlasCategory
+        mod_025e8ee9_56fb_4072_a42c_6be805a8bb91["025e8ee9-56fb-4072-a42c-6be805a8bb91"]:::atlasCategory
         mod_script_release["script/release"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -187,12 +231,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_release_yml_build_image["release.yml#build_image"]:::atlasJob
     end
-    mod_3d5b7a4f_dcb8_4f89_ad72_9e39349138f0 -->|BUILT_BY| job_release_yml_build_image
+    mod_025e8ee9_56fb_4072_a42c_6be805a8bb91 -->|BUILT_BY| job_release_yml_build_image
     mod_script_release -->|PACKAGED_BY| art_script_release_Dockerfile
     art_script_release_Dockerfile -->|BUILT_BY| job_release_yml_build_image
 ```
 
-- `3d5b7a4f-dcb8-4f89-ad72-9e39349138f0` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
+- `025e8ee9-56fb-4072-a42c-6be805a8bb91` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 - `script/release` (code_module) --[PACKAGED_BY]--> `script/release/Dockerfile` (container)
 - `script/release/Dockerfile` (container) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 
@@ -201,6 +245,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — goharbor/acceleration-service
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

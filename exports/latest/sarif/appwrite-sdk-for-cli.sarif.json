@@ -67,25 +67,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-013",
-              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
-              "shortDescription": {
-                "text": "actions/checkout persists git credentials in job that uploads artifacts."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
-              }
-            },
-            {
               "id": "ATRUSS-SEC-004",
               "name": "PRIVATE_KEY",
               "shortDescription": {
@@ -141,8 +122,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 335
+                  "startLine": 20,
+                  "endLine": 269
                 }
               }
             }
@@ -168,8 +149,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 335
+                  "startLine": 20,
+                  "endLine": 269
                 }
               }
             }
@@ -195,8 +176,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 58,
-                  "endLine": 58
+                  "startLine": 52,
+                  "endLine": 52
                 }
               }
             }
@@ -206,33 +187,6 @@
             "category": "pipeline",
             "repository": "appwrite/sdk-for-cli",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-013",
-          "level": "warning",
-          "message": {
-            "text": "Job 'publish' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 256,
-                  "endLine": 256
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "appwrite/sdk-for-cli",
-            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -330,8 +284,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1152,
-                  "endLine": 1152
+                  "startLine": 1326,
+                  "endLine": 1326
                 }
               }
             }

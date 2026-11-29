@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for n8n-io/self-hosted-ai-starter-kit
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — n8n-io/self-hosted-ai-starter-kit
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -72,26 +73,28 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ed5441f4_17bb_4bc4_9c63_c45a317a3ab1["ed5441f4-17bb-4bc4-9c63-c45a317a3ab1"]:::atlasCategory
+        mod_f53b3f02_bde3_4b87_8b8d_bb06fbc8f775["f53b3f02-bde3-4b87-8b8d-bb06fbc8f775"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_ed5441f4_17bb_4bc4_9c63_c45a317a3ab1 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_f53b3f02_bde3_4b87_8b8d_bb06fbc8f775 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `ed5441f4-17bb-4bc4-9c63-c45a317a3ab1` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `f53b3f02-bde3-4b87-8b8d-bb06fbc8f775` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — n8n-io/self-hosted-ai-starter-kit
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

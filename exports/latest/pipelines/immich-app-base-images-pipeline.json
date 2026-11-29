@@ -1,8 +1,8 @@
 {
   "org": "immich-app",
   "repository": "base-images",
-  "sha": "1e95d65c6d4c34906b78eb064e06644515d24e6e",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "64e0fd120c385a08069412a86f1209b39a0f7c45",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "build-postgres.yml",
@@ -102,7 +102,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
           "start_line": 53,
-          "end_line": 158,
+          "end_line": 160,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -135,7 +135,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
           "start_line": 53,
-          "end_line": 158,
+          "end_line": 160,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -145,8 +145,8 @@
           "message": "Job 'results' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-postgres.yml",
-          "start_line": 159,
-          "end_line": 171,
+          "start_line": 161,
+          "end_line": 173,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -255,17 +255,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build_and_push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-server-base.yml",
-          "start_line": 37,
-          "end_line": 59,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'success-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-server-base.yml",
@@ -320,19 +309,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr-title' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/org-pr-require-conventional-commit.yml",
-          "start_line": 8,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "org-zizmor.yml",
@@ -380,19 +357,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/org-zizmor.yml",
-          "start_line": 9,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "tag-server-base.yml",

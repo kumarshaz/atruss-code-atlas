@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/companion.home-assista
 # Repository Architecture Analysis: home-assistant/companion.home-assistant
 
 ## Metadata
-- **SHA**: `c2d8fc4eb8c437640e06e311cbe2532c86220c99`
+- **SHA**: `86dde71ed112607260aacc72f07ee1df80998555`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for home-assistant/companion.home-assista
 
 ## Context
 - **Repository**: `home-assistant/companion.home-assistant`
-- **SHA**: `c2d8fc4eb8c437640e06e311cbe2532c86220c99`
+- **SHA**: `86dde71ed112607260aacc72f07ee1df80998555`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for home-assistant/companion.home-assista
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/companion.home-assistant
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -90,6 +91,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -110,6 +112,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/companion.home-assistant
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

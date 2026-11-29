@@ -136,9 +136,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'update-release' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'set-versions' step 2 uses unpinned action 'debdutdeb/semis@main'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'set-versions' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'can-chart-run' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'update-release' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'set-versions' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -183,28 +181,6 @@
           "file_source": ".github/workflows/main.yml",
           "start_line": 27,
           "end_line": 88,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'can-chart-run' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 89,
-          "end_line": 99,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'update-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 101,
-          "end_line": 119,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -326,8 +302,7 @@
         "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'config' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'run' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'config' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -339,17 +314,6 @@
           "file_source": ".github/workflows/new-release.yml",
           "start_line": 25,
           "end_line": 50,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'run' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/new-release.yml",
-          "start_line": 51,
-          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1334,10 +1298,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 76.9,
+    "overall_score": 78.25,
     "overall_grade": "C",
-    "technical_debt_score": 23.1,
-    "remediation_hours": 20.27,
+    "technical_debt_score": 21.75,
+    "remediation_hours": 18.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1376,10 +1340,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 34.0,
+        "score": 43.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=14, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=11, parallel_branches=True"
       }
     }
   },

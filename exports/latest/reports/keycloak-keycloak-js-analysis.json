@@ -904,8 +904,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release-nightly' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'release-nightly' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
       ],
       "anti_patterns": [
         {
@@ -929,17 +928,6 @@
           "start_line": 3,
           "end_line": 6,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-nightly' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-nightly.yml",
-          "start_line": 10,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -1006,8 +994,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
       ],
       "anti_patterns": [
         {
@@ -1031,17 +1018,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 12,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -1268,10 +1244,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 51.38,
+    "overall_score": 46.48,
     "overall_grade": "F",
-    "technical_debt_score": 48.62,
-    "remediation_hours": 51.78,
+    "technical_debt_score": 53.52,
+    "remediation_hours": 56.0,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1282,10 +1258,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 52.0,
+        "score": 24.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1303,17 +1279,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 98.72,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=117, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=117, outdated=0, vulnerable=3, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 24.0,
+        "score": 30.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=9, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=7, parallel_branches=True"
       }
     }
   },
@@ -1693,7 +1669,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-27r3-jxmh-p828"
+      ]
     },
     {
       "name": "bytes",
@@ -2356,7 +2334,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-27v5-c462-wpq7",
+        "GHSA-j3q9-mxjg-w52f"
+      ]
     },
     {
       "name": "playwright",
@@ -2421,7 +2402,9 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6pq8-jhm2-2vcw"
+      ]
     },
     {
       "name": "range-parser",
@@ -2840,7 +2823,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-27r3-jxmh-p828",
+      "package": "body-parser",
+      "purl": "pkg:npm/body-parser@2.3.0",
+      "installed_version": "2.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 302
+    },
+    {
+      "id": "GHSA-27v5-c462-wpq7",
+      "package": "path-to-regexp",
+      "purl": "pkg:npm/path-to-regexp@8.2.0",
+      "installed_version": "8.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 946
+    },
+    {
+      "id": "GHSA-j3q9-mxjg-w52f",
+      "package": "path-to-regexp",
+      "purl": "pkg:npm/path-to-regexp@8.2.0",
+      "installed_version": "8.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 946
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.16.0",
+      "installed_version": "6.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1010
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

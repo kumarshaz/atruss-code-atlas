@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 # Repository Architecture Analysis: getsentry/symbolicator
 
 ## Metadata
-- **SHA**: `5b27326580c4a174f26f3c511b9f058c80ca09fb`
+- **SHA**: `0a25efb3182ca946befeaaff8a35edd0f21a3633`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 41735
+- **loc**: 42766
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 30271
+- **sloc**: 31072
 - **test_file_count**: 145
 
 # Architecture: getsentry/symbolicator
 
 ## Context
 - **Repository**: `getsentry/symbolicator`
-- **SHA**: `5b27326580c4a174f26f3c511b9f058c80ca09fb`
+- **SHA**: `0a25efb3182ca946befeaaff8a35edd0f21a3633`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/symbolicator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,23 +50,23 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["getsentry/symbolicator (154 components)"]):::atlasRoot
-    subgraph sg_dir_0_crates_symbolicator_service["crates/symbolicator-service (49)"]
+    subgraph sg_dir_0_crates_symbolicator_service["crates/symbolicator-service (50)"]
       direction TB
-      dir_0_crates_symbolicator_service["crates/symbolicator-service (49)"]:::atlasCategory
+      dir_0_crates_symbolicator_service["crates/symbolicator-service (50)"]:::atlasCategory
       sub_0_0_src_download["src/download (14)"]:::atlasWorkflow
       dir_0_crates_symbolicator_service --> sub_0_0_src_download
       sub_0_1_src_caching["src/caching (11)"]:::atlasWorkflow
       dir_0_crates_symbolicator_service --> sub_0_1_src_caching
       sub_0_2_src["src (9)"]:::atlasWorkflow
       dir_0_crates_symbolicator_service --> sub_0_2_src
-      sub_0_more["+3 more submodules (15)"]:::atlasMore
+      sub_0_more["+3 more submodules (16)"]:::atlasMore
       dir_0_crates_symbolicator_service --> sub_0_more
     end
     repo_root --> dir_0_crates_symbolicator_service
-    subgraph sg_dir_1_crates_symbolicator_native["crates/symbolicator-native (34)"]
+    subgraph sg_dir_1_crates_symbolicator_native["crates/symbolicator-native (33)"]
       direction TB
-      dir_1_crates_symbolicator_native["crates/symbolicator-native (34)"]:::atlasCategory
-      sub_1_0_src["src (25)"]:::atlasWorkflow
+      dir_1_crates_symbolicator_native["crates/symbolicator-native (33)"]:::atlasCategory
+      sub_1_0_src["src (24)"]:::atlasWorkflow
       dir_1_crates_symbolicator_native --> sub_1_0_src
       sub_1_1_tests["tests (9)"]:::atlasWorkflow
       dir_1_crates_symbolicator_native --> sub_1_1_tests
@@ -106,8 +107,8 @@ graph TD;
 
 Showing top 60 representative components out of 154 across 13 module group(s):
 
-- **Module `crates/symbolicator-service`** (49 components — module: 49)
-- **Module `crates/symbolicator-native`** (34 components — module: 34)
+- **Module `crates/symbolicator-service`** (50 components — module: 50)
+- **Module `crates/symbolicator-native`** (33 components — module: 33)
 - **Module `crates/symbolicator`** (19 components — module: 19)
 - **Module `crates/symbolicator-js`** (14 components — module: 14)
 - **Module `crates/symbolicator-sources`** (13 components — module: 13)
@@ -123,7 +124,7 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 - **app** (`crates/symsorter/src/app.rs`): module
 - **apple** (`crates/symbolicator-native/src/symbolication/apple.rs`): module
 - **applecrashreport** (`crates/symbolicator/src/endpoints/applecrashreport.rs`): module
-- **attachments** (`crates/symbolicator-native/src/symbolication/attachments.rs`): module
+- **attachments** (`crates/symbolicator-service/src/caches/attachments.rs`): module
 - **azure** (`crates/symbolicator-service/src/download/azure.rs`): module
 - **azure** (`crates/symbolicator-sources/src/sources/azure.rs`): module
 - **bitcode** (`crates/symbolicator-native/src/caches/bitcode.rs`): module
@@ -182,17 +183,17 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 80.88h
+- **Overall Grade**: `F` (59.67/100)
+- **Technical Debt Score**: 40.33
+- **Estimated Remediation Effort**: 383.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=899, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 94.49 | 0.15 | dependencies=917, outdated=0, vulnerable=101, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=29, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=31 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=28, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=303, secrets=3, pipeline_security_findings=31 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -214,7 +215,49 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 899 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 303 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-39vw-qp34-rmwf`** `serde_yaml` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-39vw-qp34-rmwf`** `serde_yaml` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-39vw-qp34-rmwf`** `serde_yaml` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3hxh-7jxm-59x4`** `metrics-util` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g7w-8wpp-frhj`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g7w-8wpp-frhj`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g7w-8wpp-frhj`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/validate-pipelines.yml:49` (`id_token_audience: '6105***REDACTED***'`)
@@ -228,8 +271,8 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 - `mkdocs` `1.6.1` (PyPI, `uv.lock`)
 - `mkdocs-material` `9.6.17` (PyPI, `pyproject.toml`)
 - `mkdocs-material` `9.7.7` (PyPI, `uv.lock`)
-- `pre-commit` `4.2.0` (PyPI, `pyproject.toml`)
-- `pre-commit` `4.2.0` (PyPI, `uv.lock`)
+- `prek` `0.5.10` (PyPI, `pyproject.toml`)
+- `prek` `0.5.11` (PyPI, `uv.lock`)
 - `pygments` `2.20.0` (PyPI, `pyproject.toml`)
 - `pygments` `2.20.0` (PyPI, `uv.lock`)
 - `sentry-devenv` `1.28.0` (PyPI, `pyproject.toml`)
@@ -252,19 +295,20 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 - `aws-smithy-types` `*` (cargo, `crates/symbolicator-service/Cargo.toml`)
 - `aws-smithy-xml` `*` (cargo, `crates/symbolicator-service/Cargo.toml`)
 - `aws-types` `*` (cargo, `crates/symbolicator-sources/Cargo.toml`)
-- ... (+869 more dependencies)
+- ... (+887 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_bf991f54_355d_4de3_a2c2_e58b993dd874["bf991f54-355d-4de3-a2c2-e58b993dd874"]:::atlasCategory
         mod_crates_symbolicator["crates/symbolicator"]:::atlasCategory
-        mod_ffb9ea05_fbbe_4acf_bd7c_a1dd2be7b8e4["ffb9ea05-fbbe-4acf-bd7c-a1dd2be7b8e4"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -273,14 +317,14 @@ flowchart LR
         job_image_yml_assemble["image.yml#assemble"]:::atlasJob
         job_image_yml_prepare_self_hosted_end_to_end["image.yml#prepare-self-hosted-end-to-end"]:::atlasJob
     end
+    mod_bf991f54_355d_4de3_a2c2_e58b993dd874 -->|PACKAGED_BY| art_Dockerfile
     mod_crates_symbolicator -->|PACKAGED_BY| art_Dockerfile
-    mod_ffb9ea05_fbbe_4acf_bd7c_a1dd2be7b8e4 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_image_yml_assemble
     art_Dockerfile -->|BUILT_BY| job_image_yml_prepare_self_hosted_end_to_end
 ```
 
+- `bf991f54-355d-4de3-a2c2-e58b993dd874` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `crates/symbolicator` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `ffb9ea05-fbbe-4acf-bd7c-a1dd2be7b8e4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#assemble` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#prepare-self-hosted-end-to-end` (ci_job)
 
@@ -289,6 +333,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/symbolicator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "hoglake",
-  "sha": "91bd3373eaf9271227506f7436ff4bc3ed2f4811",
-  "analyzed_at": "2026-11-15T05:22:58Z",
+  "sha": "b51cf162c79b4db7e651a1797140f5ecd42eb940",
+  "analyzed_at": "2026-11-29T16:13:13Z",
   "workflows": [
     {
       "id": "bench-image.yml",
@@ -88,7 +88,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bench-image.yml",
           "start_line": 54,
-          "end_line": 125,
+          "end_line": 126,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -98,22 +98,51 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bench-image.yml",
-          "start_line": 126,
-          "end_line": 189,
+          "start_line": 127,
+          "end_line": 190,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bench-image.yml",
-          "start_line": 47,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
+    },
+    {
+      "id": "changeset-hygiene.yml",
+      "path": ".github/workflows/changeset-hygiene.yml",
+      "name": "Changeset hygiene",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "check",
+          "name": "Check changeset hygiene",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check": 0.0
+        },
+        "pagerank": {
+          "check": 1.0
+        },
+        "downstream_impact": {
+          "check": []
+        },
+        "critical_nodes": [
+          "check"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "ci-python.yml",
@@ -275,8 +304,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-python.yml",
-          "start_line": 192,
-          "end_line": 192,
+          "start_line": 206,
+          "end_line": 206,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -288,28 +317,6 @@
           "file_source": ".github/workflows/ci-python.yml",
           "start_line": 104,
           "end_line": 126,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'pyhoglake' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci-python.yml",
-          "start_line": 127,
-          "end_line": 130,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'variant-codec-wheels' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci-python.yml",
-          "start_line": 136,
-          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -641,17 +648,6 @@
           "start_line": 148,
           "end_line": 238,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/millrace-image.yml",
-          "start_line": 52,
-          "end_line": 53,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -777,17 +773,6 @@
           "start_line": 37,
           "end_line": 104,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'wheels' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-pyhoglake-variant-codec.yml",
-          "start_line": 38,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -895,8 +880,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-pyhoglake.yml",
-          "start_line": 69,
-          "end_line": 95,
+          "start_line": 71,
+          "end_line": 97,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -906,8 +891,8 @@
           "message": "HIGH: Job 'github-release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-pyhoglake.yml",
-          "start_line": 97,
-          "end_line": 128,
+          "start_line": 99,
+          "end_line": 130,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -917,20 +902,9 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-pyhoglake.yml",
-          "start_line": 69,
-          "end_line": 95,
+          "start_line": 71,
+          "end_line": 97,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'pyhoglake' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-pyhoglake.yml",
-          "start_line": 36,
-          "end_line": 37,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -1056,17 +1030,6 @@
           "start_line": 122,
           "end_line": 131,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pyhoglake-checks.yml",
-          "start_line": 14,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -1118,6 +1081,235 @@
           "live-millrace"
         ],
         "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "release-failure-notification.yml",
+      "path": ".github/workflows/release-failure-notification.yml",
+      "name": "Release failure notification",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "notify-failed",
+          "name": "Notify Slack - Failed",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/release.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/release-failure-notification.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "notify-failed": 0.0
+        },
+        "pagerank": {
+          "notify-failed": 1.0
+        },
+        "downstream_impact": {
+          "notify-failed": []
+        },
+        "critical_nodes": [
+          "notify-failed"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "release.yml",
+      "path": ".github/workflows/release.yml",
+      "name": "Release",
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "check-changesets",
+          "name": "Check for changesets",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "notify-approval-needed",
+          "name": "Notify Slack - Approval Needed",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "check-changesets"
+          ]
+        },
+        {
+          "id": "preserve-slack-thread",
+          "name": "Preserve Slack thread",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "notify-approval-needed"
+          ]
+        },
+        {
+          "id": "version-bump",
+          "name": "Bump versions and commit to main",
+          "runner": "ubuntu-latest",
+          "steps_count": 14,
+          "needs": [
+            "check-changesets",
+            "notify-approval-needed"
+          ]
+        },
+        {
+          "id": "tag-and-release",
+          "name": "Tag and release",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": [
+            "version-bump",
+            "notify-approval-needed"
+          ]
+        },
+        {
+          "id": "tag-pyhoglake",
+          "name": "Tag pyhoglake",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": [
+            "version-bump",
+            "tag-and-release"
+          ]
+        },
+        {
+          "id": "dry-run",
+          "name": "Dry run (version bump only)",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
+          "needs": []
+        },
+        {
+          "id": "notify-released",
+          "name": "Notify Slack - Released",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "notify-approval-needed",
+            "version-bump",
+            "tag-and-release",
+            "tag-pyhoglake"
+          ]
+        },
+        {
+          "id": "notify-rejected",
+          "name": "Notify Slack - Rejected",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "version-bump",
+            "notify-approval-needed"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 9,
+        "edge_count": 14,
+        "is_valid_dag": true,
+        "max_depth": 5
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/release.yml",
+          "source_job": "notify-approval-needed",
+          "target_workflow": "posthog/.github/.github/workflows/notify-approval-needed.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check-changesets": 0.0,
+          "dry-run": 0.0,
+          "notify-approval-needed": 0.044643,
+          "notify-rejected": 0.0,
+          "notify-released": 0.0,
+          "preserve-slack-thread": 0.0,
+          "tag-and-release": 0.008929,
+          "tag-pyhoglake": 0.0,
+          "version-bump": 0.053571
+        },
+        "pagerank": {
+          "check-changesets": 0.064253,
+          "dry-run": 0.064253,
+          "notify-approval-needed": 0.091561,
+          "notify-rejected": 0.102584,
+          "notify-released": 0.257204,
+          "preserve-slack-thread": 0.079819,
+          "tag-and-release": 0.102584,
+          "tag-pyhoglake": 0.130616,
+          "version-bump": 0.107127
+        },
+        "downstream_impact": {
+          "check-changesets": [
+            "notify-approval-needed",
+            "notify-rejected",
+            "notify-released",
+            "preserve-slack-thread",
+            "tag-and-release",
+            "tag-pyhoglake",
+            "version-bump"
+          ],
+          "dry-run": [],
+          "notify-approval-needed": [
+            "notify-rejected",
+            "notify-released",
+            "preserve-slack-thread",
+            "tag-and-release",
+            "tag-pyhoglake",
+            "version-bump"
+          ],
+          "notify-rejected": [],
+          "notify-released": [],
+          "preserve-slack-thread": [],
+          "tag-and-release": [
+            "notify-released",
+            "tag-pyhoglake"
+          ],
+          "tag-pyhoglake": [
+            "notify-released"
+          ],
+          "version-bump": [
+            "notify-rejected",
+            "notify-released",
+            "tag-and-release",
+            "tag-pyhoglake"
+          ]
+        },
+        "critical_nodes": [
+          "notify-released",
+          "version-bump",
+          "notify-approval-needed",
+          "tag-pyhoglake",
+          "tag-and-release",
+          "notify-rejected",
+          "preserve-slack-thread",
+          "check-changesets",
+          "dry-run"
+        ],
+        "max_blast_radius": 7
       },
       "anti_patterns": []
     },
@@ -1351,20 +1543,9 @@
           "message": "HIGH: Job 'image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
-          "start_line": 208,
-          "end_line": 261,
+          "start_line": 201,
+          "end_line": 254,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'python-live' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/server.yml",
-          "start_line": 49,
-          "end_line": 52,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1429,14 +1610,14 @@
       "jobs": [
         {
           "id": "manylinux",
-          "name": "Wheel (${{ matrix.target }})",
+          "name": "Wheel",
           "runner": "${{ matrix.runner }}",
           "steps_count": 8,
           "needs": []
         },
         {
           "id": "others",
-          "name": "Wheel (${{ matrix.target }})",
+          "name": "Wheel",
           "runner": "${{ matrix.runner }}",
           "steps_count": 8,
           "needs": []

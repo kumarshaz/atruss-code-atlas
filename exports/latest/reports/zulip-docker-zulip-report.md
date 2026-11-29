@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 # Repository Architecture Analysis: zulip/docker-zulip
 
 ## Metadata
-- **SHA**: `2c89f8f69dcae3fd0f998ffed91da22055e3a238`
+- **SHA**: `921b41b19471ac1e3c4da2ecf9010b0525c49f26`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 
 ## Context
 - **Repository**: `zulip/docker-zulip`
-- **SHA**: `2c89f8f69dcae3fd0f998ffed91da22055e3a238`
+- **SHA**: `921b41b19471ac1e3c4da2ecf9010b0525c49f26`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — zulip/docker-zulip
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    e3dc750f_1c88_433b_811f_ede708058c9c["e3dc750f-1c88-433b-811f-ede708058c9c : MODULE"]:::atlasJob
+    n_2a41d9e6_c8ac_492c_ad19_172f07bb600d["2a41d9e6-c8ac-492c-ad19-172f07bb600d : MODULE"]:::atlasJob
     compose["compose : module"]:::atlasJob
     self_signed["self-signed : module"]:::atlasJob
     with_loadbalancer_ips["with-loadbalancer-ips : module"]:::atlasJob
@@ -60,11 +61,11 @@ graph TD;
     multithreaded["multithreaded : module"]:::atlasJob
     repo_root(["zulip/docker-zulip"]):::atlasRoot
     repo_root --> compose
-    repo_root --> e3dc750f_1c88_433b_811f_ede708058c9c
     repo_root --> link_settings
     repo_root --> low_memory
     repo_root --> multiprocess
     repo_root --> multithreaded
+    repo_root --> n_2a41d9e6_c8ac_492c_ad19_172f07bb600d
     repo_root --> new_hostname
     repo_root --> no_envs
     repo_root --> self_signed
@@ -72,7 +73,7 @@ graph TD;
 ```
 
 ## Component Details
-- **e3dc750f-1c88-433b-811f-ede708058c9c** (`package.json`): MODULE
+- **2a41d9e6-c8ac-492c-ad19-172f07bb600d** (`package.json`): MODULE
 - **compose** (`ci/backup-restore/compose.yaml`): module
 - **compose** (`ci/backup-restore-volume/compose.yaml`): module
 - **compose** (`ci/basic/compose.yaml`): module
@@ -94,22 +95,56 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.47/100)
-- **Technical Debt Score**: 34.53
-- **Estimated Remediation Effort**: 33.63h
+- **Overall Grade**: `F` (56.33/100)
+- **Technical Debt Score**: 43.67
+- **Estimated Remediation Effort**: 67.92h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 84.86 | 0.20 | avg_cc=1.50, max_cc=2, duplication=8.76%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=46, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 92.39 | 0.15 | dependencies=46, outdated=0, vulnerable=7, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.50, max_cognitive=1, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 40.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 46 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 46 | **Vulnerabilities**: 32 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-5239-wwwm-4pmq`** `pygments` `2.19.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p39-cfhj-2xmp`** `anyio` `4.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-65pc-fj4g-8rjx`** `idna` `3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6q48-6c7w-9gw2`** `certifi` `2026.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82r6-8w77-94w6`** `anyio` `4.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82w8-qh3p-5jfq`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-86qp-5c8j-p5mr`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gh4c-6fx4-qh6g`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jp82-jpqv-5vv3`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mf9v-mfxr-j63j`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qccp-gfcp-xxvc`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vxq7-64xx-v4gw`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wqp7-x3pw-xc5r`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x746-7m8f-x49c`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-141`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-142`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-161`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-215`** `idna` `3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2275`** `requests` `2.32.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2280`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2281`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-248`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-249`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2987`** `pygments` `2.19.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4024`** `anyio` `4.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4025`** `anyio` `4.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4175`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4176`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4177`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4320`** `certifi` `2026.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `myst-parser` `*` (PyPI, `docs/pyproject.toml`)
@@ -148,17 +183,18 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_2a41d9e6_c8ac_492c_ad19_172f07bb600d["2a41d9e6-c8ac-492c-ad19-172f07bb600d"]:::atlasCategory
         mod_ci_certbot["ci/certbot"]:::atlasCategory
         mod_ci_config["ci/config"]:::atlasCategory
         mod_ci_memory["ci/memory"]:::atlasCategory
         mod_ci_settings["ci/settings"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
-        mod_e3dc750f_1c88_433b_811f_ede708058c9c["e3dc750f-1c88-433b-811f-ede708058c9c"]:::atlasCategory
         mod_helm_zulip["helm/zulip"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -214,6 +250,9 @@ flowchart LR
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_azure
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_kubernetes
     job_helm_push_yaml_push -->|DEPLOYS_TO| env_kubernetes
+    mod_2a41d9e6_c8ac_492c_ad19_172f07bb600d -->|BUILT_BY| job_dockerfile_build_yaml_build
+    mod_2a41d9e6_c8ac_492c_ad19_172f07bb600d -->|BUILT_BY| job_dockerfile_yaml_build
+    mod_2a41d9e6_c8ac_492c_ad19_172f07bb600d -->|PACKAGED_BY| art_Dockerfile
     mod_ci_certbot -->|PACKAGED_BY| art_Dockerfile
     mod_ci_config -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_ci_config -->|PACKAGED_BY| art_helm_zulip_ci_external_services_values_yaml
@@ -233,9 +272,6 @@ flowchart LR
     mod_docs -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_docs -->|PACKAGED_BY| art_Dockerfile
     mod_docs -->|PACKAGED_BY| art_helm_zulip_values_yaml
-    mod_e3dc750f_1c88_433b_811f_ede708058c9c -->|BUILT_BY| job_dockerfile_build_yaml_build
-    mod_e3dc750f_1c88_433b_811f_ede708058c9c -->|BUILT_BY| job_dockerfile_yaml_build
-    mod_e3dc750f_1c88_433b_811f_ede708058c9c -->|PACKAGED_BY| art_Dockerfile
     mod_helm_zulip -->|BUILT_BY| job_dockerfile_yaml_helm_docs
     mod_helm_zulip -->|BUILT_BY| job_helm_push_yaml_push
     mod_helm_zulip -->|DEPLOYED_BY| job_dockerfile_yaml_helm_lint
@@ -322,6 +358,9 @@ flowchart LR
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-push.yaml#push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `2a41d9e6-c8ac-492c-ad19-172f07bb600d` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
+- `2a41d9e6-c8ac-492c-ad19-172f07bb600d` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
+- `2a41d9e6-c8ac-492c-ad19-172f07bb600d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/certbot` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/external-services-values.yaml` (iac)
@@ -341,9 +380,6 @@ flowchart LR
 - `docs` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `helm/zulip/values.yaml` (iac)
-- `e3dc750f-1c88-433b-811f-ede708058c9c` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
-- `e3dc750f-1c88-433b-811f-ede708058c9c` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
-- `e3dc750f-1c88-433b-811f-ede708058c9c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `helm/zulip` (code_module) --[BUILT_BY]--> `dockerfile.yaml#helm-docs` (ci_job)
 - `helm/zulip` (code_module) --[BUILT_BY]--> `helm-push.yaml#push` (ci_job)
 - `helm/zulip` (code_module) --[DEPLOYED_BY]--> `dockerfile.yaml#helm-lint` (ci_job)
@@ -363,6 +399,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/docker-zulip
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -263,7 +263,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.0'. Pin to a 40-character commit SHA."
+            "text": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.1'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -404,7 +404,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/update-wireguard-major-version.yml",
+                  "uri": ".github/workflows/update-pinned-images.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -431,12 +431,66 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/update-wireguard-major-version.yml",
+                  "uri": ".github/workflows/update-pinned-images.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
                   "startLine": 66,
                   "endLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "nextcloud/vm",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'update-runlike' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-pinned-images.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "endLine": 154
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/vm",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'update-runlike' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/update-pinned-images.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 139,
+                  "endLine": 139
                 }
               }
             }

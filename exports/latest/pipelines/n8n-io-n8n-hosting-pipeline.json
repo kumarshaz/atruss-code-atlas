@@ -1,8 +1,8 @@
 {
   "org": "n8n-io",
   "repository": "n8n-hosting",
-  "sha": "1f1d7452db790fdec1e6e8e941d4f01f4341e4bd",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "54952bf45279555fa548a3955a5c8c06f76a1340",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "artifact-hub-metadata.yml",
@@ -197,6 +197,13 @@
           "needs": []
         },
         {
+          "id": "cfn-lint",
+          "name": "cfn-lint",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        },
+        {
           "id": "unittest",
           "name": "unittest",
           "runner": "ubuntu-latest",
@@ -257,6 +264,7 @@
           "needs": [
             "gate",
             "lint",
+            "cfn-lint",
             "unittest",
             "template-validation",
             "migrate-values",
@@ -268,14 +276,15 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 10,
-        "edge_count": 11,
+        "node_count": 11,
+        "edge_count": 12,
         "is_valid_dag": true,
         "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "cfn-lint": 0.0,
           "ci-ok": 0.0,
           "gate": 0.0,
           "install-test": 0.0,
@@ -288,18 +297,22 @@
           "upgrade-test": 0.0
         },
         "pagerank": {
-          "ci-ok": 0.472376,
-          "gate": 0.055152,
-          "install-test": 0.070779,
-          "kubeconform": 0.055152,
-          "lint": 0.055152,
-          "migrate-values": 0.055152,
-          "security-scan": 0.055152,
-          "template-validation": 0.055152,
-          "unittest": 0.055152,
-          "upgrade-test": 0.070779
+          "cfn-lint": 0.050046,
+          "ci-ok": 0.47118,
+          "gate": 0.050046,
+          "install-test": 0.064226,
+          "kubeconform": 0.050046,
+          "lint": 0.050046,
+          "migrate-values": 0.050046,
+          "security-scan": 0.050046,
+          "template-validation": 0.050046,
+          "unittest": 0.050046,
+          "upgrade-test": 0.064226
         },
         "downstream_impact": {
+          "cfn-lint": [
+            "ci-ok"
+          ],
           "ci-ok": [],
           "gate": [
             "ci-ok",
@@ -336,6 +349,7 @@
           "install-test",
           "upgrade-test",
           "gate",
+          "cfn-lint",
           "kubeconform",
           "lint",
           "migrate-values",
@@ -364,8 +378,8 @@
           "message": "CRITICAL: Job 'unittest' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 186,
-          "end_line": 205,
+          "start_line": 200,
+          "end_line": 219,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -375,8 +389,8 @@
           "message": "CRITICAL: Job 'template-validation' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 208,
-          "end_line": 233,
+          "start_line": 222,
+          "end_line": 247,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -386,8 +400,8 @@
           "message": "CRITICAL: Job 'migrate-values' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 238,
-          "end_line": 291,
+          "start_line": 252,
+          "end_line": 305,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -397,9 +411,20 @@
           "message": "CRITICAL: Job 'kubeconform' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 297,
-          "end_line": 366,
+          "start_line": 311,
+          "end_line": 380,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 196,
+          "end_line": 199,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-003",
@@ -441,8 +466,8 @@
           "message": "Job 'unittest' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 193,
-          "end_line": 193,
+          "start_line": 207,
+          "end_line": 207,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -452,8 +477,8 @@
           "message": "Job 'template-validation' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 213,
-          "end_line": 213,
+          "start_line": 227,
+          "end_line": 227,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -463,8 +488,8 @@
           "message": "Job 'migrate-values' step 3 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 254,
-          "end_line": 254,
+          "start_line": 268,
+          "end_line": 268,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -474,8 +499,8 @@
           "message": "Job 'kubeconform' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 312,
-          "end_line": 312,
+          "start_line": 326,
+          "end_line": 326,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -485,8 +510,8 @@
           "message": "Job 'install-test' step 2 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 387,
-          "end_line": 387,
+          "start_line": 401,
+          "end_line": 401,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -496,8 +521,8 @@
           "message": "Job 'install-test' step 3 uses unpinned action 'helm/kind-action@v1.15.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 393,
-          "end_line": 393,
+          "start_line": 407,
+          "end_line": 407,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -507,8 +532,8 @@
           "message": "Job 'upgrade-test' step 3 uses unpinned action 'azure/setup-helm@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 476,
-          "end_line": 476,
+          "start_line": 490,
+          "end_line": 490,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -518,8 +543,8 @@
           "message": "Job 'upgrade-test' step 4 uses unpinned action 'helm/kind-action@v1.15.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 481,
-          "end_line": 481,
+          "start_line": 495,
+          "end_line": 495,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -529,8 +554,8 @@
           "message": "Job 'security-scan' step 3 uses unpinned action 'github/codeql-action/upload-sarif@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 604,
-          "end_line": 604,
+          "start_line": 618,
+          "end_line": 618,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -540,8 +565,8 @@
           "message": "Job 'migrate-values' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 259,
-          "end_line": 267,
+          "start_line": 273,
+          "end_line": 281,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -570,11 +595,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'unittest' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'cfn-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 186,
-          "end_line": 205,
+          "end_line": 199,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'unittest' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 200,
+          "end_line": 219,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -584,8 +620,8 @@
           "message": "Job 'template-validation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 208,
-          "end_line": 233,
+          "start_line": 222,
+          "end_line": 247,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -595,8 +631,8 @@
           "message": "Job 'migrate-values' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 238,
-          "end_line": 291,
+          "start_line": 252,
+          "end_line": 305,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -606,8 +642,8 @@
           "message": "Job 'kubeconform' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 297,
-          "end_line": 366,
+          "start_line": 311,
+          "end_line": 380,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -617,8 +653,8 @@
           "message": "Job 'install-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 374,
-          "end_line": 443,
+          "start_line": 388,
+          "end_line": 457,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -628,8 +664,8 @@
           "message": "Job 'upgrade-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 450,
-          "end_line": 589,
+          "start_line": 464,
+          "end_line": 603,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -639,8 +675,8 @@
           "message": "Job 'security-scan' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 590,
-          "end_line": 607,
+          "start_line": 604,
+          "end_line": 621,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -650,8 +686,8 @@
           "message": "Job 'ci-ok' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 614,
-          "end_line": 660,
+          "start_line": 628,
+          "end_line": 675,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

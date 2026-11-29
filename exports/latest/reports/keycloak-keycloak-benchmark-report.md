@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-benchmark
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — keycloak/keycloak-benchmark
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -145,17 +146,17 @@ Showing top 60 representative components out of 73 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (39.45/100)
-- **Technical Debt Score**: 60.55
-- **Estimated Remediation Effort**: 213.85h
+- **Overall Grade**: `F` (37.74/100)
+- **Technical Debt Score**: 62.26
+- **Estimated Remediation Effort**: 385.28h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 42.00 | 0.20 | avg_cc=2.78, max_cc=34, duplication=58.58%, dead_code=4 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=35, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 73.57 | 0.15 | dependencies=35, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.73, max_cognitive=53, fitness_violations=3, oversized_files=1 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=30, operational_antipatterns=81, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=80 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=30, operational_antipatterns=55, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=184, secrets=1, pipeline_security_findings=80 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -166,7 +167,49 @@ Showing top 60 representative components out of 73 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 35 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 35 | **Vulnerabilities**: 184 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-237q-6hjp-pchq`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27gp-8389-hm4w`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2935-2wfm-hhpv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2cww-fgmg-4jqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2vp8-jv5v-6qh6`** `org.keycloak:keycloak-model-infinispan` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2vp8-jv5v-6qh6`** `org.keycloak:keycloak-model-infinispan` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2x83-r56g-cv47`** `org.apache.httpcomponents:httpclient` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h4-44jj-c5vx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-33j3-g875-37rp`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37gf-gmxv-74wv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38cg-gg9j-q9j9`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3gg7-9q2x-79fc`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3p62-6fjh-3p5h`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3qh2-mccc-q5m6`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3qh5-qqj2-c78f`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3w4v-rvc4-2xpw`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46c8-635v-68r2`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-484q-784p-8m5h`** `org.keycloak:keycloak-server-spi-private` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-484q-784p-8m5h`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4f53-xh3v-g8x4`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4fgq-gq9g-3rw7`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gf2-xv97-63m2`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gv3-mc9p-5wqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4pgc-gfrr-wcmg`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4q93-v92x-p89f`** `org.keycloak:keycloak-server-spi-private` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4q93-v92x-p89f`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4vc8-pg5c-vg4x`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x37-hw65-52w8`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5545-r4hg-rj4m`** `org.keycloak:keycloak-quarkus-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-594w-2fwp-jwrc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5cc8-pgp5-7mpm`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5jfq-x6xp-7rw2`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5q66-v53q-pm35`** `org.keycloak:keycloak-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5r7w-pjx8-99qg`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5rxp-2rhr-qwqv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5v8v-xvjv-57x7`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-63v5-26vq-m4vm`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64w3-5q9m-68xf`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-69fp-7c8p-crjr`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `provision/minikube/keycloak/templates/keycloak-tls-secret.yaml:5` (`tls.key: LS0t***REDACTED***`)
@@ -208,6 +251,7 @@ Showing top 60 representative components out of 73 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -319,6 +363,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — keycloak/keycloak-benchmark
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

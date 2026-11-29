@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for medusajs/gatsby-starter-medusa
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/gatsby-starter-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -68,17 +69,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.13/100)
-- **Technical Debt Score**: 33.87
-- **Estimated Remediation Effort**: 28.52h
+- **Overall Grade**: `F` (49.23/100)
+- **Technical Debt Score**: 50.77
+- **Estimated Remediation Effort**: 43.74h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 64.14 | 0.20 | avg_cc=3.09, max_cc=22, duplication=77.75%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=30, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 75.00 | 0.15 | dependencies=30, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=4.14, max_cognitive=39, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 23.00 | 0.20 | vulnerabilities=11, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -89,7 +90,20 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 30 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 30 | **Vulnerabilities**: 11 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6f8-8r25-c4gc`** `gatsby` `4.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h2pm-378c-pcxx`** `gatsby-plugin-sharp` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mj46-r4gr-5x83`** `gatsby-plugin-mdx` `3.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.21` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xxjr-mmjv-4gpg`** `lodash` `4.17.21` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@babel/core` `7.16.0` (npm, `package.json`)
@@ -128,6 +142,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/gatsby-starter-medusa
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

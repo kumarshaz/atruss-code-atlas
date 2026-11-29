@@ -1,18 +1,18 @@
 {
   "repository": "grafana/alloy",
-  "sha": "c3e1ae85298ba073c112115a692f8f458a5bcb56",
+  "sha": "34196c190ff4dfeaa47ffd6e205a6d292fcdd7c2",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 2323,
-    "loc": 427279,
-    "sloc": 343822,
-    "component_count": 351,
+    "files_analyzed": 2340,
+    "loc": 434674,
+    "sloc": 349674,
+    "component_count": 349,
     "avg_cyclomatic_complexity": 3.42,
     "max_cyclomatic_complexity": 21,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.67,
     "max_cognitive_complexity": 39,
-    "duplication_pct": 0.56,
+    "duplication_pct": 0.55,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 1174,
+    "test_file_count": 1187,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -1193,7 +1193,7 @@
         "build_linux": {
           "name": "Build on Linux",
           "runs-on": "github-hosted-ubuntu-x64-large",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "strategy": {
             "matrix": {
               "os": [
@@ -1227,7 +1227,7 @@
         "build_linux_boringcrypto": {
           "name": "Build on Linux (boringcrypto)",
           "runs-on": "github-hosted-ubuntu-x64-large",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "strategy": {
             "matrix": {
               "os": [
@@ -1321,7 +1321,7 @@
         "build_freebsd": {
           "name": "Build on FreeBSD (AMD64)",
           "runs-on": "github-hosted-ubuntu-x64-large",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "steps": [
             {
               "name": "Checkout code",
@@ -1698,6 +1698,122 @@
           "gate"
         ],
         "max_blast_radius": 1
+      }
+    },
+    {
+      "id": "bump-scenarios-docs.yml",
+      "path": ".github/workflows/bump-scenarios-docs.yml",
+      "name": "Bump alloy-scenarios documentation",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "bump": {
+          "if": "github.repository == 'grafana/alloy'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "id-token": "write"
+          },
+          "steps": [
+            {
+              "name": "Generate token 🔐",
+              "uses": "grafana/shared-workflows/actions/create-github-app-token@46f48da11e78ebdba7a8747ae456b11062fac83e",
+              "id": "app-token",
+              "with": {
+                "github_app": "${{ env.ALLOYBOT_APP_NAME }}"
+              }
+            },
+            {
+              "name": "Checkout repository 🛎️",
+              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+              "with": {
+                "token": "${{ steps.app-token.outputs.token }}",
+                "ref": "${{ github.event.repository.default_branch }}",
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Checkout alloy-scenarios 🛎️",
+              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+              "with": {
+                "repository": "grafana/alloy-scenarios",
+                "token": "${{ steps.app-token.outputs.token }}",
+                "path": "alloy-scenarios",
+                "sparse-checkout": "/docs/alloy/",
+                "sparse-checkout-cone-mode": false,
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Copy the scenario tables 📋",
+              "id": "copy",
+              "run": "rm -f docs/sources/shared/scenarios/*.md\ncp alloy-scenarios/docs/alloy/*.md docs/sources/shared/scenarios/\necho \"sha=$(git -C alloy-scenarios rev-parse HEAD)\" >> \"$GITHUB_OUTPUT\"\nrm -rf alloy-scenarios\nremoved=$(git ls-files --deleted -- docs/sources/shared/scenarios | sed 's/.*/`&`/' | paste -sd, - | sed 's/,/, /g')\nif [ -n \"$removed\" ]; then\n  echo \"removed=Removed files: ${removed}. Update the page in \\`docs/sources/scenarios/\\` that includes each one. If you rename, move, or delete that page, add its old URL to \\`aliases\\` in the front matter of the page that replaces it.\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+            },
+            {
+              "name": "Create or update pull request 📝",
+              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "with": {
+                "token": "${{ steps.app-token.outputs.token }}",
+                "sign-commits": true,
+                "add-paths": "docs/sources/shared/scenarios",
+                "branch": "docs/bump-alloy-scenarios",
+                "base": "${{ github.event.repository.default_branch }}",
+                "commit-message": "docs: update alloy-scenarios index",
+                "title": "docs: update alloy-scenarios index",
+                "body": "Automated copy of the scenario tables that `grafana/alloy-scenarios` generates in `docs/alloy/`, at commit ${{ steps.copy.outputs.sha }}.\n\nalloy-scenarios validates and generates these files, so review the diff for content only. A new file is a new category: add a page in `docs/sources/scenarios/` that imports it before you merge.\n\n${{ steps.copy.outputs.removed }}\n"
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "bump",
+          "name": "bump",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'bump' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'bump' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/bump-scenarios-docs.yml",
+          "start_line": 19,
+          "end_line": 83,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "bump": 0.0
+        },
+        "pagerank": {
+          "bump": 1.0
+        },
+        "downstream_impact": {
+          "bump": []
+        },
+        "critical_nodes": [
+          "bump"
+        ],
+        "max_blast_radius": 0
       }
     },
     {
@@ -2330,58 +2446,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'check-linux-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'check-linux-boringcrypto-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'check-linux-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'check-linux-boringcrypto-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 22,
-          "end_line": 29,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-boringcrypto-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 31,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 40,
-          "end_line": 47,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-linux-boringcrypto-distroless-container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-linux-container.yml",
-          "start_line": 49,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/check-linux-container.yml",
@@ -2473,22 +2539,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'check_windows_container' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-windows-container.yml",
-          "start_line": 27,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/check-windows-container.yml",
@@ -2524,7 +2576,7 @@
       "jobs": {
         "build_windows_binary": {
           "name": "Build alloy-windows-amd64.exe",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
           },
@@ -2696,22 +2748,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'docs-ci' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'docs-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check_docs.yml",
-          "start_line": 10,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/check_docs.yml",
@@ -2858,85 +2896,6 @@
       }
     },
     {
-      "id": "depcheck.yml",
-      "path": ".github/workflows/depcheck.yml",
-      "name": "Check Dependencies",
-      "triggers": [
-        "workflow_dispatch",
-        "schedule"
-      ],
-      "jobs": {
-        "check": {
-          "name": "Check",
-          "runs-on": "ubuntu-latest",
-          "steps": [
-            {
-              "name": "Checkout code",
-              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
-              "with": {
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Invoke action",
-              "uses": "rfratto/depcheck@95f3e3d75101f21e73363c928d500a222cf03572",
-              "with": {
-                "github-token": "${{ secrets.MANAGE_ISSUES_GH_TOKEN }}"
-              }
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "check",
-          "name": "Check",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/depcheck.yml",
-          "start_line": 14,
-          "end_line": 26,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "check": 0.0
-        },
-        "pagerank": {
-          "check": 1.0
-        },
-        "downstream_impact": {
-          "check": []
-        },
-        "critical_nodes": [
-          "check"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
       "id": "deploy-pr-preview.yml",
       "path": ".github/workflows/deploy-pr-preview.yml",
       "name": "Deploy pr preview",
@@ -2980,8 +2939,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'deploy-pr-preview' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[LOW] NO_TIMEOUT: Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'deploy-pr-preview' performs deployment without upstream test gates ('needs:' block is empty)."
       ],
       "anti_patterns": [
         {
@@ -2994,17 +2952,6 @@
           "start_line": 16,
           "end_line": 41,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-pr-preview.yml",
-          "start_line": 16,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -3070,7 +3017,7 @@
           ]
         },
         "windows": {
-          "runs-on": "windows-2025",
+          "runs-on": "github-hosted-windows-x64-large",
           "steps": [
             {
               "name": "Ensure Docker is running (Docker issue workaround)",
@@ -3103,7 +3050,7 @@
         {
           "id": "windows",
           "name": "windows",
-          "runner": "windows-2025",
+          "runner": "github-hosted-windows-x64-large",
           "steps_count": 3,
           "needs": [],
           "environment": null
@@ -3127,8 +3074,8 @@
           "message": "Job 'linux' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docker-images.yml",
-          "start_line": 19,
-          "end_line": 43,
+          "start_line": 20,
+          "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3138,8 +3085,8 @@
           "message": "Job 'windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docker-images.yml",
-          "start_line": 44,
-          "end_line": 62,
+          "start_line": 45,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3195,22 +3142,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/fuzz-go-pr.yml",
-          "start_line": 9,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/fuzz-go-pr.yml",
@@ -3268,22 +3201,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'fuzz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/fuzz-go-scheduled.yml",
-          "start_line": 11,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/fuzz-go-scheduled.yml",
@@ -4646,6 +4565,10 @@
             {
               "name": "Run Alloy Lint",
               "run": "task lint:alloylint"
+            },
+            {
+              "name": "Check non-GA component tracking",
+              "run": "task lint:stabilitycheck"
             }
           ]
         },
@@ -4746,7 +4669,7 @@
           "id": "lint_go",
           "name": "Lint Go",
           "runner": "ubuntu-latest-8-cores",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         },
@@ -4796,8 +4719,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 98,
+          "end_line": 98,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -4808,7 +4731,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
           "start_line": 9,
-          "end_line": 30,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4818,8 +4741,8 @@
           "message": "Job 'govulncheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 32,
-          "end_line": 52,
+          "start_line": 35,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4829,8 +4752,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 54,
-          "end_line": 72,
+          "start_line": 57,
+          "end_line": 75,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4840,8 +4763,8 @@
           "message": "Job 'lint_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 74,
-          "end_line": 101,
+          "start_line": 77,
+          "end_line": 104,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5035,10 +4958,7 @@
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish_linux_container' performs deployment without upstream test gates ('needs:' block is empty).",
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish_linux_boringcrypto_container' performs deployment without upstream test gates ('needs:' block is empty).",
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish_windows_container' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
       ],
       "anti_patterns": [
         {
@@ -5084,39 +5004,6 @@
           "start_line": 10,
           "end_line": 19,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 10,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 21,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel-pr.yml",
-          "start_line": 32,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -5354,11 +5241,6 @@
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish_windows_container' performs deployment without upstream test gates ('needs:' block is empty).",
         "[HIGH] NO_TEST_GATE: HIGH: Job 'update_deployment_tools' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'update_deployment_tools' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -5438,61 +5320,6 @@
           "start_line": 16,
           "end_line": 23,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 16,
-          "end_line": 23,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 25,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 34,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 43,
-          "end_line": 50,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-alloy-devel.yml",
-          "start_line": 52,
-          "end_line": 59,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -5592,7 +5419,7 @@
       "jobs": {
         "publish_linux_container": {
           "name": "Publish Alloy Linux container",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
           },
@@ -7228,7 +7055,7 @@
         },
         "build_alloy": {
           "name": "Build Alloy",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
           },
@@ -7314,7 +7141,7 @@
         },
         "build_alloy_windows_installer": {
           "name": "Build Alloy Windows installer with signed executables",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
           },
@@ -7397,14 +7224,64 @@
             }
           ]
         },
+        "export_sbom": {
+          "name": "Export SBOM",
+          "runs-on": "ubuntu-latest",
+          "needs": [
+            "validate"
+          ],
+          "permissions": {
+            "id-token": "write",
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "name": "Checkout release tag 🛎️",
+              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+              "with": {
+                "ref": "${{ env.RELEASE_TAG }}",
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Get Socket API token from Vault",
+              "id": "vault-secrets",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3",
+              "with": {
+                "common_secrets": "SOCKET_API_TOKEN=socket:SOCKET_API_KEY\n"
+              }
+            },
+            {
+              "name": "Export SPDX SBOM from Socket",
+              "id": "export-sbom",
+              "uses": "grafana/shared-workflows/actions/socket-export-sbom@73f73d35ceadf46221741d45faefec0c5a990e6b",
+              "with": {
+                "socket_api_token": "${{ fromJSON(steps.vault-secrets.outputs.secrets).SOCKET_API_TOKEN }}",
+                "socket_org": "grafana",
+                "branch": "${{ env.RELEASE_TAG }}",
+                "output_file": "alloy-${{ env.RELEASE_TAG }}.spdx.json"
+              }
+            },
+            {
+              "name": "Publish SBOM artifact",
+              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "with": {
+                "name": "sbom",
+                "path": "${{ steps.export-sbom.outputs.path }}",
+                "if-no-files-found": "error"
+              }
+            }
+          ]
+        },
         "upload_release_artifacts": {
           "name": "Upload release artifacts",
-          "container": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+          "container": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
           },
           "needs": [
-            "sign_alloy_windows_installer"
+            "sign_alloy_windows_installer",
+            "export_sbom"
           ],
           "permissions": {
             "id-token": "write"
@@ -7436,6 +7313,14 @@
               "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
               "with": {
                 "name": "dist",
+                "path": "dist"
+              }
+            },
+            {
+              "name": "Download SBOM",
+              "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "with": {
+                "name": "sbom",
                 "path": "dist"
               }
             },
@@ -7573,19 +7458,30 @@
           "environment": "azure-trusted-signing"
         },
         {
+          "id": "export_sbom",
+          "name": "Export SBOM",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "validate"
+          ],
+          "environment": null
+        },
+        {
           "id": "upload_release_artifacts",
           "name": "Upload release artifacts",
           "runner": "labels:github-hosted-ubuntu-x64-large",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
-            "sign_alloy_windows_installer"
+            "sign_alloy_windows_installer",
+            "export_sbom"
           ],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 11,
-        "edge_count": 10,
+        "node_count": 12,
+        "edge_count": 12,
         "is_valid_dag": true,
         "max_depth": 5
       },
@@ -7599,15 +7495,11 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'sign_alloy_windows_installer' performs deployment without an upstream test job in its 'needs:' chain.",
         "[HIGH] NO_TEST_GATE: HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
         "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_alloy' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'sign_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'sign_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -7695,8 +7587,8 @@
           "message": "HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 244,
-          "end_line": 304,
+          "start_line": 283,
+          "end_line": 350,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7708,61 +7600,6 @@
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 21,
           "end_line": 49,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 50,
-          "end_line": 57,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 59,
-          "end_line": 66,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 68,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_linux_boringcrypto_distroless_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 77,
-          "end_line": 84,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish_windows_container' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 86,
-          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7813,11 +7650,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 244,
-          "end_line": 304,
+          "end_line": 281,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 283,
+          "end_line": 350,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -7855,30 +7703,32 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build_alloy": 0.044444,
-          "build_alloy_windows_installer": 0.066667,
+          "build_alloy": 0.027273,
+          "build_alloy_windows_installer": 0.045455,
+          "export_sbom": 0.009091,
           "publish_linux_boringcrypto_container": 0.0,
           "publish_linux_boringcrypto_distroless_container": 0.0,
           "publish_linux_container": 0.0,
           "publish_linux_distroless_container": 0.0,
           "publish_windows_container": 0.0,
-          "sign_alloy_windows": 0.066667,
-          "sign_alloy_windows_installer": 0.044444,
+          "sign_alloy_windows": 0.045455,
+          "sign_alloy_windows_installer": 0.027273,
           "upload_release_artifacts": 0.0,
           "validate": 0.0
         },
         "pagerank": {
-          "build_alloy": 0.058393,
-          "build_alloy_windows_installer": 0.136811,
-          "publish_linux_boringcrypto_container": 0.058393,
-          "publish_linux_boringcrypto_distroless_container": 0.058393,
-          "publish_linux_container": 0.058393,
-          "publish_linux_distroless_container": 0.058393,
-          "publish_windows_container": 0.058393,
-          "sign_alloy_windows": 0.100781,
-          "sign_alloy_windows_installer": 0.167435,
-          "upload_release_artifacts": 0.193467,
-          "validate": 0.051147
+          "build_alloy": 0.052281,
+          "build_alloy_windows_installer": 0.12402,
+          "export_sbom": 0.052281,
+          "publish_linux_boringcrypto_container": 0.052281,
+          "publish_linux_boringcrypto_distroless_container": 0.052281,
+          "publish_linux_container": 0.052281,
+          "publish_linux_distroless_container": 0.052281,
+          "publish_windows_container": 0.052281,
+          "sign_alloy_windows": 0.091059,
+          "sign_alloy_windows_installer": 0.152038,
+          "upload_release_artifacts": 0.220294,
+          "validate": 0.04662
         },
         "downstream_impact": {
           "build_alloy": [
@@ -7889,6 +7739,9 @@
           ],
           "build_alloy_windows_installer": [
             "sign_alloy_windows_installer",
+            "upload_release_artifacts"
+          ],
+          "export_sbom": [
             "upload_release_artifacts"
           ],
           "publish_linux_boringcrypto_container": [],
@@ -7908,6 +7761,7 @@
           "validate": [
             "build_alloy",
             "build_alloy_windows_installer",
+            "export_sbom",
             "publish_linux_boringcrypto_container",
             "publish_linux_boringcrypto_distroless_container",
             "publish_linux_container",
@@ -7919,11 +7773,12 @@
           ]
         },
         "critical_nodes": [
+          "upload_release_artifacts",
           "sign_alloy_windows_installer",
           "build_alloy_windows_installer",
-          "upload_release_artifacts",
           "sign_alloy_windows",
           "build_alloy",
+          "export_sbom",
           "publish_linux_boringcrypto_container",
           "publish_linux_boringcrypto_distroless_container",
           "publish_linux_container",
@@ -7931,7 +7786,7 @@
           "publish_windows_container",
           "validate"
         ],
-        "max_blast_radius": 10
+        "max_blast_radius": 11
       }
     },
     {
@@ -8074,22 +7929,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'submit_winget_manifest' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'submit_winget_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-winget-on-publish.yml",
-          "start_line": 10,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/release-winget-on-publish.yml",
@@ -8508,10 +8349,7 @@
         "[LOW] NO_TIMEOUT: Job 'detect_chart_changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_standard' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_distroless' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_fixture_images' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'kubernetes' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'helm' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'build_fixture_images' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -8567,39 +8405,6 @@
           "file_source": ".github/workflows/runtime-tests.yml",
           "start_line": 120,
           "end_line": 157,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 159,
-          "end_line": 163,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'kubernetes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 165,
-          "end_line": 169,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'helm' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/runtime-tests.yml",
-          "start_line": 171,
-          "end_line": 176,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -8689,7 +8494,7 @@
           "name": "Test (Full)",
           "runs-on": "ubuntu-latest-8-cores",
           "container": {
-            "image": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+            "image": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
             "volumes": [
               "/var/run/docker.sock"
             ]
@@ -8746,21 +8551,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'test_linux' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test_full.yml",
-          "start_line": 11,
-          "end_line": 12,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -8814,7 +8607,7 @@
           "name": "Test Linux system packages",
           "runs-on": "ubuntu-latest-8-cores",
           "container": {
-            "image": "grafana/alloy-build-image:v0.1.37@sha256:716ebb596222e7d046384e7bcc908ad8db8e1eaf5efb89bef3183d8c9fdf6c54",
+            "image": "grafana/alloy-build-image:v0.1.38@sha256:898a10edf691abe8c4a5bd1f03d74b72a44ab156602a56c7b4c6bd018d46ff70",
             "volumes": [
               "/var/run/docker.sock"
             ]
@@ -9113,21 +8906,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'test_linux' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test_pr.yml",
-          "start_line": 9,
-          "end_line": 10,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -9750,18 +9531,6 @@
       "line": 1
     },
     {
-      "name": "traces_assert",
-      "type": "module",
-      "file": "integration-tests/docker/common/traces_assert.go",
-      "line": 1
-    },
-    {
-      "name": "beyla_java_test",
-      "type": "module",
-      "file": "integration-tests/docker/tests/beyla-java/beyla_java_test.go",
-      "line": 1
-    },
-    {
       "name": "loki_azure_event_hubs_test",
       "type": "module",
       "file": "integration-tests/docker/tests/loki-azure-event-hubs/loki_azure_event_hubs_test.go",
@@ -9819,6 +9588,12 @@
       "name": "gcp_pubsub",
       "type": "module",
       "file": "integration-tests/k8s/deps/gcp_pubsub.go",
+      "line": 1
+    },
+    {
+      "name": "java_app",
+      "type": "module",
+      "file": "integration-tests/k8s/deps/java_app.go",
       "line": 1
     },
     {
@@ -9924,6 +9699,12 @@
       "line": 1
     },
     {
+      "name": "shared_test",
+      "type": "module",
+      "file": "integration-tests/k8s/deps/shared_test.go",
+      "line": 1
+    },
+    {
       "name": "snmpsim",
       "type": "module",
       "file": "integration-tests/k8s/deps/snmpsim.go",
@@ -10017,6 +9798,12 @@
       "name": "k8s_test",
       "type": "module",
       "file": "integration-tests/k8s/tests/beyla-ebpf/k8s_test.go",
+      "line": 1
+    },
+    {
+      "name": "k8s_test",
+      "type": "module",
+      "file": "integration-tests/k8s/tests/beyla-java/k8s_test.go",
       "line": 1
     },
     {
@@ -10308,6 +10095,12 @@
       "line": 1
     },
     {
+      "name": "cmd_run_test",
+      "type": "module",
+      "file": "internal/alloycli/cmd_run_test.go",
+      "line": 1
+    },
+    {
       "name": "cmd_tools",
       "type": "module",
       "file": "internal/alloycli/cmd_tools.go",
@@ -10440,6 +10233,48 @@
       "line": 1
     },
     {
+      "name": "classify",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/classify.go",
+      "line": 1
+    },
+    {
+      "name": "classify_test",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/classify_test.go",
+      "line": 1
+    },
+    {
+      "name": "config",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/config.go",
+      "line": 1
+    },
+    {
+      "name": "config_test",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/config_test.go",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/main.go",
+      "line": 1
+    },
+    {
+      "name": "update",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/update.go",
+      "line": 1
+    },
+    {
+      "name": "update_test",
+      "type": "module",
+      "file": "internal/cmd/stabilitycheck/update_test.go",
+      "line": 1
+    },
+    {
       "name": "component",
       "type": "module",
       "file": "internal/component/component.go",
@@ -10530,6 +10365,18 @@
       "line": 1
     },
     {
+      "name": "control_linux",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/control_linux.go",
+      "line": 1
+    },
+    {
+      "name": "control_linux_test",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/control_linux_test.go",
+      "line": 1
+    },
+    {
       "name": "exec_linux",
       "type": "module",
       "file": "internal/component/beyla/ebpf/exec_linux.go",
@@ -10545,6 +10392,12 @@
       "name": "otlp_linux",
       "type": "module",
       "file": "internal/component/beyla/ebpf/otlp_linux.go",
+      "line": 1
+    },
+    {
+      "name": "otlp_linux_test",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/otlp_linux_test.go",
       "line": 1
     },
     {
@@ -10608,6 +10461,18 @@
       "line": 1
     },
     {
+      "name": "exceptions",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/internal/config/exceptions.go",
+      "line": 1
+    },
+    {
+      "name": "exceptions_test",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/internal/config/exceptions_test.go",
+      "line": 1
+    },
+    {
       "name": "golden_test",
       "type": "module",
       "file": "internal/component/beyla/ebpf/internal/config/golden_test.go",
@@ -10665,6 +10530,12 @@
       "name": "launch_linux",
       "type": "module",
       "file": "internal/component/beyla/ebpf/internal/subprocess/launch_linux.go",
+      "line": 1
+    },
+    {
+      "name": "launch_linux_test",
+      "type": "module",
+      "file": "internal/component/beyla/ebpf/internal/subprocess/launch_linux_test.go",
       "line": 1
     },
     {
@@ -10755,6 +10626,18 @@
       "name": "rules_test",
       "type": "module",
       "file": "internal/component/common/kubernetes/rules_test.go",
+      "line": 1
+    },
+    {
+      "name": "selector",
+      "type": "module",
+      "file": "internal/component/common/logql/selector.go",
+      "line": 1
+    },
+    {
+      "name": "selector_test",
+      "type": "module",
+      "file": "internal/component/common/logql/selector_test.go",
       "line": 1
     },
     {
@@ -10950,108 +10833,6 @@
       "line": 1
     },
     {
-      "name": "endpoint",
-      "type": "module",
-      "file": "internal/component/common/loki/client/endpoint.go",
-      "line": 1
-    },
-    {
-      "name": "endpoint_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/endpoint_test.go",
-      "line": 1
-    },
-    {
-      "name": "metrics",
-      "type": "module",
-      "file": "internal/component/common/loki/client/metrics.go",
-      "line": 1
-    },
-    {
-      "name": "metrics_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/metrics_test.go",
-      "line": 1
-    },
-    {
-      "name": "shards",
-      "type": "module",
-      "file": "internal/component/common/loki/client/shards.go",
-      "line": 1
-    },
-    {
-      "name": "shards_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/shards_test.go",
-      "line": 1
-    },
-    {
-      "name": "util_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/util_test.go",
-      "line": 1
-    },
-    {
-      "name": "file",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/file.go",
-      "line": 1
-    },
-    {
-      "name": "file_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/file_test.go",
-      "line": 1
-    },
-    {
-      "name": "marker",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/marker.go",
-      "line": 1
-    },
-    {
-      "name": "marker_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/marker_test.go",
-      "line": 1
-    },
-    {
-      "name": "metrics",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/metrics.go",
-      "line": 1
-    },
-    {
-      "name": "savepoint",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/savepoint.go",
-      "line": 1
-    },
-    {
-      "name": "tracker",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/tracker.go",
-      "line": 1
-    },
-    {
-      "name": "tracker_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/internal/savepoint/tracker_test.go",
-      "line": 1
-    },
-    {
-      "name": "lokitest",
-      "type": "module",
-      "file": "internal/component/common/loki/lokitest/lokitest.go",
-      "line": 1
-    },
-    {
-      "name": "receiver",
-      "type": "module",
-      "file": "internal/component/common/loki/lokitest/receiver.go",
-      "line": 1
-    },
-    {
       "name": "@grafana/alloy-release-please-runner",
       "type": "MODULE",
       "file": "build-tools/release-please-runner/package.json",
@@ -11110,18 +10891,6 @@
       "name": "mimir",
       "type": "module",
       "file": "integration-tests/docker/configs/mimir/mimir.yaml",
-      "line": 1
-    },
-    {
-      "name": "tempo",
-      "type": "module",
-      "file": "integration-tests/docker/configs/tempo/tempo.yaml",
-      "line": 1
-    },
-    {
-      "name": "docker-compose",
-      "type": "module",
-      "file": "integration-tests/docker/tests/beyla-java/docker-compose.yaml",
       "line": 1
     },
     {
@@ -11666,24 +11435,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 52.65,
+    "overall_score": 52.62,
     "overall_grade": "F",
-    "technical_debt_score": 47.35,
-    "remediation_hours": 160.45,
+    "technical_debt_score": 47.38,
+    "remediation_hours": 163.96,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 88.48,
+        "score": 88.5,
         "grade": "B",
         "weight": 0.2,
-        "details": "avg_cc=3.42, max_cc=21, duplication=0.56%, dead_code=0"
+        "details": "avg_cc=3.42, max_cc=21, duplication=0.55%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=8, pipeline_security_findings=5"
+        "details": "vulnerabilities=17, secrets=8, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -11701,17 +11470,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.82,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2786, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=2784, outdated=0, vulnerable=10, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=61, operational_antipatterns=144, parallel_branches=True"
+        "details": "workflows=61, operational_antipatterns=117, parallel_branches=True"
       }
     }
   },
@@ -13066,7 +12835,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimist",
@@ -17178,9 +16949,9 @@
     },
     {
       "name": "github.com/DataDog/go-sqllexer",
-      "version": "0.2.4",
+      "version": "0.2.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/DataDog/go-sqllexer@0.2.4",
+      "purl": "pkg:golang/github.com/DataDog/go-sqllexer@0.2.7",
       "manifest_file": "collector/go.mod",
       "line": 264,
       "is_direct": false,
@@ -17733,13 +17504,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2022-0635",
+        "GO-2022-0646"
+      ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.47.1",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.0",
       "manifest_file": "collector/go.mod",
       "line": 307,
       "is_direct": false,
@@ -17750,9 +17524,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "version": "1.7.20",
+      "version": "1.7.27",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.20",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.27",
       "manifest_file": "collector/go.mod",
       "line": 308,
       "is_direct": false,
@@ -17763,9 +17537,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.6",
+      "version": "1.33.21",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.21",
       "manifest_file": "collector/go.mod",
       "line": 309,
       "is_direct": false,
@@ -17776,9 +17550,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.20.6",
+      "version": "1.21.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.3",
       "manifest_file": "collector/go.mod",
       "line": 310,
       "is_direct": false,
@@ -17789,9 +17563,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.1",
+      "version": "1.20.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.9",
       "manifest_file": "collector/go.mod",
       "line": 311,
       "is_direct": false,
@@ -17828,9 +17602,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.4",
+      "version": "1.5.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.12",
       "manifest_file": "collector/go.mod",
       "line": 314,
       "is_direct": false,
@@ -17841,9 +17615,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.4",
+      "version": "2.8.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.12",
       "manifest_file": "collector/go.mod",
       "line": 315,
       "is_direct": false,
@@ -17854,9 +17628,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.4",
+      "version": "1.5.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.12",
       "manifest_file": "collector/go.mod",
       "line": 316,
       "is_direct": false,
@@ -18023,9 +17797,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.19",
+      "version": "1.13.25",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.25",
       "manifest_file": "collector/go.mod",
       "line": 329,
       "is_direct": false,
@@ -18036,9 +17810,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-      "version": "1.11.5",
+      "version": "1.11.13",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.13",
       "manifest_file": "collector/go.mod",
       "line": 330,
       "is_direct": false,
@@ -18062,9 +17836,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.4",
+      "version": "1.14.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.12",
       "manifest_file": "collector/go.mod",
       "line": 332,
       "is_direct": false,
@@ -18075,9 +17849,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-      "version": "1.20.4",
+      "version": "1.20.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.12",
       "manifest_file": "collector/go.mod",
       "line": 333,
       "is_direct": false,
@@ -18153,9 +17927,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-      "version": "1.113.4",
+      "version": "1.116.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.113.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.116.0",
       "manifest_file": "collector/go.mod",
       "line": 339,
       "is_direct": false,
@@ -18179,9 +17953,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/servicediscovery",
-      "version": "1.49.1",
+      "version": "1.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/servicediscovery@1.49.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/servicediscovery@1.50.0",
       "manifest_file": "collector/go.mod",
       "line": 341,
       "is_direct": false,
@@ -18205,9 +17979,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.10.1",
+      "version": "1.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.10.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.0",
       "manifest_file": "collector/go.mod",
       "line": 343,
       "is_direct": false,
@@ -18231,9 +18005,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.38.1",
+      "version": "1.39.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.38.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.5",
       "manifest_file": "collector/go.mod",
       "line": 345,
       "is_direct": false,
@@ -18244,9 +18018,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.43.1",
+      "version": "1.44.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.43.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.5",
       "manifest_file": "collector/go.mod",
       "line": 346,
       "is_direct": false,
@@ -18270,9 +18044,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.51.1",
+      "version": "1.53.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.51.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.0",
       "manifest_file": "collector/go.mod",
       "line": 348,
       "is_direct": false,
@@ -18283,9 +18057,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.2",
+      "version": "1.28.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.2",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.9",
       "manifest_file": "collector/go.mod",
       "line": 349,
       "is_direct": false,
@@ -18400,9 +18174,9 @@
     },
     {
       "name": "github.com/bmatcuk/doublestar/v4",
-      "version": "4.10.2",
+      "version": "4.10.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/bmatcuk/doublestar/v4@4.10.2",
+      "purl": "pkg:golang/github.com/bmatcuk/doublestar/v4@4.10.7",
       "manifest_file": "collector/go.mod",
       "line": 358,
       "is_direct": false,
@@ -18998,9 +18772,9 @@
     },
     {
       "name": "github.com/dimchansky/utfbom",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/dimchansky/utfbom@1.1.1",
+      "purl": "pkg:golang/github.com/dimchansky/utfbom@1.2.0",
       "manifest_file": "collector/go.mod",
       "line": 404,
       "is_direct": false,
@@ -20012,9 +19786,9 @@
     },
     {
       "name": "github.com/go-sql-driver/mysql",
-      "version": "1.10.1",
+      "version": "1.10.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.2",
       "manifest_file": "collector/go.mod",
       "line": 482,
       "is_direct": false,
@@ -20623,9 +20397,9 @@
     },
     {
       "name": "github.com/grafana/ckit",
-      "version": "0.0.0-20260226120531-bbed30d6364e",
+      "version": "0.0.0-20261125111442-36139162a68a",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20260226120531-bbed30d6364e",
+      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261125111442-36139162a68a",
       "manifest_file": "collector/go.mod",
       "line": 529,
       "is_direct": false,
@@ -20801,7 +20575,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-497x-rrr9-68jp",
+        "GO-2026-5115"
+      ]
     },
     {
       "name": "github.com/grafana/otel-profiling-go",
@@ -21897,9 +21674,9 @@
     },
     {
       "name": "github.com/klauspost/compress",
-      "version": "1.20.3",
+      "version": "1.20.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.3",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.5",
       "manifest_file": "collector/go.mod",
       "line": 627,
       "is_direct": false,
@@ -22846,9 +22623,9 @@
     },
     {
       "name": "github.com/ohler55/ojg",
-      "version": "1.28.2",
+      "version": "1.28.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/ohler55/ojg@1.28.2",
+      "purl": "pkg:golang/github.com/ohler55/ojg@1.28.9",
       "manifest_file": "collector/go.mod",
       "line": 700,
       "is_direct": false,
@@ -24692,9 +24469,9 @@
     },
     {
       "name": "github.com/rogpeppe/go-internal",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/rogpeppe/go-internal@1.15.0",
+      "purl": "pkg:golang/github.com/rogpeppe/go-internal@1.16.0",
       "manifest_file": "collector/go.mod",
       "line": 842,
       "is_direct": false,
@@ -25718,25 +25495,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/xdg-go/pbkdf2",
-      "version": "1.0.0",
+      "name": "github.com/xdg-go/scram",
+      "version": "1.4.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/xdg-go/pbkdf2@1.0.0",
+      "purl": "pkg:golang/github.com/xdg-go/scram@1.4.0",
       "manifest_file": "collector/go.mod",
       "line": 921,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/xdg-go/scram",
-      "version": "1.2.0",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/xdg-go/scram@1.2.0",
-      "manifest_file": "collector/go.mod",
-      "line": 922,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25749,7 +25513,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg-go/stringprep@1.0.4",
       "manifest_file": "collector/go.mod",
-      "line": 923,
+      "line": 922,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25762,7 +25526,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg/scram@1.0.5",
       "manifest_file": "collector/go.mod",
-      "line": 924,
+      "line": 923,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25775,7 +25539,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg/stringprep@1.0.3",
       "manifest_file": "collector/go.mod",
-      "line": 925,
+      "line": 924,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25788,7 +25552,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xhit/go-str2duration/v2@2.1.0",
       "manifest_file": "collector/go.mod",
-      "line": 926,
+      "line": 925,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25801,7 +25565,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xo/dburl@0.24.2",
       "manifest_file": "collector/go.mod",
-      "line": 927,
+      "line": 926,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25814,7 +25578,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xo/terminfo@1.0.0",
       "manifest_file": "collector/go.mod",
-      "line": 928,
+      "line": 927,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25827,7 +25591,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/youmark/pkcs8@0.0.0-20240726163527-a2c0da244d78",
       "manifest_file": "collector/go.mod",
-      "line": 929,
+      "line": 928,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25840,7 +25604,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/yusufpapurcu/wmi@1.2.4",
       "manifest_file": "collector/go.mod",
-      "line": 930,
+      "line": 929,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25853,7 +25617,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/zeebo/xxh3@1.1.0",
       "manifest_file": "collector/go.mod",
-      "line": 931,
+      "line": 930,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25866,7 +25630,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/zricethezav/gitleaks/v8@8.30.1",
       "manifest_file": "collector/go.mod",
-      "line": 932,
+      "line": 931,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25879,7 +25643,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/bbolt@1.5.0",
       "manifest_file": "collector/go.mod",
-      "line": 933,
+      "line": 932,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25892,7 +25656,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/api/v3@3.7.1",
       "manifest_file": "collector/go.mod",
-      "line": 934,
+      "line": 933,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25905,7 +25669,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/client/pkg/v3@3.7.1",
       "manifest_file": "collector/go.mod",
-      "line": 935,
+      "line": 934,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25918,7 +25682,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/client/v3@3.7.1",
       "manifest_file": "collector/go.mod",
-      "line": 936,
+      "line": 935,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25931,7 +25695,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.mongodb.org/mongo-driver@1.17.9",
       "manifest_file": "collector/go.mod",
-      "line": 937,
+      "line": 936,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25944,7 +25708,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opencensus.io@0.24.0",
       "manifest_file": "collector/go.mod",
-      "line": 938,
+      "line": 937,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25957,7 +25721,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
       "manifest_file": "collector/go.mod",
-      "line": 939,
+      "line": 938,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25970,7 +25734,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/client@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 940,
+      "line": 939,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25983,7 +25747,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/component/componentstatus@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 941,
+      "line": 940,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -25996,7 +25760,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/component/componenttest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 942,
+      "line": 941,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26009,7 +25773,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configauth@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 943,
+      "line": 942,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26022,7 +25786,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configcompression@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 944,
+      "line": 943,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26035,7 +25799,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configgrpc@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 945,
+      "line": 944,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26048,7 +25812,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/confighttp@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 946,
+      "line": 945,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26061,7 +25825,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configmiddleware@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 947,
+      "line": 946,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26074,7 +25838,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/confignet@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 948,
+      "line": 947,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26087,7 +25851,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configopaque@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 949,
+      "line": 948,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26100,7 +25864,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configoptional@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 950,
+      "line": 949,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26113,7 +25877,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configretry@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 951,
+      "line": 950,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26126,7 +25890,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configtelemetry@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 952,
+      "line": 951,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26139,7 +25903,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configtls@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 953,
+      "line": 952,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26152,7 +25916,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/confmap/xconfmap@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 954,
+      "line": 953,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26165,7 +25929,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/connector/connectortest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 955,
+      "line": 954,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26178,7 +25942,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/connector/xconnector@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 956,
+      "line": 955,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26191,7 +25955,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 957,
+      "line": 956,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26204,7 +25968,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/consumererror@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 958,
+      "line": 957,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26217,7 +25981,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/consumererror/xconsumererror@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 959,
+      "line": 958,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26230,7 +25994,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/consumertest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 960,
+      "line": 959,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26243,7 +26007,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/xconsumer@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 961,
+      "line": 960,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26256,7 +26020,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/exporterhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 962,
+      "line": 961,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26269,7 +26033,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/exporterhelper/xexporterhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 963,
+      "line": 962,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26282,7 +26046,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/exportertest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 964,
+      "line": 963,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26295,7 +26059,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/xexporter@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 965,
+      "line": 964,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26308,7 +26072,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensionauth@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 966,
+      "line": 965,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26321,7 +26085,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensioncapabilities@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 967,
+      "line": 966,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26334,7 +26098,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensionmiddleware@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 968,
+      "line": 967,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26347,7 +26111,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensiontest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 969,
+      "line": 968,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26360,7 +26124,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/xextension@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 970,
+      "line": 969,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26373,7 +26137,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 971,
+      "line": 970,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26386,7 +26150,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/filter@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 972,
+      "line": 971,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26399,7 +26163,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/componentalias@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 973,
+      "line": 972,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26412,7 +26176,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/fanoutconsumer@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 974,
+      "line": 973,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26425,7 +26189,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/memorylimiter@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 975,
+      "line": 974,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26438,7 +26202,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/sharedcomponent@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 976,
+      "line": 975,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26451,7 +26215,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/statusutil@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 977,
+      "line": 976,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26464,7 +26228,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/telemetry@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 978,
+      "line": 977,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26477,7 +26241,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 979,
+      "line": 978,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26490,7 +26254,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/pprofile@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 980,
+      "line": 979,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26503,7 +26267,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/testdata@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 981,
+      "line": 980,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26516,7 +26280,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/xpdata@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 982,
+      "line": 981,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26529,7 +26293,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pipeline@1.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 983,
+      "line": 982,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26542,7 +26306,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pipeline/xpipeline@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 984,
+      "line": 983,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26555,7 +26319,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processorhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 985,
+      "line": 984,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26568,7 +26332,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processorhelper/xprocessorhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 986,
+      "line": 985,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26581,7 +26345,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processortest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 987,
+      "line": 986,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26594,7 +26358,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/xprocessor@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 988,
+      "line": 987,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26607,7 +26371,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/receiverhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 989,
+      "line": 988,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26620,7 +26384,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/receivertest@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 990,
+      "line": 989,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26633,7 +26397,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/xreceiver@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 991,
+      "line": 990,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26646,7 +26410,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/scraper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 992,
+      "line": 991,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26659,7 +26423,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/scraper/scraperhelper@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 993,
+      "line": 992,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26672,7 +26436,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/semconv@0.128.1-0.20250610090210-188191247685",
       "manifest_file": "collector/go.mod",
-      "line": 994,
+      "line": 993,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26685,7 +26449,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/service/hostcapabilities@0.164.0",
       "manifest_file": "collector/go.mod",
-      "line": 995,
+      "line": 994,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26698,7 +26462,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/otelzap@0.21.0",
       "manifest_file": "collector/go.mod",
-      "line": 996,
+      "line": 995,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26711,7 +26475,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@0.71.0",
       "manifest_file": "collector/go.mod",
-      "line": 997,
+      "line": 996,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26724,7 +26488,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/ec2/v2@2.6.0",
       "manifest_file": "collector/go.mod",
-      "line": 998,
+      "line": 997,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26737,7 +26501,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/ecs@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 999,
+      "line": 998,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26750,7 +26514,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/eks@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1000,
+      "line": 999,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26763,7 +26527,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/elasticbeanstalk@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1001,
+      "line": 1000,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26776,7 +26540,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azureappservice@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1002,
+      "line": 1001,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26789,7 +26553,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurecontainerapps@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1003,
+      "line": 1002,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26802,7 +26566,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurefunctions@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1004,
+      "line": 1003,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26815,7 +26579,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurevm@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1005,
+      "line": 1004,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26828,7 +26592,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/gcp@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1006,
+      "line": 1005,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26841,7 +26605,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/hetzner@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1007,
+      "line": 1006,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26854,7 +26618,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/ibmcloud/vpc@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1008,
+      "line": 1007,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26867,7 +26631,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/kubeadm@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1009,
+      "line": 1008,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26880,7 +26644,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/vultr@0.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1010,
+      "line": 1009,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26893,7 +26657,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@0.71.0",
       "manifest_file": "collector/go.mod",
-      "line": 1011,
+      "line": 1010,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26906,7 +26670,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/github.com/gorilla/mux/otelmux@0.45.0",
       "manifest_file": "collector/go.mod",
-      "line": 1012,
+      "line": 1011,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26919,7 +26683,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@0.71.0",
       "manifest_file": "collector/go.mod",
-      "line": 1013,
+      "line": 1012,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26932,7 +26696,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace@0.71.0",
       "manifest_file": "collector/go.mod",
-      "line": 1014,
+      "line": 1013,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26945,7 +26709,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.72.0",
       "manifest_file": "collector/go.mod",
-      "line": 1015,
+      "line": 1014,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26958,7 +26722,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/otelconf@0.27.0",
       "manifest_file": "collector/go.mod",
-      "line": 1016,
+      "line": 1015,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26971,7 +26735,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@0.72.0",
       "manifest_file": "collector/go.mod",
-      "line": 1017,
+      "line": 1016,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26984,7 +26748,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1018,
+      "line": 1017,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -26997,7 +26761,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1019,
+      "line": 1018,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27010,7 +26774,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1020,
+      "line": 1019,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27023,7 +26787,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1021,
+      "line": 1020,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27036,7 +26800,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/samplers/jaegerremote@0.37.3",
       "manifest_file": "collector/go.mod",
-      "line": 1022,
+      "line": 1021,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27049,7 +26813,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/zpages@0.70.0",
       "manifest_file": "collector/go.mod",
-      "line": 1023,
+      "line": 1022,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27062,7 +26826,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/ebpf-profiler@0.0.0-00010101000000-000000000000",
       "manifest_file": "collector/go.mod",
-      "line": 1024,
+      "line": 1023,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27075,7 +26839,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1025,
+      "line": 1024,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27088,7 +26852,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger@1.17.0",
       "manifest_file": "collector/go.mod",
-      "line": 1026,
+      "line": 1025,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27101,7 +26865,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@0.23.0",
       "manifest_file": "collector/go.mod",
-      "line": 1027,
+      "line": 1026,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27114,7 +26878,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@0.23.0",
       "manifest_file": "collector/go.mod",
-      "line": 1028,
+      "line": 1027,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27127,7 +26891,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1029,
+      "line": 1028,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27140,7 +26904,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1030,
+      "line": 1029,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27153,7 +26917,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1031,
+      "line": 1030,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27166,7 +26930,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1032,
+      "line": 1031,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27179,7 +26943,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1033,
+      "line": 1032,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27192,7 +26956,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@0.69.0",
       "manifest_file": "collector/go.mod",
-      "line": 1034,
+      "line": 1033,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27205,7 +26969,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@0.23.0",
       "manifest_file": "collector/go.mod",
-      "line": 1035,
+      "line": 1034,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27218,7 +26982,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1036,
+      "line": 1035,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27231,7 +26995,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1037,
+      "line": 1036,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27244,7 +27008,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1038,
+      "line": 1037,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27257,7 +27021,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1039,
+      "line": 1038,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27270,7 +27034,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1040,
+      "line": 1039,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27283,7 +27047,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1041,
+      "line": 1040,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27296,7 +27060,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1042,
+      "line": 1041,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27309,7 +27073,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
       "manifest_file": "collector/go.mod",
-      "line": 1043,
+      "line": 1042,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27322,7 +27086,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.1",
       "manifest_file": "collector/go.mod",
-      "line": 1044,
+      "line": 1043,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27335,7 +27099,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/proto/otlp/processcontext/v1development@0.4.0",
       "manifest_file": "collector/go.mod",
-      "line": 1045,
+      "line": 1044,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27348,7 +27112,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/atomic@1.12.0",
       "manifest_file": "collector/go.mod",
-      "line": 1046,
+      "line": 1045,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27361,7 +27125,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/dig@1.19.0",
       "manifest_file": "collector/go.mod",
-      "line": 1047,
+      "line": 1046,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27374,7 +27138,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/fx@1.24.0",
       "manifest_file": "collector/go.mod",
-      "line": 1048,
+      "line": 1047,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27387,7 +27151,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/goleak@1.3.0",
       "manifest_file": "collector/go.mod",
-      "line": 1049,
+      "line": 1048,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27400,7 +27164,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/mock@0.6.0",
       "manifest_file": "collector/go.mod",
-      "line": 1050,
+      "line": 1049,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27413,7 +27177,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/multierr@1.11.0",
       "manifest_file": "collector/go.mod",
-      "line": 1051,
+      "line": 1050,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27426,7 +27190,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/zap/exp@0.3.0",
       "manifest_file": "collector/go.mod",
-      "line": 1052,
+      "line": 1051,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27439,7 +27203,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
       "manifest_file": "collector/go.mod",
-      "line": 1053,
+      "line": 1052,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27448,11 +27212,11 @@
     },
     {
       "name": "go.yaml.in/yaml/v3",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.6",
       "manifest_file": "collector/go.mod",
-      "line": 1054,
+      "line": 1053,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27465,7 +27229,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v4@4.0.0-rc.6",
       "manifest_file": "collector/go.mod",
-      "line": 1055,
+      "line": 1054,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27478,7 +27242,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go4.org@0.0.0-20230225012048-214862532bf5",
       "manifest_file": "collector/go.mod",
-      "line": 1056,
+      "line": 1055,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27491,7 +27255,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go4.org/netipx@0.0.0-20260823151212-3075585bcbeb",
       "manifest_file": "collector/go.mod",
-      "line": 1057,
+      "line": 1056,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27504,7 +27268,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/arch@0.31.0",
       "manifest_file": "collector/go.mod",
-      "line": 1058,
+      "line": 1057,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27513,11 +27277,11 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.58.0",
+      "version": "0.59.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
       "manifest_file": "collector/go.mod",
-      "line": 1059,
+      "line": 1058,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27530,7 +27294,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/crypto/x509roots/fallback@0.0.0-20240208163226-62c9f1799c91",
       "manifest_file": "collector/go.mod",
-      "line": 1060,
+      "line": 1059,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27543,7 +27307,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/exp@0.0.0-20260908205506-85c1c2202aba",
       "manifest_file": "collector/go.mod",
-      "line": 1061,
+      "line": 1060,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27556,7 +27320,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/mod@0.42.0",
       "manifest_file": "collector/go.mod",
-      "line": 1062,
+      "line": 1061,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27569,7 +27333,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "manifest_file": "collector/go.mod",
-      "line": 1063,
+      "line": 1062,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27582,7 +27346,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
       "manifest_file": "collector/go.mod",
-      "line": 1064,
+      "line": 1063,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27591,11 +27355,11 @@
     },
     {
       "name": "golang.org/x/sync",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sync@0.24.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "manifest_file": "collector/go.mod",
-      "line": 1065,
+      "line": 1064,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27604,11 +27368,11 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "collector/go.mod",
-      "line": 1066,
+      "line": 1065,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27621,7 +27385,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/telemetry@0.0.0-20261009151841-97e8ea77aa2a",
       "manifest_file": "collector/go.mod",
-      "line": 1067,
+      "line": 1066,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27630,11 +27394,11 @@
     },
     {
       "name": "golang.org/x/term",
-      "version": "0.47.0",
+      "version": "0.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/term@0.47.0",
+      "purl": "pkg:golang/golang.org/x/term@0.48.0",
       "manifest_file": "collector/go.mod",
-      "line": 1068,
+      "line": 1067,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27643,11 +27407,11 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.43.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "collector/go.mod",
-      "line": 1069,
+      "line": 1068,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27660,7 +27424,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/time@0.16.0",
       "manifest_file": "collector/go.mod",
-      "line": 1070,
+      "line": 1069,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27673,7 +27437,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/tools@0.52.0",
       "manifest_file": "collector/go.mod",
-      "line": 1071,
+      "line": 1070,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27686,7 +27450,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/xerrors@0.0.0-20240903120638-7835f813f4da",
       "manifest_file": "collector/go.mod",
-      "line": 1072,
+      "line": 1071,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27699,7 +27463,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/jsonpatch/v2@2.4.0",
       "manifest_file": "collector/go.mod",
-      "line": 1073,
+      "line": 1072,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27712,7 +27476,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gonum.org/v1/gonum@0.17.0",
       "manifest_file": "collector/go.mod",
-      "line": 1074,
+      "line": 1073,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27725,7 +27489,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/api@0.304.0",
       "manifest_file": "collector/go.mod",
-      "line": 1075,
+      "line": 1074,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27738,7 +27502,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20260908043556-f8649ddbbfe6",
       "manifest_file": "collector/go.mod",
-      "line": 1076,
+      "line": 1075,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27751,7 +27515,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260928230214-8a89bd6388cc",
       "manifest_file": "collector/go.mod",
-      "line": 1077,
+      "line": 1076,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27764,7 +27528,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261005182115-fad411399dd8",
       "manifest_file": "collector/go.mod",
-      "line": 1078,
+      "line": 1077,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27777,7 +27541,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/grpc@1.84.0",
       "manifest_file": "collector/go.mod",
-      "line": 1079,
+      "line": 1078,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27790,7 +27554,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
       "manifest_file": "collector/go.mod",
-      "line": 1080,
+      "line": 1079,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27803,7 +27567,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/alecthomas/kingpin.v2@2.2.6",
       "manifest_file": "collector/go.mod",
-      "line": 1081,
+      "line": 1080,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27816,7 +27580,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/evanphx/json-patch.v4@4.13.0",
       "manifest_file": "collector/go.mod",
-      "line": 1082,
+      "line": 1081,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27829,7 +27593,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/inf.v0@0.9.1",
       "manifest_file": "collector/go.mod",
-      "line": 1083,
+      "line": 1082,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27842,7 +27606,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/ini.v1@1.67.3",
       "manifest_file": "collector/go.mod",
-      "line": 1084,
+      "line": 1083,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27855,7 +27619,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/natefinch/lumberjack.v2@2.2.1",
       "manifest_file": "collector/go.mod",
-      "line": 1085,
+      "line": 1084,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27868,7 +27632,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/telebot.v3@3.3.8",
       "manifest_file": "collector/go.mod",
-      "line": 1086,
+      "line": 1085,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27881,7 +27645,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/warnings.v0@0.1.2",
       "manifest_file": "collector/go.mod",
-      "line": 1087,
+      "line": 1086,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27894,7 +27658,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/yaml.v2@2.4.0",
       "manifest_file": "collector/go.mod",
-      "line": 1088,
+      "line": 1087,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27907,7 +27671,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/yaml.v3@3.0.1",
       "manifest_file": "collector/go.mod",
-      "line": 1089,
+      "line": 1088,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27920,7 +27684,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gotest.tools/gotestsum@1.13.0",
       "manifest_file": "collector/go.mod",
-      "line": 1090,
+      "line": 1089,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27933,7 +27697,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/howett.net/plist@1.0.0",
       "manifest_file": "collector/go.mod",
-      "line": 1091,
+      "line": 1090,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27946,7 +27710,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/api@0.37.1",
       "manifest_file": "collector/go.mod",
-      "line": 1092,
+      "line": 1091,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27959,7 +27723,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.0",
       "manifest_file": "collector/go.mod",
-      "line": 1093,
+      "line": 1092,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27972,7 +27736,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/apimachinery@0.37.1",
       "manifest_file": "collector/go.mod",
-      "line": 1094,
+      "line": 1093,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27985,7 +27749,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/client-go@0.37.1",
       "manifest_file": "collector/go.mod",
-      "line": 1095,
+      "line": 1094,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27998,7 +27762,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/component-base@0.37.1",
       "manifest_file": "collector/go.mod",
-      "line": 1096,
+      "line": 1095,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28011,7 +27775,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/klog/v2@2.140.0",
       "manifest_file": "collector/go.mod",
-      "line": 1097,
+      "line": 1096,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28024,7 +27788,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
       "manifest_file": "collector/go.mod",
-      "line": 1098,
+      "line": 1097,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28037,7 +27801,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/kubelet@0.37.1",
       "manifest_file": "collector/go.mod",
-      "line": 1099,
+      "line": 1098,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28050,7 +27814,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/utils@0.0.0-20260707023825-cf1189d6abe3",
       "manifest_file": "collector/go.mod",
-      "line": 1100,
+      "line": 1099,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28063,7 +27827,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.2",
       "manifest_file": "collector/go.mod",
-      "line": 1101,
+      "line": 1100,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28076,7 +27840,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/json@0.0.0-20260909141634-11ed52e25bc5",
       "manifest_file": "collector/go.mod",
-      "line": 1102,
+      "line": 1101,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28089,7 +27853,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/randfill@1.0.0",
       "manifest_file": "collector/go.mod",
-      "line": 1103,
+      "line": 1102,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28102,7 +27866,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
       "manifest_file": "collector/go.mod",
-      "line": 1104,
+      "line": 1103,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28115,7 +27879,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/yaml@1.6.0",
       "manifest_file": "collector/go.mod",
-      "line": 1105,
+      "line": 1104,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28215,9 +27979,9 @@
     },
     {
       "name": "github.com/DataDog/go-sqllexer",
-      "version": "0.2.4",
+      "version": "0.2.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/DataDog/go-sqllexer@0.2.4",
+      "purl": "pkg:golang/github.com/DataDog/go-sqllexer@0.2.7",
       "manifest_file": "go.mod",
       "line": 17,
       "is_direct": true,
@@ -28358,9 +28122,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.47.1",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.0",
       "manifest_file": "go.mod",
       "line": 28,
       "is_direct": true,
@@ -28371,9 +28135,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.6",
+      "version": "1.33.21",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.21",
       "manifest_file": "go.mod",
       "line": 29,
       "is_direct": true,
@@ -28384,9 +28148,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.1",
+      "version": "1.20.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.9",
       "manifest_file": "go.mod",
       "line": 30,
       "is_direct": true,
@@ -28397,9 +28161,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-      "version": "1.113.4",
+      "version": "1.116.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.113.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.116.0",
       "manifest_file": "go.mod",
       "line": 31,
       "is_direct": true,
@@ -28410,9 +28174,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/servicediscovery",
-      "version": "1.49.1",
+      "version": "1.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/servicediscovery@1.49.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/servicediscovery@1.50.0",
       "manifest_file": "go.mod",
       "line": 32,
       "is_direct": true,
@@ -28436,9 +28200,9 @@
     },
     {
       "name": "github.com/bmatcuk/doublestar/v4",
-      "version": "4.10.2",
+      "version": "4.10.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/bmatcuk/doublestar/v4@4.10.2",
+      "purl": "pkg:golang/github.com/bmatcuk/doublestar/v4@4.10.7",
       "manifest_file": "go.mod",
       "line": 34,
       "is_direct": true,
@@ -28566,9 +28330,9 @@
     },
     {
       "name": "github.com/dimchansky/utfbom",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/dimchansky/utfbom@1.1.1",
+      "purl": "pkg:golang/github.com/dimchansky/utfbom@1.2.0",
       "manifest_file": "go.mod",
       "line": 44,
       "is_direct": true,
@@ -28735,9 +28499,9 @@
     },
     {
       "name": "github.com/go-sql-driver/mysql",
-      "version": "1.10.1",
+      "version": "1.10.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.2",
       "manifest_file": "go.mod",
       "line": 57,
       "is_direct": true,
@@ -28917,9 +28681,9 @@
     },
     {
       "name": "github.com/grafana/ckit",
-      "version": "0.0.0-20260226120531-bbed30d6364e",
+      "version": "0.0.0-20261125111442-36139162a68a",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20260226120531-bbed30d6364e",
+      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261125111442-36139162a68a",
       "manifest_file": "go.mod",
       "line": 71,
       "is_direct": true,
@@ -29043,7 +28807,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-497x-rrr9-68jp",
+        "GO-2026-5115"
+      ]
     },
     {
       "name": "github.com/grafana/pyroscope-go/godeltaprof",
@@ -29359,9 +29126,9 @@
     },
     {
       "name": "github.com/jaswdr/faker/v2",
-      "version": "2.9.1",
+      "version": "2.10.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/jaswdr/faker/v2@2.9.1",
+      "purl": "pkg:golang/github.com/jaswdr/faker/v2@2.10.0",
       "manifest_file": "go.mod",
       "line": 105,
       "is_direct": true,
@@ -29411,9 +29178,9 @@
     },
     {
       "name": "github.com/klauspost/compress",
-      "version": "1.20.3",
+      "version": "1.20.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.3",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.5",
       "manifest_file": "go.mod",
       "line": 109,
       "is_direct": true,
@@ -30945,9 +30712,9 @@
     },
     {
       "name": "github.com/rogpeppe/go-internal",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/rogpeppe/go-internal@1.15.0",
+      "purl": "pkg:golang/github.com/rogpeppe/go-internal@1.16.0",
       "manifest_file": "go.mod",
       "line": 227,
       "is_direct": true,
@@ -31179,9 +30946,9 @@
     },
     {
       "name": "github.com/xdg-go/scram",
-      "version": "1.2.0",
+      "version": "1.4.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/xdg-go/scram@1.2.0",
+      "purl": "pkg:golang/github.com/xdg-go/scram@1.4.0",
       "manifest_file": "go.mod",
       "line": 245,
       "is_direct": true,
@@ -32011,9 +31778,9 @@
     },
     {
       "name": "go.yaml.in/yaml/v3",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.6",
       "manifest_file": "go.mod",
       "line": 309,
       "is_direct": true,
@@ -32024,9 +31791,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.58.0",
+      "version": "0.59.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
       "manifest_file": "go.mod",
       "line": 310,
       "is_direct": true,
@@ -32089,9 +31856,9 @@
     },
     {
       "name": "golang.org/x/sync",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sync@0.24.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "manifest_file": "go.mod",
       "line": 315,
       "is_direct": true,
@@ -32102,9 +31869,9 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "go.mod",
       "line": 316,
       "is_direct": true,
@@ -32115,9 +31882,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.43.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "go.mod",
       "line": 317,
       "is_direct": true,
@@ -34724,13 +34491,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2022-0635",
+        "GO-2022-0646"
+      ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "version": "1.7.20",
+      "version": "1.7.27",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.20",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.27",
       "manifest_file": "go.mod",
       "line": 521,
       "is_direct": false,
@@ -34741,9 +34511,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.20.6",
+      "version": "1.21.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.3",
       "manifest_file": "go.mod",
       "line": 522,
       "is_direct": false,
@@ -34780,9 +34550,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.4",
+      "version": "1.5.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.12",
       "manifest_file": "go.mod",
       "line": 525,
       "is_direct": false,
@@ -34793,9 +34563,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.4",
+      "version": "2.8.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.12",
       "manifest_file": "go.mod",
       "line": 526,
       "is_direct": false,
@@ -34806,9 +34576,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.4",
+      "version": "1.5.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.12",
       "manifest_file": "go.mod",
       "line": 527,
       "is_direct": false,
@@ -34975,9 +34745,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.19",
+      "version": "1.13.25",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.25",
       "manifest_file": "go.mod",
       "line": 540,
       "is_direct": false,
@@ -34988,9 +34758,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-      "version": "1.11.5",
+      "version": "1.11.13",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.13",
       "manifest_file": "go.mod",
       "line": 541,
       "is_direct": false,
@@ -35014,9 +34784,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.4",
+      "version": "1.14.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.12",
       "manifest_file": "go.mod",
       "line": 543,
       "is_direct": false,
@@ -35027,9 +34797,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-      "version": "1.20.4",
+      "version": "1.20.12",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.12",
       "manifest_file": "go.mod",
       "line": 544,
       "is_direct": false,
@@ -35131,9 +34901,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.10.1",
+      "version": "1.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.10.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.0",
       "manifest_file": "go.mod",
       "line": 552,
       "is_direct": false,
@@ -35157,9 +34927,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.38.1",
+      "version": "1.39.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.38.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.5",
       "manifest_file": "go.mod",
       "line": 554,
       "is_direct": false,
@@ -35170,9 +34940,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.43.1",
+      "version": "1.44.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.43.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.5",
       "manifest_file": "go.mod",
       "line": 555,
       "is_direct": false,
@@ -35196,9 +34966,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.51.1",
+      "version": "1.53.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.51.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.0",
       "manifest_file": "go.mod",
       "line": 557,
       "is_direct": false,
@@ -35209,9 +34979,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.2",
+      "version": "1.28.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.2",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.9",
       "manifest_file": "go.mod",
       "line": 558,
       "is_direct": false,
@@ -38914,9 +38684,9 @@
     },
     {
       "name": "github.com/ohler55/ojg",
-      "version": "1.28.2",
+      "version": "1.28.9",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/ohler55/ojg@1.28.2",
+      "purl": "pkg:golang/github.com/ohler55/ojg@1.28.9",
       "manifest_file": "go.mod",
       "line": 843,
       "is_direct": false,
@@ -40811,25 +40581,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/xdg-go/pbkdf2",
-      "version": "1.0.0",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/xdg-go/pbkdf2@1.0.0",
-      "manifest_file": "go.mod",
-      "line": 989,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "github.com/xdg-go/stringprep",
       "version": "1.0.4",
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg-go/stringprep@1.0.4",
       "manifest_file": "go.mod",
-      "line": 990,
+      "line": 989,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40842,7 +40599,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg/scram@1.0.5",
       "manifest_file": "go.mod",
-      "line": 991,
+      "line": 990,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40855,7 +40612,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xdg/stringprep@1.0.3",
       "manifest_file": "go.mod",
-      "line": 992,
+      "line": 991,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40868,7 +40625,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xeipuuv/gojsonpointer@0.0.0-20190905194746-02993c407bfb",
       "manifest_file": "go.mod",
-      "line": 993,
+      "line": 992,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40881,7 +40638,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xeipuuv/gojsonreference@0.0.0-20180127040603-bd5ef7bd5415",
       "manifest_file": "go.mod",
-      "line": 994,
+      "line": 993,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40894,7 +40651,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xhit/go-str2duration/v2@2.1.0",
       "manifest_file": "go.mod",
-      "line": 995,
+      "line": 994,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40907,7 +40664,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xo/dburl@0.24.2",
       "manifest_file": "go.mod",
-      "line": 996,
+      "line": 995,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40920,7 +40677,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/xo/terminfo@1.0.0",
       "manifest_file": "go.mod",
-      "line": 997,
+      "line": 996,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40933,7 +40690,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/youmark/pkcs8@0.0.0-20240726163527-a2c0da244d78",
       "manifest_file": "go.mod",
-      "line": 998,
+      "line": 997,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40946,7 +40703,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/yusufpapurcu/wmi@1.2.4",
       "manifest_file": "go.mod",
-      "line": 999,
+      "line": 998,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40959,7 +40716,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/bbolt@1.5.0",
       "manifest_file": "go.mod",
-      "line": 1000,
+      "line": 999,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40972,7 +40729,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/api/v3@3.7.1",
       "manifest_file": "go.mod",
-      "line": 1001,
+      "line": 1000,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40985,7 +40742,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/client/pkg/v3@3.7.1",
       "manifest_file": "go.mod",
-      "line": 1002,
+      "line": 1001,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -40998,7 +40755,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.etcd.io/etcd/client/v3@3.7.1",
       "manifest_file": "go.mod",
-      "line": 1003,
+      "line": 1002,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41011,7 +40768,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.mongodb.org/mongo-driver@1.17.9",
       "manifest_file": "go.mod",
-      "line": 1004,
+      "line": 1003,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41024,7 +40781,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opencensus.io@0.24.0",
       "manifest_file": "go.mod",
-      "line": 1005,
+      "line": 1004,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41037,7 +40794,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
       "manifest_file": "go.mod",
-      "line": 1006,
+      "line": 1005,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41050,7 +40807,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/config/configmiddleware@1.70.0",
       "manifest_file": "go.mod",
-      "line": 1007,
+      "line": 1006,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41063,7 +40820,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/confmap/xconfmap@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1008,
+      "line": 1007,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41076,7 +40833,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/connector/xconnector@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1009,
+      "line": 1008,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41089,7 +40846,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/consumererror@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1010,
+      "line": 1009,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41102,7 +40859,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/consumererror/xconsumererror@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1011,
+      "line": 1010,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41115,7 +40872,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/consumer/xconsumer@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1012,
+      "line": 1011,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41128,7 +40885,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/exporterhelper/xexporterhelper@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1013,
+      "line": 1012,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41141,7 +40898,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/exportertest@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1014,
+      "line": 1013,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41154,7 +40911,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/exporter/xexporter@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1015,
+      "line": 1014,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41167,7 +40924,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensioncapabilities@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1016,
+      "line": 1015,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41180,7 +40937,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/extension/extensionmiddleware@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1017,
+      "line": 1016,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41193,7 +40950,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/filter@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1018,
+      "line": 1017,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41206,7 +40963,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/componentalias@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1019,
+      "line": 1018,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41219,7 +40976,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/fanoutconsumer@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1020,
+      "line": 1019,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41232,7 +40989,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/memorylimiter@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1021,
+      "line": 1020,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41245,7 +41002,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/sharedcomponent@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1022,
+      "line": 1021,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41258,7 +41015,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/statusutil@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1023,
+      "line": 1022,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41271,7 +41028,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/internal/telemetry@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1024,
+      "line": 1023,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41284,7 +41041,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/pprofile@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1025,
+      "line": 1024,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41297,7 +41054,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/testdata@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1026,
+      "line": 1025,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41310,7 +41067,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pdata/xpdata@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1027,
+      "line": 1026,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41323,7 +41080,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/pipeline/xpipeline@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1028,
+      "line": 1027,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41336,7 +41093,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processorhelper@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1029,
+      "line": 1028,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41349,7 +41106,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processorhelper/xprocessorhelper@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1030,
+      "line": 1029,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41362,7 +41119,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/processortest@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1031,
+      "line": 1030,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41375,7 +41132,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/processor/xprocessor@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1032,
+      "line": 1031,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41388,7 +41145,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/xreceiver@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1033,
+      "line": 1032,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41401,7 +41158,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/scraper@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1034,
+      "line": 1033,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41414,7 +41171,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/semconv@0.128.1-0.20250610090210-188191247685",
       "manifest_file": "go.mod",
-      "line": 1035,
+      "line": 1034,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41427,7 +41184,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/collector/service/hostcapabilities@0.164.0",
       "manifest_file": "go.mod",
-      "line": 1036,
+      "line": 1035,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41440,7 +41197,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/otelzap@0.20.0",
       "manifest_file": "go.mod",
-      "line": 1037,
+      "line": 1036,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41453,7 +41210,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@0.71.0",
       "manifest_file": "go.mod",
-      "line": 1038,
+      "line": 1037,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41466,7 +41223,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/ecs@1.45.0",
       "manifest_file": "go.mod",
-      "line": 1039,
+      "line": 1038,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41479,7 +41236,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/eks@1.45.0",
       "manifest_file": "go.mod",
-      "line": 1040,
+      "line": 1039,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41492,7 +41249,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/aws/elasticbeanstalk@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1041,
+      "line": 1040,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41505,7 +41262,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azureappservice@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1042,
+      "line": 1041,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41518,7 +41275,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurecontainerapps@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1043,
+      "line": 1042,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41531,7 +41288,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurefunctions@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1044,
+      "line": 1043,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41544,7 +41301,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/azure/azurevm@0.17.0",
       "manifest_file": "go.mod",
-      "line": 1045,
+      "line": 1044,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41557,7 +41314,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/gcp@1.46.0",
       "manifest_file": "go.mod",
-      "line": 1046,
+      "line": 1045,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41570,7 +41327,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/hetzner@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1047,
+      "line": 1046,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41583,7 +41340,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/ibmcloud/vpc@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1048,
+      "line": 1047,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41596,7 +41353,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/kubeadm@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1049,
+      "line": 1048,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41609,7 +41366,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/vultr@0.19.0",
       "manifest_file": "go.mod",
-      "line": 1050,
+      "line": 1049,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41622,7 +41379,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@0.71.0",
       "manifest_file": "go.mod",
-      "line": 1051,
+      "line": 1050,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41635,7 +41392,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@0.71.0",
       "manifest_file": "go.mod",
-      "line": 1052,
+      "line": 1051,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41648,7 +41405,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace@0.71.0",
       "manifest_file": "go.mod",
-      "line": 1053,
+      "line": 1052,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41661,7 +41418,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/otelconf@0.25.0",
       "manifest_file": "go.mod",
-      "line": 1054,
+      "line": 1053,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41674,7 +41431,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@0.70.0",
       "manifest_file": "go.mod",
-      "line": 1055,
+      "line": 1054,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41687,7 +41444,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@1.45.0",
       "manifest_file": "go.mod",
-      "line": 1056,
+      "line": 1055,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41700,7 +41457,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@1.45.0",
       "manifest_file": "go.mod",
-      "line": 1057,
+      "line": 1056,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41713,7 +41470,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@1.45.0",
       "manifest_file": "go.mod",
-      "line": 1058,
+      "line": 1057,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41726,7 +41483,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/contrib/samplers/jaegerremote@0.37.3",
       "manifest_file": "go.mod",
-      "line": 1059,
+      "line": 1058,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41739,7 +41496,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger@1.17.0",
       "manifest_file": "go.mod",
-      "line": 1060,
+      "line": 1059,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41752,7 +41509,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@0.22.0",
       "manifest_file": "go.mod",
-      "line": 1061,
+      "line": 1060,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41765,7 +41522,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@0.22.0",
       "manifest_file": "go.mod",
-      "line": 1062,
+      "line": 1061,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41778,7 +41535,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@1.46.0",
       "manifest_file": "go.mod",
-      "line": 1063,
+      "line": 1062,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41791,7 +41548,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.46.0",
       "manifest_file": "go.mod",
-      "line": 1064,
+      "line": 1063,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41804,7 +41561,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@0.22.0",
       "manifest_file": "go.mod",
-      "line": 1065,
+      "line": 1064,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41817,7 +41574,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@1.47.0",
       "manifest_file": "go.mod",
-      "line": 1066,
+      "line": 1065,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41830,7 +41587,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@1.46.0",
       "manifest_file": "go.mod",
-      "line": 1067,
+      "line": 1066,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41843,7 +41600,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "manifest_file": "go.mod",
-      "line": 1068,
+      "line": 1067,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41852,11 +41609,11 @@
     },
     {
       "name": "go.opentelemetry.io/otel/sdk/log",
-      "version": "0.22.0",
+      "version": "1.47.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@0.22.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@1.47.0",
       "manifest_file": "go.mod",
-      "line": 1069,
+      "line": 1068,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41869,7 +41626,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.opentelemetry.io/proto/otlp/processcontext/v1development@0.4.0",
       "manifest_file": "go.mod",
-      "line": 1070,
+      "line": 1069,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41882,7 +41639,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/dig@1.19.0",
       "manifest_file": "go.mod",
-      "line": 1071,
+      "line": 1070,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41895,7 +41652,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/fx@1.24.0",
       "manifest_file": "go.mod",
-      "line": 1072,
+      "line": 1071,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41908,7 +41665,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.uber.org/mock@0.6.0",
       "manifest_file": "go.mod",
-      "line": 1073,
+      "line": 1072,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41921,7 +41678,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
       "manifest_file": "go.mod",
-      "line": 1074,
+      "line": 1073,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41934,7 +41691,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v4@4.0.0-rc.6",
       "manifest_file": "go.mod",
-      "line": 1075,
+      "line": 1074,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41947,7 +41704,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go4.org@0.0.0-20230225012048-214862532bf5",
       "manifest_file": "go.mod",
-      "line": 1076,
+      "line": 1075,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41960,7 +41717,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go4.org/netipx@0.0.0-20260823151212-3075585bcbeb",
       "manifest_file": "go.mod",
-      "line": 1077,
+      "line": 1076,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41973,7 +41730,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/arch@0.31.0",
       "manifest_file": "go.mod",
-      "line": 1078,
+      "line": 1077,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41986,7 +41743,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/mod@0.42.0",
       "manifest_file": "go.mod",
-      "line": 1079,
+      "line": 1078,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41999,7 +41756,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/telemetry@0.0.0-20261009151841-97e8ea77aa2a",
       "manifest_file": "go.mod",
-      "line": 1080,
+      "line": 1079,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42008,11 +41765,11 @@
     },
     {
       "name": "golang.org/x/term",
-      "version": "0.47.0",
+      "version": "0.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/term@0.47.0",
+      "purl": "pkg:golang/golang.org/x/term@0.48.0",
       "manifest_file": "go.mod",
-      "line": 1081,
+      "line": 1080,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42025,7 +41782,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/xerrors@0.0.0-20240903120638-7835f813f4da",
       "manifest_file": "go.mod",
-      "line": 1082,
+      "line": 1081,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42038,7 +41795,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/jsonpatch/v2@2.4.0",
       "manifest_file": "go.mod",
-      "line": 1083,
+      "line": 1082,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42051,7 +41808,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gonum.org/v1/gonum@0.17.0",
       "manifest_file": "go.mod",
-      "line": 1084,
+      "line": 1083,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42064,7 +41821,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20260908043556-f8649ddbbfe6",
       "manifest_file": "go.mod",
-      "line": 1085,
+      "line": 1084,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42077,7 +41834,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260928230214-8a89bd6388cc",
       "manifest_file": "go.mod",
-      "line": 1086,
+      "line": 1085,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42090,7 +41847,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261005182115-fad411399dd8",
       "manifest_file": "go.mod",
-      "line": 1087,
+      "line": 1086,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42103,7 +41860,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/alecthomas/kingpin.v2@2.2.6",
       "manifest_file": "go.mod",
-      "line": 1088,
+      "line": 1087,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42116,7 +41873,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/evanphx/json-patch.v4@4.13.0",
       "manifest_file": "go.mod",
-      "line": 1089,
+      "line": 1088,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42129,7 +41886,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/inf.v0@0.9.1",
       "manifest_file": "go.mod",
-      "line": 1090,
+      "line": 1089,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42142,7 +41899,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/ini.v1@1.67.3",
       "manifest_file": "go.mod",
-      "line": 1091,
+      "line": 1090,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42155,7 +41912,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/natefinch/lumberjack.v2@2.2.1",
       "manifest_file": "go.mod",
-      "line": 1092,
+      "line": 1091,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42168,7 +41925,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/telebot.v3@3.3.8",
       "manifest_file": "go.mod",
-      "line": 1093,
+      "line": 1092,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42181,7 +41938,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/warnings.v0@0.1.2",
       "manifest_file": "go.mod",
-      "line": 1094,
+      "line": 1093,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42194,7 +41951,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gotest.tools/gotestsum@1.13.0",
       "manifest_file": "go.mod",
-      "line": 1095,
+      "line": 1094,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42207,7 +41964,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/howett.net/plist@1.0.0",
       "manifest_file": "go.mod",
-      "line": 1096,
+      "line": 1095,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42220,7 +41977,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.0",
       "manifest_file": "go.mod",
-      "line": 1097,
+      "line": 1096,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42233,7 +41990,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
       "manifest_file": "go.mod",
-      "line": 1098,
+      "line": 1097,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42246,7 +42003,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/json@0.0.0-20260909141634-11ed52e25bc5",
       "manifest_file": "go.mod",
-      "line": 1099,
+      "line": 1098,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42259,7 +42016,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/randfill@1.0.0",
       "manifest_file": "go.mod",
-      "line": 1100,
+      "line": 1099,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42272,7 +42029,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
       "manifest_file": "go.mod",
-      "line": 1101,
+      "line": 1100,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -44383,7 +44140,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "semver",
@@ -44474,7 +44233,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qxg6-89mg-rqv8",
+        "GHSA-xp26-3454-mjgp"
+      ]
     },
     {
       "name": "@vitest/pretty-format",
@@ -47308,7 +47070,13 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-337j-9hxr-rhxg",
+        "GHSA-chx6-hx7r-mcp5",
+        "GHSA-h8fp-f39c-q6mh",
+        "GHSA-qwww-vcr4-c8h2",
+        "GHSA-wrjc-x8rr-h8h6"
+      ]
     },
     {
       "name": "@eslint/js",
@@ -47935,7 +47703,229 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "build-tools/release-please-runner/package-lock.json",
+      "line": 1112
+    },
+    {
+      "id": "GO-2022-0635",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
+      "installed_version": "1.55.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "collector/go.mod",
+      "line": 306
+    },
+    {
+      "id": "GO-2022-0646",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
+      "installed_version": "1.55.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "collector/go.mod",
+      "line": 306
+    },
+    {
+      "id": "GHSA-497x-rrr9-68jp",
+      "package": "github.com/grafana/loki/v3",
+      "purl": "pkg:golang/github.com/grafana/loki/v3@3.0.0-20260915071729-5cf8c23a258d",
+      "installed_version": "3.0.0-20260915071729-5cf8c23a258d",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "collector/go.mod",
+      "line": 542
+    },
+    {
+      "id": "GO-2026-5115",
+      "package": "github.com/grafana/loki/v3",
+      "purl": "pkg:golang/github.com/grafana/loki/v3@3.0.0-20260915071729-5cf8c23a258d",
+      "installed_version": "3.0.0-20260915071729-5cf8c23a258d",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "collector/go.mod",
+      "line": 542
+    },
+    {
+      "id": "GHSA-497x-rrr9-68jp",
+      "package": "github.com/grafana/loki/v3",
+      "purl": "pkg:golang/github.com/grafana/loki/v3@3.0.0-20260915071729-5cf8c23a258d",
+      "installed_version": "3.0.0-20260915071729-5cf8c23a258d",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 80
+    },
+    {
+      "id": "GO-2026-5115",
+      "package": "github.com/grafana/loki/v3",
+      "purl": "pkg:golang/github.com/grafana/loki/v3@3.0.0-20260915071729-5cf8c23a258d",
+      "installed_version": "3.0.0-20260915071729-5cf8c23a258d",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 80
+    },
+    {
+      "id": "GO-2022-0635",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
+      "installed_version": "1.55.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 520
+    },
+    {
+      "id": "GO-2022-0646",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
+      "installed_version": "1.55.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 520
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 2333
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.11",
+      "installed_version": "4.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 2456
+    },
+    {
+      "id": "GHSA-xp26-3454-mjgp",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.11",
+      "installed_version": "4.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 2456
+    },
+    {
+      "id": "GHSA-337j-9hxr-rhxg",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.16.0",
+      "installed_version": "7.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-chx6-hx7r-mcp5",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.16.0",
+      "installed_version": "7.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-h8fp-f39c-q6mh",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.16.0",
+      "installed_version": "7.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-qwww-vcr4-c8h2",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.16.0",
+      "installed_version": "7.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-wrjc-x8rr-h8h6",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.16.0",
+      "installed_version": "7.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 31
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -48140,35 +48130,35 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "56815150-8027-43e4-8c55-4cf5f2f07153",
+      "source": "8d298067-0671-40e2-a8e7-2e9356eb2e9d",
       "source_type": "code_module",
       "target": "docker-images.yml#linux",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56815150-8027-43e4-8c55-4cf5f2f07153",
+      "source": "8d298067-0671-40e2-a8e7-2e9356eb2e9d",
       "source_type": "code_module",
       "target": "docker-images.yml#windows",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56815150-8027-43e4-8c55-4cf5f2f07153",
+      "source": "8d298067-0671-40e2-a8e7-2e9356eb2e9d",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "56815150-8027-43e4-8c55-4cf5f2f07153",
+      "source": "8d298067-0671-40e2-a8e7-2e9356eb2e9d",
       "source_type": "code_module",
       "target": "Dockerfile.chisel",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "56815150-8027-43e4-8c55-4cf5f2f07153",
+      "source": "8d298067-0671-40e2-a8e7-2e9356eb2e9d",
       "source_type": "code_module",
       "target": "Dockerfile.windows",
       "target_type": "container",
@@ -48352,13 +48342,6 @@
     {
       "source": "integration-tests/docker",
       "source_type": "code_module",
-      "target": "integration-tests/docker/tests/beyla-java/docker-compose.yaml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "integration-tests/docker",
-      "source_type": "code_module",
       "target": "integration-tests/docker/tests/loki-azure-event-hubs/docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -48382,13 +48365,6 @@
       "source_type": "code_module",
       "target": "integration-tests/k8s/deps/manifests/postgres.yaml",
       "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "integration-tests/docker/tests/beyla-java",
-      "source_type": "code_module",
-      "target": "integration-tests/docker/tests/beyla-java/docker-compose.yaml",
-      "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
@@ -48597,13 +48573,6 @@
     {
       "source": "operations/helm/charts/alloy",
       "source_type": "code_module",
-      "target": "integration-tests/docker/tests/beyla-java/docker-compose.yaml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "operations/helm/charts/alloy",
-      "source_type": "code_module",
       "target": "integration-tests/docker/tests/loki-azure-event-hubs/docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -48668,6 +48637,13 @@
       "source": "operations/helm/charts/alloy",
       "source_type": "code_module",
       "target": "integration-tests/k8s/tests/beyla-ebpf/config/alloy-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "operations/helm/charts/alloy",
+      "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/beyla-java/config/alloy-values.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },
@@ -49025,13 +49001,6 @@
       "source": "tools",
       "source_type": "code_module",
       "target": "build-tools/build-image/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "tools",
-      "source_type": "code_module",
-      "target": "integration-tests/docker/tests/beyla-java/docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

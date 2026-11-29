@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/postgres
 # Repository Architecture Analysis: supabase/postgres
 
 ## Metadata
-- **SHA**: `6fbb60ff60cae62c89ad1b8b4003f879ea98e939`
+- **SHA**: `74cea3717cd1f8bb4363b99da302e90859dc0122`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for supabase/postgres
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 6318
+- **loc**: 6357
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 4702
-- **test_file_count**: 299
+- **sloc**: 4736
+- **test_file_count**: 359
 
 # Architecture: supabase/postgres
 
 ## Context
 - **Repository**: `supabase/postgres`
-- **SHA**: `6fbb60ff60cae62c89ad1b8b4003f879ea98e939`
+- **SHA**: `74cea3717cd1f8bb4363b99da302e90859dc0122`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/postgres
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/postgres
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -127,36 +128,47 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (58.25/100)
-- **Technical Debt Score**: 41.75
-- **Estimated Remediation Effort**: 166.44h
+- **Overall Grade**: `F` (57.71/100)
+- **Technical Debt Score**: 42.29
+- **Estimated Remediation Effort**: 278.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=70, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.43 | 0.15 | dependencies=70, outdated=0, vulnerable=5, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=68, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=12, pipeline_security_findings=49 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=63, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=11, pipeline_security_findings=123 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 70 | **Vulnerabilities**: 0 | **Secrets**: 12
+- **Dependencies Parsed**: 70 | **Vulnerabilities**: 10 | **Secrets**: 11
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/sdk` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/sdk` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5024`** `golang.org/x/sys` `0.42.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5024`** `golang.org/x/sys` `0.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5158`** `go.opentelemetry.io/otel` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6505`** `go.opentelemetry.io/otel/sdk` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `.github/actions/nix-install-ephemeral/action.yml:53` (`trusted-public-keys = nix-***REDACTED*** cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=`)
-- **[HIGH] `ATRUSS-SEC-005`** at `ansible/files/admin_api_scripts/pg_upgrade_scripts/initiate.sh:310` (`extra-trusted-public-keys = nix-***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `ebssurrogate/scripts/qemu-bootstrap-nix.sh:90` (`extra-trusted-public-keys = nix-***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `.github/actions/install-nix/setup-nix.sh:34` (`extra-trusted-public-keys = nix-***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `ansible/files/admin_api_scripts/pg_upgrade_scripts/initiate.sh:489` (`extra-trusted-public-keys = nix-***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `nix/packages/build-qemu-image/user-data-cloudimg:6` (`hashed_passwd: "$6$c***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `nix/packages/build-qemu-image/user-data-cloudimg:9` (`hashed_passwd: "$6$c***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/packages/cli-config/supabase-postgres-init.sh:68` (`GETKEY_SCRIPT="$BUN***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/tests/expected/z_15_pgjwt.out:18` (`token := 'eyJh***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/tests/sql/z_15_pgjwt.sql:16` (`token := 'eyJh***REDACTED***',`)
-- **[HIGH] `ATRUSS-SEC-005`** at `scripts/nix-provision.sh:35` (`extra-trusted-public-keys = nix-***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:146` (`anon_key = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:147` (`service_role_key = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:148` (`supabase_admin_key = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `user-data-cloudimg:6` (`hashed_passwd: "$6$c***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `user-data-cloudimg:9` (`hashed_passwd: "$6$c***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `packer/scripts/provision-common.sh:30` (`extra-trusted-public-keys = nix-***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:149` (`anon_key = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:150` (`service_role_key = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `testinfra/test_ami_nix.py:151` (`supabase_admin_key = "eyJh***REDACTED***"`)
 
 ### Inventory Sample
 - `github.com/charmbracelet/log` `0.4.2` (golang, `nix/packages/pg-startup-profiler/go.mod`)
@@ -195,10 +207,15 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
+    subgraph code_modules["Code Modules"]
+        mod_nix_packages_pg_startup_profiler["nix/packages/pg-startup-profiler"]:::atlasCategory
+        mod_nix_packages_supascan["nix/packages/supascan"]:::atlasCategory
+    end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ami_release_nix_yml_build["ami-release-nix.yml#build"]:::atlasJob
         job_publish_migrations_prod_yml_build["publish-migrations-prod.yml#build"]:::atlasJob
@@ -207,6 +224,7 @@ flowchart LR
         job_publish_nix_pgupgrade_bin_flake_version_yml_publish_staging["publish-nix-pgupgrade-bin-flake-version.yml#publish-staging"]:::atlasJob
         job_publish_nix_pgupgrade_scripts_yml_publish_prod["publish-nix-pgupgrade-scripts.yml#publish-prod"]:::atlasJob
         job_publish_nix_pgupgrade_scripts_yml_publish_staging["publish-nix-pgupgrade-scripts.yml#publish-staging"]:::atlasJob
+        job_qemu_image_release_yml_publish["qemu-image-release.yml#publish"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_aws["aws"]:::atlasTarget
@@ -218,6 +236,8 @@ flowchart LR
     job_publish_nix_pgupgrade_bin_flake_version_yml_publish_staging -->|DEPLOYS_TO| env_aws
     job_publish_nix_pgupgrade_scripts_yml_publish_prod -->|DEPLOYS_TO| env_aws
     job_publish_nix_pgupgrade_scripts_yml_publish_staging -->|DEPLOYS_TO| env_aws
+    mod_nix_packages_pg_startup_profiler -->|BUILT_BY| job_qemu_image_release_yml_publish
+    mod_nix_packages_supascan -->|BUILT_BY| job_qemu_image_release_yml_publish
 ```
 
 - `ami-release-nix.yml#build` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
@@ -227,12 +247,15 @@ flowchart LR
 - `publish-nix-pgupgrade-bin-flake-version.yml#publish-staging` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `publish-nix-pgupgrade-scripts.yml#publish-prod` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `publish-nix-pgupgrade-scripts.yml#publish-staging` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
+- `nix/packages/pg-startup-profiler` (code_module) --[BUILT_BY]--> `qemu-image-release.yml#publish` (ci_job)
+- `nix/packages/supascan` (code_module) --[BUILT_BY]--> `qemu-image-release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/postgres
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -240,58 +263,33 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/postgres (23 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 26 jobs)"]
+  pipeline_root(["supabase/postgres (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Release___Deploy["Release & Deploy (9 workflows · 28 jobs)"]
     direction TB
-    subgraph sg_wf_5_CLI_Smoke_Test["CLI Smoke Test (3 jobs)"]
+    subgraph sg_wf_3_CLI_Release["CLI Release (3 jobs)"]
       direction TB
-      wf_5_CLI_Smoke_Test(["Trigger: CLI Smoke Test"]):::atlasWorkflow
-      job_5_check_changes["check-changes"]:::atlasJob
-      job_5_cli_smoke_test["cli-smoke-test"]:::atlasJob
-      job_5_skip_notification["skip-notification"]:::atlasJob
-      wf_5_CLI_Smoke_Test --> job_5_check_changes
-      job_5_check_changes --> job_5_cli_smoke_test
-      job_5_check_changes --> job_5_skip_notification
+      wf_3_CLI_Release(["Trigger: CLI Release"]):::atlasWorkflow
+      job_3_build_native["build-native"]:::atlasJob
+      job_3_test_portability["test-portability"]:::atlasJob
+      job_3_release["release"]:::atlasJob
+      wf_3_CLI_Release --> job_3_build_native
+      job_3_build_native --> job_3_test_portability
+      job_3_build_native --> job_3_release
+      job_3_test_portability --> job_3_release
     end
-    pipeline_root --> wf_5_CLI_Smoke_Test
-    subgraph sg_wf_6_Docker_Image_Test["Docker Image Test (3 jobs)"]
+    pipeline_root --> wf_3_CLI_Release
+    subgraph sg_wf_6_Release_all_major_versions_on_Dockerhub["Release all major versions on Dockerhub (6 jobs)"]
       direction TB
-      wf_6_Docker_Image_Test(["Trigger: Docker Image Test"]):::atlasWorkflow
-      job_6_check_changes["check-changes"]:::atlasJob
-      job_6_docker_image_test["docker-image-test"]:::atlasJob
-      job_6_skip_notification["skip-notification"]:::atlasJob
-      wf_6_Docker_Image_Test --> job_6_check_changes
-      job_6_check_changes --> job_6_docker_image_test
-      job_6_check_changes --> job_6_skip_notification
+      wf_6_Release_all_major_versions_on_Dockerhub(["Trigger: Release all major versions on Dockerhub"]):::atlasWorkflow
+      job_6_prepare["prepare"]:::atlasJob
+      job_6_build["build"]:::atlasJob
+      job_6_build_release_image["build_release_image"]:::atlasJob
+      wf_6_Release_all_major_versions_on_Dockerhub --> job_6_prepare
+      job_6_prepare --> job_6_build
+      job_6_prepare --> job_6_build_release_image
+      job_6_build --> job_6_build_release_image
     end
-    pipeline_root --> wf_6_Docker_Image_Test
-    subgraph sg_wf_11_Nix_CI["Nix CI (10 jobs)"]
-      direction TB
-      wf_11_Nix_CI(["Trigger: Nix CI"]):::atlasWorkflow
-      job_11_nix_eval["nix-eval"]:::atlasJob
-      job_11_nix_build_packages_aarch64_linux["nix-build-packages-aarch64-linux"]:::atlasJob
-      job_11_nix_build_checks_aarch64_linux["nix-build-checks-aarch64-linux"]:::atlasJob
-      wf_11_Nix_CI --> job_11_nix_eval
-      job_11_nix_eval --> job_11_nix_build_packages_aarch64_linux
-      job_11_nix_eval --> job_11_nix_build_checks_aarch64_linux
-      job_11_nix_build_packages_aarch64_linux --> job_11_nix_build_checks_aarch64_linux
-    end
-    pipeline_root --> wf_11_Nix_CI
-  end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (8 workflows · 25 jobs)"]
-    direction TB
-    subgraph sg_wf_7_Release_all_major_versions_on_Dockerhub["Release all major versions on Dockerhub (6 jobs)"]
-      direction TB
-      wf_7_Release_all_major_versions_on_Dockerhub(["Trigger: Release all major versions on Dockerhub"]):::atlasWorkflow
-      job_7_prepare["prepare"]:::atlasJob
-      job_7_build["build"]:::atlasJob
-      job_7_build_release_image["build_release_image"]:::atlasJob
-      wf_7_Release_all_major_versions_on_Dockerhub --> job_7_prepare
-      job_7_prepare --> job_7_build
-      job_7_prepare --> job_7_build_release_image
-      job_7_build --> job_7_build_release_image
-    end
-    pipeline_root --> wf_7_Release_all_major_versions_on_Dockerhub
+    pipeline_root --> wf_6_Release_all_major_versions_on_Dockerhub
     subgraph sg_wf_8_Manual_Docker_Artifacts_Release["Manual Docker Artifacts Release (6 jobs)"]
       direction TB
       wf_8_Manual_Docker_Artifacts_Release(["Trigger: Manual Docker Artifacts Release"]):::atlasWorkflow
@@ -305,30 +303,55 @@ graph TD;
     end
     pipeline_root --> wf_8_Manual_Docker_Artifacts_Release
   end
-  subgraph sg_grp_2_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (7 workflows · 15 jobs)"]
     direction TB
-    subgraph sg_wf_3_Cleanup_Stale_EC2_Instances["Cleanup Stale EC2 Instances (1 jobs)"]
+    subgraph sg_wf_4_CLI_Smoke_Test["CLI Smoke Test (3 jobs)"]
       direction TB
-      wf_3_Cleanup_Stale_EC2_Instances(["Trigger: Cleanup Stale EC2 Instances"]):::atlasWorkflow
-      job_3_cleanup["cleanup"]:::atlasJob
-      wf_3_Cleanup_Stale_EC2_Instances --> job_3_cleanup
+      wf_4_CLI_Smoke_Test(["Trigger: CLI Smoke Test"]):::atlasWorkflow
+      job_4_check_changes["check-changes"]:::atlasJob
+      job_4_cli_smoke_test["cli-smoke-test"]:::atlasJob
+      job_4_skip_notification["skip-notification"]:::atlasJob
+      wf_4_CLI_Smoke_Test --> job_4_check_changes
+      job_4_check_changes --> job_4_cli_smoke_test
+      job_4_check_changes --> job_4_skip_notification
     end
-    pipeline_root --> wf_3_Cleanup_Stale_EC2_Instances
-    wf_22_Update_Flake_Lock["Update Flake Lock (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Update_Flake_Lock
+    pipeline_root --> wf_4_CLI_Smoke_Test
+    subgraph sg_wf_11_CI["CI (5 jobs)"]
+      direction TB
+      wf_11_CI(["Trigger: CI"]):::atlasWorkflow
+      job_11_aarch64_darwin["aarch64-darwin"]:::atlasJob
+      job_11_aarch64_linux["aarch64-linux"]:::atlasJob
+      job_11_x86_64_linux["x86_64-linux"]:::atlasJob
+      wf_11_CI --> job_11_aarch64_darwin
+      wf_11_CI --> job_11_aarch64_linux
+      wf_11_CI --> job_11_x86_64_linux
+    end
+    pipeline_root --> wf_11_CI
   end
-  subgraph sg_grp_3_CI___Verification["CI & Verification (2 workflows · 3 jobs)"]
+  subgraph sg_grp_2_CI___Verification["CI & Verification (5 workflows · 15 jobs)"]
     direction TB
-    wf_2_Check_merge_requirements["Check merge requirements (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_2_Check_merge_requirements
-    wf_9_Mirror_PostgREST["Mirror PostgREST (2 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_9_Mirror_PostgREST
+    subgraph sg_wf_12_Nix_CI_for_one_system["Nix CI for one system (8 jobs)"]
+      direction TB
+      wf_12_Nix_CI_for_one_system(["Trigger: Nix CI for one system"]):::atlasWorkflow
+      job_12_eval["eval"]:::atlasJob
+      wf_12_Nix_CI_for_one_system --> job_12_eval
+    end
+    pipeline_root --> wf_12_Nix_CI_for_one_system
+    wf_22_Testinfra_Integration_Tests["Testinfra Integration Tests (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_22_Testinfra_Integration_Tests
+  end
+  subgraph sg_grp_3_Security___Governance["Security & Governance (3 workflows · 4 jobs)"]
+    direction TB
+    wf_2_Cleanup_Stale_Build_Resources["Cleanup Stale Build Resources (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_2_Cleanup_Stale_Build_Resources
+    wf_24_Update_Flake_Lock["Update Flake Lock (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_24_Update_Flake_Lock
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    wf_13_Nix_Eval["Nix Eval (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_13_Nix_Eval
+    wf_14_public_integration_doorbell["public-integration-doorbell (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_14_public_integration_doorbell
   end
-  wf_more["+13 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

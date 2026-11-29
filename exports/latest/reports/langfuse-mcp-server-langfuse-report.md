@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/mcp-server-langfuse
 # Repository Architecture Analysis: langfuse/mcp-server-langfuse
 
 ## Metadata
-- **SHA**: `a534b5a995d50c21ba45f14419246ef64d3ca6f4`
+- **SHA**: `0359eb1537162ad2d55bd5add9a7c92f48b55594`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for langfuse/mcp-server-langfuse
 
 ## Context
 - **Repository**: `langfuse/mcp-server-langfuse`
-- **SHA**: `a534b5a995d50c21ba45f14419246ef64d3ca6f4`
+- **SHA**: `0359eb1537162ad2d55bd5add9a7c92f48b55594`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for langfuse/mcp-server-langfuse
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/mcp-server-langfuse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -55,17 +56,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (75.78/100)
-- **Technical Debt Score**: 24.22
-- **Estimated Remediation Effort**: 13.75h
+- **Overall Grade**: `D` (60.71/100)
+- **Technical Debt Score**: 39.29
+- **Estimated Remediation Effort**: 27.52h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 73.40 | 0.20 | avg_cc=3.40, max_cc=8, duplication=30.98%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=28, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 92.86 | 0.15 | dependencies=28, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=3.00, max_cognitive=10, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 30.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -74,7 +75,19 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 28 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 28 | **Vulnerabilities**: 10 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r9q-7v3j-jr4g`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r9q-7v3j-jr4g`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.24.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.24.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w48q-cv73-mx4w`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w48q-cv73-mx4w`** `@modelcontextprotocol/sdk` `1.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@modelcontextprotocol/sdk` `1.5.0` (npm, `package-lock.json`)
@@ -111,6 +124,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/mcp-server-langfuse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

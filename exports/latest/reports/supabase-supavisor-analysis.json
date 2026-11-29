@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supavisor",
-  "sha": "e59909dc629230a4c07af3df16957ef22a184774",
+  "sha": "2f91cd5c05d7cc0bc1066613f3858f9962adebbc",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 348,
-    "loc": 51168,
-    "sloc": 39911,
+    "files_analyzed": 349,
+    "loc": 51572,
+    "sloc": 40220,
     "component_count": 254,
     "avg_cyclomatic_complexity": 2.73,
     "max_cyclomatic_complexity": 16,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.67,
     "max_cognitive_complexity": 23,
-    "duplication_pct": 4.31,
+    "duplication_pct": 4.28,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -1359,8 +1359,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'settings' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -1416,17 +1415,6 @@
           "file_source": ".github/workflows/publish_docker.yml",
           "start_line": 135,
           "end_line": 149,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 150,
-          "end_line": 156,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2247,6 +2235,12 @@
       "name": "db_handler_exited_error",
       "type": "module",
       "file": "lib/supavisor/errors/db_handler_exited_error.ex",
+      "line": 1
+    },
+    {
+      "name": "direct_ssl_rejected_error",
+      "type": "module",
+      "file": "lib/supavisor/errors/direct_ssl_rejected_error.ex",
       "line": 1
     },
     {
@@ -3222,12 +3216,6 @@
       "line": 1
     },
     {
-      "name": "soft_deploy_test",
-      "type": "module",
-      "file": "test/integration/soft_deploy_test.exs",
-      "line": 1
-    },
-    {
       "name": "lib",
       "type": "module",
       "file": "native/pgparser/src/lib.rs",
@@ -3254,24 +3242,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.08,
+    "overall_score": 56.56,
     "overall_grade": "F",
-    "technical_debt_score": 42.92,
-    "remediation_hours": 53.84,
+    "technical_debt_score": 43.44,
+    "remediation_hours": 80.47,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 90.03,
+        "score": 90.08,
         "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=2.73, max_cc=16, duplication=4.31%, dead_code=1"
+        "details": "avg_cc=2.73, max_cc=16, duplication=4.28%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=9, pipeline_security_findings=4"
+        "details": "vulnerabilities=27, secrets=9, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3289,17 +3277,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 96.45,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=141, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=141, outdated=0, vulnerable=10, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=22, parallel_branches=True"
+        "details": "workflows=7, operational_antipatterns=21, parallel_branches=True"
       }
     }
   },
@@ -3315,7 +3303,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-128361",
+        "EEF-CVE-2026-129344",
+        "EEF-CVE-2026-32689",
+        "EEF-CVE-2026-56811",
+        "EEF-CVE-2026-56812",
+        "GHSA-628h-q48j-jr6q",
+        "GHSA-63mc-hw7g-86rr",
+        "GHSA-6983-jfq8-485w"
+      ]
     },
     {
       "name": "phoenix_ecto",
@@ -3367,7 +3364,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-126334",
+        "EEF-CVE-2026-64941"
+      ]
     },
     {
       "name": "phoenix_live_dashboard",
@@ -3419,7 +3419,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-32688",
+        "GHSA-q8x4-x7mp-5vg2"
+      ]
     },
     {
       "name": "req",
@@ -3627,7 +3630,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-82672",
+        "EEF-CVE-2026-82728",
+        "EEF-CVE-2026-82729",
+        "EEF-CVE-2026-91043",
+        "EEF-CVE-2026-92103",
+        "EEF-CVE-2026-94194"
+      ]
     },
     {
       "name": "joken",
@@ -3666,7 +3676,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-94206"
+      ]
     },
     {
       "name": "credo",
@@ -3796,7 +3808,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "EEF-CVE-2026-109823"
+      ]
     },
     {
       "name": "aho-corasick",
@@ -3822,7 +3836,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "bindgen",
@@ -3861,7 +3877,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-434x-w66g-qw3r",
+        "RUSTSEC-2026-0007"
+      ]
     },
     {
       "name": "cc",
@@ -5057,7 +5076,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "xtend",
@@ -5135,10 +5157,365 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "EEF-CVE-2026-128361",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "EEF-CVE-2026-129344",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "EEF-CVE-2026-32689",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "EEF-CVE-2026-56811",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "EEF-CVE-2026-56812",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "GHSA-628h-q48j-jr6q",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "GHSA-63mc-hw7g-86rr",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "GHSA-6983-jfq8-485w",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.7.2",
+      "installed_version": "1.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 48
+    },
+    {
+      "id": "EEF-CVE-2026-126334",
+      "package": "phoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.0",
+      "installed_version": "1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 56
+    },
+    {
+      "id": "EEF-CVE-2026-64941",
+      "package": "phoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.0",
+      "installed_version": "1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 56
+    },
+    {
+      "id": "EEF-CVE-2026-32688",
+      "package": "plug_cowboy",
+      "purl": "pkg:hex/plug_cowboy@2.5",
+      "installed_version": "2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 60
+    },
+    {
+      "id": "GHSA-q8x4-x7mp-5vg2",
+      "package": "plug_cowboy",
+      "purl": "pkg:hex/plug_cowboy@2.5",
+      "installed_version": "2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 60
+    },
+    {
+      "id": "EEF-CVE-2026-82672",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-82728",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-82729",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-91043",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-92103",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-94194",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.9.3",
+      "installed_version": "1.9.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 84
+    },
+    {
+      "id": "EEF-CVE-2026-94206",
+      "package": "cloak_ecto",
+      "purl": "pkg:hex/cloak_ecto@1.3.0",
+      "installed_version": "1.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 87
+    },
+    {
+      "id": "EEF-CVE-2026-109823",
+      "package": "tidewave",
+      "purl": "pkg:hex/tidewave@0.9.1",
+      "installed_version": "0.9.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 104
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.86",
+      "installed_version": "1.0.86",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native/Cargo.lock",
+      "line": 2
+    },
+    {
+      "id": "GHSA-434x-w66g-qw3r",
+      "package": "bytes",
+      "purl": "pkg:cargo/bytes@1.7.1",
+      "installed_version": "1.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native/Cargo.lock",
+      "line": 5
+    },
+    {
+      "id": "RUSTSEC-2026-0007",
+      "package": "bytes",
+      "purl": "pkg:cargo/bytes@1.7.1",
+      "installed_version": "1.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native/Cargo.lock",
+      "line": 5
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.3",
+      "installed_version": "8.18.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/integration/js/package-lock.json",
+      "line": 217
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.3",
+      "installed_version": "8.18.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/integration/js/package-lock.json",
+      "line": 217
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.3",
+      "installed_version": "8.18.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/integration/js/package.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.3",
+      "installed_version": "8.18.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/integration/js/package.json",
+      "line": 17
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -5243,35 +5620,35 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "a4f54853-dc9a-401f-8f24-10aa95c0f7d6",
+      "source": "9f901839-f10b-44f9-9cc8-db6831744666",
       "source_type": "code_module",
       "target": "publish_docker.yml#build_image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a4f54853-dc9a-401f-8f24-10aa95c0f7d6",
+      "source": "9f901839-f10b-44f9-9cc8-db6831744666",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "a4f54853-dc9a-401f-8f24-10aa95c0f7d6",
+      "source": "9f901839-f10b-44f9-9cc8-db6831744666",
       "source_type": "code_module",
       "target": "docker-compose.db.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "a4f54853-dc9a-401f-8f24-10aa95c0f7d6",
+      "source": "9f901839-f10b-44f9-9cc8-db6831744666",
       "source_type": "code_module",
       "target": "docker-compose.jit.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "a4f54853-dc9a-401f-8f24-10aa95c0f7d6",
+      "source": "9f901839-f10b-44f9-9cc8-db6831744666",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 # Repository Architecture Analysis: nextcloud/user_saml
 
 ## Metadata
-- **SHA**: `b4f465eeaddcd4efc39015273cec97937a11dadb`
+- **SHA**: `32c92ac79a60f51671376c5e32eb5b11cbeb6c29`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 
 ## Context
 - **Repository**: `nextcloud/user_saml`
-- **SHA**: `b4f465eeaddcd4efc39015273cec97937a11dadb`
+- **SHA**: `32c92ac79a60f51671376c5e32eb5b11cbeb6c29`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/user_saml
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -154,22 +155,35 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 67.38h
+- **Overall Grade**: `D` (60.41/100)
+- **Technical Debt Score**: 39.59
+- **Estimated Remediation Effort**: 78.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=906, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.39 | 0.15 | dependencies=906, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=9, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=9, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 906 | **Vulnerabilities**: 0 | **Secrets**: 9
+- **Dependencies Parsed**: 906 | **Vulnerabilities**: 11 | **Secrets**: 9
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5j8p-438x-rgg5`** `onelogin/php-saml` `4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mrwp-f3q8-3g9p`** `follow-redirects` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/integration/features/Shibboleth.feature:13` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -220,6 +234,7 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/user_saml
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

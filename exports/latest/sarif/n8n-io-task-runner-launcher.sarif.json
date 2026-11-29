@@ -65,6 +65,22 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GO-2026-6278",
+              "name": "VULNERABILITY_GO-2026-6278",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -257,6 +273,32 @@
             "category": "pipeline",
             "repository": "n8n-io/task-runner-launcher",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GO-2026-6278",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "n8n-io/task-runner-launcher"
           }
         }
       ]

@@ -3502,10 +3502,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 55.53,
+    "overall_score": 54.46,
     "overall_grade": "F",
-    "technical_debt_score": 44.47,
-    "remediation_hours": 63.46,
+    "technical_debt_score": 45.54,
+    "remediation_hours": 68.73,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3519,7 +3519,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=3, pipeline_security_findings=17"
+        "details": "vulnerabilities=5, secrets=3, pipeline_security_findings=17"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3537,10 +3537,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 77.86,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=7, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=7, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3589,7 +3589,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cg8m-r9f2-5wm2",
+        "GHSA-fj7x-q9j7-g6q6",
+        "PYSEC-2024-48",
+        "PYSEC-2026-2120",
+        "PYSEC-2026-2121"
+      ]
     },
     {
       "name": "flake8",
@@ -3644,7 +3650,73 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-cg8m-r9f2-5wm2",
+      "package": "black",
+      "purl": "pkg:pypi/black@21.12b0",
+      "installed_version": "21.12b0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ci/kubetest/requirements.txt",
+      "line": 13
+    },
+    {
+      "id": "GHSA-fj7x-q9j7-g6q6",
+      "package": "black",
+      "purl": "pkg:pypi/black@21.12b0",
+      "installed_version": "21.12b0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ci/kubetest/requirements.txt",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2024-48",
+      "package": "black",
+      "purl": "pkg:pypi/black@21.12b0",
+      "installed_version": "21.12b0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ci/kubetest/requirements.txt",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-2120",
+      "package": "black",
+      "purl": "pkg:pypi/black@21.12b0",
+      "installed_version": "21.12b0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ci/kubetest/requirements.txt",
+      "line": 13
+    },
+    {
+      "id": "PYSEC-2026-2121",
+      "package": "black",
+      "purl": "pkg:pypi/black@21.12b0",
+      "installed_version": "21.12b0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ci/kubetest/requirements.txt",
+      "line": 13
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",

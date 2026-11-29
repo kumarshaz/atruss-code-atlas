@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 # Repository Architecture Analysis: nextcloud/documentation
 
 ## Metadata
-- **SHA**: `962d63ba78cb757f0c50f2c0b97e4b42983768f1`
+- **SHA**: `a38b55526313b4b773362ebed66aec3f518a5df2`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,14 +33,14 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 
 - **Overall Grade**: `F` (51.55/100)
 - **Technical Debt Score**: 48.45
-- **Estimated Remediation Effort**: 72.73h
+- **Estimated Remediation Effort**: 71.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 71.00 | 0.20 | avg_cc=2.22, max_cc=5, duplication=58.10%, dead_code=2 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=39, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.22, max_cognitive=4, fitness_violations=1, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=43, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=41, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -70,7 +70,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `docutils` `0.21.2` (PyPI, `requirements.txt`)
 - `idna` `3.20` (PyPI, `requirements.txt`)
 - `imagesize` `2.0.1` (PyPI, `requirements.txt`)
-- `importlib-metadata` `10.1.0` (PyPI, `requirements.txt`)
+- `importlib-metadata` `10.2.0` (PyPI, `requirements.txt`)
 - `packaging` `26.3` (PyPI, `requirements.txt`)
 - `reportlab` `4.5.1` (PyPI, `requirements.txt`)
 - `requests` `2.34.2` (PyPI, `requirements.txt`)
@@ -93,6 +93,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -125,6 +126,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/documentation
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

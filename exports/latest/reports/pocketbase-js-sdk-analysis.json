@@ -837,10 +837,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.7,
+    "overall_score": 49.6,
     "overall_grade": "F",
-    "technical_debt_score": 42.3,
-    "remediation_hours": 57.91,
+    "technical_debt_score": 50.4,
+    "remediation_hours": 63.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -851,10 +851,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 72.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -872,10 +872,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 68.33,
+        "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=6, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=6, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -924,7 +924,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-ts",
@@ -963,10 +966,66 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5xrq-8626-4rwp",
+        "GHSA-9crc-q9x8-hgqq"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.0.0",
+      "installed_version": "4.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-5xrq-8626-4rwp",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@2.0.0",
+      "installed_version": "2.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 45
+    },
+    {
+      "id": "GHSA-9crc-q9x8-hgqq",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@2.0.0",
+      "installed_version": "2.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 45
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

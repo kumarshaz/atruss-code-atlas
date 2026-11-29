@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "grafana-kiosk",
-  "sha": "c5fa9c45a1b464069e836c96f832f793623de77f",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "c023f4d94ade893730223a72065fbc9c901a4b28",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -269,19 +269,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'scan-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/osv-scanner-pr.yml",
-          "start_line": 23,
-          "end_line": 24,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "stale.yml",

@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost-plugin-boards",
-  "sha": "7f92224a171e00f99900823089a73ed89e91829c",
-  "analyzed_at": "2026-11-15T05:22:55Z",
+  "sha": "d046f7cd63095e8458155cae86c1526398b71c91",
+  "analyzed_at": "2026-11-29T16:13:11Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -49,7 +49,7 @@
           "id": "e2e",
           "name": "e2e",
           "runner": "ubuntu-22.04",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -145,17 +145,6 @@
           "file_source": ".github/workflows/ci.yml",
           "start_line": 36,
           "end_line": 68,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'dist' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 70,
-          "end_line": 78,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -401,19 +390,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'override' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis-override.yml",
-          "start_line": 13,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "pr-test-analysis.yml",
@@ -461,19 +438,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis.yml",
-          "start_line": 26,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "scorecards-analysis.yml",

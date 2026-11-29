@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "dbdev",
-  "sha": "4528188cdbdf4f7715eb2912caa9f0e3eb040687",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "f4f945c6227849c49f4f2d06c35b27e27dff030e",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "cli.yaml",
@@ -152,28 +152,6 @@
           "start_line": 14,
           "end_line": 18,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/manual-release-brew-and-scoop.yaml",
-          "start_line": 14,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/manual-release-brew-and-scoop.yaml",
-          "start_line": 20,
-          "end_line": 24,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -560,28 +538,6 @@
           "file_source": ".github/workflows/release-cli.yaml",
           "start_line": 12,
           "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-cli.yaml",
-          "start_line": 193,
-          "end_line": 200,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-cli.yaml",
-          "start_line": 202,
-          "end_line": 208,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for drone-runners/drone-runner-docker
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — drone-runners/drone-runner-docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -137,22 +138,64 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.25/100)
-- **Technical Debt Score**: 15.75
-- **Estimated Remediation Effort**: 3.94h
+- **Overall Grade**: `D` (62.75/100)
+- **Technical Debt Score**: 37.25
+- **Estimated Remediation Effort**: 109.31h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=55, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 75.00 | 0.15 | dependencies=55, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=100, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 55 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 55 | **Vulnerabilities**: 100 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vq8-7jfc-9cvp`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-685w-q87j-wqw3`** `github.com/docker/distribution` `2.7.1+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6q6q-88xp-6f2r`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-77vh-xpmg-72qh`** `github.com/opencontainers/image-spec` `1.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89gr-r52h-f8rx`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/sdk` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9h8m-3fm2-qjrq`** `go.opentelemetry.io/otel/sdk` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9m57-25v3-79x9`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f5wc-c3c7-36mc`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f6x5-jh6r-wrfv`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hcg3-q754-cr77`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hfvc-g4fc-pqhx`** `go.opentelemetry.io/otel/sdk` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqxw-f8mx-cpmw`** `github.com/docker/distribution` `2.7.1+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j5w8-q4qc-rx2x`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jppx-rxg9-jmrx`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p9f8-wvj8-2fg8`** `go.opentelemetry.io/otel/sdk` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pxq6-2prw-chj9`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q4h4-gmj2-qvw2`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qpw4-5x99-6vjp`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qq97-vm5h-rrhg`** `github.com/docker/distribution` `2.7.1+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxp5-gwg8-xv66`** `golang.org/x/net` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r88r-gmrh-7j83`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rg2x-37c3-w2rh`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rm3j-f69w-wqmq`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v778-237x-gjrc`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vgwf-h737-ff37`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vp62-88p7-qqf5`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvgc-356p-c3xw`** `golang.org/x/net` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w879-237q-wc7r`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w8rr-5gcm-pp58`** `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wxc4-f4m6-wwqv`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x527-x647-q7gg`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x86f-5xw2-fm2r`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2020-0036`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2021-0061`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/buildkite/yaml` `2.1.0+incompatible` (golang, `go.mod`)
@@ -191,6 +234,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -223,6 +267,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — drone-runners/drone-runner-docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

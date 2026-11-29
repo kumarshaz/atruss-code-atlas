@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for pocketbase/js-sdk
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — pocketbase/js-sdk
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -112,17 +113,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.70/100)
-- **Technical Debt Score**: 42.30
-- **Estimated Remediation Effort**: 57.91h
+- **Overall Grade**: `F` (49.60/100)
+- **Technical Debt Score**: 50.40
+- **Estimated Remediation Effort**: 63.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 42.24 | 0.20 | avg_cc=3.44, max_cc=29, duplication=70.43%, dead_code=5 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=6, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `D` | 68.33 | 0.15 | dependencies=6, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.57, max_cognitive=59, fitness_violations=11, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `C` | 72.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -141,7 +142,13 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 6 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `2.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9crc-q9x8-hgqq`** `vitest` `2.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gcx4-mw62-g8wm`** `rollup` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mw96-cpmx-2vgc`** `rollup` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@rollup/plugin-terser` `0.4.3` (npm, `package.json`)
@@ -156,6 +163,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — pocketbase/js-sdk
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

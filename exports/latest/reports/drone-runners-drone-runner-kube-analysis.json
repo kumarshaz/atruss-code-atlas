@@ -428,10 +428,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 84.25,
-    "overall_grade": "B",
-    "technical_debt_score": 15.75,
-    "remediation_hours": 3.94,
+    "overall_score": 76.65,
+    "overall_grade": "C",
+    "technical_debt_score": 23.35,
+    "remediation_hours": 10.84,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -442,10 +442,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 65.0,
+        "grade": "D",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=5, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -463,10 +463,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 81.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=25, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=25, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -554,7 +554,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-685w-q87j-wqw3",
+        "GHSA-hqxw-f8mx-cpmw",
+        "GO-2026-6778"
+      ]
     },
     {
       "name": "github.com/docker/go-units",
@@ -736,7 +740,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4f99-4q7p-p3gh",
+        "GO-2025-4188"
+      ]
     },
     {
       "name": "golang.org/x/sync",
@@ -804,7 +811,73 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-685w-q87j-wqw3",
+      "package": "github.com/docker/distribution",
+      "purl": "pkg:golang/github.com/docker/distribution@2.8.0+incompatible",
+      "installed_version": "2.8.0+incompatible",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 11
+    },
+    {
+      "id": "GHSA-hqxw-f8mx-cpmw",
+      "package": "github.com/docker/distribution",
+      "purl": "pkg:golang/github.com/docker/distribution@2.8.0+incompatible",
+      "installed_version": "2.8.0+incompatible",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 11
+    },
+    {
+      "id": "GO-2026-6778",
+      "package": "github.com/docker/distribution",
+      "purl": "pkg:golang/github.com/docker/distribution@2.8.0+incompatible",
+      "installed_version": "2.8.0+incompatible",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 11
+    },
+    {
+      "id": "GHSA-4f99-4q7p-p3gh",
+      "package": "github.com/sirupsen/logrus",
+      "purl": "pkg:golang/github.com/sirupsen/logrus@1.4.2",
+      "installed_version": "1.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 25
+    },
+    {
+      "id": "GO-2025-4188",
+      "package": "github.com/sirupsen/logrus",
+      "purl": "pkg:golang/github.com/sirupsen/logrus@1.4.2",
+      "installed_version": "1.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 25
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [

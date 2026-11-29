@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-quickstarts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — keycloak/keycloak-quickstarts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -139,17 +140,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (62.40/100)
-- **Technical Debt Score**: 37.60
-- **Estimated Remediation Effort**: 69.95h
+- **Overall Grade**: `D` (62.56/100)
+- **Technical Debt Score**: 37.44
+- **Estimated Remediation Effort**: 1197.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.26, max_cc=7, duplication=72.74%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=917, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 95.09 | 0.15 | dependencies=917, outdated=0, vulnerable=90, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.67, max_cognitive=9, fitness_violations=1, oversized_files=1 |
-| Pipeline Health | `F` | 57.00 | 0.15 | workflows=6, operational_antipatterns=16, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=12 |
+| Pipeline Health | `D` | 63.00 | 0.15 | workflows=6, operational_antipatterns=14, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1129, secrets=8, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -158,7 +159,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 917 | **Vulnerabilities**: 0 | **Secrets**: 8
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 1129 | **Secrets**: 8
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-237q-6hjp-pchq`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-237q-6hjp-pchq`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-237q-6hjp-pchq`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-237q-6hjp-pchq`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27gp-8389-hm4w`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27gp-8389-hm4w`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27gp-8389-hm4w`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27gp-8389-hm4w`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2935-2wfm-hhpv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2935-2wfm-hhpv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2935-2wfm-hhpv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2935-2wfm-hhpv`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2cww-fgmg-4jqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2cww-fgmg-4jqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2cww-fgmg-4jqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2cww-fgmg-4jqc`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `@remix-run/router` `1.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `@remix-run/router` `1.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `6.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `6.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `@remix-run/router` `1.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `@remix-run/router` `1.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h4-44jj-c5vx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-32h4-44jj-c5vx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-32h4-44jj-c5vx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `extension/action-token-authenticator/src/main/webapp/submit-back.jsp:9` (`String secret = "aSqz***REDACTED***";`)
@@ -207,12 +250,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_63699230_50b9_4c62_803d_757d2aa01550["63699230-50b9-4c62-803d-757d2aa01550"]:::atlasCategory
+        mod_0cff81cd_03d3_47cf_88ee_768387b98043["0cff81cd-03d3-47cf-88ee-768387b98043"]:::atlasCategory
         mod_device["device"]:::atlasCategory
         mod_ldap_389ds_ppolicy["ldap/389ds-ppolicy"]:::atlasCategory
         mod_ldap_openldap_ppolicy["ldap/openldap-ppolicy"]:::atlasCategory
@@ -240,8 +284,8 @@ flowchart LR
         job_workflow_ci_yml_tests_traefik_passthrough["workflow-ci.yml#tests-traefik-passthrough"]:::atlasJob
         job_workflow_ci_yml_tests_traefik_reencrypt["workflow-ci.yml#tests-traefik-reencrypt"]:::atlasJob
     end
-    mod_63699230_50b9_4c62_803d_757d2aa01550 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
-    mod_63699230_50b9_4c62_803d_757d2aa01550 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
+    mod_0cff81cd_03d3_47cf_88ee_768387b98043 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
+    mod_0cff81cd_03d3_47cf_88ee_768387b98043 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_device -->|BUILT_BY| job_workflow_ci_yml_tests_device
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_Dockerfile
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
@@ -262,8 +306,8 @@ flowchart LR
     art_proxy_traefik_reencrypt_docker_compose_yaml -->|BUILT_BY| job_workflow_ci_yml_tests_traefik_reencrypt
 ```
 
-- `63699230-50b9-4c62-803d-757d2aa01550` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
-- `63699230-50b9-4c62-803d-757d2aa01550` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
+- `0cff81cd-03d3-47cf-88ee-768387b98043` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
+- `0cff81cd-03d3-47cf-88ee-768387b98043` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `device` (code_module) --[BUILT_BY]--> `workflow-ci.yml#tests-device` (ci_job)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/Dockerfile` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
@@ -288,6 +332,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — keycloak/keycloak-quickstarts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

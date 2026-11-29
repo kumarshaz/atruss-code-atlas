@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "twofactor_totp",
-  "sha": "5db86a77b183884835a7d4a66e74dabae9438074",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "381256c289ed8764ec3bbefc1e6994779ed1e4d1",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "block-merge-freeze.yml",
@@ -894,6 +894,13 @@
       ],
       "jobs": [
         {
+          "id": "changes",
+          "name": "changes",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
           "id": "node-version",
           "name": "node-version",
           "runner": "ubuntu-latest-low",
@@ -913,46 +920,83 @@
           "runner": "ubuntu-latest, self-hosted",
           "steps_count": 20,
           "needs": [
+            "changes",
             "node-version",
             "matrix"
+          ]
+        },
+        {
+          "id": "summary",
+          "name": "playwright-summary",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": [
+            "changes",
+            "test"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 5,
+        "edge_count": 5,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "changes": 0.0,
           "matrix": 0.0,
           "node-version": 0.0,
-          "test": 0.0
+          "summary": 0.0,
+          "test": 0.166667
         },
         "pagerank": {
-          "matrix": 0.212766,
-          "node-version": 0.212766,
-          "test": 0.574469
+          "changes": 0.097979,
+          "matrix": 0.097979,
+          "node-version": 0.097979,
+          "summary": 0.399879,
+          "test": 0.306184
         },
         "downstream_impact": {
+          "changes": [
+            "summary",
+            "test"
+          ],
           "matrix": [
+            "summary",
             "test"
           ],
           "node-version": [
+            "summary",
             "test"
           ],
-          "test": []
+          "summary": [],
+          "test": [
+            "summary"
+          ]
         },
         "critical_nodes": [
           "test",
+          "summary",
+          "changes",
           "matrix",
           "node-version"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/playwright-e2e.yml",
+          "start_line": 15,
+          "end_line": 44,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -960,8 +1004,8 @@
           "message": "Job 'node-version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/playwright-e2e.yml",
-          "start_line": 15,
-          "end_line": 31,
+          "start_line": 45,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -971,8 +1015,8 @@
           "message": "Job 'matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/playwright-e2e.yml",
-          "start_line": 33,
-          "end_line": 46,
+          "start_line": 63,
+          "end_line": 76,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -982,8 +1026,19 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/playwright-e2e.yml",
-          "start_line": 48,
-          "end_line": 135,
+          "start_line": 78,
+          "end_line": 167,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/playwright-e2e.yml",
+          "start_line": 169,
+          "end_line": 181,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

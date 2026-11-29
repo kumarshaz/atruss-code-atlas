@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:388a06bc-9a0e-4615-9b68-8f76f5cca3ba",
+  "serialNumber": "urn:uuid:ad4ac6ee-733c-43a4-bc51-cdcad14b596b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/wicket@45a352a32ca39bd2823259d124dc2052b516f6fe",
+      "bom-ref": "pkg:github/apache/wicket@3260b89763fd3f2af93dfc7a842d0239629db69b",
       "name": "apache/wicket",
-      "version": "45a352a32ca39bd2823259d124dc2052b516f6fe"
+      "version": "3260b89763fd3f2af93dfc7a842d0239629db69b"
     }
   },
   "components": [
@@ -237,6 +237,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/jakarta.cdi/jakarta.cdi-api",
+      "name": "jakarta.cdi:jakarta.cdi-api",
+      "purl": "pkg:maven/jakarta.cdi/jakarta.cdi-api",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "wicket-cdi-tests/pom.xml,wicket-cdi/pom.xml,wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/jakarta.el/jakarta.el-api",
       "name": "jakarta.el:jakarta.el-api",
       "purl": "pkg:maven/jakarta.el/jakarta.el-api",
@@ -253,27 +274,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "wicket-bean-validation/pom.xml,wicket-examples/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/jakarta.enterprise/jakarta.enterprise.cdi-api",
-      "name": "jakarta.enterprise:jakarta.enterprise.cdi-api",
-      "purl": "pkg:maven/jakarta.enterprise/jakarta.enterprise.cdi-api",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "wicket-cdi-tests/pom.xml,wicket-cdi/pom.xml,wicket-examples/pom.xml"
         }
       ]
     },
@@ -463,7 +463,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-util/pom.xml"
+          "value": "wicket-core/pom.xml"
         }
       ]
     },
@@ -484,7 +484,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-util/pom.xml"
+          "value": "wicket-core/pom.xml"
         }
       ]
     },
@@ -1009,7 +1009,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-extensions-tester/pom.xml,wicket-tester/pom.xml"
+          "value": "wicket-core-tests/pom.xml,wicket-extensions/pom.xml"
         }
       ]
     },
@@ -1374,6 +1374,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/org.junit.jupiter/junit-jupiter-api",
+      "name": "org.junit.jupiter:junit-jupiter-api",
+      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-api",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "wicket-extensions-tester/pom.xml,wicket-native-websocket/wicket-native-websocket-tester/pom.xml,wicket-tester/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/org.junit.jupiter/junit-jupiter-engine",
       "name": "org.junit.jupiter:junit-jupiter-engine",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-engine",
@@ -1389,7 +1410,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,wicket-extensions-tester/pom.xml,wicket-migration/pom.xml,wicket-native-websocket/wicket-native-websocket-tester/pom.xml,wicket-tester/pom.xml"
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,wicket-migration/pom.xml"
         }
       ]
     },
@@ -1432,7 +1453,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-extensions-tester/pom.xml,wicket-request/pom.xml,wicket-tester/pom.xml"
+          "value": "wicket-auth-roles/pom.xml,wicket-core-tests/pom.xml,wicket-examples/pom.xml,wicket-extensions/pom.xml,wicket-request/pom.xml,wicket-spring/pom.xml"
         }
       ]
     },
@@ -1625,27 +1646,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "testing/wicket-arquillian/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/org.ow2.asm/asm",
-      "name": "org.ow2.asm:asm",
-      "purl": "pkg:maven/org.ow2.asm/asm",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "wicket-ioc/pom.xml"
         }
       ]
     },
@@ -14444,7 +14444,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/wicket@45a352a32ca39bd2823259d124dc2052b516f6fe",
+      "ref": "pkg:github/apache/wicket@3260b89763fd3f2af93dfc7a842d0239629db69b",
       "dependsOn": [
         "pkg:maven/com.github.axet/kaptcha@0.0.9",
         "pkg:maven/com.github.cage/cage@1.0",
@@ -14456,8 +14456,8 @@
         "pkg:maven/io.dropwizard.metrics/metrics-jmx",
         "pkg:maven/io.github.cdi-unit/cdi-unit",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api",
+        "pkg:maven/jakarta.cdi/jakarta.cdi-api",
         "pkg:maven/jakarta.el/jakarta.el-api",
-        "pkg:maven/jakarta.enterprise/jakarta.enterprise.cdi-api",
         "pkg:maven/jakarta.inject/jakarta.inject-api",
         "pkg:maven/jakarta.servlet.jsp/jakarta.servlet.jsp-api",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api",
@@ -14510,6 +14510,7 @@
         "pkg:maven/org.jboss.weld.module/weld-web",
         "pkg:maven/org.jboss.weld.se/weld-se-core",
         "pkg:maven/org.jboss.weld.servlet/weld-servlet-core",
+        "pkg:maven/org.junit.jupiter/junit-jupiter-api",
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine",
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.1.3",
         "pkg:maven/org.junit.jupiter/junit-jupiter-params",
@@ -14522,7 +14523,6 @@
         "pkg:maven/org.openrewrite.recipe/rewrite-migrate-java@3.42.1",
         "pkg:maven/org.openrewrite/rewrite-test",
         "pkg:maven/org.opentest4j/opentest4j@1.1.0",
-        "pkg:maven/org.ow2.asm/asm",
         "pkg:maven/org.seleniumhq.selenium/selenium-java",
         "pkg:maven/org.slf4j/jcl-over-slf4j",
         "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.20",
@@ -14584,11 +14584,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/jakarta.el/jakarta.el-api",
+      "ref": "pkg:maven/jakarta.cdi/jakarta.cdi-api",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/jakarta.enterprise/jakarta.enterprise.cdi-api",
+      "ref": "pkg:maven/jakarta.el/jakarta.el-api",
       "dependsOn": []
     },
     {
@@ -14800,6 +14800,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.junit.jupiter/junit-jupiter-api",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/org.junit.jupiter/junit-jupiter-engine",
       "dependsOn": []
     },
@@ -14845,10 +14849,6 @@
     },
     {
       "ref": "pkg:maven/org.opentest4j/opentest4j@1.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/org.ow2.asm/asm",
       "dependsOn": []
     },
     {
@@ -16852,5 +16852,3507 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.0.8",
+          "versions": [
+            {
+              "version": "3.0.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.1.2",
+          "versions": [
+            {
+              "version": "3.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-244g-8368-6wr9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-244g-8368-6wr9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-26vr-8j45-3r4w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-26vr-8j45-3r4w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2rmj-mq67-h97g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2rmj-mq67-h97g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2wrp-6fg6-hmc5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2wrp-6fg6-hmc5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3832-9276-x7gf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3832-9276-x7gf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/commons-httpclient/commons-httpclient@3.1",
+          "versions": [
+            {
+              "version": "3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-threadtest/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-395f-4hp3-45gv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-395f-4hp3-45gv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/shell-quote@1.8.1",
+          "versions": [
+            {
+              "version": "1.8.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3gmf-p6r4-q8m6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3gmf-p6r4-q8m6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3h5v-q93c-6h6q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3h5v-q93c-6h6q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@7.5.9",
+          "versions": [
+            {
+              "version": "7.5.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3jxr-9vmj-r5cp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3pjw-73gf-8qr5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3pjw-73gf-8qr5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.0.8",
+          "versions": [
+            {
+              "version": "3.0.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.1.2",
+          "versions": [
+            {
+              "version": "3.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-48c2-rrv3-qjmp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-48c2-rrv3-qjmp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/yaml@1.10.2",
+          "versions": [
+            {
+              "version": "1.10.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4gc7-5j7h-4qph",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4gc7-5j7h-4qph"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-context"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-spring/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4gc7-5j7h-4qph",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4gc7-5j7h-4qph"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4h8f-2wvx-gg5w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4wp7-92pw-q264",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4wp7-92pw-q264"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-context"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-spring/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4wrc-f8pq-fpqp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4wrc-f8pq-fpqp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4x5r-pxfx-6jf8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40babel/core@7.23.6",
+          "versions": [
+            {
+              "version": "7.23.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-574f-3g2m-x479"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5gvw-p9qm-jgwh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5gvw-p9qm-jgwh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5h9j-q6j2-253f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5h9j-q6j2-253f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5hh8-q8hv-fr38",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5hh8-q8hv-fr38"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5jmj-h7xm-6q6v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5jmj-h7xm-6q6v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-64gv-3pqv-299h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-64gv-3pqv-299h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-67mf-3cr5-8w23"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6hgm-866r-3cjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6hgm-866r-3cjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.commons/commons-collections4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6r3c-xf4w-jxjm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6r3c-xf4w-jxjm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6v7w-535j-rq5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6v7w-535j-rq5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6x9x-8qw9-9pp6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6x9x-8qw9-9pp6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-73wf-gq98-2v4g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-73wf-gq98-2v4g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/browserslist@4.22.2",
+          "versions": [
+            {
+              "version": "4.22.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-78wr-2p64-hpwj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-78wr-2p64-hpwj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/commons-io/commons-io"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-util/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7m2p-62gw-p8qq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7m2p-62gw-p8qq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7p3p-8qv8-m2vh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7p3p-8qv8-m2vh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.0.8",
+          "versions": [
+            {
+              "version": "3.0.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@3.1.2",
+          "versions": [
+            {
+              "version": "3.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7v6m-28jr-rg84",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7v6m-28jr-rg84"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.hibernate.validator/hibernate-validator"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-bean-validation/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7vx9-xjhr-rw6h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7vx9-xjhr-rw6h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-84q7-p226-4x5w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-84q7-p226-4x5w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-86wm-rrjm-8wh8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-86wm-rrjm-8wh8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-872g-2h8h-362q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-872g-2h8h-362q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8mpp-f3f7-xc28",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8mpp-f3f7-xc28"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8xfc-gm6g-vgpv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9299-c6m4-mjhc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9299-c6m4-mjhc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-968p-4wvh-cqc8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-968p-4wvh-cqc8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40babel/helpers@7.23.6",
+          "versions": [
+            {
+              "version": "7.23.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-96hv-2xvq-fx4p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@7.5.9",
+          "versions": [
+            {
+              "version": "7.5.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9cxr-76pm-j3wf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9cxr-76pm-j3wf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9fxm-vc8v-hj55",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9fxm-vc8v-hj55"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9gcm-f4x3-8jpw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9gcm-f4x3-8jpw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9pwp-9qqc-pr26"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9rgv-h7x4-qw8g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9rgv-h7x4-qw8g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c3fc-8qff-9hwx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c83g-rgw3-j3cx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c83g-rgw3-j3cx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/browserslist@4.22.2",
+          "versions": [
+            {
+              "version": "4.22.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ccgv-vj62-xf9h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ccgv-vj62-xf9h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cxp5-3px4-pw24",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cxp5-3px4-pw24"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f23m-r3pf-42rh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f23m-r3pf-42rh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.23",
+          "versions": [
+            {
+              "version": "4.17.23",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f4v5-65jj-pcr2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f4v5-65jj-pcr2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f886-m6hf-6m8v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fjq5-5j5f-mvxh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fjq5-5j5f-mvxh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.commons/commons-collections4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g5mm-vmx4-3rg7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g5mm-vmx4-3rg7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-context"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-spring/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g6hf-f9cq-q7w7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g6hf-f9cq-q7w7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g8m5-722r-8whq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g8m5-722r-8whq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gfwj-fwqj-fp3v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gfwj-fwqj-fp3v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ghgj-3xqr-6jfm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ghgj-3xqr-6jfm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gwrp-pvrq-jmwv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gwrp-pvrq-jmwv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/commons-io/commons-io"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-util/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gx83-3vf8-gh7j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gx83-3vf8-gh7j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h2f4-v4c4-6wx4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h2f4-v4c4-6wx4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hgj6-7826-r7m5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hgj6-7826-r7m5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hgjh-9rj2-g67j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hgjh-9rj2-g67j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hhwc-gh8h-9rrp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hhwc-gh8h-9rrp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-util"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hmhg-95wh-r699",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hmhg-95wh-r699"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hr8g-6v94-x4m9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j288-q9x7-2f5v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j288-q9x7-2f5v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.commons/commons-lang3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j3rv-43j4-c7qm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j3rv-43j4-c7qm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jg2x-r643-w2ch",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jg2x-r643-w2ch"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m394-8rww-3jr7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m394-8rww-3jr7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m44j-cfrm-g8qc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m6cp-vxjx-65j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m6cp-vxjx-65j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m8p2-495h-ccmh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m8p2-495h-ccmh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.hibernate.validator/hibernate-validator"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-bean-validation/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/zod@3.25.76",
+          "versions": [
+            {
+              "version": "3.25.76",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mwcx-532g-8pq3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mwcx-532g-8pq3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p26g-97m4-6q7c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p26g-97m4-6q7c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p93r-85wp-75v3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4rv-gq96-w7c5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q4rv-gq96-w7c5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4xh-88c3-wmh7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q4xh-88c3-wmh7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7wx-mhx4-jr8q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7wx-mhx4-jr8q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qp49-qgx5-5m26"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qpjw-p3jg-59j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qpjw-p3jg-59j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-auth-roles"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-common-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qw69-rqj8-6qw8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qw69-rqj8-6qw8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxp4-27vx-xmm3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qxp4-27vx-xmm3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r28m-g6j9-r2h5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r28m-g6j9-r2h5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.21",
+          "versions": [
+            {
+              "version": "4.17.21",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.23",
+          "versions": [
+            {
+              "version": "4.17.23",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rcqc-6cw3-h962",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rcqc-6cw3-h962"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rmj7-2vxq-3g9f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rmj7-2vxq-3g9f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rmrm-75hp-phr2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rmrm-75hp-phr2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.hibernate.validator/hibernate-validator"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-bean-validation/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rqfh-9r24-8c9r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rqfh-9r24-8c9r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.assertj/assertj-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v435-xc8x-wvr9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v6h2-p8h4-qcjw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v6h2-p8h4-qcjw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.11",
+          "versions": [
+            {
+              "version": "1.1.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v6w3-2prq-h95f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v6w3-2prq-h95f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.glassfish/jakarta.el"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-bean-validation/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vfmm-jm4v-7frq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vfmm-jm4v-7frq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vgg8-72f2-qm23",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vgg8-72f2-qm23"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vvgp-rfg2-7rr6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vvgp-rfg2-7rr6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w5hq-g745-h8pq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/uuid@8.3.2",
+          "versions": [
+            {
+              "version": "8.3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w7jw-789q-3m8p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w7jw-789q-3m8p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/shell-quote@1.8.1",
+          "versions": [
+            {
+              "version": "1.8.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wfcc-pff6-rgc5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wfcc-pff6-rgc5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wjgm-6hv5-3cvf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wjgm-6hv5-3cvf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wjxj-5m7g-mg7q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-core-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wv8q-qhhj-9h54",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wv8q-qhhj-9h54"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/tools.jackson.core/jackson-databind"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-extensions/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x3rh-m7vp-35f2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x3rh-m7vp-35f2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x83m-pf6f-pf9g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x83m-pf6f-pf9g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.hibernate.validator/hibernate-validator"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-bean-validation/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xc66-mg8r-q6r5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xc66-mg8r-q6r5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.wicket/wicket-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xc67-hjx6-cgg6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xc67-hjx6-cgg6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xjrf-8x4f-43h4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xjrf-8x4f-43h4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xxh7-fcf3-rj7f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xxh7-fcf3-rj7f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty/jetty-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xxjr-mmjv-4gpg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/lodash@4.17.21",
+          "versions": [
+            {
+              "version": "4.17.21",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    }
+  ]
 }

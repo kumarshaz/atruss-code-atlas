@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/storage
 # Repository Architecture Analysis: supabase/storage
 
 ## Metadata
-- **SHA**: `be3cecb4f4ef844be55183bd59f04986f14f4b54`
+- **SHA**: `abd21c24f5a62416ed8cd2cb4c6eee160a2c4f94`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.54
-- **avg_cyclomatic_complexity**: 2.95
-- **component_count**: 130
-- **dead_code_count**: 94
+- **avg_cognitive_complexity**: 2.78
+- **avg_cyclomatic_complexity**: 3.03
+- **component_count**: 138
+- **dead_code_count**: 88
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 85.51
+- **duplication_pct**: 85.13
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 701
+- **files_analyzed**: 810
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 196787
-- **max_cognitive_complexity**: 143
-- **max_cyclomatic_complexity**: 114
-- **sloc**: 169610
-- **test_file_count**: 299
+- **loc**: 225813
+- **max_cognitive_complexity**: 179
+- **max_cyclomatic_complexity**: 121
+- **sloc**: 193024
+- **test_file_count**: 340
 
 # Architecture: supabase/storage
 
 ## Context
 - **Repository**: `supabase/storage`
-- **SHA**: `be3cecb4f4ef844be55183bd59f04986f14f4b54`
+- **SHA**: `abd21c24f5a62416ed8cd2cb4c6eee160a2c4f94`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/storage
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/storage
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,16 +49,16 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/storage (130 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (124)"]
+    repo_root(["supabase/storage (138 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (132)"]
       direction TB
-      dir_0_src["src (124)"]:::atlasCategory
-      sub_0_0_http["http (94)"]:::atlasWorkflow
+      dir_0_src["src (132)"]:::atlasCategory
+      sub_0_0_http["http (96)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_http
-      sub_0_1_storage["storage (16)"]:::atlasWorkflow
+      sub_0_1_storage["storage (17)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_storage
-      sub_0_2__module_root_["(module root) (6)"]:::atlasWorkflow
-      dir_0_src --> sub_0_2__module_root_
+      sub_0_2_internal["internal (11)"]:::atlasWorkflow
+      dir_0_src --> sub_0_2_internal
       sub_0_more["+2 more submodules (8)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
@@ -68,17 +69,18 @@ graph TD;
     repo_root --> dir_2__root_
     dir_3_acceptance["acceptance (1)"]:::atlasCategory
     repo_root --> dir_3_acceptance
-    sub_0_more -.->|"4 deps"| sub_0_1_storage
     sub_0_0_http -.->|"3 deps"| dir_3_acceptance
-    sub_0_2__module_root_ -.->|"3 deps"| dir_3_acceptance
+    sub_0_more -.->|"3 deps"| dir_3_acceptance
+    sub_0_2_internal -.->|"2 deps"| sub_0_1_storage
+    sub_0_more -.->|"2 deps"| sub_0_1_storage
     sub_0_0_http -.->|"1 dep"| sub_0_1_storage
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 130 across 4 module group(s):
+Showing top 60 representative components out of 138 across 4 module group(s):
 
-- **Module `src`** (124 components — API_ROUTE: 109, SERVICE: 15)
+- **Module `src`** (132 components — API_ROUTE: 112, SERVICE: 20)
 - **Module `rust`** (4 components — module: 4)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `acceptance`** (1 components — SERVICE: 1)
@@ -104,14 +106,16 @@ Showing top 60 representative components out of 130 across 4 module group(s):
 - **AcceptanceHttpClient** (`acceptance/support/http.ts`): SERVICE
 - **AsyncAbortController** (`src/internal/concurrency/async-abort-controller.ts`): API_ROUTE
 - **DELETE_*** (`src/http/routes/tus/index.ts`): API_ROUTE
-- **DELETE_active** (`src/http/routes/admin/migrations.ts`): API_ROUTE
 - **DELETE_iceberg_orphan-catalogs** (`src/http/routes/admin/iceberg-admin.ts`): API_ROUTE
 - **DELETE_objects** (`src/storage/backend/s3/adapter.test.ts`): API_ROUTE
+- **FakeClient** (`src/internal/pubsub/postgres.test.ts`): SERVICE
 - **FakePgPoolClient** (`src/internal/database/pg-connection.test.ts`): SERVICE
 - **FileStore** (`src/storage/protocols/tus/file-store.ts`): SERVICE
 - **GET_:Bucket** (`src/http/routes/s3/router.test.ts`): API_ROUTE
+- **GET_:Bucket_*** (`src/http/plugins/signature-v4-session-token.test.ts`): API_ROUTE
 - **GET_:Bucket_*** (`src/http/plugins/signature-v4.test.ts`): API_ROUTE
 - **GET_:Bucket_*** (`src/http/routes/s3/router.test.ts`): API_ROUTE
+- **GET_:Bucket_*?attributes** (`src/http/routes/s3/commands/get-object-attributes.ts`): API_ROUTE
 - **GET_:Bucket_*?list-type=2** (`src/http/routes/s3/router.test.ts`): API_ROUTE
 - **GET_:Bucket_*?list-type=2&*** (`src/http/routes/s3/router.test.ts`): API_ROUTE
 - **GET_:Bucket_*?uploads** (`src/http/routes/s3/router.test.ts`): API_ROUTE
@@ -141,33 +145,73 @@ Showing top 60 representative components out of 130 across 4 module group(s):
 - **GET_node-stream** (`src/http/plugins/blob-response.test.ts`): API_ROUTE
 - **GET_object** (`src/storage/renderer/renderer.test.ts`): API_ROUTE
 - **GET_outside-vector** (`src/http/routes/vector/index.test.ts`): API_ROUTE
-- **GET_probe** (`src/http/plugins/tenant-feature.test.ts`): API_ROUTE
-- **GET_probe** (`src/http/plugins/vector.test.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.05/100)
-- **Technical Debt Score**: 62.95
-- **Estimated Remediation Effort**: 128.34h
+- **Overall Grade**: `F` (36.80/100)
+- **Technical Debt Score**: 63.20
+- **Estimated Remediation Effort**: 195.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.95, max_cc=114, duplication=85.51%, dead_code=94 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1255, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.54, max_cognitive=143, fitness_violations=3, oversized_files=20 |
+| Code Quality | `F` | 29.88 | 0.20 | avg_cc=3.03, max_cc=121, duplication=85.13%, dead_code=88 |
+| Dependency Health | `A` | 98.50 | 0.15 | dependencies=1266, outdated=0, vulnerable=38, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.78, max_cognitive=179, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=15, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=10, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=68, secrets=11, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.51) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (143.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (114.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.13) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (179.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (121.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1255 | **Vulnerabilities**: 0 | **Secrets**: 10
+- **Dependencies Parsed**: 1266 | **Vulnerabilities**: 68 | **Secrets**: 11
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.33.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v2p-hm54-8qcq`** `@opentelemetry/instrumentation-http` `0.220.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v2p-hm54-8qcq`** `@opentelemetry/instrumentation-http` `0.221.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v2p-hm54-8qcq`** `@opentelemetry/instrumentation-http` `0.219.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v2p-hm54-8qcq`** `@opentelemetry/instrumentation-http` `0.221.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-45rx-2jwx-cxfr`** `@opentelemetry/propagator-jaeger` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4vjg-vx72-qq4g`** `systeminformation` `5.33.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7648-jmwf-vw7j`** `systeminformation` `5.33.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f596-whhp-79r4`** `@grpc/grpc-js` `1.14.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-sqs` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h3mg-xc3c-68pw`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j6r3-76f7-8jcv`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jggr-w7fw-pc2j`** `fast-copy` `4.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m9gg-hp2v-232j`** `@grpc/grpc-js` `1.14.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `2.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mwp4-54f8-5fhr`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `5.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.acceptance.sample:44` (`ACCEPTANCE_AUTHENTICATED_KEY=eyJh***REDACTED***`)
@@ -177,6 +221,7 @@ Showing top 60 representative components out of 130 across 4 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.test.sample:2` (`ANON_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.test.sample:3` (`SERVICE_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `monitoring/prometheus/prometheus.yml:37` (`bearer_token: "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/http/plugins/jwt.test.ts:15` (`const secret = 'jwt-***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:176` (`key: 'v1/a***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:189` (`key: 'v1/a***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:253` (`key: 'v1/m***REDACTED***',`)
@@ -191,18 +236,20 @@ Showing top 60 representative components out of 130 across 4 module group(s):
 - `@aws-sdk/client-s3` `3.1070.0` (npm, `package.json`)
 - `@aws-sdk/client-s3vectors` `3.1152.0` (npm, `package-lock.json`)
 - `@aws-sdk/client-s3vectors` `3.1152.0` (npm, `package.json`)
+- `@aws-sdk/client-sqs` `3.1070.0` (npm, `package-lock.json`)
+- `@aws-sdk/client-sqs` `3.1070.0` (npm, `package.json`)
 - `@aws-sdk/lib-storage` `3.1070.0` (npm, `package-lock.json`)
 - `@aws-sdk/lib-storage` `3.1070.0` (npm, `package.json`)
 - `@aws-sdk/s3-presigned-post` `3.1070.0` (npm, `package-lock.json`)
 - `@aws-sdk/s3-presigned-post` `3.1070.0` (npm, `package.json`)
 - `@aws-sdk/s3-request-presigner` `3.1070.0` (npm, `package-lock.json`)
 - `@aws-sdk/s3-request-presigner` `3.1070.0` (npm, `package.json`)
-- `@biomejs/biome` `2.6.2` (npm, `package-lock.json`)
-- `@biomejs/biome` `2.6.2` (npm, `package.json`)
+- `@biomejs/biome` `2.6.8` (npm, `package-lock.json`)
+- `@biomejs/biome` `2.6.8` (npm, `package.json`)
 - `@fastify/accepts` `5.0.7` (npm, `package-lock.json`)
 - `@fastify/accepts` `5.0.7` (npm, `package.json`)
-- `@fastify/multipart` `10.1.0` (npm, `package-lock.json`)
-- `@fastify/multipart` `10.1.0` (npm, `package.json`)
+- `@fastify/multipart` `10.1.8` (npm, `package-lock.json`)
+- `@fastify/multipart` `10.1.8` (npm, `package.json`)
 - `@fastify/otel` `0.21.2` (npm, `package-lock.json`)
 - `@fastify/otel` `0.21.2` (npm, `package.json`)
 - `@fastify/rate-limit` `11.2.0` (npm, `package-lock.json`)
@@ -210,22 +257,21 @@ Showing top 60 representative components out of 130 across 4 module group(s):
 - `@fastify/swagger` `9.9.1` (npm, `package-lock.json`)
 - `@fastify/swagger` `9.9.1` (npm, `package.json`)
 - `@fastify/swagger-ui` `6.1.1` (npm, `package-lock.json`)
-- `@fastify/swagger-ui` `6.1.1` (npm, `package.json`)
-- `@kubernetes/client-node` `2.0.0` (npm, `package-lock.json`)
-- ... (+1225 more dependencies)
+- ... (+1236 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__docker_pgbouncer[".docker/pgbouncer"]:::atlasCategory
-        mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca["8e685e6d-26e5-4755-a944-1f2cc7ce4bca"]:::atlasCategory
         mod_acceptance["acceptance"]:::atlasCategory
+        mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc["d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc"]:::atlasCategory
         mod_rust["rust"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -261,14 +307,14 @@ flowchart LR
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_docker_compose_infra_yml
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_docker_compose_monitoring_yml
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_pgbouncer_Dockerfile
-    mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca -->|BUILT_BY| job_rust_yml_test
-    mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca -->|PACKAGED_BY| art__docker_docker_compose_infra_oriole_pgvector_override_yml
-    mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca -->|PACKAGED_BY| art_Dockerfile
-    mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca -->|PACKAGED_BY| art_docker_compose_multi_tenant_yml
-    mod_8e685e6d_26e5_4755_a944_1f2cc7ce4bca -->|PACKAGED_BY| art_docker_compose_yml
     mod_acceptance -->|BUILT_BY| job_acceptance_yml_acceptance_local
     mod_acceptance -->|DEPLOYED_BY| job_acceptance_yml_acceptance_remote
     mod_acceptance -->|PACKAGED_BY| art__docker_docker_compose_infra_multigres_override_yml
+    mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc -->|BUILT_BY| job_rust_yml_test
+    mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc -->|PACKAGED_BY| art__docker_docker_compose_infra_oriole_pgvector_override_yml
+    mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc -->|PACKAGED_BY| art_Dockerfile
+    mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc -->|PACKAGED_BY| art_docker_compose_multi_tenant_yml
+    mod_d18f0e70_3fa7_4cae_aa5b_266cd9eb4cbc -->|PACKAGED_BY| art_docker_compose_yml
     mod_rust -->|BUILT_BY| job_rust_yml_test
     mod_rust -->|PACKAGED_BY| art__docker_docker_compose_infra_multigres_override_yml
     mod_rust -->|PACKAGED_BY| art__docker_docker_compose_infra_yml
@@ -295,14 +341,14 @@ flowchart LR
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra.yml` (container)
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-monitoring.yml` (container)
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/pgbouncer/Dockerfile` (container)
-- `8e685e6d-26e5-4755-a944-1f2cc7ce4bca` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
-- `8e685e6d-26e5-4755-a944-1f2cc7ce4bca` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-oriole-pgvector-override.yml` (container)
-- `8e685e6d-26e5-4755-a944-1f2cc7ce4bca` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `8e685e6d-26e5-4755-a944-1f2cc7ce4bca` (code_module) --[PACKAGED_BY]--> `docker-compose-multi-tenant.yml` (container)
-- `8e685e6d-26e5-4755-a944-1f2cc7ce4bca` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `acceptance` (code_module) --[BUILT_BY]--> `acceptance.yml#acceptance_local` (ci_job)
 - `acceptance` (code_module) --[DEPLOYED_BY]--> `acceptance.yml#acceptance_remote` (ci_job)
 - `acceptance` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-multigres-override.yml` (container)
+- `d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
+- `d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-oriole-pgvector-override.yml` (container)
+- `d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc` (code_module) --[PACKAGED_BY]--> `docker-compose-multi-tenant.yml` (container)
+- `d18f0e70-3fa7-4cae-aa5b-266cd9eb4cbc` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `rust` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
 - `rust` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-multigres-override.yml` (container)
 - `rust` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra.yml` (container)
@@ -323,6 +369,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/storage
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

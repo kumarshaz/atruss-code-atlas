@@ -58,29 +58,31 @@ description: Arc42 and Pipeline report for appwrite/playground-for-python
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c6841000_ac03_4b94_add1_e7e9fe54ec30["c6841000-ac03-4b94-add1-e7e9fe54ec30"]:::atlasCategory
+        mod_2068aeaf_526c_4810_902c_f27da4faddc7["2068aeaf-526c-4810-902c-f27da4faddc7"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_c6841000_ac03_4b94_add1_e7e9fe54ec30 -->|PACKAGED_BY| art_Dockerfile
-    mod_c6841000_ac03_4b94_add1_e7e9fe54ec30 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_2068aeaf_526c_4810_902c_f27da4faddc7 -->|PACKAGED_BY| art_Dockerfile
+    mod_2068aeaf_526c_4810_902c_f27da4faddc7 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `c6841000-ac03-4b94-add1-e7e9fe54ec30` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `c6841000-ac03-4b94-add1-e7e9fe54ec30` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `2068aeaf-526c-4810-902c-f27da4faddc7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `2068aeaf-526c-4810-902c-f27da4faddc7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/playground-for-python
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

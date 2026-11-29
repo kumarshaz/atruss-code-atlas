@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 # Repository Architecture Analysis: nextcloud/spreed
 
 ## Metadata
-- **SHA**: `d1adc6be568045dd442a2bc08f74f83935f69da3`
+- **SHA**: `7926380592a512e9ee8ffcb90cafdde4d162e831`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 889
+- **files_analyzed**: 899
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 140894
+- **loc**: 143420
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 100690
-- **test_file_count**: 433
+- **sloc**: 102689
+- **test_file_count**: 442
 
 # Architecture: nextcloud/spreed
 
 ## Context
 - **Repository**: `nextcloud/spreed`
-- **SHA**: `d1adc6be568045dd442a2bc08f74f83935f69da3`
+- **SHA**: `7926380592a512e9ee8ffcb90cafdde4d162e831`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/spreed
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -139,22 +140,35 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 104.88h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 115.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1260, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.44 | 0.15 | dependencies=1256, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=40, operational_antipatterns=86, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=19 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=3, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1260 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 1256 | **Vulnerabilities**: 11 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `2.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pp7h-53gx-mx7r`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `12.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wrw9-m778-g6mc`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x6fg-f45m-jf5q`** `semver` `2.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/signaling-messages.md:452` (`"key": "q0Yy***REDACTED***"`)
@@ -164,7 +178,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 ### Inventory Sample
 - `bamarni/composer-bin-plugin` `1.9` (composer, `composer.json`)
 - `coenjacobs/mozart` `1.2.3` (composer, `vendor-bin/mozart/composer.json`)
-- `cuyz/valinor` `2.6` (composer, `composer.json`)
+- `cuyz/valinor` `2.8` (composer, `composer.json`)
 - `cweagans/composer-patches` `2.0.0` (composer, `composer.json`)
 - `firebase/php-jwt` `7.2` (composer, `composer.json`)
 - `@matrix-org/olm` `3.2.15` (npm, `package-lock.json`)
@@ -192,13 +206,14 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `@nextcloud/files` `4.1.1` (npm, `package-lock.json`)
 - `@nextcloud/files` `4.1.1` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
-- ... (+1230 more dependencies)
+- ... (+1226 more dependencies)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/spreed
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

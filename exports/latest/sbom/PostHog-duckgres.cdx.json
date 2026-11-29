@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:2ca78543-62b6-455d-868f-7e4464bfd527",
+  "serialNumber": "urn:uuid:6cb82fd3-ba4c-4b37-a4da-6bff67431456",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/duckgres@7fb3ac9bb32d8d75858119e7ec2ca2621375051e",
+      "bom-ref": "pkg:github/PostHog/duckgres@e0f0e42043600d934bff2627071aab18531f7f02",
       "name": "PostHog/duckgres",
-      "version": "7fb3ac9bb32d8d75858119e7ec2ca2621375051e"
+      "version": "e0f0e42043600d934bff2627071aab18531f7f02"
     }
   },
   "components": [
@@ -204,6 +204,28 @@
       "name": "github.com/agnivade/levenshtein",
       "version": "1.2.1",
       "purl": "pkg:golang/github.com/agnivade/levenshtein@1.2.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/andybalholm/brotli@1.2.0",
+      "name": "github.com/andybalholm/brotli",
+      "version": "1.2.0",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -2180,10 +2202,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.18.5",
+      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.20.3",
       "name": "github.com/klauspost/compress",
-      "version": "1.18.5",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.18.5",
+      "version": "1.20.3",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.3",
       "scope": "optional",
       "properties": [
         {
@@ -2708,10 +2730,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/posthog/posthog-go@1.16.1",
-      "name": "github.com/posthog/posthog-go",
-      "version": "1.16.1",
-      "purl": "pkg:golang/github.com/posthog/posthog-go@1.16.1",
+      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.1.1",
+      "name": "github.com/posthog/posthog-go/v2",
+      "version": "2.1.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.1.1",
       "scope": "required",
       "properties": [
         {
@@ -20448,7 +20470,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/duckgres@7fb3ac9bb32d8d75858119e7ec2ca2621375051e",
+      "ref": "pkg:github/PostHog/duckgres@e0f0e42043600d934bff2627071aab18531f7f02",
       "dependsOn": [
         "pkg:cargo/native-tls@0.2",
         "pkg:cargo/postgres-native-tls@0.5",
@@ -20479,7 +20501,7 @@
         "pkg:golang/github.com/lib/pq@1.10.9",
         "pkg:golang/github.com/open-policy-agent/opa@1.16.2",
         "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
-        "pkg:golang/github.com/posthog/posthog-go@1.16.1",
+        "pkg:golang/github.com/posthog/posthog-go/v2@2.1.1",
         "pkg:golang/github.com/pressly/goose/v3@3.26.0",
         "pkg:golang/github.com/prometheus/client_golang@1.23.2",
         "pkg:golang/github.com/prometheus/client_model@0.6.2",
@@ -20606,6 +20628,10 @@
     },
     {
       "ref": "pkg:golang/github.com/agnivade/levenshtein@1.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/andybalholm/brotli@1.2.0",
       "dependsOn": []
     },
     {
@@ -20965,7 +20991,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/compress@1.18.5",
+      "ref": "pkg:golang/github.com/klauspost/compress@1.20.3",
       "dependsOn": []
     },
     {
@@ -21061,7 +21087,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/posthog/posthog-go@1.16.1",
+      "ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.1.1",
       "dependsOn": []
     },
     {
@@ -23585,5 +23611,2481 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.1.0",
+          "versions": [
+            {
+              "version": "4.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/node-postgres/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.3.0",
+          "versions": [
+            {
+              "version": "4.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-28wg-ghj8-5hjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-28wg-ghj8-5hjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/nanoid@3.3.15",
+          "versions": [
+            {
+              "version": "3.3.15",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2grh-hm3w-w7hv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2grh-hm3w-w7hv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2v37-7h3g-55p8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2v37-7h3g-55p8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/nanoid@3.3.15",
+          "versions": [
+            {
+              "version": "3.3.15",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-337j-9hxr-rhxg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-337j-9hxr-rhxg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/react-router@6.30.4",
+          "versions": [
+            {
+              "version": "6.30.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@10.5.0",
+          "versions": [
+            {
+              "version": "10.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-3gjw-f78c-vvpw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-3gjw-f78c-vvpw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio-postgres@0.7",
+          "versions": [
+            {
+              "version": "0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4q83-7cq4-p6wg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4q83-7cq4-p6wg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.1.0",
+          "versions": [
+            {
+              "version": "4.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/node-postgres/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5gmw-xhrv-c9v3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5gmw-xhrv-c9v3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tinypool@1.1.1",
+          "versions": [
+            {
+              "version": "1.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.1.0",
+          "versions": [
+            {
+              "version": "4.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/node-postgres/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.3.0",
+          "versions": [
+            {
+              "version": "4.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-68fv-2mgg-jv7q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/source-map-js@1.2.1",
+          "versions": [
+            {
+              "version": "1.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6g55-p6wh-862q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.4.47",
+          "versions": [
+            {
+              "version": "8.4.47",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.16",
+          "versions": [
+            {
+              "version": "1.1.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@2.1.2",
+          "versions": [
+            {
+              "version": "2.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@5.0.7",
+          "versions": [
+            {
+              "version": "5.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-73wf-gq98-2v4g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-73wf-gq98-2v4g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/browserslist@4.28.4",
+          "versions": [
+            {
+              "version": "4.28.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-82fw-gwwq-j7x9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40vitest/mocker@3.2.7",
+          "versions": [
+            {
+              "version": "3.2.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-82fw-gwwq-j7x9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vitest@3.2.7",
+          "versions": [
+            {
+              "version": "3.2.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-85c8-ppgw-ccpr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-85c8-ppgw-ccpr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tinypool@1.1.1",
+          "versions": [
+            {
+              "version": "1.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9jrq-w75r-8gcw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c83g-rgw3-j3cx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c83g-rgw3-j3cx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/browserslist@4.28.4",
+          "versions": [
+            {
+              "version": "4.28.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fg7r-2g4j-5cgr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fg7r-2g4j-5cgr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fxqj-rqcc-2cmp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.4.47",
+          "versions": [
+            {
+              "version": "8.4.47",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fxqj-rqcc-2cmp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.5.16",
+          "versions": [
+            {
+              "version": "8.5.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.5",
+          "versions": [
+            {
+              "version": "10.2.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@9.0.9",
+          "versions": [
+            {
+              "version": "9.0.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h67p-54hq-rp68"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.1.0",
+          "versions": [
+            {
+              "version": "4.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/node-postgres/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jjmj-jmhj-qwj2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jjmj-jmhj-qwj2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/react-router-dom@6.30.4",
+          "versions": [
+            {
+              "version": "6.30.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh29-5h37-fv8m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mh29-5h37-fv8m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/js-yaml@4.1.0",
+          "versions": [
+            {
+              "version": "4.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/node-postgres/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.16",
+          "versions": [
+            {
+              "version": "1.1.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@2.1.2",
+          "versions": [
+            {
+              "version": "2.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@5.0.7",
+          "versions": [
+            {
+              "version": "5.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.16",
+          "versions": [
+            {
+              "version": "1.1.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@2.1.2",
+          "versions": [
+            {
+              "version": "2.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@5.0.7",
+          "versions": [
+            {
+              "version": "5.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk/log@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.16",
+          "versions": [
+            {
+              "version": "1.1.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@2.1.2",
+          "versions": [
+            {
+              "version": "2.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@5.0.7",
+          "versions": [
+            {
+              "version": "5.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qx2v-qp2m-jg93"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.4.47",
+          "versions": [
+            {
+              "version": "8.4.47",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qxg6-89mg-rqv8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40vitest/mocker@3.2.7",
+          "versions": [
+            {
+              "version": "3.2.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r28c-9q8g-f849"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.4.47",
+          "versions": [
+            {
+              "version": "8.4.47",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r28c-9q8g-f849"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss@8.5.16",
+          "versions": [
+            {
+              "version": "8.5.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@1.1.16",
+          "versions": [
+            {
+              "version": "1.1.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@2.1.2",
+          "versions": [
+            {
+              "version": "2.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/brace-expansion@5.0.7",
+          "versions": [
+            {
+              "version": "5.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rj75-hqrm-r3gf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss-selector-parser@6.1.4",
+          "versions": [
+            {
+              "version": "6.1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rq7h-c2jc-7f22"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rr8g-9fpq-6wmg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr8g-9fpq-6wmg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w5vr-8v7q-w6rv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w5vr-8v7q-w6rv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/baseline-browser-mapping@2.10.40",
+          "versions": [
+            {
+              "version": "2.10.40",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wrjc-x8rr-h8h6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wrjc-x8rr-h8h6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/react-router@6.30.4",
+          "versions": [
+            {
+              "version": "6.30.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5932",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5932"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/crypto@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5970",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5970"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/text@0.29.0",
+          "versions": [
+            {
+              "version": "0.29.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/pgx/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6629",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6629"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/text@0.29.0",
+          "versions": [
+            {
+              "version": "0.29.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/pgx/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6860",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6860"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.60.0",
+          "versions": [
+            {
+              "version": "0.60.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6866",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6866"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.60.0",
+          "versions": [
+            {
+              "version": "0.60.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6888",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6888"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/andybalholm/brotli@1.2.0",
+          "versions": [
+            {
+              "version": "1.2.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk/log@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6975",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6975"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+          "versions": [
+            {
+              "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0072",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0072"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2021-0124",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2021-0124"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2023-0005",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0005"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2025-0023",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2025-0023"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0178",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0178"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio-postgres@0.7",
+          "versions": [
+            {
+              "version": "0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0386"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/tokio@1",
+          "versions": [
+            {
+              "version": "1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "scripts/client-compat/clients/tokio-postgres/Cargo.toml"
+        }
+      ]
+    }
+  ]
 }

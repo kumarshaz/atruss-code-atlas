@@ -29,25 +29,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-012",
-              "name": "NO_TIMEOUT",
-              "shortDescription": {
-                "text": "Job omits timeout-minutes configuration."
-              },
-              "defaultConfiguration": {
-                "level": "note"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-              }
-            },
-            {
               "id": "ATRUSS-SEC-004",
               "name": "PRIVATE_KEY",
               "shortDescription": {
@@ -114,33 +95,6 @@
             "category": "pipeline",
             "repository": "appwrite/sdk-for-go",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'auto_close' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/autoclose.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 8,
-                  "endLine": 11
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "appwrite/sdk-for-go",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -535,8 +489,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 871,
-                  "endLine": 871
+                  "startLine": 1050,
+                  "endLine": 1050
                 }
               }
             }
@@ -562,8 +516,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1611,
-                  "endLine": 1611
+                  "startLine": 1935,
+                  "endLine": 1935
                 }
               }
             }

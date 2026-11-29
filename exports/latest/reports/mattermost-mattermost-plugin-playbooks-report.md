@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-playbook
 # Repository Architecture Analysis: mattermost/mattermost-plugin-playbooks
 
 ## Metadata
-- **SHA**: `e2ad0b6892c29001a03dda9f35bbe9a8363105b4`
+- **SHA**: `e0717887a2f5fb4fedededcf9a1371d186fa4f48`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.36
-- **avg_cyclomatic_complexity**: 3.36
-- **component_count**: 274
+- **avg_cognitive_complexity**: 3.33
+- **avg_cyclomatic_complexity**: 3.34
+- **component_count**: 275
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 87.08
+- **duplication_pct**: 87.07
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 761
+- **files_analyzed**: 766
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 132611
+- **loc**: 134007
 - **max_cognitive_complexity**: 227
 - **max_cyclomatic_complexity**: 187
-- **sloc**: 100309
-- **test_file_count**: 556
+- **sloc**: 101455
+- **test_file_count**: 573
 
 # Architecture: mattermost/mattermost-plugin-playbooks
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-playbooks`
-- **SHA**: `e2ad0b6892c29001a03dda9f35bbe9a8363105b4`
+- **SHA**: `e0717887a2f5fb4fedededcf9a1371d186fa4f48`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-playbook
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/mattermost-plugin-playbooks
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost-plugin-playbooks (274 components)"]):::atlasRoot
-    subgraph sg_dir_0_webapp["webapp (241)"]
+    repo_root(["mattermost/mattermost-plugin-playbooks (275 components)"]):::atlasRoot
+    subgraph sg_dir_0_webapp["webapp (242)"]
       direction TB
-      dir_0_webapp["webapp (241)"]:::atlasCategory
-      sub_0_0_src["src (240)"]:::atlasWorkflow
+      dir_0_webapp["webapp (242)"]:::atlasCategory
+      sub_0_0_src["src (241)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_1__module_root_
@@ -68,22 +69,22 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 274 across 4 module group(s):
+Showing top 60 representative components out of 275 across 4 module group(s):
 
-- **Module `webapp`** (241 components — UI_COMPONENT: 240, MODULE: 1)
+- **Module `webapp`** (242 components — UI_COMPONENT: 241, MODULE: 1)
 - **Module `client`** (28 components — module: 28)
 - **Module `e2e-tests`** (4 components — MODULE: 2, SERVICE: 1, API_ROUTE: 1)
 - **Module `loadtest`** (1 components — MODULE: 1)
 
-- **ArchiveIcon** (`webapp/src/components/backstage/playbook_list_row.tsx`): UI_COMPONENT (deps: AutoFollowToggle, AutomationCard, AutomationCardSetting, AutomationCardTitle, AutomationHeader, AutomationLabel (+50 more))
+- **ArchiveIcon** (`webapp/src/components/backstage/playbook_list_row.tsx`): UI_COMPONENT (deps: AutoFollowToggle, AutomationCard, AutomationCardSetting, AutomationCardTitle, AutomationHeader, AutomationLabel (+51 more))
 - **RetrospectivePost** (`webapp/src/components/retrospective_post.tsx`): UI_COMPONENT (deps: AnchorLinkTitle, AutomationCard, AutomationCardSetting, AutomationCardTitle, AutomationHeader, AutomationLabel (+42 more))
-- **LHSRunDotMenu** (`webapp/src/components/backstage/lhs_run_dot_menu.tsx`): UI_COMPONENT (deps: AnchorLinkTitle, AutoFollowToggle, Back, Badge, CONTEXT_MENU_LOCATION, ChecklistHoverMenuButton (+38 more))
-- **LHSPlaybookDotMenu** (`webapp/src/components/backstage/lhs_playbook_dot_menu.tsx`): UI_COMPONENT (deps: AnchorLinkTitle, AutoFollowToggle, Back, Badge, ChecklistHoverMenuButton, Content (+36 more))
-- **StarButton** (`webapp/src/components/backstage/playbook_editor/playbook_editor.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+21 more))
-- **CONTEXT_MENU_LOCATION** (`webapp/src/components/backstage/playbook_runs/playbook_run/context_menu.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+19 more))
+- **LHSRunDotMenu** (`webapp/src/components/backstage/lhs_run_dot_menu.tsx`): UI_COMPONENT (deps: AnchorLinkTitle, AutoFollowToggle, Back, Badge, CONTEXT_MENU_LOCATION, ChecklistHoverMenuButton (+39 more))
+- **LHSPlaybookDotMenu** (`webapp/src/components/backstage/lhs_playbook_dot_menu.tsx`): UI_COMPONENT (deps: AnchorLinkTitle, AutoFollowToggle, Back, Badge, ChecklistHoverMenuButton, Content (+37 more))
+- **StarButton** (`webapp/src/components/backstage/playbook_editor/playbook_editor.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+22 more))
+- **CONTEXT_MENU_LOCATION** (`webapp/src/components/backstage/playbook_runs/playbook_run/context_menu.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+20 more))
+- **ContextMenu** (`webapp/src/components/backstage/playbook_runs/playbook_run/context_menu.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+20 more))
 - **CheckboxContainer** (`webapp/src/components/checklist_item/checklist_item.tsx`): UI_COMPONENT (deps: AssignToContainer, BaseInput, BaseTextArea, CancelSaveButtons, CancelSaveContainer, CheckBoxButton (+19 more))
 - **ChecklistItem** (`webapp/src/components/checklist_item/checklist_item.tsx`): UI_COMPONENT (deps: AssignToContainer, BaseInput, BaseTextArea, CancelSaveButtons, CancelSaveContainer, CheckBoxButton (+19 more))
-- **ContextMenu** (`webapp/src/components/backstage/playbook_runs/playbook_run/context_menu.tsx`): UI_COMPONENT (deps: AutoFollowToggle, Back, CopyPlaybook, CopyPlaybookLinkMenuItem, CopyRunLinkMenuItem, ExportChannelLogsMenuItem (+19 more))
 - **SelectionCheckbox** (`webapp/src/components/checklist_item/checklist_item.tsx`): UI_COMPONENT (deps: AssignToContainer, BaseInput, BaseTextArea, CancelSaveButtons, CancelSaveContainer, CheckBoxButton (+19 more))
 - **RenderedText** (`webapp/src/components/markdown_edit.tsx`): UI_COMPONENT (deps: BaseInput, BaseTextArea, ButtonIcon, CancelSaveButtons, CancelSaveContainer, CheckBoxButton (+7 more))
 - **RenderedText** (`webapp/src/components/text_edit.tsx`): UI_COMPONENT (deps: BaseInput, BaseTextArea, ButtonIcon, CancelSaveButtons, CancelSaveContainer, CheckBoxButton (+7 more))
@@ -138,28 +139,70 @@ Showing top 60 representative components out of 274 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.01/100)
-- **Technical Debt Score**: 55.99
-- **Estimated Remediation Effort**: 110.41h
+- **Overall Grade**: `F` (44.33/100)
+- **Technical Debt Score**: 55.67
+- **Estimated Remediation Effort**: 886.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 44.56 | 0.20 | avg_cc=3.36, max_cc=187, duplication=87.08%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=3170, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.36, max_cognitive=227, fitness_violations=3, oversized_files=10 |
-| Pipeline Health | `F` | 27.00 | 0.15 | workflows=4, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=27 |
+| Code Quality | `F` | 44.64 | 0.20 | avg_cc=3.34, max_cc=187, duplication=87.07%, dead_code=2 |
+| Dependency Health | `A` | 96.01 | 0.15 | dependencies=3170, outdated=0, vulnerable=253, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.33, max_cognitive=227, fitness_violations=3, oversized_files=10 |
+| Pipeline Health | `F` | 33.00 | 0.15 | workflows=4, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=777, secrets=2, pipeline_security_findings=27 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.08) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.07) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (227.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (187.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 3170 | **Vulnerabilities**: 0 | **Secrets**: 2
+- **Dependencies Parsed**: 3170 | **Vulnerabilities**: 777 | **Secrets**: 2
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-259r-337f-4rfw`** `github.com/klauspost/compress` `1.18.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.70.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.81.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `e2e-tests/cypress/package.json:36` (`"client-oauth2": "gith***REDACTED***",`)
@@ -187,6 +230,7 @@ Showing top 60 representative components out of 274 across 4 module group(s):
 - `github.com/mattermost/mattermost/server/public` `0.4.3` (golang, `go.mod`)
 - `github.com/mattermost/mattermost/server/v8` `8.0.0-20260626143749-f31c2869bad3` (golang, `go.mod`)
 - `github.com/mattermost/morph` `1.1.0` (golang, `go.mod`)
+- `github.com/microcosm-cc/bluemonday` `1.0.27` (golang, `go.mod`)
 - `github.com/mitchellh/mapstructure` `1.5.0` (golang, `go.mod`)
 - `github.com/modelcontextprotocol/go-sdk` `1.5.0` (golang, `go.mod`)
 - `github.com/pkg/errors` `0.9.1` (golang, `client/go.mod`)
@@ -195,13 +239,13 @@ Showing top 60 representative components out of 274 across 4 module group(s):
 - `github.com/sirupsen/logrus` `1.9.4` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.10.0` (golang, `client/go.mod`)
 - `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
-- `github.com/writeas/go-strip-markdown` `2.0.1+incompatible` (golang, `go.mod`)
 - ... (+3140 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -249,6 +293,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/mattermost-plugin-playbooks
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

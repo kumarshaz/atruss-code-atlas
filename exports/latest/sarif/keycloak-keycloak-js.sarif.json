@@ -100,6 +100,70 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-27r3-jxmh-p828",
+              "name": "VULNERABILITY_GHSA-27r3-jxmh-p828",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-27r3-jxmh-p828 affecting body-parser."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-27v5-c462-wpq7",
+              "name": "VULNERABILITY_GHSA-27v5-c462-wpq7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-27v5-c462-wpq7 affecting path-to-regexp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6pq8-jhm2-2vcw",
+              "name": "VULNERABILITY_GHSA-6pq8-jhm2-2vcw",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6pq8-jhm2-2vcw affecting qs."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-j3q9-mxjg-w52f",
+              "name": "VULNERABILITY_GHSA-j3q9-mxjg-w52f",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-j3q9-mxjg-w52f affecting path-to-regexp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -241,33 +305,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'release-nightly' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release-nightly.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10,
-                  "endLine": 18
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "keycloak/keycloak-js",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -319,33 +356,6 @@
             "category": "pipeline",
             "repository": "keycloak/keycloak-js",
             "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12,
-                  "endLine": 21
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "keycloak/keycloak-js",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -531,6 +541,110 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "keycloak/keycloak-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-27r3-jxmh-p828",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-27r3-jxmh-p828] body-parser 2.3.0: Vulnerable package body-parser"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 302,
+                  "endLine": 302
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "keycloak/keycloak-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-27v5-c462-wpq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-27v5-c462-wpq7] path-to-regexp 8.2.0: Vulnerable package path-to-regexp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 946,
+                  "endLine": 946
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "keycloak/keycloak-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-j3q9-mxjg-w52f",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-j3q9-mxjg-w52f] path-to-regexp 8.2.0: Vulnerable package path-to-regexp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 946,
+                  "endLine": 946
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "keycloak/keycloak-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-6pq8-jhm2-2vcw",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6pq8-jhm2-2vcw] qs 6.16.0: Vulnerable package qs"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1010,
+                  "endLine": 1010
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "keycloak/keycloak-js"
           }
         }

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for appwrite/mcp
 # Repository Architecture Analysis: appwrite/mcp
 
 ## Metadata
-- **SHA**: `8d00c24a6b77d912631a5dd29c932b6a73dabc97`
+- **SHA**: `462baa9c85caf4ef6e4fe8420ab7440d77f39483`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.0
-- **avg_cyclomatic_complexity**: 2.51
+- **avg_cognitive_complexity**: 2.03
+- **avg_cyclomatic_complexity**: 2.52
 - **component_count**: 17
 - **dead_code_count**: 5
 - **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 71.25
+- **duplication_pct**: 71.54
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 90
+- **files_analyzed**: 92
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 29428
+- **loc**: 30478
 - **max_cognitive_complexity**: 122
 - **max_cyclomatic_complexity**: 89
-- **sloc**: 24730
+- **sloc**: 25652
 - **test_file_count**: 53
 
 # Architecture: appwrite/mcp
 
 ## Context
 - **Repository**: `appwrite/mcp`
-- **SHA**: `8d00c24a6b77d912631a5dd29c932b6a73dabc97`
+- **SHA**: `462baa9c85caf4ef6e4fe8420ab7440d77f39483`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for appwrite/mcp
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — appwrite/mcp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -105,28 +106,70 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.85/100)
-- **Technical Debt Score**: 54.15
-- **Estimated Remediation Effort**: 79.04h
+- **Overall Grade**: `F` (38.06/100)
+- **Technical Debt Score**: 61.94
+- **Estimated Remediation Effort**: 151.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 40.00 | 0.20 | avg_cc=2.51, max_cc=89, duplication=71.25%, dead_code=5 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=114, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.00, max_cognitive=122, fitness_violations=3, oversized_files=12 |
+| Code Quality | `F` | 40.00 | 0.20 | avg_cc=2.52, max_cc=89, duplication=71.54%, dead_code=5 |
+| Dependency Health | `A` | 93.42 | 0.15 | dependencies=114, outdated=0, vulnerable=15, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.03, max_cognitive=122, fitness_violations=3, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=5, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 34.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=70, secrets=3, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (71.25) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (71.54) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (122.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (89.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 114 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 114 | **Vulnerabilities**: 70 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2c2j-9gv5-cj73`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42vr-xj54-vc7v`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-537c-gmf6-5ccf`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5p39-cfhj-2xmp`** `anyio` `4.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6q48-6c7w-9gw2`** `certifi` `2025.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-752w-5fwx-jx9f`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-79v4-65xg-pq4g`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7f5h-v6xp-fcq8`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-82r6-8w77-94w6`** `anyio` `4.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-82w8-qh3p-5jfq`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-86qp-5c8j-p5mr`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-993g-76c3-p5m4`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9v7f-9g4p-ffgj`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ffc3-869f-jxw9`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fhv5-28vv-h8m8`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g6cj-pr64-35w5`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g92j-qhmh-64v2`** `sentry-sdk` `2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hxm8-2xgr-2p9m`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jp82-jpqv-5vv3`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jq35-7prp-9v3f`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jwrc-g2q2-pq5p`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jwv3-5hgf-82ww`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m959-cc7f-wv43`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.28` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mf9w-mj56-hr94`** `python-dotenv` `1.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4g4-x82p-q773`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pxh4-856f-4h89`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r6ph-v2qm-q3c2`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w6j9-cwv2-h6wq`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w7vc-732c-9m39`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wqp7-x3pw-xc5r`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x33g-cr3x-6449`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x746-7m8f-x49c`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.28` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xgmm-8j9v-c9wx`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2025-183`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-120`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1284`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-161`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e/support.py:1875` (`"password": "$arg***REDACTED***",`)
@@ -136,8 +179,8 @@ graph TD;
 ### Inventory Sample
 - `anyio` `4.0.0` (PyPI, `pyproject.toml`)
 - `anyio` `4.14.2` (PyPI, `uv.lock`)
-- `appwrite-console` `0.16.0` (PyPI, `pyproject.toml`)
-- `appwrite-console` `0.16.0` (PyPI, `uv.lock`)
+- `appwrite-console` `0.19.0` (PyPI, `pyproject.toml`)
+- `appwrite-console` `0.19.0` (PyPI, `uv.lock`)
 - `argon2-cffi` `23.1.0` (PyPI, `pyproject.toml`)
 - `argon2-cffi` `25.1.0` (PyPI, `uv.lock`)
 - `bcrypt` `4.1.2` (PyPI, `pyproject.toml`)
@@ -170,12 +213,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7["2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7"]:::atlasCategory
+        mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a["075220f0-eb0d-4ec7-bce7-57ed618fb42a"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -194,19 +238,19 @@ flowchart LR
         job_staging_yml_deploy["staging.yml#deploy"]:::atlasJob
         job_update_docs_index_yml_update["update-docs-index.yml#update"]:::atlasJob
     end
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_ci_yml_docker
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_ci_yml_e2e
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_ci_yml_integration
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_ci_yml_lint
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_ci_yml_unit
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_production_yml_build
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_staging_yml_build
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|BUILT_BY| job_update_docs_index_yml_update
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_2a63f5ff_f36e_4da1_b4d1_9eb9b4e2dbd7 -->|PACKAGED_BY| art_Dockerfile
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_docker
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_e2e
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_integration
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_lint
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_unit
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_production_yml_build
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_staging_yml_build
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_update_docs_index_yml_update
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_staging_yml_build
     art_Dockerfile -->|DEPLOYED_BY| job_production_yml_deploy
@@ -215,19 +259,19 @@ flowchart LR
     art_Dockerfile -->|DEPLOYED_BY| job_staging_yml_deploy
 ```
 
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `ci.yml#e2e` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `ci.yml#unit` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `2a63f5ff-f36e-4da1-b4d1-9eb9b4e2dbd7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#e2e` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#unit` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `staging.yml#build` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
@@ -240,6 +284,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/mcp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

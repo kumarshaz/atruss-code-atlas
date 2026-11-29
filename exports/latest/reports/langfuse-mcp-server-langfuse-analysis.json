@@ -1,6 +1,6 @@
 {
   "repository": "langfuse/mcp-server-langfuse",
-  "sha": "a534b5a995d50c21ba45f14419246ef64d3ca6f4",
+  "sha": "0359eb1537162ad2d55bd5add9a7c92f48b55594",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 2,
@@ -111,10 +111,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 75.78,
-    "overall_grade": "C",
-    "technical_debt_score": 24.22,
-    "remediation_hours": 13.75,
+    "overall_score": 60.71,
+    "overall_grade": "D",
+    "technical_debt_score": 39.29,
+    "remediation_hours": 27.52,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -125,10 +125,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 30.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -146,10 +146,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 92.86,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=28, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=28, outdated=0, vulnerable=4, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -172,7 +172,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-46jr-4wx8-v453",
+        "GHSA-6prh-2h8m-c8cw",
+        "GHSA-8r9q-7v3j-jr4g",
+        "GHSA-w48q-cv73-mx4w"
+      ]
     },
     {
       "name": "@types/node",
@@ -445,7 +450,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "zod-to-json-schema",
@@ -471,7 +478,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-46jr-4wx8-v453",
+        "GHSA-6prh-2h8m-c8cw",
+        "GHSA-8r9q-7v3j-jr4g",
+        "GHSA-w48q-cv73-mx4w"
+      ]
     },
     {
       "name": "langfuse",
@@ -497,7 +509,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@types/node",
@@ -526,7 +540,138 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-46jr-4wx8-v453",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-6prh-2h8m-c8cw",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-8r9q-7v3j-jr4g",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-w48q-cv73-mx4w",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.24.2",
+      "installed_version": "3.24.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 219
+    },
+    {
+      "id": "GHSA-46jr-4wx8-v453",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-6prh-2h8m-c8cw",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-8r9q-7v3j-jr4g",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-w48q-cv73-mx4w",
+      "package": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.24.2",
+      "installed_version": "3.24.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 19
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

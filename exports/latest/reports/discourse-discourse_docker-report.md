@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse_docker
 # Repository Architecture Analysis: discourse/discourse_docker
 
 ## Metadata
-- **SHA**: `0ba1841d589e77df3bc923774abca2720a320ec2`
+- **SHA**: `e00572d3e3de9768dd609c1a35ee93cd40e7c8e5`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for discourse/discourse_docker
 
 ## Context
 - **Repository**: `discourse/discourse_docker`
-- **SHA**: `0ba1841d589e77df3bc923774abca2720a320ec2`
+- **SHA**: `e00572d3e3de9768dd609c1a35ee93cd40e7c8e5`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for discourse/discourse_docker
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — discourse/discourse_docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -116,6 +117,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -172,6 +174,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — discourse/discourse_docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

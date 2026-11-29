@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/activemq
 # Repository Architecture Analysis: apache/activemq
 
 ## Metadata
-- **SHA**: `03a17a7f4c2a3136289141c29e5324fa033529d6`
+- **SHA**: `2dae41f0fceb051c684e0b2365410cbf7924d1cf`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for apache/activemq
 - **component_count**: 79
 - **dead_code_count**: 24
 - **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 92.96
+- **duplication_pct**: 92.95
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4613
+- **files_analyzed**: 4625
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 767705
+- **loc**: 769944
 - **max_cognitive_complexity**: 144
 - **max_cyclomatic_complexity**: 68
-- **sloc**: 474471
-- **test_file_count**: 2692
+- **sloc**: 475958
+- **test_file_count**: 2702
 
 # Architecture: apache/activemq
 
 ## Context
 - **Repository**: `apache/activemq`
-- **SHA**: `03a17a7f4c2a3136289141c29e5324fa033529d6`
+- **SHA**: `2dae41f0fceb051c684e0b2365410cbf7924d1cf`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for apache/activemq
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/activemq
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -159,28 +160,70 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (61.55/100)
-- **Technical Debt Score**: 38.45
-- **Estimated Remediation Effort**: 82.70h
+- **Overall Grade**: `F` (43.96/100)
+- **Technical Debt Score**: 56.04
+- **Estimated Remediation Effort**: 2145.10h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.69, max_cc=68, duplication=92.96%, dead_code=24 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=639, outdated=0, vulnerable=0, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.69, max_cc=68, duplication=92.95%, dead_code=24 |
+| Dependency Health | `D` | 69.07 | 0.15 | dependencies=634, outdated=0, vulnerable=202, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.29, max_cognitive=144, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=6, operational_antipatterns=2, parallel_branches=False |
-| Security | `C` | 76.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2058, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.96) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.95) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (144.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (68.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 639 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 634 | **Vulnerabilities**: 2058 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22wj-vf5f-wrvj`** `com.h2database:h2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-broker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23cr-5hr4-rgwv`** `org.apache.activemq:activemq-jaas` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `${project.groupId}:activemq-all` `*` (Maven, `activemq-web/pom.xml`)
@@ -213,12 +256,13 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - `${project.groupId}:activemq-client` `*` (Maven, `assembly/pom.xml`)
 - `${project.groupId}:activemq-console` `*` (Maven, `activemq-all/pom.xml`)
 - `${project.groupId}:activemq-console` `*` (Maven, `activemq-osgi/pom.xml`)
-- ... (+609 more dependencies)
+- ... (+604 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -318,6 +362,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/activemq
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

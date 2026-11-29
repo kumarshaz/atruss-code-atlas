@@ -1,6 +1,6 @@
 {
   "repository": "owncloud/richdocuments",
-  "sha": "343291f22b3c88593156269700feefe9af443dcf",
+  "sha": "30eb49d1ab171a1bf927b2b6c9bebd7ee2634a8d",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 47,
@@ -39,7 +39,7 @@
           },
           "steps": [
             {
-              "uses": "amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50",
+              "uses": "amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               }
@@ -74,8 +74,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-pr-title.yml",
-          "start_line": 14,
-          "end_line": 22,
+          "start_line": 15,
+          "end_line": 23,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -251,13 +251,7 @@
         "max_depth": 2
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'get-vars' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'semantic-git-messages' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'php-code-style' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'php-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'js-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'acceptance-webui' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'get-vars' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -269,72 +263,6 @@
           "file_source": ".github/workflows/main.yml",
           "start_line": 25,
           "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'semantic-git-messages' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 36,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'php-code-style' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 40,
-          "end_line": 47,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'php-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 49,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'js-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 58,
-          "end_line": 65,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 67,
-          "end_line": 72,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'acceptance-webui' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 74,
-          "end_line": 81,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -467,8 +395,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty)."
       ],
       "anti_patterns": [
         {
@@ -481,17 +408,6 @@
           "start_line": 12,
           "end_line": 22,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 12,
-          "end_line": 22,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -550,22 +466,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'trivy' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'trivy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/security-scan.yml",
-          "start_line": 26,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/security-scan.yml",
@@ -628,22 +530,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/translation-sync.yml",
-          "start_line": 12,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/translation-sync.yml",
@@ -700,22 +588,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/zizmor.yml",
-          "start_line": 29,
-          "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/zizmor.yml",
@@ -1026,10 +900,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 87.85,
-    "overall_grade": "B",
-    "technical_debt_score": 12.15,
-    "remediation_hours": 11.04,
+    "overall_score": 74.09,
+    "overall_grade": "C",
+    "technical_debt_score": 25.91,
+    "remediation_hours": 22.48,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1040,10 +914,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 9.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=13, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1061,17 +935,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.57,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=583, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=583, outdated=0, vulnerable=5, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 49.0,
-        "grade": "F",
+        "score": 79.0,
+        "grade": "C",
         "weight": 0.15,
-        "details": "workflows=6, operational_antipatterns=13, parallel_branches=True"
+        "details": "workflows=6, operational_antipatterns=3, parallel_branches=True"
       }
     }
   },
@@ -1156,9 +1030,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.0",
+      "version": "1.21.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.0",
+      "purl": "pkg:npm/axios@1.21.1",
       "manifest_file": "package.json",
       "line": 16,
       "is_direct": true,
@@ -1286,9 +1160,9 @@
     },
     {
       "name": "prettier",
-      "version": "3.9.10",
+      "version": "3.10.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/prettier@3.9.10",
+      "purl": "pkg:npm/prettier@3.10.1",
       "manifest_file": "package.json",
       "line": 26,
       "is_direct": true,
@@ -1338,9 +1212,9 @@
     },
     {
       "name": "vue",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vue@3.5.44",
+      "purl": "pkg:npm/vue@3.5.45",
       "manifest_file": "package.json",
       "line": 30,
       "is_direct": true,
@@ -1468,9 +1342,9 @@
     },
     {
       "name": "@babel/helper-string-parser",
-      "version": "7.29.7",
+      "version": "7.29.13",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.13",
       "manifest_file": "pnpm-lock.yaml",
       "line": 142,
       "is_direct": false,
@@ -1520,9 +1394,9 @@
     },
     {
       "name": "@babel/parser",
-      "version": "7.29.9",
+      "version": "7.29.13",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/parser@7.29.9",
+      "purl": "pkg:npm/%40babel/parser@7.29.13",
       "manifest_file": "pnpm-lock.yaml",
       "line": 158,
       "is_direct": false,
@@ -1559,9 +1433,9 @@
     },
     {
       "name": "@babel/types",
-      "version": "7.29.8",
+      "version": "7.29.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/types@7.29.8",
+      "purl": "pkg:npm/%40babel/types@7.29.11",
       "manifest_file": "pnpm-lock.yaml",
       "line": 171,
       "is_direct": false,
@@ -3106,9 +2980,9 @@
     },
     {
       "name": "@vue/compiler-core",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/compiler-core@3.5.44",
+      "purl": "pkg:npm/%40vue/compiler-core@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 764,
       "is_direct": false,
@@ -3119,9 +2993,9 @@
     },
     {
       "name": "@vue/compiler-dom",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/compiler-dom@3.5.44",
+      "purl": "pkg:npm/%40vue/compiler-dom@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 767,
       "is_direct": false,
@@ -3132,9 +3006,9 @@
     },
     {
       "name": "@vue/compiler-sfc",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.44",
+      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 770,
       "is_direct": false,
@@ -3145,9 +3019,9 @@
     },
     {
       "name": "@vue/compiler-ssr",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.44",
+      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 773,
       "is_direct": false,
@@ -3171,9 +3045,9 @@
     },
     {
       "name": "@vue/reactivity",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/reactivity@3.5.44",
+      "purl": "pkg:npm/%40vue/reactivity@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 779,
       "is_direct": false,
@@ -3184,9 +3058,9 @@
     },
     {
       "name": "@vue/runtime-core",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/runtime-core@3.5.44",
+      "purl": "pkg:npm/%40vue/runtime-core@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 782,
       "is_direct": false,
@@ -3197,9 +3071,9 @@
     },
     {
       "name": "@vue/runtime-dom",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/runtime-dom@3.5.44",
+      "purl": "pkg:npm/%40vue/runtime-dom@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 785,
       "is_direct": false,
@@ -3210,9 +3084,9 @@
     },
     {
       "name": "@vue/server-renderer",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/server-renderer@3.5.44",
+      "purl": "pkg:npm/%40vue/server-renderer@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 788,
       "is_direct": false,
@@ -3223,9 +3097,9 @@
     },
     {
       "name": "@vue/shared",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vue/shared@3.5.44",
+      "purl": "pkg:npm/%40vue/shared@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 791,
       "is_direct": false,
@@ -3522,9 +3396,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.0",
+      "version": "1.21.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.0",
+      "purl": "pkg:npm/axios@1.21.1",
       "manifest_file": "pnpm-lock.yaml",
       "line": 890,
       "is_direct": true,
@@ -3609,7 +3483,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-27r3-jxmh-p828"
+      ]
     },
     {
       "name": "boolbase",
@@ -4181,7 +4057,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-73rr-hh4g-fpgx"
+      ]
     },
     {
       "name": "dir-glob",
@@ -6928,9 +6806,9 @@
     },
     {
       "name": "prettier",
-      "version": "3.9.10",
+      "version": "3.10.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/prettier@3.9.10",
+      "purl": "pkg:npm/prettier@3.10.1",
       "manifest_file": "pnpm-lock.yaml",
       "line": 1922,
       "is_direct": true,
@@ -8202,9 +8080,9 @@
     },
     {
       "name": "vue",
-      "version": "3.5.44",
+      "version": "3.5.45",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vue@3.5.44",
+      "purl": "pkg:npm/vue@3.5.45",
       "manifest_file": "pnpm-lock.yaml",
       "line": 2344,
       "is_direct": true,
@@ -8575,7 +8453,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-94pj-82f3-465w",
+        "GHSA-cwxw-98qj-8qjx",
+        "GHSA-f283-ghqc-fg79",
+        "GHSA-f7vp-7xgx-4w4r",
+        "GHSA-g446-98w2-8p5w",
+        "GHSA-h95v-h523-3mw8",
+        "GHSA-v5mv-p594-2x33",
+        "GHSA-wm3w-8rrp-j577",
+        "GHSA-wpwq-4j6v-78m3"
+      ]
     },
     {
       "name": "phpunit/phpunit",
@@ -8588,7 +8476,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-vvj3-c3rp-c85p"
+      ]
     },
     {
       "name": "helmich/phpunit-json-assert",
@@ -8640,7 +8530,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hmqg-cxww-wqhq"
+      ]
     },
     {
       "name": "phpstan/phpstan",
@@ -8656,7 +8548,177 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-27r3-jxmh-p828",
+      "package": "body-parser",
+      "purl": "pkg:npm/body-parser@1.20.8",
+      "installed_version": "1.20.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 913
+    },
+    {
+      "id": "GHSA-73rr-hh4g-fpgx",
+      "package": "diff",
+      "purl": "pkg:npm/diff@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1083
+    },
+    {
+      "id": "GHSA-94pj-82f3-465w",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-cwxw-98qj-8qjx",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-f283-ghqc-fg79",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-f7vp-7xgx-4w4r",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-g446-98w2-8p5w",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-h95v-h523-3mw8",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-v5mv-p594-2x33",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-wm3w-8rrp-j577",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-wpwq-4j6v-78m3",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.12",
+      "installed_version": "7.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 17
+    },
+    {
+      "id": "GHSA-vvj3-c3rp-c85p",
+      "package": "phpunit/phpunit",
+      "purl": "pkg:composer/phpunit/phpunit@9.6",
+      "installed_version": "9.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/behat/composer.json",
+      "line": 18
+    },
+    {
+      "id": "GHSA-hmqg-cxww-wqhq",
+      "package": "squizlabs/php_codesniffer",
+      "purl": "pkg:composer/squizlabs/php_codesniffer@3.7",
+      "installed_version": "3.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor-bin/php_codesniffer/composer.json",
+      "line": 3
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [],

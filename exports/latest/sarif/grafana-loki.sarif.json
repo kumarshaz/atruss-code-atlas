@@ -141,6 +141,118 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-3gg4-6hqg-2vjx",
+              "name": "VULNERABILITY_GHSA-3gg4-6hqg-2vjx",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3gg4-6hqg-2vjx affecting logstash-core."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4vf4-qmvg-mh7h",
+              "name": "VULNERABILITY_GHSA-4vf4-qmvg-mh7h",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4vf4-qmvg-mh7h affecting cgi."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5cqm-crxm-6qpv",
+              "name": "VULNERABILITY_GHSA-5cqm-crxm-6qpv",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5cqm-crxm-6qpv affecting cgi."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-gh9q-2xrm-x6qv",
+              "name": "VULNERABILITY_GHSA-gh9q-2xrm-x6qv",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-gh9q-2xrm-x6qv affecting cgi."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-mhwm-jh88-3gjf",
+              "name": "VULNERABILITY_GHSA-mhwm-jh88-3gjf",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mhwm-jh88-3gjf affecting cgi."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vc47-6rqg-c7f5",
+              "name": "VULNERABILITY_GHSA-vc47-6rqg-c7f5",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vc47-6rqg-c7f5 affecting cgi."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vcmm-ppqx-95ch",
+              "name": "VULNERABILITY_GHSA-vcmm-ppqx-95ch",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vcmm-ppqx-95ch affecting logstash-core."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -188,34 +300,7 @@
                 },
                 "region": {
                   "startLine": 15,
-                  "endLine": 47
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/check.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 5,
-                  "endLine": 12
+                  "endLine": 49
                 }
               }
             }
@@ -242,7 +327,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 65
+                  "endLine": 66
                 }
               }
             }
@@ -269,7 +354,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 68
+                  "endLine": 69
                 }
               }
             }
@@ -333,33 +418,6 @@
             "category": "pipeline",
             "repository": "grafana/loki",
             "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/deploy-pr-preview.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 38
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -579,33 +637,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'call-update-helm-repo' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/helm-release.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -648,33 +679,6 @@
                 "region": {
                   "startLine": 15,
                   "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/images.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 2,
-                  "endLine": 9
                 }
               }
             }
@@ -999,33 +1003,6 @@
                 "region": {
                   "startLine": 18,
                   "endLine": 43
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/major-release-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 27
                 }
               }
             }
@@ -1404,33 +1381,6 @@
                 "region": {
                   "startLine": 1022,
                   "endLine": 1117
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/minor-release-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 27
                 }
               }
             }
@@ -1878,33 +1828,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/patch-release-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/loki",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'create-release-pr' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2294,7 +2217,7 @@
                 },
                 "region": {
                   "startLine": 23,
-                  "endLine": 91
+                  "endLine": 93
                 }
               }
             }
@@ -2321,7 +2244,7 @@
                 },
                 "region": {
                   "startLine": 23,
-                  "endLine": 91
+                  "endLine": 93
                 }
               }
             }
@@ -2347,8 +2270,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 92,
-                  "endLine": 132
+                  "startLine": 94,
+                  "endLine": 134
                 }
               }
             }
@@ -2820,6 +2743,188 @@
           }
         },
         {
+          "ruleId": "GHSA-3gg4-6hqg-2vjx",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3gg4-6hqg-2vjx] logstash-core : Vulnerable package logstash-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-vcmm-ppqx-95ch",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vcmm-ppqx-95ch] logstash-core : Vulnerable package logstash-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-4vf4-qmvg-mh7h",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4vf4-qmvg-mh7h] cgi : Vulnerable package cgi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-5cqm-crxm-6qpv",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5cqm-crxm-6qpv] cgi : Vulnerable package cgi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-gh9q-2xrm-x6qv",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-gh9q-2xrm-x6qv] cgi : Vulnerable package cgi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-mhwm-jh88-3gjf",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mhwm-jh88-3gjf] cgi : Vulnerable package cgi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
+          "ruleId": "GHSA-vc47-6rqg-c7f5",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vc47-6rqg-c7f5] cgi : Vulnerable package cgi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "clients/cmd/logstash/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/loki"
+          }
+        },
+        {
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
@@ -2877,7 +2982,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=5.04 > 4.5) detected. Snippet: ... \"test-user-2\"&lt;br&gt; passwordHash: \"$2y$***REDACTED***\" # generated using `htpasswd -nbBC10 te..."
+            "text": "High-entropy credential candidate (H=5.04 > 4.5) detected. Snippet: ... \"test-user-2\"&lt;br&gt; passwordHash: \"$2y$***REDACTED***\" # NGINX: generated using `htpasswd -nb..."
           },
           "locations": [
             {
@@ -2887,8 +2992,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1130,
-                  "endLine": 1130
+                  "startLine": 1406,
+                  "endLine": 1406
                 }
               }
             }

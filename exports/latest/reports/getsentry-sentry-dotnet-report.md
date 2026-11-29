@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 # Repository Architecture Analysis: getsentry/sentry-dotnet
 
 ## Metadata
-- **SHA**: `2ea3796b744657726c6cbe369e6f4e8e9d8f7130`
+- **SHA**: `a00b02587b41a5145f0a7523ce8ab1b6174a2d80`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.66
 - **avg_cyclomatic_complexity**: 1.62
-- **component_count**: 156
-- **dead_code_count**: 525
+- **component_count**: 157
+- **dead_code_count**: 511
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 88.68
+- **duplication_pct**: 88.77
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1398
+- **files_analyzed**: 1406
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 159785
+- **loc**: 164497
 - **max_cognitive_complexity**: 41
 - **max_cyclomatic_complexity**: 52
-- **sloc**: 116262
-- **test_file_count**: 841
+- **sloc**: 120201
+- **test_file_count**: 849
 
 # Architecture: getsentry/sentry-dotnet
 
 ## Context
 - **Repository**: `getsentry/sentry-dotnet`
-- **SHA**: `2ea3796b744657726c6cbe369e6f4e8e9d8f7130`
+- **SHA**: `a00b02587b41a5145f0a7523ce8ab1b6174a2d80`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — getsentry/sentry-dotnet
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-dotnet (156 components)"]):::atlasRoot
+    repo_root(["getsentry/sentry-dotnet (157 components)"]):::atlasRoot
     subgraph sg_dir_0_samples["samples (60)"]
       direction TB
       dir_0_samples["samples (60)"]:::atlasCategory
@@ -75,10 +76,10 @@ graph TD;
       dir_1_test --> sub_1_more
     end
     repo_root --> dir_1_test
-    subgraph sg_dir_2_src["src (37)"]
+    subgraph sg_dir_2_src["src (38)"]
       direction TB
-      dir_2_src["src (37)"]:::atlasCategory
-      sub_2_0_Sentry["Sentry (10)"]:::atlasWorkflow
+      dir_2_src["src (38)"]:::atlasCategory
+      sub_2_0_Sentry["Sentry (11)"]:::atlasWorkflow
       dir_2_src --> sub_2_0_Sentry
       sub_2_1_Sentry_Extensions_Hosting["Sentry.Extensions.Hosting (2)"]:::atlasWorkflow
       dir_2_src --> sub_2_1_Sentry_Extensions_Hosting
@@ -108,11 +109,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 156 across 5 module group(s):
+Showing top 60 representative components out of 157 across 5 module group(s):
 
 - **Module `samples`** (60 components — MODULE: 36, API_ROUTE: 17, SERVICE: 6)
 - **Module `test`** (54 components — MODULE: 37, SERVICE: 10, API_ROUTE: 4)
-- **Module `src`** (37 components — MODULE: 27, SERVICE: 10)
+- **Module `src`** (38 components — MODULE: 27, SERVICE: 11)
 - **Module `benchmarks`** (3 components — MODULE: 2, SERVICE: 1)
 - **Module `integration-test`** (2 components — MODULE: 2)
 
@@ -179,30 +180,35 @@ Showing top 60 representative components out of 156 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.20/100)
-- **Technical Debt Score**: 68.80
-- **Estimated Remediation Effort**: 259.19h
+- **Overall Grade**: `F` (30.88/100)
+- **Technical Debt Score**: 69.12
+- **Estimated Remediation Effort**: 257.28h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=52, duplication=88.68%, dead_code=525 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=257, outdated=0, vulnerable=0, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=52, duplication=88.77%, dead_code=511 |
+| Dependency Health | `B` | 82.86 | 0.15 | dependencies=257, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=14 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=36, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=6, pipeline_security_findings=20 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=34, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (BlazorSentryIntegration -> SentryCircuitHandler -> BlazorSentryIntegration)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TransactionController -> VersionController -> TransactionController)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.68) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.77) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 257 | **Vulnerabilities**: 0 | **Secrets**: 6
+- **Dependencies Parsed**: 257 | **Vulnerabilities**: 3 | **Secrets**: 6
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4f7c-pmjv-c25w`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4f7c-pmjv-c25w`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `Sentry.sln.DotSettings:2` (`<s:String x:Key="/Def***REDACTED***">EF</s:String>`)
@@ -249,6 +255,7 @@ Showing top 60 representative components out of 156 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -257,6 +264,7 @@ flowchart LR
         mod__github_alpine[".github/alpine"]:::atlasCategory
         mod_samples_Sentry_Samples_Maui["samples/Sentry.Samples.Maui"]:::atlasCategory
         mod_test_Sentry_AspNetCore_Blazor_WebAssembly_PlaywrightTests["test/Sentry.AspNetCore.Blazor.WebAssembly.PlaywrightTests"]:::atlasCategory
+        mod_test_Sentry_Maui_Tests["test/Sentry.Maui.Tests"]:::atlasCategory
         mod_test_Sentry_MauiTrimTest["test/Sentry.MauiTrimTest"]:::atlasCategory
         mod_test_Sentry_Tests["test/Sentry.Tests"]:::atlasCategory
         mod_test_Sentry_TrimTest["test/Sentry.TrimTest"]:::atlasCategory
@@ -269,12 +277,14 @@ flowchart LR
         job_build_yml_ms_build["build.yml#ms-build"]:::atlasJob
         job_build_yml_trim_analysis["build.yml#trim-analysis"]:::atlasJob
         job_format_code_yml_format_code["format-code.yml#format-code"]:::atlasJob
+        job_mutation_testing_yml_mutation_testing["mutation-testing.yml#mutation-testing"]:::atlasJob
         job_playwright_blazor_wasm_yml_playwright["playwright-blazor-wasm.yml#playwright"]:::atlasJob
     end
     mod__github_alpine -->|BUILT_BY| job_alpine_yml_build
     mod__github_alpine -->|PACKAGED_BY| art__github_alpine_Dockerfile
     mod_samples_Sentry_Samples_Maui -->|BUILT_BY| job_build_yml_ms_build
     mod_test_Sentry_AspNetCore_Blazor_WebAssembly_PlaywrightTests -->|BUILT_BY| job_playwright_blazor_wasm_yml_playwright
+    mod_test_Sentry_Maui_Tests -->|BUILT_BY| job_mutation_testing_yml_mutation_testing
     mod_test_Sentry_MauiTrimTest -->|BUILT_BY| job_build_yml_trim_analysis
     mod_test_Sentry_MauiTrimTest -->|BUILT_BY| job_format_code_yml_format_code
     mod_test_Sentry_Tests -->|BUILT_BY| job_format_code_yml_format_code
@@ -286,6 +296,7 @@ flowchart LR
 - `.github/alpine` (code_module) --[PACKAGED_BY]--> `.github/alpine/Dockerfile` (container)
 - `samples/Sentry.Samples.Maui` (code_module) --[BUILT_BY]--> `build.yml#ms-build` (ci_job)
 - `test/Sentry.AspNetCore.Blazor.WebAssembly.PlaywrightTests` (code_module) --[BUILT_BY]--> `playwright-blazor-wasm.yml#playwright` (ci_job)
+- `test/Sentry.Maui.Tests` (code_module) --[BUILT_BY]--> `mutation-testing.yml#mutation-testing` (ci_job)
 - `test/Sentry.MauiTrimTest` (code_module) --[BUILT_BY]--> `build.yml#trim-analysis` (ci_job)
 - `test/Sentry.MauiTrimTest` (code_module) --[BUILT_BY]--> `format-code.yml#format-code` (ci_job)
 - `test/Sentry.Tests` (code_module) --[BUILT_BY]--> `format-code.yml#format-code` (ci_job)
@@ -297,6 +308,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — getsentry/sentry-dotnet
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -338,15 +350,15 @@ graph TD;
       wf_7_iOS_Device_Tests --> job_7_ios_integration_tests
     end
     pipeline_root --> wf_7_iOS_Device_Tests
-    subgraph sg_wf_10_Blazor_WASM_Playwright_Tests["Blazor WASM Playwright Tests (1 jobs)"]
+    subgraph sg_wf_11_Blazor_WASM_Playwright_Tests["Blazor WASM Playwright Tests (1 jobs)"]
       direction TB
-      wf_10_Blazor_WASM_Playwright_Tests(["Trigger: Blazor WASM Playwright Tests"]):::atlasWorkflow
-      job_10_playwright["playwright"]:::atlasJob
-      wf_10_Blazor_WASM_Playwright_Tests --> job_10_playwright
+      wf_11_Blazor_WASM_Playwright_Tests(["Trigger: Blazor WASM Playwright Tests"]):::atlasWorkflow
+      job_11_playwright["playwright"]:::atlasJob
+      wf_11_Blazor_WASM_Playwright_Tests --> job_11_playwright
     end
-    pipeline_root --> wf_10_Blazor_WASM_Playwright_Tests
+    pipeline_root --> wf_11_Blazor_WASM_Playwright_Tests
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (8 workflows · 9 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (8 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_2_Changelog_Guard["Changelog Guard (1 jobs)"]
       direction TB
@@ -362,13 +374,15 @@ graph TD;
       wf_3_Changelog_Preview --> job_3_changelog_preview
     end
     pipeline_root --> wf_3_Changelog_Preview
-    subgraph sg_wf_5_Danger["Danger (1 jobs)"]
+    subgraph sg_wf_9_Mutation_Testing["Mutation Testing (2 jobs)"]
       direction TB
-      wf_5_Danger(["Trigger: Danger"]):::atlasWorkflow
-      job_5_danger["danger"]:::atlasJob
-      wf_5_Danger --> job_5_danger
+      wf_9_Mutation_Testing(["Trigger: Mutation Testing"]):::atlasWorkflow
+      job_9_mutation_testing["mutation-testing"]:::atlasJob
+      job_9_comment["comment"]:::atlasJob
+      wf_9_Mutation_Testing --> job_9_mutation_testing
+      job_9_mutation_testing --> job_9_comment
     end
-    pipeline_root --> wf_5_Danger
+    pipeline_root --> wf_9_Mutation_Testing
     subgraph sg_wf_15_verify_api["verify api (2 jobs)"]
       direction TB
       wf_15_verify_api(["Trigger: verify api"]):::atlasWorkflow
@@ -381,22 +395,17 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_12_Release["Release (1 jobs)"]
+    subgraph sg_wf_13_Release["Release (1 jobs)"]
       direction TB
-      wf_12_Release(["Trigger: Release"]):::atlasWorkflow
-      job_12_job_release["job_release"]:::atlasJob
-      wf_12_Release --> job_12_job_release
+      wf_13_Release(["Trigger: Release"]):::atlasWorkflow
+      job_13_job_release["job_release"]:::atlasJob
+      wf_13_Release --> job_13_job_release
     end
-    pipeline_root --> wf_12_Release
+    pipeline_root --> wf_13_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_4_CodeQL["CodeQL (1 jobs)"]
-      direction TB
-      wf_4_CodeQL(["Trigger: CodeQL"]):::atlasWorkflow
-      job_4_analyze["analyze"]:::atlasJob
-      wf_4_CodeQL --> job_4_analyze
-    end
+    wf_4_CodeQL["CodeQL (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_4_CodeQL
   end
   wf_more["+9 more workflows"]:::atlasMore

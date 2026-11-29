@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost-plugin-agents",
-  "sha": "742a855776041408c1a1907012a1498d6f30a802",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "650fab320e658d30771d19f256bda8b0a0b41e5a",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -37,30 +37,11 @@
           "needs": []
         },
         {
-          "id": "eval-changes",
-          "name": "eval-changes",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
           "id": "evals",
           "name": "evals",
           "runner": "unspecified",
           "steps_count": 0,
-          "needs": [
-            "eval-changes"
-          ]
-        },
-        {
-          "id": "evals-comment",
-          "name": "evals-comment",
-          "runner": "ubuntu-latest",
-          "steps_count": 8,
-          "needs": [
-            "eval-changes",
-            "evals"
-          ]
+          "needs": []
         },
         {
           "id": "lint",
@@ -113,8 +94,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 12,
-        "edge_count": 9,
+        "node_count": 10,
+        "edge_count": 6,
         "is_valid_dag": true,
         "max_depth": 2
       },
@@ -130,11 +111,9 @@
         "betweenness_centrality": {
           "build": 0.0,
           "deploy": 0.0,
-          "e2e": 0.009091,
+          "e2e": 0.013889,
           "e2e-build-artifact": 0.0,
-          "eval-changes": 0.0,
           "evals": 0.0,
-          "evals-comment": 0.0,
           "lint": 0.0,
           "nested-modules": 0.0,
           "plugin-tests": 0.0,
@@ -142,18 +121,16 @@
           "verify-no-drift": 0.0
         },
         "pagerank": {
-          "build": 0.052538,
-          "deploy": 0.246798,
-          "e2e": 0.097196,
-          "e2e-build-artifact": 0.052538,
-          "eval-changes": 0.052538,
-          "evals": 0.074867,
-          "evals-comment": 0.138504,
-          "lint": 0.052538,
-          "nested-modules": 0.052538,
-          "plugin-tests": 0.052538,
-          "upload-s3-pr": 0.074867,
-          "verify-no-drift": 0.052538
+          "build": 0.066789,
+          "deploy": 0.313741,
+          "e2e": 0.12356,
+          "e2e-build-artifact": 0.066789,
+          "evals": 0.066789,
+          "lint": 0.066789,
+          "nested-modules": 0.066789,
+          "plugin-tests": 0.066789,
+          "upload-s3-pr": 0.095174,
+          "verify-no-drift": 0.066789
         },
         "downstream_impact": {
           "build": [
@@ -167,14 +144,7 @@
             "deploy",
             "e2e"
           ],
-          "eval-changes": [
-            "evals",
-            "evals-comment"
-          ],
-          "evals": [
-            "evals-comment"
-          ],
-          "evals-comment": [],
+          "evals": [],
           "lint": [
             "deploy",
             "upload-s3-pr"
@@ -188,15 +158,13 @@
         },
         "critical_nodes": [
           "deploy",
-          "evals-comment",
           "e2e",
-          "evals",
           "upload-s3-pr",
           "e2e-build-artifact",
-          "eval-changes",
           "lint",
           "build",
           "plugin-tests",
+          "evals",
           "nested-modules",
           "verify-no-drift"
         ],
@@ -210,8 +178,8 @@
           "message": "HIGH: Job 'upload-s3-pr' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 312,
-          "end_line": 338,
+          "start_line": 202,
+          "end_line": 228,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -232,8 +200,8 @@
           "message": "Job 'lint' step 3 uses unpinned action 'mattermost/actions/plugin-ci/lint@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 250,
-          "end_line": 250,
+          "start_line": 140,
+          "end_line": 140,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -243,8 +211,8 @@
           "message": "Job 'build' step 2 uses unpinned action 'mattermost/actions/plugin-ci/setup@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 279,
-          "end_line": 279,
+          "start_line": 169,
+          "end_line": 169,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -254,20 +222,9 @@
           "message": "Job 'build' step 3 uses unpinned action 'mattermost/actions/plugin-ci/build@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 282,
-          "end_line": 282,
+          "start_line": 172,
+          "end_line": 172,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'evals-comment' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 221,
-          "end_line": 233,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
@@ -276,8 +233,8 @@
           "message": "Job 'upload-s3-pr' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 323,
-          "end_line": 323,
+          "start_line": 213,
+          "end_line": 213,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -295,44 +252,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'eval-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 124,
-          "end_line": 146,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'evals' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 149,
-          "end_line": 155,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'evals-comment' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 157,
-          "end_line": 240,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 241,
-          "end_line": 250,
+          "start_line": 131,
+          "end_line": 140,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -342,8 +266,8 @@
           "message": "Job 'verify-no-drift' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 252,
-          "end_line": 267,
+          "start_line": 142,
+          "end_line": 157,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -353,8 +277,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 269,
-          "end_line": 295,
+          "start_line": 159,
+          "end_line": 185,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -364,8 +288,8 @@
           "message": "Job 'nested-modules' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 300,
-          "end_line": 310,
+          "start_line": 190,
+          "end_line": 200,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -375,8 +299,8 @@
           "message": "Job 'upload-s3-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 312,
-          "end_line": 338,
+          "start_line": 202,
+          "end_line": 228,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -386,8 +310,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 339,
-          "end_line": 394,
+          "start_line": 229,
+          "end_line": 284,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -419,8 +343,8 @@
           "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 276,
-          "end_line": 276,
+          "start_line": 166,
+          "end_line": 166,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -430,8 +354,8 @@
           "message": "Job 'upload-s3-pr' step 4 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 329,
-          "end_line": 329,
+          "start_line": 219,
+          "end_line": 219,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ]
@@ -601,8 +525,8 @@
           "message": "Job 'evals' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/evals.yml",
-          "start_line": 39,
-          "end_line": 39,
+          "start_line": 43,
+          "end_line": 43,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -764,17 +688,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'evals' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nightly-evals.yml",
-          "start_line": 35,
-          "end_line": 39,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-evals.yml",
@@ -803,6 +716,119 @@
           "start_line": 61,
           "end_line": 61,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        }
+      ]
+    },
+    {
+      "id": "pr-evals.yml",
+      "path": ".github/workflows/pr-evals.yml",
+      "name": "pr-evals",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "eval-packages",
+          "name": "eval-packages",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        },
+        {
+          "id": "evals",
+          "name": "evals",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "eval-packages"
+          ]
+        },
+        {
+          "id": "evals-comment",
+          "name": "evals-comment",
+          "runner": "ubuntu-latest",
+          "steps_count": 8,
+          "needs": [
+            "eval-packages",
+            "evals"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 3,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/pr-evals.yml",
+          "source_job": "evals",
+          "target_workflow": ".github/workflows/evals.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "eval-packages": 0.0,
+          "evals": 0.0,
+          "evals-comment": 0.0
+        },
+        "pagerank": {
+          "eval-packages": 0.19758,
+          "evals": 0.281551,
+          "evals-comment": 0.520869
+        },
+        "downstream_impact": {
+          "eval-packages": [
+            "evals",
+            "evals-comment"
+          ],
+          "evals": [
+            "evals-comment"
+          ],
+          "evals-comment": []
+        },
+        "critical_nodes": [
+          "evals-comment",
+          "evals",
+          "eval-packages"
+        ],
+        "max_blast_radius": 2
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'evals-comment' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-evals.yml",
+          "start_line": 121,
+          "end_line": 133,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'eval-packages' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-evals.yml",
+          "start_line": 21,
+          "end_line": 46,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'evals-comment' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-evals.yml",
+          "start_line": 55,
+          "end_line": 139,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -851,19 +877,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'override' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis-override.yml",
-          "start_line": 13,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "pr-test-analysis.yml",
@@ -911,19 +925,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis.yml",
-          "start_line": 26,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "release-notes-preview.yml",

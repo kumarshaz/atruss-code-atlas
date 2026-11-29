@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/migrate",
-  "sha": "c107687d87552cd03ed5adf40f018728f74029a6",
+  "sha": "d04fadd05171b4e48062b8e54570a7c53dda52c3",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 520,
-    "loc": 100457,
-    "sloc": 84657,
+    "files_analyzed": 527,
+    "loc": 101474,
+    "sloc": 85553,
     "component_count": 40,
     "avg_cyclomatic_complexity": 3.87,
-    "max_cyclomatic_complexity": 145,
+    "max_cyclomatic_complexity": 146,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 4.42,
-    "max_cognitive_complexity": 211,
-    "duplication_pct": 89.4,
+    "max_cognitive_complexity": 202,
+    "duplication_pct": 89.3,
     "dead_code_count": 11,
     "dead_code_symbols": [
       {
@@ -74,9 +74,9 @@
     "file_complexities": [
       {
         "file": "packages/mg-wp-api/src/lib/processor.ts",
-        "loc": 1566,
-        "cyclomatic": 272,
-        "cognitive": 393
+        "loc": 1569,
+        "cyclomatic": 276,
+        "cognitive": 390
       },
       {
         "file": "packages/mg-context/src/lib/MigrateContext.ts",
@@ -110,9 +110,15 @@
       },
       {
         "file": "packages/mg-beehiiv/src/lib/process.ts",
-        "loc": 720,
+        "loc": 718,
         "cyclomatic": 94,
         "cognitive": 156
+      },
+      {
+        "file": "packages/mg-wp-xml/src/lib/map.ts",
+        "loc": 274,
+        "cyclomatic": 79,
+        "cognitive": 139
       },
       {
         "file": "packages/migrate/sources/substack.js",
@@ -121,28 +127,22 @@
         "cognitive": 139
       },
       {
-        "file": "packages/mg-wp-xml/src/lib/map.ts",
-        "loc": 264,
-        "cyclomatic": 73,
-        "cognitive": 128
-      },
-      {
         "file": "packages/mg-context/src/lib/PostContext.ts",
         "loc": 678,
         "cyclomatic": 95,
         "cognitive": 125
       },
       {
-        "file": "packages/migrate/sources/wp-api.js",
-        "loc": 482,
-        "cyclomatic": 65,
-        "cognitive": 110
+        "file": "packages/mg-wp-api/src/lib/map.ts",
+        "loc": 264,
+        "cyclomatic": 70,
+        "cognitive": 113
       },
       {
-        "file": "packages/mg-wp-api/src/lib/map.ts",
-        "loc": 259,
-        "cyclomatic": 68,
-        "cognitive": 108
+        "file": "packages/migrate/sources/wp-api.js",
+        "loc": 483,
+        "cyclomatic": 65,
+        "cognitive": 110
       },
       {
         "file": "packages/migrate/sources/wp-xml.js",
@@ -224,6 +224,126 @@
       }
     ],
     "import_edges": [
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "appendFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "author",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "entries",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "key",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "length",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "map",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "pathToFileURL",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "process",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "tag",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "value",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.js",
+        "target_symbol": "write",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "assert",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "author",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "describe",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "getReleasePlan",
+        "confidence": 1.0
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "it",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "join",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "mkdtempSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "process",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "rmSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "tag",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/release-plan.test.js",
+        "target_symbol": "tmpdir",
+        "confidence": 0.5
+      },
       {
         "source_file": "packages/listr-smart-renderer/index.js",
         "target_symbol": "SmartRenderer",
@@ -603,129 +723,9 @@
         "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
         "target_symbol": "db",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "entries",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "error",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "errors",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "escapeStringRegexp",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "extname",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "fileCache",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "fileTypeFromBuffer",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "getFolderForMimeType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "id",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "index",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "init",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "item",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "join",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "key",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "length",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "map",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "name",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "needsConverting",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "normalizePathSegment",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "parse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "post",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "posts",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "target_symbol": "readFile",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 308,
+    "test_file_count": 315,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -734,29 +734,42 @@
     {
       "id": "publish.yml",
       "path": ".github/workflows/publish.yml",
-      "name": "Publish",
+      "name": "Release and Publish",
       "triggers": [
+        "schedule",
         "workflow_run",
         "workflow_dispatch"
       ],
       "jobs": {
         "publish": {
-          "name": "Publish to npm",
+          "name": "Release and publish to npm",
           "runs-on": "ubuntu-latest",
-          "if": "github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' &&\n startsWith(github.event.workflow_run.head_commit.message, 'Published new versions'))",
+          "timeout-minutes": 45,
+          "concurrency": {
+            "group": "publish-${{ github.repository }}",
+            "queue": "max",
+            "cancel-in-progress": false
+          },
+          "if": "github.repository == 'TryGhost/migrate' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' ||\n github.event_name == 'workflow_dispatch' ||\n (github.event.workflow_run.conclusion == 'success' &&\n  github.event.workflow_run.event == 'push' &&\n  github.event.workflow_run.head_repository.full_name == github.repository &&\n  startsWith(github.event.workflow_run.head_commit.message, 'Published new versions')))",
           "permissions": {
-            "contents": "read",
+            "contents": "write",
             "id-token": "write"
           },
           "env": {
             "FORCE_COLOR": 1,
             "CI": true,
             "NPM_CONFIG_PROVENANCE": true,
-            "NODE_AUTH_TOKEN": ""
+            "NODE_AUTH_TOKEN": "",
+            "NX_DAEMON": false
           },
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "ref": "${{ github.event.workflow_run.head_sha || 'main' }}",
+                "fetch-depth": 0,
+                "persist-credentials": false
+              }
             },
             {
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
@@ -765,7 +778,7 @@
               "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
               "with": {
                 "node-version": 26,
-                "cache": "pnpm"
+                "package-manager-cache": false
               },
               "env": {
                 "NODE_AUTH_TOKEN": ""
@@ -773,55 +786,76 @@
             },
             {
               "name": "Install dependencies",
-              "run": "pnpm install"
+              "run": "pnpm install --frozen-lockfile"
+            },
+            {
+              "name": "Determine release plan",
+              "id": "plan",
+              "env": {
+                "RELEASE_MODE": "${{ github.event_name == 'schedule' && 'release' || inputs.mode || 'publish' }}",
+                "RELEASE_BUMP": "${{ inputs.bump || 'auto' }}",
+                "RELEASE_FORCE": "${{ inputs.force || false }}",
+                "NPM_TAG": "${{ inputs.npm_tag || 'latest' }}"
+              },
+              "run": "pnpm exec node .github/scripts/release-plan.js"
+            },
+            {
+              "name": "Skip unchanged release",
+              "if": "steps.plan.outputs.publish != 'true'",
+              "run": "echo \"No commits since the last stable CLI release; skipping.\" >> \"$GITHUB_STEP_SUMMARY\""
+            },
+            {
+              "name": "Validate and version all packages",
+              "if": "steps.plan.outputs.release == 'true'",
+              "env": {
+                "BUMP": "${{ steps.plan.outputs.bump }}"
+              },
+              "run": "git config user.name \"github-actions[bot]\"\ngit config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\npnpm exec nx release version \"$BUMP\" --git-push=false --git-commit-message=\"Published new versions [skip ci]\" --verbose\n"
             },
             {
               "name": "Build all packages",
+              "if": "steps.plan.outputs.publish == 'true' && steps.plan.outputs.release != 'true'",
               "run": "pnpm build"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
-              "with": {
-                "node-version": "26.x",
-                "registry-url": "https://registry.npmjs.org"
-              },
-              "env": {
-                "NODE_AUTH_TOKEN": ""
-              }
-            },
-            {
-              "name": "Resolve publish mode",
-              "id": "publish_mode",
-              "run": "if [ \"${{ github.event_name }}\" = \"workflow_dispatch\" ]; then\n  echo \"mode=${{ inputs.mode }}\" >> \"$GITHUB_OUTPUT\"\n  echo \"tag=${{ inputs.npm_tag }}\" >> \"$GITHUB_OUTPUT\"\nelse\n  # workflow_run-triggered runs always publish with the \"latest\" tag\n  echo \"mode=publish\" >> \"$GITHUB_OUTPUT\"\n  echo \"tag=latest\" >> \"$GITHUB_OUTPUT\"\nfi\n"
-            },
-            {
-              "name": "Upgrade npm",
-              "run": "npm install -g npm@latest"
+              "name": "Validate manual publishing",
+              "if": "github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'",
+              "run": "pnpm test"
             },
             {
               "name": "Print runtime versions",
+              "if": "steps.plan.outputs.publish == 'true'",
               "run": "node --version\nnpm --version\npnpm --version\n"
             },
             {
-              "name": "Strip npm auth token from npmrc (OIDC only)",
-              "run": "set -euo pipefail\nnpmrc=\"$(npm config get userconfig)\"\necho \"using npmrc=$npmrc\"\nsed -i.bak '/_authToken/d' \"$npmrc\" || true\necho \"auth token lines remaining? $(grep -c _authToken \"$npmrc\" || true)\"\n"
-            },
-            {
               "name": "Check npm OIDC exchange (probe)",
-              "run": "set -euo pipefail\n\necho \"ACTIONS_ID_TOKEN_REQUEST_URL=${ACTIONS_ID_TOKEN_REQUEST_URL:+present}\"\necho \"ACTIONS_ID_TOKEN_REQUEST_TOKEN=${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+present}\"\n\n# 1) Request a GitHub OIDC token with npm as the audience\nOIDC_RESPONSE=$(curl --silent --show-error --fail \\\n  -H \"Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}\" \\\n  \"${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org\")\nOIDC_TOKEN=$(node -p \"JSON.parse(process.argv[1]).value\" \"$OIDC_RESPONSE\")\n\n# 2) Exchange it with npm for a representative package to verify trust config\nPROBE_PKG='@tryghost/migrate'\nENCODED_PKG=$(node -p \"encodeURIComponent(process.argv[1])\" \"$PROBE_PKG\")\n\nHTTP_STATUS=$(curl --silent --show-error --output oidc-exchange.json --write-out \"%{http_code}\" \\\n  --request POST \\\n  --header \"Authorization: Bearer ${OIDC_TOKEN}\" \\\n  \"https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${ENCODED_PKG}\")\n\nif [ \"$HTTP_STATUS\" != \"201\" ]; then\n  echo \"npm OIDC exchange failed with HTTP ${HTTP_STATUS}\"\n  cat oidc-exchange.json\n  exit 1\nfi\n\nnode -p \"const response=require('./oidc-exchange.json'); 'npm OIDC exchange succeeded; token expires at ' + response.expires\"\nrm oidc-exchange.json\n"
+              "if": "steps.plan.outputs.publish == 'true'",
+              "run": "set -euo pipefail\n\necho \"ACTIONS_ID_TOKEN_REQUEST_URL=${ACTIONS_ID_TOKEN_REQUEST_URL:+present}\"\necho \"ACTIONS_ID_TOKEN_REQUEST_TOKEN=${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+present}\"\n\n# 1) Request a GitHub OIDC token with npm as the audience\nOIDC_RESPONSE=$(curl --silent --show-error --fail \\\n  -H \"Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}\" \\\n  \"${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=npm:registry.npmjs.org\")\nOIDC_TOKEN=$(node -p \"JSON.parse(process.argv[1]).value\" \"$OIDC_RESPONSE\")\n\n# 2) Exchange it with npm for a representative package to verify trust config\nPROBE_PKG='@tryghost/migrate'\nENCODED_PKG=$(node -p \"encodeURIComponent(process.argv[1])\" \"$PROBE_PKG\")\n\nHTTP_STATUS=$(curl --silent --show-error --output oidc-exchange.json --write-out \"%{http_code}\" \\\n  --request POST \\\n  --header \"Authorization: Bearer ${OIDC_TOKEN}\" \\\n  \"https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${ENCODED_PKG}\")\n\nif [ \"$HTTP_STATUS\" != \"201\" ]; then\n  echo \"npm OIDC exchange failed with HTTP ${HTTP_STATUS}\"\n  cat oidc-exchange.json\n  exit 1\nfi\n\nnode --input-type=module -e \"import {readFileSync} from 'node:fs'; const response = JSON.parse(readFileSync('oidc-exchange.json')); process.stdout.write('npm OIDC exchange succeeded; token expires at ' + response.expires + '\\n');\"\nrm oidc-exchange.json\n"
             },
             {
               "name": "Stop after OIDC check",
-              "if": "steps.publish_mode.outputs.mode == 'oidc-check'",
+              "if": "steps.plan.outputs.mode == 'oidc-check'",
               "run": "echo \"OIDC check complete; stopping (mode=oidc-check).\""
             },
             {
-              "name": "Publish to npm",
-              "if": "steps.publish_mode.outputs.mode != 'oidc-check'",
+              "name": "Push release commit and tags",
+              "if": "steps.plan.outputs.release == 'true'",
               "env": {
-                "NODE_AUTH_TOKEN": ""
+                "PUSH_TOKEN": "${{ secrets.RELEASE_TOKEN || github.token }}"
               },
-              "run": "set -euo pipefail\nunset NODE_AUTH_TOKEN\n\nDRY_RUN_FLAG=\"\"\nif [ \"${{ steps.publish_mode.outputs.mode }}\" = \"dry-run\" ]; then\n  DRY_RUN_FLAG=\"--dry-run\"\nfi\n\nTAG=\"${{ steps.publish_mode.outputs.tag }}\"\n\nfailed=0\nfor pkg in packages/*/; do\n  # Skip directories without a package.json\n  [ -f \"$pkg/package.json\" ] || continue\n\n  # Read package metadata from package.json\n  name=$(node -p \"require('./$pkg/package.json').name\")\n  version=$(node -p \"require('./$pkg/package.json').version\")\n  private=$(node -p \"require('./$pkg/package.json').private || false\")\n\n  # Skip private packages\n  if [ \"$private\" = \"true\" ]; then\n    echo \"Skipping $name (private)\"\n    continue\n  fi\n\n  # Check if this exact version already exists on the registry — skip if so\n  # Uses grep -x for full-line matching to avoid partial hits (e.g. 1.2.3 matching 11.2.3)\n  if npm view \"$name@$version\" version 2>/dev/null | grep -qx \"$version\"; then\n    echo \"Skipping $name@$version (already published)\"\n    continue\n  fi\n\n  # pnpm pack resolves workspace:* to real version numbers in the tarball.\n  # npm publish handles the OIDC token exchange for trusted publishers.\n  # --access public is required for scoped @tryghost packages.\n  # --provenance attaches build attestation via OIDC (belt-and-suspenders with env var).\n  echo \"Publishing $name@$version...\"\n  if ! (cd \"$pkg\" && pnpm pack && npm publish *.tgz --access public --tag \"$TAG\" --provenance $DRY_RUN_FLAG && rm -f *.tgz); then\n    echo \"::error::Failed to publish $name@$version\"\n    failed=1\n  fi\ndone\n\n# Fail the workflow if any package failed to publish\nexit $failed\n"
+              "shell": "bash",
+              "run": "set -euo pipefail\nset +x\n\nauth=$(printf 'x-access-token:%s' \"$PUSH_TOKEN\" | base64 | tr -d '\\n')\necho \"::add-mask::$auth\"\n\nexport GIT_AUTH_HEADER=\"AUTHORIZATION: basic $auth\"\nunset PUSH_TOKEN auth\n\ngit --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER \\\n  push --atomic --follow-tags \\\n  \"https://github.com/${GITHUB_REPOSITORY}.git\" HEAD:main\n"
+            },
+            {
+              "name": "Publish to npm",
+              "if": "steps.plan.outputs.publish == 'true' && steps.plan.outputs.mode != 'oidc-check'",
+              "env": {
+                "NODE_AUTH_TOKEN": "",
+                "PUBLISH_MODE": "${{ steps.plan.outputs.mode }}",
+                "TAG": "${{ steps.plan.outputs.tag }}",
+                "TESTED_SHA": "${{ github.event.workflow_run.head_sha || '' }}"
+              },
+              "run": "set -euo pipefail\nunset NODE_AUTH_TOKEN\n\n# A delayed Test completion must not publish an older release as latest.\n# Check the remote now, since main may have advanced during this job.\nif [ -n \"$TESTED_SHA\" ] && [ \"$TAG\" = \"latest\" ]; then\n  current_main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)\n  if [ \"$TESTED_SHA\" != \"$current_main_sha\" ]; then\n    echo \"::notice::Skipping publishing: tested commit $TESTED_SHA is no longer the main HEAD ($current_main_sha).\"\n    echo \"Publishing skipped because main advanced beyond the tested release. Run publish mode on main if publication is still needed.\" >> \"$GITHUB_STEP_SUMMARY\"\n    exit 0\n  fi\nfi\n\nDRY_RUN_FLAG=\"\"\nif [ \"$PUBLISH_MODE\" = \"dry-run\" ]; then\n  DRY_RUN_FLAG=\"--dry-run\"\nfi\n\nfailed=0\nfor pkg in packages/*/; do\n  # Skip directories without a package.json\n  [ -f \"$pkg/package.json\" ] || continue\n\n  # Read package metadata from package.json\n  name=$(node --input-type=module -e \"import {readFileSync} from 'node:fs'; process.stdout.write(JSON.parse(readFileSync(process.argv[1])).name)\" \"$pkg/package.json\")\n  version=$(node --input-type=module -e \"import {readFileSync} from 'node:fs'; process.stdout.write(JSON.parse(readFileSync(process.argv[1])).version)\" \"$pkg/package.json\")\n  private=$(node --input-type=module -e \"import {readFileSync} from 'node:fs'; process.stdout.write(String(JSON.parse(readFileSync(process.argv[1])).private || false))\" \"$pkg/package.json\")\n\n  # Skip private packages\n  if [ \"$private\" = \"true\" ]; then\n    echo \"Skipping $name (private)\"\n    continue\n  fi\n\n  # Check if this exact version already exists on the registry — skip if so\n  # Uses grep -x for full-line matching to avoid partial hits (e.g. 1.2.3 matching 11.2.3)\n  if npm view \"$name@$version\" version 2>/dev/null | grep -qx \"$version\"; then\n    echo \"Skipping $name@$version (already published)\"\n    continue\n  fi\n\n  # pnpm pack resolves workspace:* to real version numbers in the tarball.\n  # npm publish handles the OIDC token exchange for trusted publishers.\n  # --access public is required for scoped @tryghost packages.\n  # --provenance attaches build attestation via OIDC (belt-and-suspenders with env var).\n  echo \"Publishing $name@$version...\"\n  if ! (cd \"$pkg\" && pnpm pack && npm publish *.tgz --access public --tag \"$TAG\" --provenance $DRY_RUN_FLAG && rm -f *.tgz); then\n    echo \"::error::Failed to publish $name@$version\"\n    failed=1\n  fi\ndone\n\n# Fail the workflow if any package failed to publish\nexit $failed\n"
             }
           ]
         }
@@ -829,9 +863,9 @@
       "job_nodes": [
         {
           "id": "publish",
-          "name": "Publish to npm",
+          "name": "Release and publish to npm",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 14,
           "needs": [],
           "environment": null
         }
@@ -844,7 +878,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
       ],
       "anti_patterns": [
         {
@@ -854,20 +888,20 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 33,
-          "end_line": 213,
+          "start_line": 49,
+          "end_line": 279,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 33,
-          "end_line": 213,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 108,
+          "end_line": 108,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ],
       "cross_workflow_edges": [
@@ -925,6 +959,9 @@
             },
             {
               "run": "pnpm lint"
+            },
+            {
+              "run": "pnpm test:release"
             }
           ]
         },
@@ -990,7 +1027,7 @@
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [],
           "environment": null
         },
@@ -1034,7 +1071,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 12,
-          "end_line": 23,
+          "end_line": 24,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1044,8 +1081,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 25,
-          "end_line": 42,
+          "start_line": 26,
+          "end_line": 43,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1055,8 +1092,8 @@
           "message": "Job 'required-checks-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 44,
-          "end_line": 55,
+          "start_line": 45,
+          "end_line": 56,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1092,7 +1129,7 @@
   ],
   "architecture_components": [
     {
-      "name": "0c19b36e-8aa2-4d57-9763-e10bb6da2e13",
+      "name": "1c777d7f-94ca-40f1-b664-2c1e8a33c642",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1373,31 +1410,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.05,
-    "overall_grade": "D",
-    "technical_debt_score": 34.95,
-    "remediation_hours": 51.37,
+    "overall_score": 44.33,
+    "overall_grade": "F",
+    "technical_debt_score": 55.67,
+    "remediation_hours": 159.03,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 26.52,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.87, max_cc=145, duplication=89.40%, dead_code=11"
+        "details": "avg_cc=3.87, max_cc=146, duplication=89.30%, dead_code=11"
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=102, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.42, max_cognitive=211, fitness_violations=3, oversized_files=9"
+        "details": "avg_cognitive=4.42, max_cognitive=202, fitness_violations=3, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1408,14 +1445,14 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 83.16,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=354, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=354, outdated=0, vulnerable=13, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 73.0,
+        "score": 70.0,
         "grade": "C",
         "weight": 0.15,
         "details": "workflows=2, operational_antipatterns=5, parallel_branches=True"
@@ -1425,11 +1462,11 @@
   "dependencies": [
     {
       "name": "@nx/js",
-      "version": "24.0.5",
+      "version": "24.0.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nx/js@24.0.5",
+      "purl": "pkg:npm/%40nx/js@24.0.6",
       "manifest_file": "package.json",
-      "line": 34,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1442,19 +1479,6 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node",
       "manifest_file": "package.json",
-      "line": 35,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "knip",
-      "version": "6.44.2",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/knip@6.44.2",
-      "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
       "license": null,
@@ -1463,10 +1487,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "nx",
-      "version": "24.0.5",
+      "name": "knip",
+      "version": "6.48.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nx@24.0.5",
+      "purl": "pkg:npm/knip@6.48.0",
       "manifest_file": "package.json",
       "line": 37,
       "is_direct": true,
@@ -1476,10 +1500,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "oxfmt",
-      "version": "0.76.0",
+      "name": "nx",
+      "version": "24.0.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.76.0",
+      "purl": "pkg:npm/nx@24.0.6",
       "manifest_file": "package.json",
       "line": 38,
       "is_direct": true,
@@ -1489,12 +1513,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "oxlint",
-      "version": "1.91.0",
+      "name": "oxfmt",
+      "version": "0.80.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.91.0",
+      "purl": "pkg:npm/oxfmt@0.80.0",
       "manifest_file": "package.json",
       "line": 39,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "oxlint",
+      "version": "1.95.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/oxlint@1.95.0",
+      "manifest_file": "package.json",
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1507,7 +1544,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx@4.23.15",
       "manifest_file": "package.json",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1520,7 +1557,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript",
       "manifest_file": "package.json",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1538,7 +1575,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "MAL-2025-46969"
+      ]
     },
     {
       "name": "cli-truncate",
@@ -1568,9 +1607,9 @@
     },
     {
       "name": "indent-string",
-      "version": "5.0.0",
+      "version": "6.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/indent-string@5.0.0",
+      "purl": "pkg:npm/indent-string@6.0.0",
       "manifest_file": "packages/listr-smart-renderer/package.json",
       "line": 34,
       "is_direct": true,
@@ -1798,7 +1837,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-54xq-cgqr-rpm3",
+        "GHSA-f88m-g3jw-g9cj",
+        "GHSA-gp95-ppv5-3jc5",
+        "GHSA-rgj7-g3m4-5g8c",
+        "GHSA-wq5f-xc86-pv6w"
+      ]
     },
     {
       "name": "transliteration",
@@ -2188,7 +2233,25 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-374f-7chj-9948",
+        "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-9mrh-v2v3-xpfm",
+        "GHSA-c9rx-x947-fp3h",
+        "GHSA-cgfm-xwp7-2cvr",
+        "GHSA-cv27-6wvh-8x7j",
+        "GHSA-g8qq-57p8-ggw5",
+        "GHSA-jxwj-j7wr-gfrw",
+        "GHSA-mjxr-4v3x-q3m4",
+        "GHSA-qhxp-v273-g94h",
+        "GHSA-rjqq-98f6-6j3r",
+        "GHSA-rm97-x556-q36h",
+        "GHSA-rpr9-rxv7-x643",
+        "GHSA-vccv-cmxp-4j9h",
+        "GHSA-wg96-3933-j2w5",
+        "GHSA-x3q4-9hxx-gx8m",
+        "GHSA-xc6g-ggrc-qq4r"
+      ]
     },
     {
       "name": "simple-dom",
@@ -2357,7 +2420,25 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-374f-7chj-9948",
+        "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-9mrh-v2v3-xpfm",
+        "GHSA-c9rx-x947-fp3h",
+        "GHSA-cgfm-xwp7-2cvr",
+        "GHSA-cv27-6wvh-8x7j",
+        "GHSA-g8qq-57p8-ggw5",
+        "GHSA-jxwj-j7wr-gfrw",
+        "GHSA-mjxr-4v3x-q3m4",
+        "GHSA-qhxp-v273-g94h",
+        "GHSA-rjqq-98f6-6j3r",
+        "GHSA-rm97-x556-q36h",
+        "GHSA-rpr9-rxv7-x643",
+        "GHSA-vccv-cmxp-4j9h",
+        "GHSA-wg96-3933-j2w5",
+        "GHSA-x3q4-9hxx-gx8m",
+        "GHSA-xc6g-ggrc-qq4r"
+      ]
     },
     {
       "name": "simple-dom",
@@ -2461,7 +2542,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-253c-mchw-3w2r",
+        "GHSA-38c4-r59v-3vqw",
+        "GHSA-6v5v-wf23-fmfq",
+        "GHSA-6vfc-qv3f-vr6c",
+        "GHSA-gfr2-rv44-r23c",
+        "GHSA-j5p7-jf4q-742q",
+        "GHSA-r7fv-28h4-cvq7",
+        "GHSA-vfgh-jcmw-g37q"
+      ]
     },
     {
       "name": "markdown-it-footnote",
@@ -2698,12 +2788,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "c8",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/c8",
+      "manifest_file": "packages/mg-context/package.json",
+      "line": 47,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "@tryghost/errors",
       "version": "",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/errors",
       "manifest_file": "packages/mg-context/package.json",
-      "line": 49,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2716,19 +2819,6 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/string",
       "manifest_file": "packages/mg-context/package.json",
-      "line": 50,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/validator",
-      "version": "3.2.23",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/validator@3.2.23",
-      "manifest_file": "packages/mg-context/package.json",
       "line": 51,
       "is_direct": true,
       "license": null,
@@ -2737,10 +2827,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "c8",
-      "version": "",
+      "name": "@tryghost/validator",
+      "version": "3.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/c8",
+      "purl": "pkg:npm/%40tryghost/validator@3.3.0",
       "manifest_file": "packages/mg-context/package.json",
       "line": 52,
       "is_direct": true,
@@ -2959,9 +3049,9 @@
     },
     {
       "name": "@tryghost/zip",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/zip@4.0.3",
+      "purl": "pkg:npm/%40tryghost/zip@4.1.0",
       "manifest_file": "packages/mg-fs-utils/package.json",
       "line": 31,
       "is_direct": true,
@@ -3010,25 +3100,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "fast-glob",
-      "version": "3.3.3",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/fast-glob@3.3.3",
-      "manifest_file": "packages/mg-fs-utils/package.json",
-      "line": 35,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "fs-extra",
       "version": "",
       "ecosystem": "npm",
       "purl": "pkg:npm/fs-extra",
       "manifest_file": "packages/mg-fs-utils/package.json",
-      "line": 36,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3041,12 +3118,18 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sharp",
       "manifest_file": "packages/mg-fs-utils/package.json",
-      "line": 37,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-54xq-cgqr-rpm3",
+        "GHSA-f88m-g3jw-g9cj",
+        "GHSA-gp95-ppv5-3jc5",
+        "GHSA-rgj7-g3m4-5g8c",
+        "GHSA-wq5f-xc86-pv6w"
+      ]
     },
     {
       "name": "transliteration",
@@ -3054,7 +3137,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/transliteration",
       "manifest_file": "packages/mg-fs-utils/package.json",
-      "line": 38,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3067,7 +3150,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/yauzl@3.4.0",
       "manifest_file": "packages/mg-fs-utils/package.json",
-      "line": 39,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3449,7 +3532,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-253c-mchw-3w2r",
+        "GHSA-38c4-r59v-3vqw",
+        "GHSA-6v5v-wf23-fmfq",
+        "GHSA-6vfc-qv3f-vr6c",
+        "GHSA-gfr2-rv44-r23c",
+        "GHSA-j5p7-jf4q-742q",
+        "GHSA-r7fv-28h4-cvq7",
+        "GHSA-vfgh-jcmw-g37q"
+      ]
     },
     {
       "name": "@tryghost/mg-utils",
@@ -4112,7 +4204,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "MAL-2025-46969"
+      ]
     },
     {
       "name": "log-update",
@@ -4324,9 +4418,9 @@
     },
     {
       "name": "@inquirer/input",
-      "version": "5.2.0",
+      "version": "5.2.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/input@5.2.0",
+      "purl": "pkg:npm/%40inquirer/input@5.2.1",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 49,
       "is_direct": true,
@@ -4337,9 +4431,9 @@
     },
     {
       "name": "@inquirer/prompts",
-      "version": "8.8.0",
+      "version": "8.8.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/prompts@8.8.0",
+      "purl": "pkg:npm/%40inquirer/prompts@8.8.1",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 50,
       "is_direct": true,
@@ -4350,9 +4444,9 @@
     },
     {
       "name": "@inquirer/select",
-      "version": "5.2.8",
+      "version": "5.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/select@5.2.8",
+      "purl": "pkg:npm/%40inquirer/select@5.3.1",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 51,
       "is_direct": true,
@@ -4385,7 +4479,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "MAL-2025-46969"
+      ]
     },
     {
       "name": "ora",
@@ -4749,7 +4845,25 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-374f-7chj-9948",
+        "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-9mrh-v2v3-xpfm",
+        "GHSA-c9rx-x947-fp3h",
+        "GHSA-cgfm-xwp7-2cvr",
+        "GHSA-cv27-6wvh-8x7j",
+        "GHSA-g8qq-57p8-ggw5",
+        "GHSA-jxwj-j7wr-gfrw",
+        "GHSA-mjxr-4v3x-q3m4",
+        "GHSA-qhxp-v273-g94h",
+        "GHSA-rjqq-98f6-6j3r",
+        "GHSA-rm97-x556-q36h",
+        "GHSA-rpr9-rxv7-x643",
+        "GHSA-vccv-cmxp-4j9h",
+        "GHSA-wg96-3933-j2w5",
+        "GHSA-x3q4-9hxx-gx8m",
+        "GHSA-xc6g-ggrc-qq4r"
+      ]
     },
     {
       "name": "simple-dom",
@@ -4840,7 +4954,21 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37qj-frw5-hhjh",
+        "GHSA-474x-hrwr-fgx4",
+        "GHSA-6w63-h3fj-q4vw",
+        "GHSA-8gc5-j5rx-235r",
+        "GHSA-8r6m-32jq-jx6q",
+        "GHSA-fj3w-jwp8-x2g3",
+        "GHSA-gh4j-gqv2-49f6",
+        "GHSA-gpv5-7x3g-ghjv",
+        "GHSA-jmr7-xgp7-cmfj",
+        "GHSA-jp2q-39xq-3w4g",
+        "GHSA-m7jm-9gc2-mpf2",
+        "GHSA-mpg4-rc92-vx8v",
+        "GHSA-x3cc-x39p-42qx"
+      ]
     },
     {
       "name": "linkedom",
@@ -4961,9 +5089,9 @@
     },
     {
       "name": "scrape-it",
-      "version": "6.1.16",
+      "version": "6.1.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/scrape-it@6.1.16",
+      "purl": "pkg:npm/scrape-it@6.1.17",
       "manifest_file": "packages/mg-webscraper/package.json",
       "line": 50,
       "is_direct": true,
@@ -5168,12 +5296,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "@tryghost/mg-clean-html",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40tryghost/mg-clean-html",
+      "manifest_file": "packages/mg-wp-api/package.json",
+      "line": 46,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "@tryghost/mg-context",
       "version": "",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-context",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 46,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5186,7 +5327,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-fs-utils",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 47,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5199,7 +5340,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-ghost-authors",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 48,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5212,7 +5353,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-shortcodes",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 49,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5225,7 +5366,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-utils",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 50,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5238,7 +5379,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-webscraper",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5251,7 +5392,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/string",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 52,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5264,7 +5405,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/html-to-text@10.0.1",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 53,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5277,7 +5418,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/simple-dom",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 54,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5286,11 +5427,11 @@
     },
     {
       "name": "tldts",
-      "version": "7.4.22",
+      "version": "7.6.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tldts@7.4.22",
+      "purl": "pkg:npm/tldts@7.6.1",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 55,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5303,7 +5444,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/wpapi@1.2.2",
       "manifest_file": "packages/mg-wp-api/package.json",
-      "line": 56,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5373,7 +5514,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-253c-mchw-3w2r",
+        "GHSA-38c4-r59v-3vqw",
+        "GHSA-6v5v-wf23-fmfq",
+        "GHSA-6vfc-qv3f-vr6c",
+        "GHSA-gfr2-rv44-r23c",
+        "GHSA-j5p7-jf4q-742q",
+        "GHSA-r7fv-28h4-cvq7",
+        "GHSA-vfgh-jcmw-g37q"
+      ]
     },
     {
       "name": "php-serialize",
@@ -5984,7 +6134,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "MAL-2025-46969"
+      ]
     },
     {
       "name": "fs-extra",
@@ -6026,14 +6178,1341 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "MAL-2025-46969",
+      "package": "chalk",
+      "purl": "pkg:npm/chalk",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/listr-smart-renderer/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-54xq-cgqr-rpm3",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-assetscraper-db/package.json",
+      "line": 55
+    },
+    {
+      "id": "GHSA-f88m-g3jw-g9cj",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-assetscraper-db/package.json",
+      "line": 55
+    },
+    {
+      "id": "GHSA-gp95-ppv5-3jc5",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-assetscraper-db/package.json",
+      "line": 55
+    },
+    {
+      "id": "GHSA-rgj7-g3m4-5g8c",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-assetscraper-db/package.json",
+      "line": 55
+    },
+    {
+      "id": "GHSA-wq5f-xc86-pv6w",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-assetscraper-db/package.json",
+      "line": 55
+    },
+    {
+      "id": "GHSA-374f-7chj-9948",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-9mrh-v2v3-xpfm",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-c9rx-x947-fp3h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-cgfm-xwp7-2cvr",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-cv27-6wvh-8x7j",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-g8qq-57p8-ggw5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-jxwj-j7wr-gfrw",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-mjxr-4v3x-q3m4",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-qhxp-v273-g94h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-rjqq-98f6-6j3r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-rm97-x556-q36h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-rpr9-rxv7-x643",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-vccv-cmxp-4j9h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-wg96-3933-j2w5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-x3q4-9hxx-gx8m",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-xc6g-ggrc-qq4r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-374f-7chj-9948",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-9mrh-v2v3-xpfm",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-c9rx-x947-fp3h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-cgfm-xwp7-2cvr",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-cv27-6wvh-8x7j",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-g8qq-57p8-ggw5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-jxwj-j7wr-gfrw",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-mjxr-4v3x-q3m4",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-qhxp-v273-g94h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-rjqq-98f6-6j3r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-rm97-x556-q36h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-rpr9-rxv7-x643",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-vccv-cmxp-4j9h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-wg96-3933-j2w5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-x3q4-9hxx-gx8m",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-xc6g-ggrc-qq4r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-253c-mchw-3w2r",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-38c4-r59v-3vqw",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-6v5v-wf23-fmfq",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-6vfc-qv3f-vr6c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-gfr2-rv44-r23c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-j5p7-jf4q-742q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-r7fv-28h4-cvq7",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-vfgh-jcmw-g37q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-buttondown/package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-54xq-cgqr-rpm3",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-fs-utils/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-f88m-g3jw-g9cj",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-fs-utils/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-gp95-ppv5-3jc5",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-fs-utils/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-rgj7-g3m4-5g8c",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-fs-utils/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-wq5f-xc86-pv6w",
+      "package": "sharp",
+      "purl": "pkg:npm/sharp",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-fs-utils/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-253c-mchw-3w2r",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-38c4-r59v-3vqw",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-6v5v-wf23-fmfq",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-6vfc-qv3f-vr6c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-gfr2-rv44-r23c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-j5p7-jf4q-742q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-r7fv-28h4-cvq7",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "GHSA-vfgh-jcmw-g37q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-jekyll-export/package.json",
+      "line": 51
+    },
+    {
+      "id": "MAL-2025-46969",
+      "package": "chalk",
+      "purl": "pkg:npm/chalk",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-queue/package.json",
+      "line": 49
+    },
+    {
+      "id": "MAL-2025-46969",
+      "package": "chalk",
+      "purl": "pkg:npm/chalk",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-stripe/package.json",
+      "line": 53
+    },
+    {
+      "id": "GHSA-374f-7chj-9948",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-9mrh-v2v3-xpfm",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-c9rx-x947-fp3h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-cgfm-xwp7-2cvr",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-cv27-6wvh-8x7j",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-g8qq-57p8-ggw5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-jxwj-j7wr-gfrw",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-mjxr-4v3x-q3m4",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-qhxp-v273-g94h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-rjqq-98f6-6j3r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-rm97-x556-q36h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-rpr9-rxv7-x643",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-vccv-cmxp-4j9h",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-wg96-3933-j2w5",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-x3q4-9hxx-gx8m",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-xc6g-ggrc-qq4r",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 50
+    },
+    {
+      "id": "GHSA-37qj-frw5-hhjh",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-6w63-h3fj-q4vw",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-8gc5-j5rx-235r",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-8r6m-32jq-jx6q",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-fj3w-jwp8-x2g3",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-gh4j-gqv2-49f6",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-gpv5-7x3g-ghjv",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-jmr7-xgp7-cmfj",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-jp2q-39xq-3w4g",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-m7jm-9gc2-mpf2",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-mpg4-rc92-vx8v",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-x3cc-x39p-42qx",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-utils/package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-253c-mchw-3w2r",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-38c4-r59v-3vqw",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-6v5v-wf23-fmfq",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-6vfc-qv3f-vr6c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-gfr2-rv44-r23c",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-j5p7-jf4q-742q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-r7fv-28h4-cvq7",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-vfgh-jcmw-g37q",
+      "package": "markdown-it",
+      "purl": "pkg:npm/markdown-it",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-wp-xml/package.json",
+      "line": 36
+    },
+    {
+      "id": "MAL-2025-46969",
+      "package": "chalk",
+      "purl": "pkg:npm/chalk",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/migrate/package.json",
+      "line": 71
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.4) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.3) exceeds policy threshold (15.0).",
       "source_component": "packages/mg-wp-api/src/lib/processor.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -6046,7 +7525,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (211.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (202.0) exceeds policy threshold (25.0).",
       "source_component": "packages/mg-wp-api/src/lib/processor.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -6059,7 +7538,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (145.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (146.0) exceeds policy threshold (20.0).",
       "source_component": "packages/mg-wp-api/src/lib/processor.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -6424,6 +7903,7 @@
       "ecosystem": "react_ts_js",
       "manager": "pnpm",
       "internal_dependencies": [
+        "@tryghost/mg-clean-html",
         "@tryghost/mg-context",
         "@tryghost/mg-fs-utils",
         "@tryghost/mg-ghost-authors",

@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for triggerdotdev/docker
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — triggerdotdev/docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -76,32 +77,34 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5ea2e1c6_4545_45a5_9f74_f0565cafcf88["5ea2e1c6-4545-45a5-9f74-f0565cafcf88"]:::atlasCategory
+        mod_3b533c74_8b7d_434e_be24_5ae9559b5659["3b533c74-8b7d-434e-be24-5ae9559b5659"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_webapp_yml["docker-compose.webapp.yml"]:::atlasWorkflow
         art_docker_compose_worker_yml["docker-compose.worker.yml"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_5ea2e1c6_4545_45a5_9f74_f0565cafcf88 -->|PACKAGED_BY| art_docker_compose_webapp_yml
-    mod_5ea2e1c6_4545_45a5_9f74_f0565cafcf88 -->|PACKAGED_BY| art_docker_compose_worker_yml
-    mod_5ea2e1c6_4545_45a5_9f74_f0565cafcf88 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_3b533c74_8b7d_434e_be24_5ae9559b5659 -->|PACKAGED_BY| art_docker_compose_webapp_yml
+    mod_3b533c74_8b7d_434e_be24_5ae9559b5659 -->|PACKAGED_BY| art_docker_compose_worker_yml
+    mod_3b533c74_8b7d_434e_be24_5ae9559b5659 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `5ea2e1c6-4545-45a5-9f74-f0565cafcf88` (code_module) --[PACKAGED_BY]--> `docker-compose.webapp.yml` (container)
-- `5ea2e1c6-4545-45a5-9f74-f0565cafcf88` (code_module) --[PACKAGED_BY]--> `docker-compose.worker.yml` (container)
-- `5ea2e1c6-4545-45a5-9f74-f0565cafcf88` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `3b533c74-8b7d-434e-be24-5ae9559b5659` (code_module) --[PACKAGED_BY]--> `docker-compose.webapp.yml` (container)
+- `3b533c74-8b7d-434e-be24-5ae9559b5659` (code_module) --[PACKAGED_BY]--> `docker-compose.worker.yml` (container)
+- `3b533c74-8b7d-434e-be24-5ae9559b5659` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — triggerdotdev/docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

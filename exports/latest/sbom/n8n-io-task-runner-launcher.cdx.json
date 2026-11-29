@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:13c91e1f-a83c-4952-a7ee-9126b2e02d38",
+  "serialNumber": "urn:uuid:ab7c5e52-df40-45da-b162-c1540d2601e4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/n8n-io/task-runner-launcher@a569a0d2ef40c936fbd36d628cfc2b17856a261d",
+      "bom-ref": "pkg:github/n8n-io/task-runner-launcher@09775ca06f25267a643ae86eee9dd8c309a377d1",
       "name": "n8n-io/task-runner-launcher",
-      "version": "a569a0d2ef40c936fbd36d628cfc2b17856a261d"
+      "version": "09775ca06f25267a643ae86eee9dd8c309a377d1"
     }
   },
   "components": [
@@ -245,7 +245,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/n8n-io/task-runner-launcher@a569a0d2ef40c936fbd36d628cfc2b17856a261d",
+      "ref": "pkg:github/n8n-io/task-runner-launcher@09775ca06f25267a643ae86eee9dd8c309a377d1",
       "dependsOn": [
         "pkg:golang/github.com/getsentry/sentry-go@0.35.2",
         "pkg:golang/github.com/gorilla/websocket@1.5.3",
@@ -294,5 +294,39 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6278",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6278"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/gorilla/websocket@1.5.3",
+          "versions": [
+            {
+              "version": "1.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    }
+  ]
 }

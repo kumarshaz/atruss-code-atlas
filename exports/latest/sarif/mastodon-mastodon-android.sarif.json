@@ -138,6 +138,70 @@
               "help": {
                 "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
               }
+            },
+            {
+              "id": "GHSA-3cqm-mf7h-prrj",
+              "name": "VULNERABILITY_GHSA-3cqm-mf7h-prrj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3cqm-mf7h-prrj affecting com.squareup.okhttp3:okhttp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-65r4-943x-97jj",
+              "name": "VULNERABILITY_GHSA-65r4-943x-97jj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-65r4-943x-97jj affecting org.jsoup:jsoup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-gp7f-rwcx-9369",
+              "name": "VULNERABILITY_GHSA-gp7f-rwcx-9369",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-gp7f-rwcx-9369 affecting org.jsoup:jsoup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-pmhh-3w7g-xqp8",
+              "name": "VULNERABILITY_GHSA-pmhh-3w7g-xqp8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-pmhh-3w7g-xqp8 affecting org.jsoup:jsoup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -657,10 +721,114 @@
           }
         },
         {
+          "ruleId": "GHSA-3cqm-mf7h-prrj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3cqm-mf7h-prrj] com.squareup.okhttp3:okhttp 3.14.9: Vulnerable package com.squareup.okhttp3:okhttp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mastodon/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "endLine": 83
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mastodon/mastodon-android"
+          }
+        },
+        {
+          "ruleId": "GHSA-65r4-943x-97jj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-65r4-943x-97jj] org.jsoup:jsoup 1.14.3: Vulnerable package org.jsoup:jsoup"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mastodon/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "endLine": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mastodon/mastodon-android"
+          }
+        },
+        {
+          "ruleId": "GHSA-gp7f-rwcx-9369",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-gp7f-rwcx-9369] org.jsoup:jsoup 1.14.3: Vulnerable package org.jsoup:jsoup"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mastodon/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "endLine": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mastodon/mastodon-android"
+          }
+        },
+        {
+          "ruleId": "GHSA-pmhh-3w7g-xqp8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-pmhh-3w7g-xqp8] org.jsoup:jsoup 1.14.3: Vulnerable package org.jsoup:jsoup"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mastodon/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "endLine": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mastodon/mastodon-android"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (85.45) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (85.46) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

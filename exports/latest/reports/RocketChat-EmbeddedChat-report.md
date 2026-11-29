@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/EmbeddedChat
 # Repository Architecture Analysis: RocketChat/EmbeddedChat
 
 ## Metadata
-- **SHA**: `24b623cdd58f6155a7af040073433d8056e01632`
+- **SHA**: `b87c70c75c7c6acaf4285efb8531b77f5a00eb91`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.45
-- **avg_cyclomatic_complexity**: 3.48
-- **component_count**: 129
-- **dead_code_count**: 8
-- **dead_code_symbols**: 8 entry(ies)
-- **duplication_pct**: 84.32
+- **avg_cognitive_complexity**: 3.74
+- **avg_cyclomatic_complexity**: 3.64
+- **component_count**: 139
+- **dead_code_count**: 12
+- **dead_code_symbols**: 12 entry(ies)
+- **duplication_pct**: 82.78
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 710
+- **files_analyzed**: 723
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 46278
-- **max_cognitive_complexity**: 235
-- **max_cyclomatic_complexity**: 168
-- **sloc**: 42177
+- **loc**: 49535
+- **max_cognitive_complexity**: 238
+- **max_cyclomatic_complexity**: 170
+- **sloc**: 45246
 - **test_file_count**: 4
 
 # Architecture: RocketChat/EmbeddedChat
 
 ## Context
 - **Repository**: `RocketChat/EmbeddedChat`
-- **SHA**: `24b623cdd58f6155a7af040073433d8056e01632`
+- **SHA**: `b87c70c75c7c6acaf4285efb8531b77f5a00eb91`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for RocketChat/EmbeddedChat
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — RocketChat/EmbeddedChat
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,15 +49,15 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["RocketChat/EmbeddedChat (129 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (128)"]
+    repo_root(["RocketChat/EmbeddedChat (139 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (138)"]
       direction TB
-      dir_0_packages["packages (128)"]:::atlasCategory
+      dir_0_packages["packages (138)"]:::atlasCategory
       sub_0_0_ui_elements["ui-elements (61)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_ui_elements
-      sub_0_1_react["react (29)"]:::atlasWorkflow
+      sub_0_1_react["react (30)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_react
-      sub_0_2_ui_kit["ui-kit (10)"]:::atlasWorkflow
+      sub_0_2_ui_kit["ui-kit (19)"]:::atlasWorkflow
       dir_0_packages --> sub_0_2_ui_kit
       sub_0_more["+10 more submodules (28)"]:::atlasMore
       dir_0_packages --> sub_0_more
@@ -64,32 +65,33 @@ graph TD;
     repo_root --> dir_0_packages
     dir_1__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_1__root_
-    sub_0_1_react -.->|"396 deps"| sub_0_0_ui_elements
-    sub_0_1_react -.->|"126 deps"| sub_0_more
-    sub_0_1_react -.->|"81 deps"| sub_0_2_ui_kit
-    sub_0_0_ui_elements -.->|"27 deps"| sub_0_1_react
+    sub_0_1_react -.->|"440 deps"| sub_0_0_ui_elements
+    sub_0_1_react -.->|"180 deps"| sub_0_2_ui_kit
+    sub_0_1_react -.->|"140 deps"| sub_0_more
+    sub_0_0_ui_elements -.->|"28 deps"| sub_0_1_react
+    sub_0_0_ui_elements -.->|"18 deps"| sub_0_2_ui_kit
     sub_0_0_ui_elements -.->|"17 deps"| sub_0_more
-    sub_0_0_ui_elements -.->|"9 deps"| sub_0_2_ui_kit
     linkStyle 6 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 129 across 2 module group(s):
+Showing top 60 representative components out of 139 across 2 module group(s):
 
-- **Module `packages`** (128 components — UI_COMPONENT: 114, MODULE: 13, API_ROUTE: 1)
+- **Module `packages`** (138 components — UI_COMPONENT: 124, MODULE: 13, API_ROUTE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
-- **Azure_Sky** (`packages/react/src/stories/RCVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, CircleVariant, CodeBlockStyles, ColorElementStyles (+86 more))
-- **Default** (`packages/react/src/stories/RCVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **Pine_Whisper** (`packages/react/src/stories/CurveVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **Secure_Auth** (`packages/react/src/stories/EmbeddedChatSecureAuth.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **Simple** (`packages/react/src/stories/EmbeddedChat.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **Stormy_Seas** (`packages/react/src/stories/ModernVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **WithAIAdapter** (`packages/react/src/stories/WithAIAdapter.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **WithAuthToken** (`packages/react/src/stories/EmbeddedChatAuthToken.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **WithOAuth** (`packages/react/src/stories/EmbeddedChatWithOAuth.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+86 more))
-- **Azure_Sky** (`packages/react/src/stories/CurveVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, CircleVariant, CodeBlockStyles, ColorElementStyles (+85 more))
+- **Azure_Sky** (`packages/react/src/stories/RCVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, CircleVariant, CodeBlockStyles, ColorElementStyles (+96 more))
+- **Default** (`packages/react/src/stories/RCVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **Pine_Whisper** (`packages/react/src/stories/CurveVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **Secure_Auth** (`packages/react/src/stories/EmbeddedChatSecureAuth.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **Simple** (`packages/react/src/stories/EmbeddedChat.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **Stormy_Seas** (`packages/react/src/stories/ModernVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **WithAIAdapter** (`packages/react/src/stories/WithAIAdapter.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **WithAuthToken** (`packages/react/src/stories/EmbeddedChatAuthToken.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **WithGenUi** (`packages/react/src/stories/WithGenUi.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **WithOAuth** (`packages/react/src/stories/EmbeddedChatWithOAuth.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, Azure_Sky, CircleVariant, CodeBlockStyles (+96 more))
+- **Azure_Sky** (`packages/react/src/stories/CurveVariantStories/Simplistic.stories.js`): UI_COMPONENT (deps: API_src_index, Avatar, AvatarContainer, CircleVariant, CodeBlockStyles, ColorElementStyles (+95 more))
 - **ModalThumb** (`packages/ui-elements/src/components/Modal/ModalThumb.js`): UI_COMPONENT (deps: Avatar, ModalContentStyles, ModalFooterStyles, ModalHeaderStyles, ModalThumbStyles, ModalTitleStyles)
 - **Modal** (`packages/ui-elements/src/components/Modal/Modal.js`): UI_COMPONENT (deps: ModalContentStyles, ModalFooterStyles, ModalHeaderStyles, ModalThumbStyles, ModalTitleStyles)
 - **ModalContent** (`packages/ui-elements/src/components/Modal/ModalContent.js`): UI_COMPONENT (deps: ModalContentStyles, ModalFooterStyles, ModalHeaderStyles, ModalThumbStyles, ModalTitleStyles)
@@ -139,21 +141,20 @@ Showing top 60 representative components out of 129 across 2 module group(s):
 - **Password** (`packages/ui-elements/src/components/Input/Input.stories.js`): UI_COMPONENT (deps: ThemeContext, ThemeProvider)
 - **Primary** (`packages/ui-elements/src/components/ActionButton/ActionButton.stories.js`): UI_COMPONENT (deps: ThemeContext, ThemeProvider)
 - **Primary** (`packages/ui-elements/src/components/Button/Button.stories.js`): UI_COMPONENT (deps: ThemeContext, ThemeProvider)
-- **RectVariant** (`packages/ui-elements/src/components/Skeleton/Skeleton.stories.js`): UI_COMPONENT (deps: ThemeContext, ThemeProvider)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.62/100)
-- **Technical Debt Score**: 65.38
-- **Estimated Remediation Effort**: 196.21h
+- **Overall Grade**: `F` (33.21/100)
+- **Technical Debt Score**: 66.79
+- **Estimated Remediation Effort**: 314.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 32.08 | 0.20 | avg_cc=3.48, max_cc=168, duplication=84.32%, dead_code=8 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=341, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.45, max_cognitive=235, fitness_violations=53, oversized_files=4 |
+| Code Quality | `F` | 27.44 | 0.20 | avg_cc=3.64, max_cc=170, duplication=82.78%, dead_code=12 |
+| Dependency Health | `B` | 81.81 | 0.15 | dependencies=345, outdated=0, vulnerable=22, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.74, max_cognitive=238, fitness_violations=53, oversized_files=5 |
 | Pipeline Health | `F` | 33.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -165,58 +166,100 @@ Showing top 60 representative components out of 129 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithGenUi -> WithOAuth -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithOAuth -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithAuthToken -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithAuthToken -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithOAuth -> WithAuthToken -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithAuthToken -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithGenUi -> WithAuthToken -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithGenUi -> WithOAuth -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithOAuth -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithAIAdapter -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithAIAdapter -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithOAuth -> WithAIAdapter -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> Azure_Sky)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithAIAdapter -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAIAdapter -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAIAdapter -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAuthToken -> WithAIAdapter -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithAuthToken -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithOAuth -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Stormy_Seas -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Stormy_Seas -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithAIAdapter -> Azure_Sky)
-- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithAIAdapter -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithGenUi -> WithAIAdapter -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> Azure_Sky)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> WithAuthToken -> Azure_Sky)
 - ... (+13 more fitness violations)
 
 ### Workspace Packages
-- **@embeddedchat/ai-adapter** (`packages/ai-adapter`, react_ts_js, yarn)
+- **@embeddedchat/ai-adapter** (`packages/ai-adapter`, react_ts_js, yarn) -> internal deps: `@embeddedchat/ui-kit`
 - **@embeddedchat/api** (`packages/api`, react_ts_js, yarn) -> internal deps: `@embeddedchat/auth`
 - **@embeddedchat/auth** (`packages/auth`, react_ts_js, yarn)
 - **e2e-react** (`packages/e2e-react`, react_ts_js, yarn) -> internal deps: `@embeddedchat/react`
 - **@embeddedchat/htmlembed** (`packages/htmlembed`, react_ts_js, yarn) -> internal deps: `@embeddedchat/react`
-- **layout_editor** (`packages/layout_editor`, react_ts_js, yarn) -> internal deps: `@embeddedchat/ai-adapter, @embeddedchat/markups, @embeddedchat/ui-elements`
+- **layout_editor** (`packages/layout_editor`, react_ts_js, yarn) -> internal deps: `@embeddedchat/ai-adapter, @embeddedchat/markups, @embeddedchat/ui-elements, @embeddedchat/ui-kit`
 - **@embeddedchat/markups** (`packages/markups`, react_ts_js, yarn) -> internal deps: `@embeddedchat/ui-elements`
 - **@embeddedchat/rc-app** (`packages/rc-app`, react_ts_js, yarn)
 - **@embeddedchat/react** (`packages/react`, react_ts_js, yarn) -> internal deps: `@embeddedchat/ai-adapter, @embeddedchat/api, @embeddedchat/markups, @embeddedchat/ui-elements, @embeddedchat/ui-kit`
 - **@embeddedchat/react-native** (`packages/react-native`, react_ts_js, yarn) -> internal deps: `@embeddedchat/api`
 - **@embeddedchat/ui-elements** (`packages/ui-elements`, react_ts_js, yarn)
-- **@embeddedchat/ui-kit** (`packages/ui-kit`, react_ts_js, yarn) -> internal deps: `@embeddedchat/markups`
+- **@embeddedchat/ui-kit** (`packages/ui-kit`, react_ts_js, yarn) -> internal deps: `@embeddedchat/markups, @embeddedchat/ui-elements`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 341 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 345 | **Vulnerabilities**: 116 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `3.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.19.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6375-pg5j-8wph`** `@rocket.chat/message-parser` `0.31.29` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-67mh-4wv8-2f99`** `esbuild` `0.17.19` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-76mc-f452-cxcm`** `dompurify` `3.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8jhw-289h-jh2g`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8jhw-289h-jh2g`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8jhw-289h-jh2g`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `5.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9965-vmph-33xx`** `validator` `13.15.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@babel/core` `7.17.7` (npm, `packages/markups/package.json`)
@@ -249,12 +292,13 @@ Showing top 60 representative components out of 129 across 2 module group(s):
 - `@embeddedchat/api` `*` (npm, `packages/react-native/package.json`)
 - `@embeddedchat/api` `*` (npm, `packages/react/package.json`)
 - `@embeddedchat/auth` `*` (npm, `packages/api/package.json`)
-- ... (+311 more dependencies)
+- ... (+315 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -311,6 +355,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — RocketChat/EmbeddedChat
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

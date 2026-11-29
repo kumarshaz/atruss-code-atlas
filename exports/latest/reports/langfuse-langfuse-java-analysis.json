@@ -1,6 +1,6 @@
 {
   "repository": "langfuse/langfuse-java",
-  "sha": "e6d480ff1fb8149523b539b013b9e74aa6a4758d",
+  "sha": "6226206f2d92901157595acff3057459f753c682",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 271,
@@ -793,7 +793,7 @@
             },
             {
               "name": "Set up Java",
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "23",
                 "distribution": "temurin"
@@ -878,7 +878,7 @@
             },
             {
               "name": "Set up Java",
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "23",
                 "distribution": "temurin",
@@ -1075,10 +1075,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 64.55,
-    "overall_grade": "D",
-    "technical_debt_score": 35.45,
-    "remediation_hours": 53.84,
+    "overall_score": 42.88,
+    "overall_grade": "F",
+    "technical_debt_score": 57.12,
+    "remediation_hours": 75.26,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1089,10 +1089,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=16, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1110,10 +1110,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 73.89,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1136,7 +1136,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7hhh-6rmp-j9qf",
+        "GHSA-p6pp-m3f8-5c89",
+        "GHSA-r7wm-3cxj-wff9"
+      ]
     },
     {
       "name": "com.fasterxml.jackson.core:jackson-databind",
@@ -1149,7 +1153,21 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3pjw-73gf-8qr5",
+        "GHSA-5gvw-p9qm-jgwh",
+        "GHSA-5jmj-h7xm-6q6v",
+        "GHSA-cxp5-3px4-pw24",
+        "GHSA-gx83-3vf8-gh7j",
+        "GHSA-hgj6-7826-r7m5",
+        "GHSA-j3rv-43j4-c7qm",
+        "GHSA-mhm7-754m-9p8w",
+        "GHSA-q4xh-88c3-wmh7",
+        "GHSA-rmj7-2vxq-3g9f",
+        "GHSA-vvgp-rfg2-7rr6",
+        "GHSA-wjgm-6hv5-3cvf",
+        "GHSA-wv8q-qhhj-9h54"
+      ]
     },
     {
       "name": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8",
@@ -1243,7 +1261,216 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-7hhh-6rmp-j9qf",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 157
+    },
+    {
+      "id": "GHSA-p6pp-m3f8-5c89",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 157
+    },
+    {
+      "id": "GHSA-r7wm-3cxj-wff9",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 157
+    },
+    {
+      "id": "GHSA-3pjw-73gf-8qr5",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-5gvw-p9qm-jgwh",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-5jmj-h7xm-6q6v",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-cxp5-3px4-pw24",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-gx83-3vf8-gh7j",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-hgj6-7826-r7m5",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-j3rv-43j4-c7qm",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-mhm7-754m-9p8w",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-q4xh-88c3-wmh7",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-rmj7-2vxq-3g9f",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-vvgp-rfg2-7rr6",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-wjgm-6hv5-3cvf",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    },
+    {
+      "id": "GHSA-wv8q-qhhj-9h54",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.6",
+      "installed_version": "2.18.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pom.xml",
+      "line": 162
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -1288,21 +1515,21 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "97acad44-4778-4a94-941e-e25fc1bf05cc",
+      "source": "9243f6f7-c4c9-48f0-884a-4d06b882ae23",
       "source_type": "code_module",
       "target": "build.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "97acad44-4778-4a94-941e-e25fc1bf05cc",
+      "source": "9243f6f7-c4c9-48f0-884a-4d06b882ae23",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "97acad44-4778-4a94-941e-e25fc1bf05cc",
+      "source": "9243f6f7-c4c9-48f0-884a-4d06b882ae23",
       "source_type": "code_module",
       "target": "deploy.yml#publish",
       "target_type": "ci_job",

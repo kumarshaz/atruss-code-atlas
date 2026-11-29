@@ -282,10 +282,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 79.25,
+    "overall_score": 72.97,
     "overall_grade": "C",
-    "technical_debt_score": 20.75,
-    "remediation_hours": 17.25,
+    "technical_debt_score": 27.03,
+    "remediation_hours": 22.82,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -296,10 +296,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 72.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -317,10 +317,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 80.45,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=11, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=11, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -382,7 +382,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-98hj-9722-w3j8",
+        "GHSA-mh32-jxcr-mh9f",
+        "GHSA-mpr7-6m5w-76rw",
+        "GHSA-r3h5-4585-7x3w"
+      ]
     },
     {
       "name": "astro-seo",
@@ -476,7 +481,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-98hj-9722-w3j8",
+      "package": "astro",
+      "purl": "pkg:npm/astro@7.2.8",
+      "installed_version": "7.2.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-mh32-jxcr-mh9f",
+      "package": "astro",
+      "purl": "pkg:npm/astro@7.2.8",
+      "installed_version": "7.2.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-mpr7-6m5w-76rw",
+      "package": "astro",
+      "purl": "pkg:npm/astro@7.2.8",
+      "installed_version": "7.2.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-r3h5-4585-7x3w",
+      "package": "astro",
+      "purl": "pkg:npm/astro@7.2.8",
+      "installed_version": "7.2.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 16
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -502,14 +560,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "02c70195-5133-41cc-ac97-5c3f4ec9a7e4",
+      "source": "00d31c50-b324-4b24-a2bf-ad312913f0ae",
       "source_type": "code_module",
       "target": "deploy.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "02c70195-5133-41cc-ac97-5c3f4ec9a7e4",
+      "source": "00d31c50-b324-4b24-a2bf-ad312913f0ae",
       "source_type": "code_module",
       "target": "deploy.yml#deploy",
       "target_type": "ci_job",

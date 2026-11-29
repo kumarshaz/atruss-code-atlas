@@ -81,6 +81,70 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-9965-vmph-33xx",
+              "name": "VULNERABILITY_GHSA-9965-vmph-33xx",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-9965-vmph-33xx affecting validator."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-qgmg-gppg-76g5",
+              "name": "VULNERABILITY_GHSA-qgmg-gppg-76g5",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qgmg-gppg-76g5 affecting validator."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vghf-hv5q-vc2g",
+              "name": "VULNERABILITY_GHSA-vghf-hv5q-vc2g",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vghf-hv5q-vc2g affecting validator."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xx4c-jj58-r7x6",
+              "name": "VULNERABILITY_GHSA-xx4c-jj58-r7x6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xx4c-jj58-r7x6 affecting validator."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -222,33 +286,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 20
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "TryGhost/gscan",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-003",
           "level": "warning",
           "message": {
@@ -377,6 +414,110 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "TryGhost/gscan"
+          }
+        },
+        {
+          "ruleId": "GHSA-9965-vmph-33xx",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9965-vmph-33xx] validator 13.0.0: Vulnerable package validator"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/gscan/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "TryGhost/gscan"
+          }
+        },
+        {
+          "ruleId": "GHSA-qgmg-gppg-76g5",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qgmg-gppg-76g5] validator 13.0.0: Vulnerable package validator"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/gscan/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "TryGhost/gscan"
+          }
+        },
+        {
+          "ruleId": "GHSA-vghf-hv5q-vc2g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vghf-hv5q-vc2g] validator 13.0.0: Vulnerable package validator"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/gscan/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "TryGhost/gscan"
+          }
+        },
+        {
+          "ruleId": "GHSA-xx4c-jj58-r7x6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xx4c-jj58-r7x6] validator 13.0.0: Vulnerable package validator"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/gscan/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "TryGhost/gscan"
           }
         }

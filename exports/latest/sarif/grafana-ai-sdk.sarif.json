@@ -138,6 +138,54 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-48c2-rrv3-qjmp",
+              "name": "VULNERABILITY_GHSA-48c2-rrv3-qjmp",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-48c2-rrv3-qjmp affecting yaml."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -212,7 +260,7 @@
                 },
                 "region": {
                   "startLine": 45,
-                  "endLine": 94
+                  "endLine": 111
                 }
               }
             }
@@ -238,8 +286,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 96,
-                  "endLine": 134
+                  "startLine": 113,
+                  "endLine": 159
                 }
               }
             }
@@ -265,8 +313,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 163
+                  "startLine": 161,
+                  "endLine": 207
                 }
               }
             }
@@ -292,8 +340,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 165,
-                  "endLine": 181
+                  "startLine": 209,
+                  "endLine": 225
                 }
               }
             }
@@ -319,8 +367,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 183,
-                  "endLine": 226
+                  "startLine": 227,
+                  "endLine": 273
                 }
               }
             }
@@ -346,8 +394,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 228,
-                  "endLine": 277
+                  "startLine": 275,
+                  "endLine": 331
                 }
               }
             }
@@ -373,8 +421,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 279,
-                  "endLine": 320
+                  "startLine": 333,
+                  "endLine": 374
                 }
               }
             }
@@ -400,8 +448,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 322,
-                  "endLine": 350
+                  "startLine": 376,
+                  "endLine": 406
                 }
               }
             }
@@ -427,8 +475,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 352,
-                  "endLine": 474
+                  "startLine": 408,
+                  "endLine": 536
                 }
               }
             }
@@ -454,8 +502,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 476,
-                  "endLine": 516
+                  "startLine": 538,
+                  "endLine": 578
                 }
               }
             }
@@ -481,8 +529,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 518,
-                  "endLine": 581
+                  "startLine": 580,
+                  "endLine": 643
                 }
               }
             }
@@ -657,33 +705,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-ai-gateway-dev.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 42,
-                  "endLine": 61
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/ai-sdk",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -816,33 +837,6 @@
             "category": "pipeline",
             "repository": "grafana/ai-sdk",
             "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/publish-ai-gateway-ops.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 47,
-                  "endLine": 66
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/ai-sdk",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -981,10 +975,36 @@
           }
         },
         {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 14.0.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-gateway/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (75.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (161.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -1010,7 +1030,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (49.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1057,6 +1077,58 @@
             "category": "secret",
             "repository": "grafana/ai-sdk",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "release/tooling/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1106,
+                  "endLine": 1106
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
+          }
+        },
+        {
+          "ruleId": "GHSA-48c2-rrv3-qjmp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-48c2-rrv3-qjmp] yaml 2.7.0: Vulnerable package yaml"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/conformance/tools/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
           }
         }
       ]

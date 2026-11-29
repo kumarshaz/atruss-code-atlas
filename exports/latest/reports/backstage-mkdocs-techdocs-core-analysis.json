@@ -1,6 +1,6 @@
 {
   "repository": "backstage/mkdocs-techdocs-core",
-  "sha": "b49be63efe680c8f67c180da3522a07f2a6982de",
+  "sha": "c35afa1e7d0102dd85174b102d6df63dd492293b",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 3,
@@ -860,10 +860,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 59.85,
+    "overall_score": 59.22,
     "overall_grade": "F",
-    "technical_debt_score": 40.15,
-    "remediation_hours": 49.13,
+    "technical_debt_score": 40.78,
+    "remediation_hours": 51.29,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -877,7 +877,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -895,10 +895,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 80.83,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=12, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=12, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -934,7 +934,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5wmx-573v-2qwq",
+        "PYSEC-2026-89"
+      ]
     },
     {
       "name": "mkdocs-material",
@@ -964,9 +967,9 @@
     },
     {
       "name": "mkdocs-github-admonitions-plugin",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/mkdocs-github-admonitions-plugin@0.1.1",
+      "purl": "pkg:pypi/mkdocs-github-admonitions-plugin@0.1.2",
       "manifest_file": "requirements.txt",
       "line": 18,
       "is_direct": true,
@@ -1067,7 +1070,34 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5wmx-573v-2qwq",
+      "package": "Markdown",
+      "purl": "pkg:pypi/markdown@3.2",
+      "installed_version": "3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "requirements.txt",
+      "line": 9
+    },
+    {
+      "id": "PYSEC-2026-89",
+      "package": "Markdown",
+      "purl": "pkg:pypi/markdown@3.2",
+      "installed_version": "3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "requirements.txt",
+      "line": 9
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -1086,42 +1116,42 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "automate-stale.yml#stale",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "lint.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "pypi-publish.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "validate-renovate.yml#validate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7543c94-d48a-4279-b699-28f4683a4a46",
+      "source": "c5c383be-66b9-4a5b-a27b-724ce7c6c96f",
       "source_type": "code_module",
       "target": "manual-versioning.yml#release",
       "target_type": "ci_job",

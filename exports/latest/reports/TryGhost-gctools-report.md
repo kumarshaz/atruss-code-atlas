@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 # Repository Architecture Analysis: TryGhost/gctools
 
 ## Metadata
-- **SHA**: `2984cbbe57b929002c8d9e526395ebf5c9477501`
+- **SHA**: `d873cf14a2238d43a66d14850e7c1767d209d164`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 
 ## Context
 - **Repository**: `TryGhost/gctools`
-- **SHA**: `2984cbbe57b929002c8d9e526395ebf5c9477501`
+- **SHA**: `d873cf14a2238d43a66d14850e7c1767d209d164`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/gctools
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -80,63 +81,65 @@ graph TD;
 - **Dependencies Parsed**: 29 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@inquirer/confirm` `6.4.0` (npm, `package.json`)
+- `@inquirer/confirm` `6.4.1` (npm, `package.json`)
 - `@tryghost/admin-api` `1.14.16` (npm, `package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `package.json`)
-- `@tryghost/listr-smart-renderer` `0.16.0-0` (npm, `package.json`)
-- `@tryghost/mg-assetscraper-db` `0.14.0-0` (npm, `package.json`)
-- `@tryghost/mg-fs-utils` `0.27.0-0` (npm, `package.json`)
-- `@tryghost/mg-ghost-authors` `0.11.0-0` (npm, `package.json`)
+- `@tryghost/listr-smart-renderer` `0.16.6` (npm, `package.json`)
+- `@tryghost/mg-assetscraper-db` `0.14.6` (npm, `package.json`)
+- `@tryghost/mg-fs-utils` `0.27.6` (npm, `package.json`)
+- `@tryghost/mg-ghost-authors` `0.11.6` (npm, `package.json`)
 - `@tryghost/pretty-cli` `3.4.4` (npm, `package.json`)
 - `@tryghost/string` `0.3.10` (npm, `package.json`)
-- `@tryghost/zip` `4.0.3` (npm, `package.json`)
+- `@tryghost/zip` `4.1.0` (npm, `package.json`)
 - `axios` `1.21.1` (npm, `package.json`)
 - `bluebird` `3.7.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `package.json`)
 - `cli-progress` `3.12.0` (npm, `package.json`)
 - `file-type` `22.3.0` (npm, `package.json`)
 - `fs-extra` `11.4.1` (npm, `package.json`)
-- `glob` `14.0.5` (npm, `package.json`)
+- `glob` `14.0.6` (npm, `package.json`)
 - `heic-convert` `2.1.0` (npm, `package.json`)
-- `inquirer` `14.3.0` (npm, `package.json`)
+- `inquirer` `14.3.1` (npm, `package.json`)
 - `inquirer-datepicker-prompt` `0.4.3` (npm, `package.json`)
 - `inquirer-search-checkbox` `1.0.0` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `lodash` `4.18.1` (npm, `package.json`)
 - `lorem-ipsum` `3.0.0` (npm, `package.json`)
-- `oxfmt` `0.78.0` (npm, `package.json`)
-- `oxlint` `1.93.0` (npm, `package.json`)
+- `oxfmt` `0.80.0` (npm, `package.json`)
+- `oxlint` `1.95.0` (npm, `package.json`)
 - `superbytes` `2.1.0` (npm, `package.json`)
 - `title-case` `4.3.2` (npm, `package.json`)
-- `tty-table` `7.2.1` (npm, `package.json`)
+- `tty-table` `7.2.2` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_54514a2e_d96a_4cd9_8653_2ebc83f5224f["54514a2e-d96a-4cd9-8653-2ebc83f5224f"]:::atlasCategory
+        mod_dcb5e711_a95c_40cb_8063_2e00cd452785["dcb5e711-a95c-40cb-8063-2e00cd452785"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
     end
-    mod_54514a2e_d96a_4cd9_8653_2ebc83f5224f -->|BUILT_BY| job_test_yml_build
-    mod_54514a2e_d96a_4cd9_8653_2ebc83f5224f -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_dcb5e711_a95c_40cb_8063_2e00cd452785 -->|BUILT_BY| job_test_yml_build
+    mod_dcb5e711_a95c_40cb_8063_2e00cd452785 -->|BUILT_BY| job_test_yml_required_checks_pass
 ```
 
-- `54514a2e-d96a-4cd9-8653-2ebc83f5224f` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `54514a2e-d96a-4cd9-8653-2ebc83f5224f` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `dcb5e711-a95c-40cb-8063-2e00cd452785` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `dcb5e711-a95c-40cb-8063-2e00cd452785` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/gctools
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

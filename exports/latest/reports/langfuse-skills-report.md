@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/skills
 # Repository Architecture Analysis: langfuse/skills
 
 ## Metadata
-- **SHA**: `f0bcb13088b490c04b3f4870bace17f6d57b199c`
+- **SHA**: `d3b712390e7ac647575c5c898bd24c3bdb82c227`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for langfuse/skills
 
 ## Context
 - **Repository**: `langfuse/skills`
-- **SHA**: `f0bcb13088b490c04b3f4870bace17f6d57b199c`
+- **SHA**: `d3b712390e7ac647575c5c898bd24c3bdb82c227`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for langfuse/skills
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -82,6 +83,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -120,6 +122,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

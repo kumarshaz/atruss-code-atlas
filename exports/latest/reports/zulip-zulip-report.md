@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/zulip
 # Repository Architecture Analysis: zulip/zulip
 
 ## Metadata
-- **SHA**: `0d59088c1d4d1741e6ec17074f0ede4d0c467044`
+- **SHA**: `5def7b482e7006ebce36b29e9931a39e8f24ae7e`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for zulip/zulip
 - **avg_cognitive_complexity**: 2.91
 - **avg_cyclomatic_complexity**: 2.7
 - **component_count**: 108
-- **dead_code_count**: 236
+- **dead_code_count**: 238
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 91.04
+- **duplication_pct**: 91.02
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2053
+- **files_analyzed**: 2058
 - **fitness_passed**: False
 - **fitness_violation_count**: 11
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 430796
-- **max_cognitive_complexity**: 955
-- **max_cyclomatic_complexity**: 347
-- **sloc**: 342337
-- **test_file_count**: 2297
+- **loc**: 432567
+- **max_cognitive_complexity**: 959
+- **max_cyclomatic_complexity**: 350
+- **sloc**: 343833
+- **test_file_count**: 2298
 
 # Architecture: zulip/zulip
 
 ## Context
 - **Repository**: `zulip/zulip`
-- **SHA**: `0d59088c1d4d1741e6ec17074f0ede4d0c467044`
+- **SHA**: `5def7b482e7006ebce36b29e9931a39e8f24ae7e`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for zulip/zulip
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — zulip/zulip
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -72,7 +73,7 @@ graph TD;
     repo_root --> dir_4_confirmation
     dir_other_modules["+1 more modules (1)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_2_views -.->|"21 deps"| sub_0_0_models
+    sub_0_2_views -.->|"23 deps"| sub_0_0_models
     dir_1_zilencer -.->|"20 deps"| sub_0_1_lib
     dir_1_zilencer -.->|"19 deps"| sub_0_0_models
     sub_0_1_lib -.->|"17 deps"| sub_0_0_models
@@ -103,11 +104,12 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **SendE2EEPushNotificationPayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **TestNotificationPayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **Confirmation** (`confirmation/models.py`): DATA_ACCESS_LAYER (deps: EmailChangeStatus, MultiuseInvite, PreregistrationRealm, PreregistrationUser, Realm, RealmCreationStatus (+1 more))
+- **AddSubscriptionData** (`zerver/views/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Stream, Subscription, UserGroup, UserTopic)
 - **NarrowParameter** (`zerver/lib/narrow.py`): DATA_ACCESS_LAYER (deps: DirectMessageGroup, Realm, Recipient, Stream, Subscription)
+- **SubscriptionPropertyChangeRequest** (`zerver/views/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Stream, Subscription, UserGroup, UserTopic)
 - **AbstractRemoteRealmBillingUser** (`zilencer/models.py`): DATA_ACCESS_LAYER (deps: AbstractPushDeviceToken, AbstractRealmAuditLog, BaseCount, Realm)
 - **AbstractRemoteServerBillingUser** (`zilencer/models.py`): DATA_ACCESS_LAYER (deps: AbstractPushDeviceToken, AbstractRealmAuditLog, BaseCount, Realm)
 - **AbstractScheduledJob** (`zerver/models/scheduled_jobs.py`): DATA_ACCESS_LAYER (deps: Client, Realm, Recipient, Stream)
-- **AddSubscriptionData** (`zerver/views/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Stream, UserGroup, UserTopic)
 - **ChannelEmailAddress** (`zerver/models/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Realm, Recipient, UserGroup)
 - **DefaultStream** (`zerver/models/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Realm, Recipient, UserGroup)
 - **DefaultStreamGroup** (`zerver/models/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Realm, Recipient, UserGroup)
@@ -120,7 +122,6 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **ScheduledMessageNotificationEmail** (`zerver/models/scheduled_jobs.py`): DATA_ACCESS_LAYER (deps: Client, Realm, Recipient, Stream)
 - **Stream** (`zerver/models/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Realm, Recipient, UserGroup)
 - **Subscription** (`zerver/models/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Realm, Recipient, UserGroup)
-- **SubscriptionPropertyChangeRequest** (`zerver/views/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Stream, UserGroup, UserTopic)
 - **AbstractAttachment** (`zerver/models/messages.py`): DATA_ACCESS_LAYER (deps: Client, Realm, Recipient)
 - **AbstractCustomerPlan** (`corporate/models/plans.py`): DATA_ACCESS_LAYER (deps: Customer, LicenseLedger, Realm)
 - **AbstractEmoji** (`zerver/models/messages.py`): DATA_ACCESS_LAYER (deps: Client, Realm, Recipient)
@@ -161,17 +162,17 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.95/100)
-- **Technical Debt Score**: 39.05
-- **Estimated Remediation Effort**: 155.97h
+- **Overall Grade**: `F` (40.05/100)
+- **Technical Debt Score**: 59.95
+- **Estimated Remediation Effort**: 1028.69h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=347, duplication=91.04%, dead_code=236 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=660, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=955, fitness_violations=11, oversized_files=25 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=350, duplication=91.02%, dead_code=238 |
+| Dependency Health | `A` | 94.02 | 0.15 | dependencies=660, outdated=0, vulnerable=79, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=959, fitness_violations=11, oversized_files=25 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=867, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -184,16 +185,58 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Confirmation -> RealmReactivationStatus -> Confirmation)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Stream -> Recipient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Subscription -> Recipient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.04) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (955.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (347.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.02) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (959.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (350.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **starlight_help** (`starlight_help`, react_ts_js, pnpm)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 660 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 660 | **Vulnerabilities**: 867 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.17.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-23j4-mw76-5v7h`** `scrapy` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-248v-346w-9cwc`** `certifi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-24c4-3p7v-29cm`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-24wv-mv5m-xv4h`** `redis` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2655-q453-22f9`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `7.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27mf-ghqm-j3j8`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28qf-cpwq-vmc2`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-296w-6qhq-gf92`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29pr-6jr8-q5jm`** `sentry-sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f9x-5v75-3qv4`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2fqr-mr3j-6wp8`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g87-pp6c-29x5`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g95-wg33-c5x2`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g95-wg33-c5x2`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2gwj-7jmv-h26r`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `pyjwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2hrw-hx67-34x6`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m34-jcjv-45xf`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mcm-79hx-8fxw`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2qfp-q593-8484`** `scrapy` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2qm8-x737-gmw5`** `pyasn1` `0.6.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2qrf-pqgx-qh9v`** `twisted` `26.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2vrm-gr82-f7m5`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-337x-4q8g-prc5`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-33mw-q7rj-mjwj`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3476-c5c2-fr73`** `twisted` `26.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `7.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37hp-765x-j95x`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.61.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3936-cmfr-pm3m`** `black` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-39hc-v87j-747x`** `cryptography` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3c93-f73f-qc9h`** `social-auth-core` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `PyGithub` `*` (PyPI, `pyproject.toml`)
@@ -232,6 +275,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -280,6 +324,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/zulip
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

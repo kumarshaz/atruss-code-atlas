@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "k8s-monitoring-helm",
-  "sha": "765b7ef12fa6af30e65893c76878f2374a11225e",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "57cd9cb2e0f68f6bdc274bc06adbcf3f338e9f30",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "integration-test.yml",
@@ -68,7 +68,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-test.yml",
           "start_line": 56,
-          "end_line": 126,
+          "end_line": 124,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -90,7 +90,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-test.yml",
           "start_line": 56,
-          "end_line": 126,
+          "end_line": 124,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -388,7 +388,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 258,
+          "end_line": 256,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -398,8 +398,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 218,
-          "end_line": 218,
+          "start_line": 216,
+          "end_line": 216,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -409,8 +409,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 233,
-          "end_line": 233,
+          "start_line": 231,
+          "end_line": 231,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -432,7 +432,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 258,
+          "end_line": 256,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -442,8 +442,8 @@
           "message": "Job 'run-tests' step 8 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 137,
-          "end_line": 137,
+          "start_line": 135,
+          "end_line": 135,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
@@ -453,8 +453,8 @@
           "message": "Job 'run-tests' step 12 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 174,
-          "end_line": 174,
+          "start_line": 172,
+          "end_line": 172,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
@@ -464,8 +464,8 @@
           "message": "Job 'run-tests' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 204,
-          "end_line": 204,
+          "start_line": 202,
+          "end_line": 202,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ]
@@ -517,7 +517,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/regenerate-files.yml",
           "start_line": 21,
-          "end_line": 92,
+          "end_line": 90,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -528,7 +528,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/regenerate-files.yml",
           "start_line": 21,
-          "end_line": 92,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -618,7 +618,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 29,
+          "end_line": 27,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -629,7 +629,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 29,
+          "end_line": 27,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -640,7 +640,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 9,
-          "end_line": 161,
+          "end_line": 159,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -651,18 +651,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 29,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-chart' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 31,
-          "end_line": 45,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -672,8 +661,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 47,
-          "end_line": 161,
+          "start_line": 45,
+          "end_line": 159,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -725,7 +714,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-release.yml",
           "start_line": 11,
-          "end_line": 60,
+          "end_line": 58,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -736,7 +725,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-release.yml",
           "start_line": 11,
-          "end_line": 60,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -860,8 +849,8 @@
           "message": "HIGH: Job 'lint-helm' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 105,
-          "end_line": 131,
+          "start_line": 103,
+          "end_line": 127,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -871,8 +860,8 @@
           "message": "HIGH: Job 'lint-configs' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 133,
-          "end_line": 166,
+          "start_line": 129,
+          "end_line": 160,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -883,7 +872,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
           "start_line": 80,
-          "end_line": 103,
+          "end_line": 101,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -905,7 +894,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
           "start_line": 80,
-          "end_line": 103,
+          "end_line": 101,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -915,8 +904,8 @@
           "message": "Job 'lint-helm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 105,
-          "end_line": 131,
+          "start_line": 103,
+          "end_line": 127,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -926,8 +915,8 @@
           "message": "Job 'lint-configs' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 133,
-          "end_line": 166,
+          "start_line": 129,
+          "end_line": 160,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -937,8 +926,8 @@
           "message": "Job 'test-features' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 168,
-          "end_line": 194,
+          "start_line": 162,
+          "end_line": 186,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -948,8 +937,8 @@
           "message": "Job 'check-generated-files' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 196,
-          "end_line": 251,
+          "start_line": 188,
+          "end_line": 241,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -230,6 +230,86 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-5932",
+              "name": "VULNERABILITY_GO-2026-5932",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5932 affecting golang.org/x/crypto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6278",
+              "name": "VULNERABILITY_GO-2026-6278",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6911",
+              "name": "VULNERABILITY_GO-2026-6911",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6911 affecting github.com/mark3labs/mcp-go."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -347,114 +427,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'eval-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 124,
-                  "endLine": 146
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-agents",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'evals' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 149,
-                  "endLine": 155
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-agents",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'evals-comment' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 157,
-                  "endLine": 240
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-agents",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'evals-comment' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 221,
-                  "endLine": 233
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-agents",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -465,8 +437,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 241,
-                  "endLine": 250
+                  "startLine": 131,
+                  "endLine": 140
                 }
               }
             }
@@ -492,8 +464,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 250,
-                  "endLine": 250
+                  "startLine": 140,
+                  "endLine": 140
                 }
               }
             }
@@ -519,8 +491,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 252,
-                  "endLine": 267
+                  "startLine": 142,
+                  "endLine": 157
                 }
               }
             }
@@ -546,8 +518,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 269,
-                  "endLine": 295
+                  "startLine": 159,
+                  "endLine": 185
                 }
               }
             }
@@ -573,8 +545,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 276,
-                  "endLine": 276
+                  "startLine": 166,
+                  "endLine": 166
                 }
               }
             }
@@ -600,8 +572,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 279,
-                  "endLine": 279
+                  "startLine": 169,
+                  "endLine": 169
                 }
               }
             }
@@ -627,8 +599,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 282,
-                  "endLine": 282
+                  "startLine": 172,
+                  "endLine": 172
                 }
               }
             }
@@ -654,8 +626,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 300,
-                  "endLine": 310
+                  "startLine": 190,
+                  "endLine": 200
                 }
               }
             }
@@ -681,8 +653,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 312,
-                  "endLine": 338
+                  "startLine": 202,
+                  "endLine": 228
                 }
               }
             }
@@ -708,8 +680,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 312,
-                  "endLine": 338
+                  "startLine": 202,
+                  "endLine": 228
                 }
               }
             }
@@ -735,8 +707,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 323,
-                  "endLine": 323
+                  "startLine": 213,
+                  "endLine": 213
                 }
               }
             }
@@ -762,8 +734,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 329,
-                  "endLine": 329
+                  "startLine": 219,
+                  "endLine": 219
                 }
               }
             }
@@ -789,8 +761,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 339,
-                  "endLine": 394
+                  "startLine": 229,
+                  "endLine": 284
                 }
               }
             }
@@ -897,8 +869,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 39
+                  "startLine": 43,
+                  "endLine": 43
                 }
               }
             }
@@ -962,33 +934,6 @@
             "category": "pipeline",
             "repository": "mattermost/mattermost-plugin-agents",
             "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'evals' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/nightly-evals.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 35,
-                  "endLine": 39
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-agents",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -1103,18 +1048,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'override' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'eval-packages' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/pr-test-analysis-override.yml",
+                  "uri": ".github/workflows/pr-evals.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 13,
-                  "endLine": 34
+                  "startLine": 21,
+                  "endLine": 46
                 }
               }
             }
@@ -1130,18 +1075,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'evals-comment' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/pr-test-analysis.yml",
+                  "uri": ".github/workflows/pr-evals.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 26,
-                  "endLine": 48
+                  "startLine": 55,
+                  "endLine": 139
                 }
               }
             }
@@ -1151,6 +1096,33 @@
             "category": "pipeline",
             "repository": "mattermost/mattermost-plugin-agents",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'evals-comment' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pr-evals.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "endLine": 133
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "mattermost/mattermost-plugin-agents",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
           }
         },
         {
@@ -1343,6 +1315,162 @@
           }
         },
         {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 10.5.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1835,
+                  "endLine": 1835
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1887,
+                  "endLine": 1887
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2183,
+                  "endLine": 2183
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6278",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6911",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6911] github.com/mark3labs/mcp-go 1.5.0: Vulnerable package github.com/mark3labs/mcp-go"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 130,
+                  "endLine": 130
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.58.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 205,
+                  "endLine": 205
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
           "ruleId": "ATRUSS-SEC-003",
           "level": "error",
           "message": {
@@ -1505,10 +1633,218 @@
           }
         },
         {
+          "ruleId": "GO-2026-6278",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadtest/controller/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.58.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "loadtest/controller/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3068,
+                  "endLine": 3068
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10478,
+                  "endLine": 10478
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11066,
+                  "endLine": 11066
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12033,
+                  "endLine": 12033
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 10.5.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14198,
+                  "endLine": 14198
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14220,
+                  "endLine": 14220
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-agents"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (27.37) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (27.49) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -1534,7 +1870,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (311.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (319.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -1560,7 +1896,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (229.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (238.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {

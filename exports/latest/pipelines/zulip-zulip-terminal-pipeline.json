@@ -1,8 +1,8 @@
 {
   "org": "zulip",
   "repository": "zulip-terminal",
-  "sha": "dedc62d6b96a0302b3b084b0c60abc029e6066ae",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "da94be6c2ac3390391a1350516be9793961dbc80",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "codeql-analysis.yml",
@@ -17,7 +17,7 @@
         {
           "id": "analyse",
           "name": "Analyse",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 5,
           "needs": []
         }
@@ -104,56 +104,56 @@
         {
           "id": "mypy",
           "name": "Lint - Type consistency (mypy)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "ruff",
           "name": "Lint - PEP8 & more (ruff)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "isort",
           "name": "Lint - Import order (isort)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "black",
           "name": "Lint - Code format (black)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "spellcheck",
           "name": "Lint - Spellcheck (codespell, typos)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "hotkeys",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "docstrings",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "gitlint",
           "name": "Lint - Commit text format (gitlint)",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 5,
           "needs": []
         },
@@ -167,7 +167,7 @@
         {
           "id": "isolated-commits",
           "name": "Ensure isolated PR commits",
-          "runner": "ubuntu-latest",
+          "runner": "ubuntu-24.04",
           "steps_count": 3,
           "needs": [
             "mypy",

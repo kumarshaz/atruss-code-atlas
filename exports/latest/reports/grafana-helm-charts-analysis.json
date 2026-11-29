@@ -1,11 +1,11 @@
 {
   "repository": "grafana/helm-charts",
-  "sha": "89a1e8bb7dcd6307d1cc927008c1cafb10aecceb",
+  "sha": "ad2fee9aacc7dff1933959939c1d548c736ec88f",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 253,
-    "loc": 25215,
-    "sloc": 22482,
+    "loc": 25225,
+    "sloc": 22489,
     "component_count": 253,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -166,46 +166,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'call-check-codeowners' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'call-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'call-lint-test' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-check-codeowners' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 8,
-          "end_line": 9,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 10,
-          "end_line": 11,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-lint-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 12,
-          "end_line": 13,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/ci.yml",
@@ -941,7 +903,7 @@
             {
               "name": "List changed charts",
               "id": "list-changed",
-              "run": "cd source\n\nlatest_tag=$( if ! git describe --tags --abbrev=0 2> /dev/null ; then git rev-list --max-parents=0 --first-parent HEAD ; fi )\n\necho \"Running: ct list-changed --config ${CT_CONFIGFILE} --since ${latest_tag} --target-branch ${REF_NAME}\"\nchanged=$(ct list-changed --config \"${CT_CONFIGFILE}\" --since \"${latest_tag}\" --target-branch \"${REF_NAME}\")\necho \"${changed}\"\nnum_changed=$(wc -l <<< ${changed})\nif [[ \"${num_changed}\" -gt \"1\" ]] ; then\n  echo \"More than one chart changed, exiting\"\n  exit 1\nfi\nif [[ -n \"${changed}\" ]]; then\n  name=$(yq \".name\" < ${changed}/Chart.yaml)\n  version=$(yq \".version\" < ${changed}/Chart.yaml)\n\n  if [ $(git tag -l \"${name}-${version}\") ]; then\n    echo \"Tag ${tagname} already exists, skipping release\"\n    echo \"changed=false\" >> $GITHUB_OUTPUT\n  else\n    echo \"Releasing ${changed}\"\n    echo \"changed=true\" >> $GITHUB_OUTPUT\n    echo \"chartpath=${changed}\" >> $GITHUB_OUTPUT\n  fi\nelse\n  echo \"No charts have changed, skipping release\"\n  echo \"changed=false\" >> $GITHUB_OUTPUT\nfi\n"
+              "run": "cd source\n\n# Prefer a matching Helm tag with the configured prefix, then fall back to any tag or the first commit.\nif [[ -z \"${HELM_TAG_PREFIX}\" ]] || ! latest_tag=$(git describe --tags --abbrev=0 --match \"${HELM_TAG_PREFIX}-*\" 2>/dev/null); then\n  latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 --first-parent HEAD)\nfi\n\necho \"Running: ct list-changed --config ${CT_CONFIGFILE} --since ${latest_tag} --target-branch ${REF_NAME}\"\nchanged=$(ct list-changed --config \"${CT_CONFIGFILE}\" --since \"${latest_tag}\" --target-branch \"${REF_NAME}\")\necho \"${changed}\"\nnum_changed=$(wc -l <<< ${changed})\nif [[ \"${num_changed}\" -gt \"1\" ]] ; then\n  echo \"More than one chart changed, exiting\"\n  exit 1\nfi\nif [[ -n \"${changed}\" ]]; then\n  name=$(yq \".name\" < ${changed}/Chart.yaml)\n  version=$(yq \".version\" < ${changed}/Chart.yaml)\n\n  if [ $(git tag -l \"${name}-${version}\") ]; then\n    echo \"Tag ${tagname} already exists, skipping release\"\n    echo \"changed=false\" >> $GITHUB_OUTPUT\n  else\n    echo \"Releasing ${changed}\"\n    echo \"changed=true\" >> $GITHUB_OUTPUT\n    echo \"chartpath=${changed}\" >> $GITHUB_OUTPUT\n  fi\nelse\n  echo \"No charts have changed, skipping release\"\n  echo \"changed=false\" >> $GITHUB_OUTPUT\nfi\n"
             }
           ]
         },
@@ -1194,8 +1156,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1205,8 +1167,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1216,8 +1178,8 @@
           "message": "Job 'release' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 153,
-          "end_line": 161,
+          "start_line": 156,
+          "end_line": 164,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1228,7 +1190,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
           "start_line": 55,
-          "end_line": 102,
+          "end_line": 105,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1239,7 +1201,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
           "start_line": 55,
-          "end_line": 102,
+          "end_line": 105,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1249,8 +1211,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm-repo.yaml",
-          "start_line": 103,
-          "end_line": 377,
+          "start_line": 106,
+          "end_line": 379,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2884,7 +2846,7 @@
     "overall_score": 65.4,
     "overall_grade": "D",
     "technical_debt_score": 34.6,
-    "remediation_hours": 32.65,
+    "remediation_hours": 31.15,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2926,7 +2888,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=9, operational_antipatterns=19, parallel_branches=True"
+        "details": "workflows=9, operational_antipatterns=16, parallel_branches=True"
       }
     }
   },
@@ -2972,6 +2934,13 @@
     },
     {
       "source": "update-helm-repo.yaml#release",
+      "source_type": "ci_job",
+      "target": "kubernetes",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "update-helm-repo.yaml#setup",
       "source_type": "ci_job",
       "target": "kubernetes",
       "target_type": "environment",

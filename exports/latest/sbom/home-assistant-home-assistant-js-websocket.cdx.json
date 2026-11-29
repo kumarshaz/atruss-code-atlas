@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:634b9be9-e58a-4554-be27-50cd831c9aef",
+  "serialNumber": "urn:uuid:04da3de9-5e12-4bb6-9fff-088fba261a9c",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/home-assistant/home-assistant-js-websocket@ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2",
+      "bom-ref": "pkg:github/home-assistant/home-assistant-js-websocket@4ecead1ad66aac0b5cd1e755f96d928fc0ad192d",
       "name": "home-assistant/home-assistant-js-websocket",
-      "version": "ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2"
+      "version": "4ecead1ad66aac0b5cd1e755f96d928fc0ad192d"
     }
   },
   "components": [
@@ -223,7 +223,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/home-assistant/home-assistant-js-websocket@ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2",
+      "ref": "pkg:github/home-assistant/home-assistant-js-websocket@4ecead1ad66aac0b5cd1e755f96d928fc0ad192d",
       "dependsOn": [
         "pkg:npm/%40types/assert@1.4.7",
         "pkg:npm/%40types/mocha@10.0.9",
@@ -273,5 +273,72 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gcx4-mw62-g8wm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/rollup@4.3.0",
+          "versions": [
+            {
+              "version": "4.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mw96-cpmx-2vgc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/rollup@4.3.0",
+          "versions": [
+            {
+              "version": "4.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    }
+  ]
 }

@@ -1,12 +1,12 @@
 {
   "repository": "goharbor/terraform-provider-harbor",
-  "sha": "2e6ad043deb1e1c5199aec8ac88feadc25a7a7bb",
+  "sha": "68455b209ec955b7abae5445625fff7b74d788ca",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 99,
-    "loc": 11080,
-    "sloc": 9521,
-    "component_count": 99,
+    "files_analyzed": 103,
+    "loc": 11565,
+    "sloc": 9959,
+    "component_count": 103,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 30,
+    "test_file_count": 34,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -51,7 +51,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@v4.38.2",
+              "uses": "github/codeql-action/init@v4.39.1",
               "with": {
                 "languages": "go"
               }
@@ -62,7 +62,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@v4.38.2",
+              "uses": "github/codeql-action/analyze@v4.39.1",
               "with": {
                 "category": "/language:go"
               }
@@ -87,8 +87,8 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.38.2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.38.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.1'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -96,7 +96,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.38.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 32,
@@ -107,7 +107,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.38.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 40,
@@ -184,7 +184,7 @@
             },
             {
               "name": "Run GoReleaser",
-              "uses": "goreleaser/goreleaser-action@f06c13b6b1a9625abc9e6e439d9c05a8f2190e94",
+              "uses": "goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de",
               "with": {
                 "version": "latest",
                 "args": "release --clean"
@@ -286,7 +286,7 @@
             },
             {
               "name": "Run analysis",
-              "uses": "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+              "uses": "ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e",
               "with": {
                 "results_file": "results.sarif",
                 "results_format": "sarif",
@@ -295,7 +295,7 @@
             },
             {
               "name": "Upload artifact",
-              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
                 "name": "SARIF file",
                 "path": "results.sarif",
@@ -304,7 +304,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@v4.38.2",
+              "uses": "github/codeql-action/upload-sarif@v4.39.1",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -329,7 +329,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.38.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.1'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'analysis' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -337,7 +337,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.38.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/scorecard.yml",
           "start_line": 76,
@@ -466,7 +466,7 @@
             },
             {
               "name": "Create kind cluster",
-              "uses": "helm/kind-action@06c1ae10762d3b9c1644e7fe69596ae519e015a2",
+              "uses": "helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa",
               "with": {
                 "version": "v0.27.0",
                 "node_image": "kindest/node:v1.32.2",
@@ -1035,6 +1035,12 @@
       "line": 1
     },
     {
+      "name": "resource_config_system_unit_test",
+      "type": "module",
+      "file": "provider/resource_config_system_unit_test.go",
+      "line": 1
+    },
+    {
       "name": "resource_garbage_collection",
       "type": "module",
       "file": "provider/resource_garbage_collection.go",
@@ -1131,6 +1137,12 @@
       "line": 1
     },
     {
+      "name": "resource_project_member_group_resolver_test",
+      "type": "module",
+      "file": "provider/resource_project_member_group_resolver_test.go",
+      "line": 1
+    },
+    {
       "name": "resource_project_member_group_test",
       "type": "module",
       "file": "provider/resource_project_member_group_test.go",
@@ -1152,6 +1164,12 @@
       "name": "resource_project_member_user_test",
       "type": "module",
       "file": "provider/resource_project_member_user_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_project_member_user_unit_test",
+      "type": "module",
+      "file": "provider/resource_project_member_user_unit_test.go",
       "line": 1
     },
     {
@@ -1239,6 +1257,12 @@
       "line": 1
     },
     {
+      "name": "resource_user_unit_test",
+      "type": "module",
+      "file": "provider/resource_user_unit_test.go",
+      "line": 1
+    },
+    {
       "name": "write_only",
       "type": "module",
       "file": "provider/write_only.go",
@@ -1290,7 +1314,7 @@
         "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=51, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=52, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1317,9 +1341,9 @@
     },
     {
       "name": "github.com/hashicorp/terraform-plugin-sdk/v2",
-      "version": "2.40.1",
+      "version": "2.41.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-plugin-sdk/v2@2.40.1",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-plugin-sdk/v2@2.41.1",
       "manifest_file": "go.mod",
       "line": 7,
       "is_direct": true,
@@ -1330,9 +1354,9 @@
     },
     {
       "name": "github.com/ProtonMail/go-crypto",
-      "version": "1.4.1",
+      "version": "1.5.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/ProtonMail/go-crypto@1.4.1",
+      "purl": "pkg:golang/github.com/ProtonMail/go-crypto@1.5.2",
       "manifest_file": "go.mod",
       "line": 11,
       "is_direct": false,
@@ -1368,10 +1392,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/cloudflare/circl",
-      "version": "1.6.3",
+      "name": "github.com/apparentlymart/go-textseg/v17",
+      "version": "17.0.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/cloudflare/circl@1.6.3",
+      "purl": "pkg:golang/github.com/apparentlymart/go-textseg/v17@17.0.1",
       "manifest_file": "go.mod",
       "line": 14,
       "is_direct": false,
@@ -1381,12 +1405,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/fatih/color",
-      "version": "1.18.0",
+      "name": "github.com/cloudflare/circl",
+      "version": "1.6.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/fatih/color@1.18.0",
+      "purl": "pkg:golang/github.com/cloudflare/circl@1.6.3",
       "manifest_file": "go.mod",
       "line": 15,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/fatih/color",
+      "version": "1.19.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/fatih/color@1.19.0",
+      "manifest_file": "go.mod",
+      "line": 16,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1399,7 +1436,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/golang/protobuf@1.5.4",
       "manifest_file": "go.mod",
-      "line": 16,
+      "line": 17,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1412,7 +1449,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/go-cmp@0.7.0",
       "manifest_file": "go.mod",
-      "line": 17,
+      "line": 18,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1425,7 +1462,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/errwrap@1.1.0",
       "manifest_file": "go.mod",
-      "line": 18,
+      "line": 19,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1438,7 +1475,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-checkpoint@0.5.0",
       "manifest_file": "go.mod",
-      "line": 19,
+      "line": 20,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1451,7 +1488,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-cleanhttp@0.5.2",
       "manifest_file": "go.mod",
-      "line": 20,
+      "line": 21,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1464,7 +1501,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
       "manifest_file": "go.mod",
-      "line": 21,
+      "line": 22,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1477,7 +1514,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-multierror@1.1.1",
       "manifest_file": "go.mod",
-      "line": 22,
+      "line": 23,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1486,11 +1523,11 @@
     },
     {
       "name": "github.com/hashicorp/go-plugin",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/go-plugin@1.7.0",
+      "purl": "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
       "manifest_file": "go.mod",
-      "line": 23,
+      "line": 24,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1503,7 +1540,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-retryablehttp@0.7.8",
       "manifest_file": "go.mod",
-      "line": 24,
+      "line": 25,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1512,11 +1549,11 @@
     },
     {
       "name": "github.com/hashicorp/go-uuid",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/go-uuid@1.0.3",
+      "purl": "pkg:golang/github.com/hashicorp/go-uuid@1.0.4",
       "manifest_file": "go.mod",
-      "line": 25,
+      "line": 26,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1529,19 +1566,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/go-version@1.9.0",
       "manifest_file": "go.mod",
-      "line": 26,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/hashicorp/hc-install",
-      "version": "0.9.4",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/hc-install@0.9.4",
-      "manifest_file": "go.mod",
       "line": 27,
       "is_direct": false,
       "license": null,
@@ -1550,12 +1574,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/hashicorp/hcl/v2",
-      "version": "2.24.0",
+      "name": "github.com/hashicorp/hc-install",
+      "version": "0.10.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/hcl/v2@2.24.0",
+      "purl": "pkg:golang/github.com/hashicorp/hc-install@0.10.0",
       "manifest_file": "go.mod",
       "line": 28,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/hashicorp/hcl/v2",
+      "version": "2.25.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/hashicorp/hcl/v2@2.25.0",
+      "manifest_file": "go.mod",
+      "line": 29,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1568,19 +1605,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/logutils@1.0.0",
       "manifest_file": "go.mod",
-      "line": 29,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/hashicorp/terraform-exec",
-      "version": "0.25.1",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-exec@0.25.1",
-      "manifest_file": "go.mod",
       "line": 30,
       "is_direct": false,
       "license": null,
@@ -1589,12 +1613,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/hashicorp/terraform-json",
-      "version": "0.27.2",
+      "name": "github.com/hashicorp/terraform-exec",
+      "version": "0.25.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-json@0.27.2",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-exec@0.25.2",
       "manifest_file": "go.mod",
       "line": 31,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/hashicorp/terraform-json",
+      "version": "0.28.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-json@0.28.0",
+      "manifest_file": "go.mod",
+      "line": 32,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1607,19 +1644,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/terraform-plugin-go@0.31.0",
       "manifest_file": "go.mod",
-      "line": 32,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/hashicorp/terraform-plugin-log",
-      "version": "0.10.0",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-plugin-log@0.10.0",
-      "manifest_file": "go.mod",
       "line": 33,
       "is_direct": false,
       "license": null,
@@ -1628,10 +1652,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/hashicorp/terraform-registry-address",
-      "version": "0.4.0",
+      "name": "github.com/hashicorp/terraform-plugin-log",
+      "version": "0.11.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-registry-address@0.4.0",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-plugin-log@0.11.0",
       "manifest_file": "go.mod",
       "line": 34,
       "is_direct": false,
@@ -1641,12 +1665,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/hashicorp/terraform-svchost",
-      "version": "0.1.1",
+      "name": "github.com/hashicorp/terraform-registry-address",
+      "version": "0.5.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/hashicorp/terraform-svchost@0.1.1",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-registry-address@0.5.1",
       "manifest_file": "go.mod",
       "line": 35,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/hashicorp/terraform-svchost",
+      "version": "0.2.1",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/hashicorp/terraform-svchost@0.2.1",
+      "manifest_file": "go.mod",
+      "line": 36,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1659,19 +1696,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/hashicorp/yamux@0.1.2",
       "manifest_file": "go.mod",
-      "line": 36,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/mattn/go-colorable",
-      "version": "0.1.14",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.14",
-      "manifest_file": "go.mod",
       "line": 37,
       "is_direct": false,
       "license": null,
@@ -1680,12 +1704,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/mattn/go-isatty",
-      "version": "0.0.20",
+      "name": "github.com/mattn/go-colorable",
+      "version": "0.1.16",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattn/go-isatty@0.0.20",
+      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.16",
       "manifest_file": "go.mod",
       "line": 38,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/mattn/go-isatty",
+      "version": "0.0.24",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@0.0.24",
+      "manifest_file": "go.mod",
+      "line": 39,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1698,7 +1735,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/mitchellh/copystructure@1.2.0",
       "manifest_file": "go.mod",
-      "line": 39,
+      "line": 40,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1711,7 +1748,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/mitchellh/go-testing-interface@1.14.1",
       "manifest_file": "go.mod",
-      "line": 40,
+      "line": 41,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1724,7 +1761,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/mitchellh/go-wordwrap@1.0.1",
       "manifest_file": "go.mod",
-      "line": 41,
+      "line": 42,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1737,7 +1774,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/mitchellh/mapstructure@1.5.0",
       "manifest_file": "go.mod",
-      "line": 42,
+      "line": 43,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1750,7 +1787,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/mitchellh/reflectwalk@1.0.2",
       "manifest_file": "go.mod",
-      "line": 43,
+      "line": 44,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1763,7 +1800,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/oklog/run@1.2.0",
       "manifest_file": "go.mod",
-      "line": 44,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1776,7 +1813,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/vmihailenco/msgpack@4.0.4+incompatible",
       "manifest_file": "go.mod",
-      "line": 45,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1789,7 +1826,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/vmihailenco/msgpack/v5@5.4.1",
       "manifest_file": "go.mod",
-      "line": 46,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1802,19 +1839,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/vmihailenco/tagparser/v2@2.0.0",
       "manifest_file": "go.mod",
-      "line": 47,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/zclconf/go-cty",
-      "version": "1.18.1",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/zclconf/go-cty@1.18.1",
-      "manifest_file": "go.mod",
       "line": 48,
       "is_direct": false,
       "license": null,
@@ -1823,10 +1847,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/crypto",
-      "version": "0.55.0",
+      "name": "github.com/zclconf/go-cty",
+      "version": "1.20.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.55.0",
+      "purl": "pkg:golang/github.com/zclconf/go-cty@1.20.0",
       "manifest_file": "go.mod",
       "line": 49,
       "is_direct": false,
@@ -1836,10 +1860,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/mod",
-      "version": "0.38.0",
+      "name": "golang.org/x/crypto",
+      "version": "0.59.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/mod@0.38.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
       "manifest_file": "go.mod",
       "line": 50,
       "is_direct": false,
@@ -1849,10 +1873,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/net",
-      "version": "0.58.0",
+      "name": "golang.org/x/mod",
+      "version": "0.43.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.43.0",
       "manifest_file": "go.mod",
       "line": 51,
       "is_direct": false,
@@ -1862,10 +1886,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/sync",
-      "version": "0.22.0",
+      "name": "golang.org/x/net",
+      "version": "0.63.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sync@0.22.0",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
       "manifest_file": "go.mod",
       "line": 52,
       "is_direct": false,
@@ -1875,10 +1899,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/sys",
-      "version": "0.47.0",
+      "name": "golang.org/x/sync",
+      "version": "0.25.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.47.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "manifest_file": "go.mod",
       "line": 53,
       "is_direct": false,
@@ -1888,10 +1912,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/text",
-      "version": "0.41.0",
+      "name": "golang.org/x/sys",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.41.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "go.mod",
       "line": 54,
       "is_direct": false,
@@ -1901,12 +1925,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "golang.org/x/tools",
-      "version": "0.48.0",
+      "name": "golang.org/x/text",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/tools@0.48.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "go.mod",
       "line": 55,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/tools",
+      "version": "0.53.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/tools@0.53.0",
+      "manifest_file": "go.mod",
+      "line": 56,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1919,19 +1956,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/appengine@1.6.8",
       "manifest_file": "go.mod",
-      "line": 56,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20260526163538-3dc84a4a5aaa",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260526163538-3dc84a4a5aaa",
-      "manifest_file": "go.mod",
       "line": 57,
       "is_direct": false,
       "license": null,
@@ -1940,10 +1964,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "google.golang.org/grpc",
-      "version": "1.83.2",
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/grpc@1.83.2",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261123191846-1e707ab9fbc2",
       "manifest_file": "go.mod",
       "line": 58,
       "is_direct": false,
@@ -1953,12 +1977,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "google.golang.org/protobuf",
-      "version": "1.36.11",
+      "name": "google.golang.org/grpc",
+      "version": "1.85.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/protobuf@1.36.11",
+      "purl": "pkg:golang/google.golang.org/grpc@1.85.0",
       "manifest_file": "go.mod",
       "line": 59,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/protobuf",
+      "version": "1.36.12",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
+      "manifest_file": "go.mod",
+      "line": 60,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -1985,42 +2022,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "scorecard.yml#analysis",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "test.yml#generate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "release.yml#goreleaser",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "01fbd68d-e9d3-4b20-8a24-076bdbcbb541",
+      "source": "e50abbbd-12d4-47c2-a76d-92b931a2aad2",
       "source_type": "code_module",
       "target": "test.yml#test",
       "target_type": "ci_job",

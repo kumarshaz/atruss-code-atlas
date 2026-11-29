@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ee7ac2be-4116-4212-96f0-818f79b4c974",
+  "serialNumber": "urn:uuid:f2c3f0bc-5db4-469c-ae12-e28244de3ef7",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/postgres@6fbb60ff60cae62c89ad1b8b4003f879ea98e939",
+      "bom-ref": "pkg:github/supabase/postgres@74cea3717cd1f8bb4363b99da302e90859dc0122",
       "name": "supabase/postgres",
-      "version": "6fbb60ff60cae62c89ad1b8b4003f879ea98e939"
+      "version": "74cea3717cd1f8bb4363b99da302e90859dc0122"
     }
   },
   "components": [
@@ -1147,7 +1147,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/postgres@6fbb60ff60cae62c89ad1b8b4003f879ea98e939",
+      "ref": "pkg:github/supabase/postgres@74cea3717cd1f8bb4363b99da302e90859dc0122",
       "dependsOn": [
         "pkg:golang/github.com/charmbracelet/log@0.4.2",
         "pkg:golang/github.com/containerd/errdefs@1.0.0",
@@ -1363,5 +1363,336 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-8wmf-6v46-5gfg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8wmf-6v46-5gfg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7gw-24fr-5p69",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5024",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5024"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/sys@0.30.0",
+          "versions": [
+            {
+              "version": "0.30.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/supascan/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5024",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5024"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/sys@0.42.0",
+          "versions": [
+            {
+              "version": "0.42.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-5158",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-5158"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6505",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6505"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6974",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6975",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6975"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/go.opentelemetry.io/otel@1.43.0",
+          "versions": [
+            {
+              "version": "1.43.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "nix/packages/pg-startup-profiler/go.mod"
+        }
+      ]
+    }
+  ]
 }

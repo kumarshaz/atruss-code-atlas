@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for plausible/analytics
 # Repository Architecture Analysis: plausible/analytics
 
 ## Metadata
-- **SHA**: `8e5982c237c8d17be02170e8063b3dd9b8e76085`
+- **SHA**: `06efc5e79afe877d7399ad2af320eff5488271bc`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.42
+- **avg_cognitive_complexity**: 2.43
 - **avg_cyclomatic_complexity**: 2.75
 - **component_count**: 459
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 13.5
+- **duplication_pct**: 13.43
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1635
+- **files_analyzed**: 1651
 - **fitness_passed**: False
 - **fitness_violation_count**: 21
 - **framework**: Phoenix
 - **import_edges**: 100 entry(ies)
-- **loc**: 294891
+- **loc**: 297155
 - **max_cognitive_complexity**: 141
 - **max_cyclomatic_complexity**: 59
-- **sloc**: 245290
-- **test_file_count**: 579
+- **sloc**: 247097
+- **test_file_count**: 589
 
 # Architecture: plausible/analytics
 
 ## Context
 - **Repository**: `plausible/analytics`
-- **SHA**: `8e5982c237c8d17be02170e8063b3dd9b8e76085`
+- **SHA**: `06efc5e79afe877d7399ad2af320eff5488271bc`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for plausible/analytics
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — plausible/analytics
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -60,10 +61,10 @@ graph TD;
       dir_0_assets --> sub_0_2__module_root_
     end
     repo_root --> dir_0_assets
-    subgraph sg_dir_1_lib["lib (130)"]
+    subgraph sg_dir_1_lib["lib (134)"]
       direction TB
-      dir_1_lib["lib (130)"]:::atlasCategory
-      sub_1_0_plausible["plausible (116)"]:::atlasWorkflow
+      dir_1_lib["lib (134)"]:::atlasCategory
+      sub_1_0_plausible["plausible (120)"]:::atlasWorkflow
       dir_1_lib --> sub_1_0_plausible
       sub_1_1_mix["mix (7)"]:::atlasWorkflow
       dir_1_lib --> sub_1_1_mix
@@ -73,12 +74,12 @@ graph TD;
       dir_1_lib --> sub_1_more
     end
     repo_root --> dir_1_lib
-    subgraph sg_dir_2_extra["extra (105)"]
+    subgraph sg_dir_2_extra["extra (101)"]
       direction TB
-      dir_2_extra["extra (105)"]:::atlasCategory
-      sub_2_0_lib_plausible["lib/plausible (60)"]:::atlasWorkflow
+      dir_2_extra["extra (101)"]:::atlasCategory
+      sub_2_0_lib_plausible["lib/plausible (57)"]:::atlasWorkflow
       dir_2_extra --> sub_2_0_lib_plausible
-      sub_2_1_lib_plausible_web["lib/plausible_web (44)"]:::atlasWorkflow
+      sub_2_1_lib_plausible_web["lib/plausible_web (43)"]:::atlasWorkflow
       dir_2_extra --> sub_2_1_lib_plausible_web
       sub_2_2_lib["lib (1)"]:::atlasWorkflow
       dir_2_extra --> sub_2_2_lib
@@ -98,8 +99,8 @@ graph TD;
 Showing top 60 representative components out of 459 across 7 module group(s):
 
 - **Module `assets`** (204 components — UI_COMPONENT: 203, MODULE: 1)
-- **Module `lib`** (130 components — module: 130)
-- **Module `extra`** (105 components — module: 105)
+- **Module `lib`** (134 components — module: 134)
+- **Module `extra`** (101 components — module: 101)
 - **Module `config`** (10 components — module: 10)
 - **Module `(root)`** (5 components — module: 5)
 - **Module `tracker`** (4 components — MODULE: 2, API_ROUTE: 2)
@@ -168,17 +169,17 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.05/100)
-- **Technical Debt Score**: 65.95
-- **Estimated Remediation Effort**: 122.69h
+- **Overall Grade**: `F` (33.88/100)
+- **Technical Debt Score**: 66.12
+- **Estimated Remediation Effort**: 193.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.75 | 0.20 | avg_cc=2.75, max_cc=59, duplication=13.50%, dead_code=6 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1403, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.42, max_cognitive=141, fitness_violations=21, oversized_files=7 |
+| Code Quality | `F` | 42.86 | 0.20 | avg_cc=2.75, max_cc=59, duplication=13.43%, dead_code=6 |
+| Dependency Health | `A` | 98.70 | 0.15 | dependencies=1504, outdated=0, vulnerable=39, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.43, max_cognitive=141, fitness_violations=21, oversized_files=7 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=12, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=71, secrets=12, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -207,7 +208,49 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1403 | **Vulnerabilities**: 0 | **Secrets**: 12
+- **Dependencies Parsed**: 1504 | **Vulnerabilities**: 71 | **Secrets**: 12
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `EEF-CVE-2026-112880`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-113440`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-115693`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-115700`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-117645`** `phoenix_html` `4.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-117678`** `idna` `7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-118391`** `ecto` `3.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-120287`** `plug` `1.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-120720`** `ex_aws` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.1.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-131902`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32688`** `plug_cowboy` `2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-47079`** `xml_builder` `2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-47080`** `xml_builder` `2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-48590`** `xml_builder` `2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56811`** `phoenix` `1.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56812`** `phoenix` `1.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56813`** `plug` `1.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56814`** `plug` `1.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58225`** `postgrex` `0.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59697`** `ex_aws` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-59698`** `ex_aws` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-62269`** `ex_aws` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-62273`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-63582`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-63583`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-63584`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-63585`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-64941`** `phoenix_live_view` `1.1.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-65621`** `ex_aws_s3` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-66838`** `postgrex` `0.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-8468`** `plug` `1.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-92106`** `lazy_html` `0.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-94206`** `cloak_ecto` `1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-95105`** `cloak` `1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-97200`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-97853`** `decimal` `3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:7` (`TOTP_VAULT_KEY=Q3BD***REDACTED***`)
@@ -251,22 +294,23 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 - `ex_machina` `2.3` (hex, `mix.exs`)
 - `ex_money` `5.24.2` (hex, `mix.exs`)
 - `excoveralls` `0.10` (hex, `mix.exs`)
-- `finch` `0.23` (hex, `mix.exs`)
+- `finch` `0.25` (hex, `mix.exs`)
 - `fun_with_flags` `1.13.0` (hex, `mix.exs`)
 - `fun_with_flags_ui` `1.0` (hex, `mix.exs`)
-- ... (+1373 more dependencies)
+- ... (+1474 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7d260fe6_fa1b_4363_bd35_7b34918a3c9a["7d260fe6-fa1b-4363-bd35-7b34918a3c9a"]:::atlasCategory
         mod_assets["assets"]:::atlasCategory
+        mod_bbc8eb57_39bc_4527_b5db_3294434a365e["bbc8eb57-39bc-4527-b5db-3294434a365e"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_tracker["tracker"]:::atlasCategory
         mod_tracker_npm_package["tracker/npm_package"]:::atlasCategory
@@ -286,11 +330,11 @@ flowchart LR
         job_tracker_yml_merge_sharded_test_report["tracker.yml#merge-sharded-test-report"]:::atlasJob
         job_tracker_yml_test["tracker.yml#test"]:::atlasJob
     end
-    mod_7d260fe6_fa1b_4363_bd35_7b34918a3c9a -->|PACKAGED_BY| art_Dockerfile
     mod_assets -->|BUILT_BY| job_elixir_yml_e2e
     mod_assets -->|BUILT_BY| job_elixir_yml_static
     mod_assets -->|BUILT_BY| job_node_yml_build
     mod_assets -->|PACKAGED_BY| art_Dockerfile
+    mod_bbc8eb57_39bc_4527_b5db_3294434a365e -->|PACKAGED_BY| art_Dockerfile
     mod_e2e -->|BUILT_BY| job_elixir_yml_e2e
     mod_e2e -->|BUILT_BY| job_elixir_yml_merge_sharded_e2e_test_report
     mod_e2e -->|PACKAGED_BY| art_test_e2e_main_tf
@@ -306,11 +350,11 @@ flowchart LR
     mod_tracker_npm_package -->|DEPLOYED_BY| job_tracker_script_npm_release_yml_tracker_release_npm
 ```
 
-- `7d260fe6-fa1b-4363-bd35-7b34918a3c9a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `assets` (code_module) --[BUILT_BY]--> `elixir.yml#e2e` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `elixir.yml#static` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `node.yml#build` (ci_job)
 - `assets` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `bbc8eb57-39bc-4527-b5db-3294434a365e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `e2e` (code_module) --[BUILT_BY]--> `elixir.yml#e2e` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `elixir.yml#merge-sharded-e2e-test-report` (ci_job)
 - `e2e` (code_module) --[PACKAGED_BY]--> `test/e2e/main.tf` (iac)
@@ -330,6 +374,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — plausible/analytics
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

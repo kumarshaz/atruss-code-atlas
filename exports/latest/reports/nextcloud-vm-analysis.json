@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/vm",
-  "sha": "775ae1418ad212bbc7729874453d5c4a34f1210b",
+  "sha": "5d494b43dcb04be96131a3b52f6ea6d61de907ae",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 1,
@@ -300,7 +300,7 @@
             },
             {
               "name": "shellcheck",
-              "uses": "reviewdog/action-shellcheck@v1.35.0",
+              "uses": "reviewdog/action-shellcheck@v1.35.1",
               "with": {
                 "github_token": "${{ secrets.github_token }}",
                 "reporter": "github-pr-review",
@@ -355,7 +355,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.1'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'misspell' step 2 uses unpinned action 'reviewdog/action-misspell@v1.31.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -366,7 +366,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.0'. Pin to a 40-character commit SHA.",
+          "message": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.35.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
           "start_line": 16,
@@ -557,9 +557,9 @@
       }
     },
     {
-      "id": "update-wireguard-major-version.yml",
-      "path": ".github/workflows/update-wireguard-major-version.yml",
-      "name": "Update WireGuard Major Version",
+      "id": "update-pinned-images.yml",
+      "path": ".github/workflows/update-pinned-images.yml",
+      "name": "Update Pinned Images",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -601,6 +601,38 @@
               }
             }
           ]
+        },
+        "update-runlike": {
+          "name": "Update the pinned runlike image digest",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "name": "Checkout repository",
+              "uses": "actions/checkout@v7"
+            },
+            {
+              "name": "Update the pinned digest",
+              "id": "update",
+              "run": "CURRENT=\"$(sed -nE 's|^RUNLIKE_IMAGE=\"assaflavie/runlike:([^@\"]+)@sha256:[0-9a-f]{64}\"$|\\1|p' lib.sh)\"\nif [ -z \"$CURRENT\" ]\nthen\n    echo \"Could not find the pinned runlike image in lib.sh\"\n    exit 1\nfi\ndocker pull assaflavie/runlike:latest\n# '|| true' since a non-matching grep would otherwise abort the step\n# before the error messages below can run, as GitHub runs this with 'bash -e'\nLATEST=\"$(docker run --rm assaflavie/runlike:latest --version | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' || true)\"\nif [ -z \"$LATEST\" ]\nthen\n    echo \"Could not get the version of runlike:latest\"\n    exit 1\nfi\nDIGEST=\"$(docker inspect --format '{{index .RepoDigests 0}}' assaflavie/runlike:latest | grep -oE 'sha256:[0-9a-f]{64}' || true)\"\nif [ -z \"$DIGEST\" ]\nthen\n    echo \"Could not get the digest of runlike:latest\"\n    exit 1\nfi\nsed -i -E \"s|^RUNLIKE_IMAGE=.*|RUNLIKE_IMAGE=\\\"assaflavie/runlike:$LATEST@$DIGEST\\\"|\" lib.sh\nif ! git diff --quiet .\nthen\n    echo \"current=$CURRENT\" >> \"$GITHUB_OUTPUT\"\n    echo \"version=$LATEST\" >> \"$GITHUB_OUTPUT\"\n    echo \"digest=$DIGEST\" >> \"$GITHUB_OUTPUT\"\n    if [ \"${CURRENT%%.*}\" != \"${LATEST%%.*}\" ]\n    then\n        echo \"major=true\" >> \"$GITHUB_OUTPUT\"\n    fi\n    echo \"changed=true\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+            },
+            {
+              "name": "Create Pull Request",
+              "if": "steps.update.outputs.changed == 'true'",
+              "uses": "peter-evans/create-pull-request@v8",
+              "with": {
+                "commit-message": "Update runlike to ${{ steps.update.outputs.version }}",
+                "title": "Update runlike to ${{ steps.update.outputs.version }}",
+                "body": "Automated update of the pinned runlike image in `lib.sh` from `${{ steps.update.outputs.current }}` to `${{ steps.update.outputs.version }}` (`${{ steps.update.outputs.digest }}`).\n\nrunlike gets access to `docker.sock` and its output is executed as root, which is why it is pinned to a digest. Please check the [changes upstream](https://github.com/lavie/runlike/compare/v${{ steps.update.outputs.current }}...v${{ steps.update.outputs.version }}) before merging.\n${{ steps.update.outputs.major == 'true' && '\n> [!WARNING]\n> This is a **major** version bump. The scripts edit the output of runlike with `sed` and run it with `bash`, so please verify that the output format is unchanged, e.g. by recreating a container with the AIO loop in `nextcloud_update.sh` or one of the `not-supported/*-mount.sh` scripts.' || '' }}\n",
+                "branch": "automated/runlike-version",
+                "delete-branch": true,
+                "labels": "automated\nmaintenance\n"
+              }
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -611,17 +643,27 @@
           "steps_count": 3,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "update-runlike",
+          "name": "Update the pinned runlike image digest",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": [],
+          "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
       "findings": [
         "[HIGH] UNPINNED_ACTION: Job 'update-wireguard' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'update-wireguard' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[HIGH] UNPINNED_ACTION: Job 'update-runlike' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+        "[LOW] NO_TIMEOUT: Job 'update-wireguard' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'update-runlike' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -630,9 +672,20 @@
           "severity": "HIGH",
           "message": "Job 'update-wireguard' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-wireguard-major-version.yml",
+          "file_source": ".github/workflows/update-pinned-images.yml",
           "start_line": 66,
           "end_line": 66,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-runlike' step 3 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-pinned-images.yml",
+          "start_line": 139,
+          "end_line": 139,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -641,24 +694,39 @@
           "severity": "LOW",
           "message": "Job 'update-wireguard' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-wireguard-major-version.yml",
+          "file_source": ".github/workflows/update-pinned-images.yml",
           "start_line": 10,
           "end_line": 88,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-runlike' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-pinned-images.yml",
+          "start_line": 90,
+          "end_line": 154,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "update-runlike": 0.0,
           "update-wireguard": 0.0
         },
         "pagerank": {
-          "update-wireguard": 1.0
+          "update-runlike": 0.5,
+          "update-wireguard": 0.5
         },
         "downstream_impact": {
+          "update-runlike": [],
           "update-wireguard": []
         },
         "critical_nodes": [
+          "update-runlike",
           "update-wireguard"
         ],
         "max_blast_radius": 0
@@ -674,10 +742,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 72.85,
+    "overall_score": 71.6,
     "overall_grade": "C",
-    "technical_debt_score": 27.15,
-    "remediation_hours": 21.79,
+    "technical_debt_score": 28.4,
+    "remediation_hours": 24.1,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -688,10 +756,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 4.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=8"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -716,10 +784,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 87.0,
+        "score": 84.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "workflows=6, operational_antipatterns=6, parallel_branches=True"
+        "details": "workflows=6, operational_antipatterns=7, parallel_branches=True"
       }
     }
   },
@@ -773,7 +841,14 @@
     {
       "source": "migrate/docker",
       "source_type": "code_module",
-      "target": "update-wireguard-major-version.yml#update-wireguard",
+      "target": "update-pinned-images.yml#update-runlike",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "migrate/docker",
+      "source_type": "code_module",
+      "target": "update-pinned-images.yml#update-wireguard",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

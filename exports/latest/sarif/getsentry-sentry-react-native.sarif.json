@@ -61,6 +61,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-002",
+              "name": "NO_CACHE",
+              "shortDescription": {
+                "text": "Workflow installs dependencies without caching configured."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -135,6 +154,134 @@
               "help": {
                 "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
               }
+            },
+            {
+              "id": "GHSA-2j26-frm8-cmj9",
+              "name": "VULNERABILITY_GHSA-2j26-frm8-cmj9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2j26-frm8-cmj9 affecting activesupport."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4x5r-pxfx-6jf8",
+              "name": "VULNERABILITY_GHSA-4x5r-pxfx-6jf8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4x5r-pxfx-6jf8 affecting @babel/core."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-68c2-4mpx-qh95",
+              "name": "VULNERABILITY_GHSA-68c2-4mpx-qh95",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-68c2-4mpx-qh95 affecting @sentry/react-native."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-8474-xrp6-wh69",
+              "name": "VULNERABILITY_GHSA-8474-xrp6-wh69",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-8474-xrp6-wh69 affecting activesupport."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-89vf-4333-qx8v",
+              "name": "VULNERABILITY_GHSA-89vf-4333-qx8v",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-89vf-4333-qx8v affecting activesupport."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-968p-4wvh-cqc8",
+              "name": "VULNERABILITY_GHSA-968p-4wvh-cqc8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-968p-4wvh-cqc8 affecting @babel/runtime."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-cg4j-q9v8-6v38",
+              "name": "VULNERABILITY_GHSA-cg4j-q9v8-6v38",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-cg4j-q9v8-6v38 affecting activesupport."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-r937-wjx7-w2jp",
+              "name": "VULNERABILITY_GHSA-r937-wjx7-w2jp",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-r937-wjx7-w2jp affecting org.jetbrains.kotlin:kotlin-gradle-plugin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -192,33 +339,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/buildandtest.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -573,33 +693,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/changelog-preview.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 18
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -711,33 +804,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/codegen.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'codegen' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -786,33 +852,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/codeql-analysis.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 24,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -981,114 +1020,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-v2.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 22,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-v2.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-v2.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 37
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'auth_token_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-v2.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 38,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'react-native-build' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1100,7 +1031,7 @@
                 },
                 "region": {
                   "startLine": 42,
-                  "endLine": 197
+                  "endLine": 201
                 }
               }
             }
@@ -1126,8 +1057,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 108,
-                  "endLine": 108
+                  "startLine": 112,
+                  "endLine": 112
                 }
               }
             }
@@ -1153,8 +1084,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 118,
-                  "endLine": 121
+                  "startLine": 122,
+                  "endLine": 125
                 }
               }
             }
@@ -1180,8 +1111,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 124,
-                  "endLine": 127
+                  "startLine": 128,
+                  "endLine": 131
                 }
               }
             }
@@ -1207,8 +1138,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 199,
-                  "endLine": 364
+                  "startLine": 203,
+                  "endLine": 372
                 }
               }
             }
@@ -1234,8 +1165,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 236,
-                  "endLine": 236
+                  "startLine": 244,
+                  "endLine": 244
                 }
               }
             }
@@ -1272,33 +1203,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ios-crash-screenshot-no-freeze.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 37,
-                  "endLine": 42
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -1353,87 +1257,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/native-tests.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "endLine": 21
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/native-tests.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/native-tests.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -1683,87 +1506,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application-expo.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 24
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application-expo.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 28
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application-expo.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 35
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1926,87 +1668,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 34,
-                  "endLine": 36
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sample-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 38,
-                  "endLine": 43
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2072,7 +1733,7 @@
                 },
                 "region": {
                   "startLine": 142,
-                  "endLine": 240
+                  "endLine": 239
                 }
               }
             }
@@ -2125,8 +1786,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 242,
-                  "endLine": 318
+                  "startLine": 241,
+                  "endLine": 317
                 }
               }
             }
@@ -2152,8 +1813,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 259,
-                  "endLine": 259
+                  "startLine": 258,
+                  "endLine": 258
                 }
               }
             }
@@ -2179,8 +1840,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 320,
-                  "endLine": 407
+                  "startLine": 319,
+                  "endLine": 406
                 }
               }
             }
@@ -2206,8 +1867,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 340,
-                  "endLine": 340
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -2233,8 +1894,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 409,
-                  "endLine": 490
+                  "startLine": 408,
+                  "endLine": 489
                 }
               }
             }
@@ -2260,8 +1921,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 426,
-                  "endLine": 426
+                  "startLine": 425,
+                  "endLine": 425
                 }
               }
             }
@@ -2287,8 +1948,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 492,
-                  "endLine": 582
+                  "startLine": 491,
+                  "endLine": 581
                 }
               }
             }
@@ -2314,8 +1975,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 512,
-                  "endLine": 512
+                  "startLine": 511,
+                  "endLine": 511
                 }
               }
             }
@@ -2341,8 +2002,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 584,
-                  "endLine": 667
+                  "startLine": 583,
+                  "endLine": 666
                 }
               }
             }
@@ -2368,8 +2029,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 669,
-                  "endLine": 745
+                  "startLine": 668,
+                  "endLine": 743
                 }
               }
             }
@@ -2406,33 +2067,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/size-analysis.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 35
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -2601,87 +2235,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spm-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 34
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spm-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 36,
-                  "endLine": 38
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spm-application.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 40,
-                  "endLine": 45
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2692,8 +2245,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 47,
-                  "endLine": 225
+                  "startLine": 44,
+                  "endLine": 232
                 }
               }
             }
@@ -2730,33 +2283,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/testflight.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -3057,37 +2583,63 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
           "message": {
-            "text": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/validate-pr.yml",
+                  "uri": ".github/workflows/verify-pr-spike.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8,
-                  "endLine": 16
+                  "startLine": 142,
+                  "endLine": 142
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "getsentry/sentry-react-native",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "GHSA-68c2-4mpx-qh95",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-68c2-4mpx-qh95] @sentry/react-native : Vulnerable package @sentry/react-native"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/type-check/ts3.8-test/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
           }
         },
         {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (83.67) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (83.62) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -3158,6 +2710,32 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.26.7: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "endLine": 99
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "getsentry/sentry-react-native"
           }
         },
@@ -3392,6 +2970,708 @@
           "properties": {
             "severity": "HIGH",
             "category": "architecture",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.26.0: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/expo/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-2j26-frm8-cmj9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2j26-frm8-cmj9] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-8474-xrp6-wh69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8474-xrp6-wh69] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-89vf-4333-qx8v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-89vf-4333-qx8v] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-cg4j-q9v8-6v38",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cg4j-q9v8-6v38] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.22.5: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-968p-4wvh-cqc8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-968p-4wvh-cqc8] @babel/runtime 7.22.5: Vulnerable package @babel/runtime"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-macos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-2j26-frm8-cmj9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2j26-frm8-cmj9] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-8474-xrp6-wh69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8474-xrp6-wh69] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-89vf-4333-qx8v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-89vf-4333-qx8v] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-cg4j-q9v8-6v38",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cg4j-q9v8-6v38] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-r937-wjx7-w2jp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r937-wjx7-w2jp] org.jetbrains.kotlin:kotlin-gradle-plugin : Vulnerable package org.jetbrains.kotlin:kotlin-gradle-plugin"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/android/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.25.2: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-968p-4wvh-cqc8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-968p-4wvh-cqc8] @babel/runtime 7.25.0: Vulnerable package @babel/runtime"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-tvos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-2j26-frm8-cmj9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2j26-frm8-cmj9] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-8474-xrp6-wh69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8474-xrp6-wh69] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-89vf-4333-qx8v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-89vf-4333-qx8v] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-cg4j-q9v8-6v38",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cg4j-q9v8-6v38] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.25.2: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-968p-4wvh-cqc8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-968p-4wvh-cqc8] @babel/runtime 7.25.0: Vulnerable package @babel/runtime"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native-visionos/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-2j26-frm8-cmj9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2j26-frm8-cmj9] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-8474-xrp6-wh69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8474-xrp6-wh69] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-89vf-4333-qx8v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-89vf-4333-qx8v] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-cg4j-q9v8-6v38",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cg4j-q9v8-6v38] activesupport 6.1.7.5: Vulnerable package activesupport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/Gemfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-r937-wjx7-w2jp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r937-wjx7-w2jp] org.jetbrains.kotlin:kotlin-gradle-plugin : Vulnerable package org.jetbrains.kotlin:kotlin-gradle-plugin"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/android/build.gradle",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x5r-pxfx-6jf8] @babel/core 7.26.7: Vulnerable package @babel/core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "endLine": 72
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "GHSA-968p-4wvh-cqc8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-968p-4wvh-cqc8] @babel/runtime 7.26.7: Vulnerable package @babel/runtime"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/react-native/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 74
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "getsentry/sentry-react-native"
           }
         }

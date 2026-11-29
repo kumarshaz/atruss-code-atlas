@@ -1,6 +1,6 @@
 {
   "repository": "TryGhost/gscan",
-  "sha": "afc49bb4b35fb9a6ce39d74b593a8f0075a5d478",
+  "sha": "0effa7cfa902cc5f31345e9379a1a20fc8e026fe",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 124,
@@ -1177,7 +1177,6 @@
       },
       "findings": [
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -1191,17 +1190,6 @@
           "start_line": 22,
           "end_line": 109,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 19,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1590,10 +1578,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.73,
+    "overall_score": 63.33,
     "overall_grade": "D",
-    "technical_debt_score": 31.27,
-    "remediation_hours": 37.22,
+    "technical_debt_score": 36.67,
+    "remediation_hours": 42.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1604,10 +1592,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 80.0,
-        "grade": "B",
+        "score": 52.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1625,26 +1613,26 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 83.28,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=29, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=29, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 76.0,
+        "score": 79.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=7, parallel_branches=False"
+        "details": "workflows=4, operational_antipatterns=6, parallel_branches=False"
       }
     }
   },
   "dependencies": [
     {
       "name": "@sentry/node",
-      "version": "11.12.0",
+      "version": "11.19.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.12.0",
+      "purl": "pkg:npm/%40sentry/node@11.19.0",
       "manifest_file": "apps/web/package.json",
       "line": 30,
       "is_direct": true,
@@ -1655,9 +1643,9 @@
     },
     {
       "name": "@tryghost/config",
-      "version": "2.3.22",
+      "version": "2.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/config@2.3.22",
+      "purl": "pkg:npm/%40tryghost/config@2.4.0",
       "manifest_file": "apps/web/package.json",
       "line": 31,
       "is_direct": true,
@@ -1668,9 +1656,9 @@
     },
     {
       "name": "@tryghost/debug",
-      "version": "2.3.22",
+      "version": "2.3.23",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/debug@2.3.22",
+      "purl": "pkg:npm/%40tryghost/debug@2.3.23",
       "manifest_file": "apps/web/package.json",
       "line": 32,
       "is_direct": true,
@@ -1694,9 +1682,9 @@
     },
     {
       "name": "@tryghost/logging",
-      "version": "6.0.5",
+      "version": "6.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/logging@6.0.5",
+      "purl": "pkg:npm/%40tryghost/logging@6.1.0",
       "manifest_file": "apps/web/package.json",
       "line": 34,
       "is_direct": true,
@@ -1707,9 +1695,9 @@
     },
     {
       "name": "@tryghost/server",
-      "version": "3.1.24",
+      "version": "3.2.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/server@3.1.24",
+      "purl": "pkg:npm/%40tryghost/server@3.2.2",
       "manifest_file": "apps/web/package.json",
       "line": 35,
       "is_direct": true,
@@ -1733,9 +1721,9 @@
     },
     {
       "name": "express-handlebars",
-      "version": "9.0.4",
+      "version": "9.0.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/express-handlebars@9.0.4",
+      "purl": "pkg:npm/express-handlebars@9.0.6",
       "manifest_file": "apps/web/package.json",
       "line": 37,
       "is_direct": true,
@@ -1824,9 +1812,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
       "line": 35,
       "is_direct": true,
@@ -1837,9 +1825,9 @@
     },
     {
       "name": "eslint",
-      "version": "10.14.0",
+      "version": "10.15.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/eslint@10.14.0",
+      "purl": "pkg:npm/eslint@10.15.0",
       "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
@@ -1863,9 +1851,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
       "line": 38,
       "is_direct": true,
@@ -1902,9 +1890,9 @@
     },
     {
       "name": "@tryghost/nql",
-      "version": "0.13.4",
+      "version": "0.14.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/nql@0.13.4",
+      "purl": "pkg:npm/%40tryghost/nql@0.14.0",
       "manifest_file": "packages/gscan/package.json",
       "line": 45,
       "is_direct": true,
@@ -2002,7 +1990,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-9965-vmph-33xx",
+        "GHSA-qgmg-gppg-76g5",
+        "GHSA-vghf-hv5q-vc2g",
+        "GHSA-xx4c-jj58-r7x6"
+      ]
     },
     {
       "name": "@tryghost/pro-ship",
@@ -2018,7 +2011,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-9965-vmph-33xx",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/gscan/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-qgmg-gppg-76g5",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/gscan/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-vghf-hv5q-vc2g",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/gscan/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-xx4c-jj58-r7x6",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/gscan/package.json",
+      "line": 52
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -2070,21 +2116,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "2f76fd23-220f-4d63-b872-3a557d1bac7c",
-      "source_type": "code_module",
-      "target": "deploy.yml#build-and-push",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "2f76fd23-220f-4d63-b872-3a557d1bac7c",
+      "source": "apps/web",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "apps/web",
+      "source": "d549dea9-9b6d-465a-b657-027eb1e08c77",
+      "source_type": "code_module",
+      "target": "deploy.yml#build-and-push",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "d549dea9-9b6d-465a-b657-027eb1e08c77",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

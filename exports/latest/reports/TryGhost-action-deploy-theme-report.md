@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/action-deploy-theme
 # Repository Architecture Analysis: TryGhost/action-deploy-theme
 
 ## Metadata
-- **SHA**: `89f9b471c2f4fd894363a9af01d9f92a84ca79c0`
+- **SHA**: `3b4d68df8ae6b749b8c24a728a78ee836bf923ab`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/action-deploy-theme
 
 ## Context
 - **Repository**: `TryGhost/action-deploy-theme`
-- **SHA**: `89f9b471c2f4fd894363a9af01d9f92a84ca79c0`
+- **SHA**: `3b4d68df8ae6b749b8c24a728a78ee836bf923ab`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/action-deploy-theme
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/action-deploy-theme
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -80,28 +81,29 @@ graph TD;
 ### Inventory Sample
 - `@actions/core` `3.0.1` (npm, `package.json`)
 - `@actions/exec` `3.0.0` (npm, `package.json`)
-- `@tryghost/admin-api` `1.14.14` (npm, `package.json`)
-- `@tryghost/pro-ship` `2.0.1` (npm, `package.json`)
-- `@types/node` `26.6.6` (npm, `package.json`)
+- `@tryghost/admin-api` `1.14.16` (npm, `package.json`)
+- `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
+- `@types/node` `26.6.11` (npm, `package.json`)
 - `@types/slug` `5.0.9` (npm, `package.json`)
 - `@vercel/ncc` `0.45.0` (npm, `package.json`)
-- `@vitest/coverage-v8` `5.1.0` (npm, `package.json`)
-- `oxfmt` `0.78.0` (npm, `package.json`)
-- `oxlint` `1.93.0` (npm, `package.json`)
+- `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
+- `oxfmt` `0.80.0` (npm, `package.json`)
+- `oxlint` `1.95.0` (npm, `package.json`)
 - `slug` `12.0.1` (npm, `package.json`)
 - `typescript` `7.0.2` (npm, `package.json`)
-- `vitest` `5.1.0` (npm, `package.json`)
+- `vitest` `5.1.2` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69["fb8332e4-82f3-43fa-8d5b-310cc9c56f69"]:::atlasCategory
+        mod_a772c24d_7095_4a8e_a05c_8203b32eab22["a772c24d-7095-4a8e-a05c-8203b32eab22"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_major_yml_update_major["major.yml#update-major"]:::atlasJob
@@ -112,28 +114,29 @@ flowchart LR
         job_test_yml_test["test.yml#test"]:::atlasJob
         job_test_yml_validate["test.yml#validate"]:::atlasJob
     end
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_major_yml_update_major
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_sync_dist_yml_rebuild_dist
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_sync_dist_yml_sync_dist
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_test_yml_check_dist
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_test_yml_test
-    mod_fb8332e4_82f3_43fa_8d5b_310cc9c56f69 -->|BUILT_BY| job_test_yml_validate
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_major_yml_update_major
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_sync_dist_yml_rebuild_dist
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_sync_dist_yml_sync_dist
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_test_yml_check_dist
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_test_yml_test
+    mod_a772c24d_7095_4a8e_a05c_8203b32eab22 -->|BUILT_BY| job_test_yml_validate
 ```
 
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `major.yml#update-major` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `sync-dist.yml#rebuild-dist` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `sync-dist.yml#sync-dist` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `test.yml#check-dist` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `fb8332e4-82f3-43fa-8d5b-310cc9c56f69` (code_module) --[BUILT_BY]--> `test.yml#validate` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `major.yml#update-major` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `sync-dist.yml#rebuild-dist` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `sync-dist.yml#sync-dist` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `test.yml#check-dist` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `a772c24d-7095-4a8e-a05c-8203b32eab22` (code_module) --[BUILT_BY]--> `test.yml#validate` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/action-deploy-theme
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

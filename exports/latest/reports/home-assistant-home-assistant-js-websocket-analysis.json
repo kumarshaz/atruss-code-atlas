@@ -1,26 +1,26 @@
 {
   "repository": "home-assistant/home-assistant-js-websocket",
-  "sha": "ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2",
+  "sha": "4ecead1ad66aac0b5cd1e755f96d928fc0ad192d",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 24,
-    "loc": 3705,
-    "sloc": 2971,
+    "loc": 4390,
+    "sloc": 3519,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 2.51,
+    "avg_cyclomatic_complexity": 2.46,
     "max_cyclomatic_complexity": 23,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.87,
+    "avg_cognitive_complexity": 2.78,
     "max_cognitive_complexity": 59,
-    "duplication_pct": 50.45,
+    "duplication_pct": 55.68,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "lib/connection.ts",
-        "loc": 616,
-        "cyclomatic": 68,
-        "cognitive": 88
+        "loc": 635,
+        "cyclomatic": 71,
+        "cognitive": 93
       },
       {
         "file": "lib/states.ts",
@@ -31,8 +31,8 @@
       {
         "file": "lib/auth.ts",
         "loc": 400,
-        "cyclomatic": 46,
-        "cognitive": 62
+        "cyclomatic": 47,
+        "cognitive": 63
       },
       {
         "file": "lib/socket.ts",
@@ -42,9 +42,9 @@
       },
       {
         "file": "lib/collection.ts",
-        "loc": 191,
-        "cyclomatic": 20,
-        "cognitive": 45
+        "loc": 206,
+        "cyclomatic": 21,
+        "cognitive": 48
       },
       {
         "file": "lib/store.ts",
@@ -53,16 +53,22 @@
         "cognitive": 20
       },
       {
+        "file": "lib/services.ts",
+        "loc": 122,
+        "cyclomatic": 10,
+        "cognitive": 17
+      },
+      {
         "file": "lib/util.ts",
         "loc": 64,
         "cyclomatic": 13,
         "cognitive": 13
       },
       {
-        "file": "lib/services.ts",
-        "loc": 87,
-        "cyclomatic": 7,
-        "cognitive": 7
+        "file": "test/services.spec.ts",
+        "loc": 353,
+        "cyclomatic": 8,
+        "cognitive": 9
       },
       {
         "file": "test/util.ts",
@@ -71,14 +77,26 @@
         "cognitive": 5
       },
       {
+        "file": "test/socket.spec.ts",
+        "loc": 221,
+        "cyclomatic": 5,
+        "cognitive": 4
+      },
+      {
+        "file": "lib/config.ts",
+        "loc": 57,
+        "cyclomatic": 3,
+        "cognitive": 4
+      },
+      {
         "file": "test/connection.spec.ts",
-        "loc": 582,
+        "loc": 698,
         "cyclomatic": 5,
         "cognitive": 2
       },
       {
         "file": "test/auth.spec.ts",
-        "loc": 265,
+        "loc": 307,
         "cyclomatic": 5,
         "cognitive": 2
       },
@@ -89,22 +107,16 @@
         "cognitive": 2
       },
       {
-        "file": "test/socket.spec.ts",
-        "loc": 95,
-        "cyclomatic": 3,
-        "cognitive": 2
-      },
-      {
-        "file": "lib/config.ts",
-        "loc": 49,
-        "cyclomatic": 2,
-        "cognitive": 1
-      },
-      {
         "file": "lib/errors.ts",
         "loc": 15,
         "cyclomatic": 2,
         "cognitive": 1
+      },
+      {
+        "file": "test/config.spec.ts",
+        "loc": 84,
+        "cyclomatic": 2,
+        "cognitive": 0
       },
       {
         "file": "test/states.spec.ts",
@@ -119,14 +131,8 @@
         "cognitive": 0
       },
       {
-        "file": "test/services.spec.ts",
-        "loc": 130,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "test/config.spec.ts",
-        "loc": 51,
+        "file": "test/collection.spec.ts",
+        "loc": 95,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -138,12 +144,6 @@
       },
       {
         "file": "lib/index.ts",
-        "loc": 27,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "test/collection.spec.ts",
         "loc": 27,
         "cyclomatic": 1,
         "cognitive": 0
@@ -354,6 +354,11 @@
       },
       {
         "source_file": "lib/config.ts",
+        "target_symbol": "isConnectionLost",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "lib/config.ts",
         "target_symbol": "subscribe",
         "confidence": 0.8
       },
@@ -549,17 +554,17 @@
       },
       {
         "source_file": "lib/services.ts",
-        "target_symbol": "debounce",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "lib/services.ts",
         "target_symbol": "getCollection",
         "confidence": 1.0
       },
       {
         "source_file": "lib/services.ts",
         "target_symbol": "getServices",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "lib/services.ts",
+        "target_symbol": "isConnectionLost",
         "confidence": 1.0
       },
       {
@@ -655,11 +660,6 @@
       {
         "source_file": "lib/socket.ts",
         "target_symbol": "removeEventListener",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "lib/socket.ts",
-        "target_symbol": "send",
         "confidence": 0.8
       }
     ],
@@ -1132,7 +1132,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0",
+              "uses": "release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               }
@@ -1224,31 +1224,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.8,
+    "overall_score": 54.17,
     "overall_grade": "F",
-    "technical_debt_score": 42.2,
-    "remediation_hours": 44.64,
+    "technical_debt_score": 45.83,
+    "remediation_hours": 48.59,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 63.0,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=2.51, max_cc=23, duplication=50.45%, dead_code=0"
+        "details": "avg_cc=2.46, max_cc=23, duplication=55.68%, dead_code=0"
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 50.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 47.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.87, max_cognitive=59, fitness_violations=3, oversized_files=2"
+        "details": "avg_cognitive=2.78, max_cognitive=59, fitness_violations=3, oversized_files=2"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1259,10 +1259,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 79.44,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1280,7 +1280,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/assert@1.4.7",
       "manifest_file": "package.json",
-      "line": 36,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1293,7 +1293,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/mocha@10.0.9",
       "manifest_file": "package.json",
-      "line": 37,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1306,7 +1306,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/assert@2.0.0",
       "manifest_file": "package.json",
-      "line": 38,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1319,7 +1319,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/husky@9.0.0",
       "manifest_file": "package.json",
-      "line": 39,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1332,7 +1332,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/lint-staged@17.0.7",
       "manifest_file": "package.json",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1345,7 +1345,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/mocha@12.0.0",
       "manifest_file": "package.json",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1358,7 +1358,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.0.0",
       "manifest_file": "package.json",
-      "line": 42,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1371,12 +1371,15 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup@4.3.0",
       "manifest_file": "package.json",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "typescript",
@@ -1384,7 +1387,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@7.0.0",
       "manifest_file": "package.json",
-      "line": 44,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1392,14 +1395,41 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.3.0",
+      "installed_version": "4.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 44
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.3.0",
+      "installed_version": "4.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 44
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (50.45) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (55.68) exceeds policy threshold (15.0).",
       "source_component": "lib/connection.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1451,42 +1481,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "ci.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "npmpublish.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "publish-pages.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "npmpublish.yml#publish-npm",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "publish-pages.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "22efe112-66e2-429d-b701-92ab3e89a715",
+      "source": "5e7fe801-9797-4503-bd6a-1959f8db982c",
       "source_type": "code_module",
       "target": "release-drafter.yaml#update_release_draft",
       "target_type": "ci_job",

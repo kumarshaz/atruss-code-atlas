@@ -1,6 +1,6 @@
 {
   "repository": "home-assistant/version",
-  "sha": "f97f53bd337715be657e264a1364d12dc696e12c",
+  "sha": "22c53d37e09531a51e67686f7fa6674a4c56345e",
   "ecosystem": "Unknown",
   "metrics": {
     "files_analyzed": 0,
@@ -42,7 +42,7 @@
             },
             {
               "name": "Lint with JQ",
-              "uses": "home-assistant/actions/helpers/jq@master"
+              "uses": "home-assistant/actions/helpers/jq@07f46fd2e19967768b5fd3000f91f857452b767c"
             }
           ]
         },
@@ -247,7 +247,6 @@
         "max_depth": 4
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'lint' step 2 uses unpinned action 'home-assistant/actions/helpers/jq@master'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'lint' omits least-privilege 'permissions:' or sets write-all.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'prepare' omits least-privilege 'permissions:' or sets write-all.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'upload' omits least-privilege 'permissions:' or sets write-all.",
@@ -260,17 +259,6 @@
         "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'upload' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lint' step 2 uses unpinned action 'home-assistant/actions/helpers/jq@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/version.yml",
-          "start_line": 32,
-          "end_line": 32,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -432,10 +420,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 73.6,
+    "overall_score": 76.0,
     "overall_grade": "C",
-    "technical_debt_score": 26.4,
-    "remediation_hours": 18.1,
+    "technical_debt_score": 24.0,
+    "remediation_hours": 16.0,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -446,10 +434,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 28.0,
+        "score": 40.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=6"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",

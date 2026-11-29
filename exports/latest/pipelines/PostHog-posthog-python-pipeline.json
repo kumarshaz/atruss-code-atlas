@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-python",
-  "sha": "ec112a6201569e1cf5e9b8827a01793de523f643",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "8cfff02dc38b190075a8485887a4665542d93a0b",
+  "analyzed_at": "2026-11-29T16:13:07Z",
   "workflows": [
     {
       "id": "benchmark-report.yml",
@@ -55,19 +55,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'report' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/benchmark-report.yml",
-          "start_line": 11,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "benchmarks.yml",
@@ -181,19 +169,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-flags-project' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/call-flags-project-board.yml",
-          "start_line": 13,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "ci.yml",
@@ -652,19 +628,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-pr.yml",
-          "start_line": 16,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "posthog-upgrade.yml",
@@ -941,17 +905,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 44,
-          "end_line": 54,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'version-bump' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
@@ -1023,59 +976,35 @@
         },
         {
           "id": "compliance",
-          "name": "PostHog SDK compliance tests (capture v0)",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "compliance-v1",
-          "name": "PostHog SDK compliance tests (capture v1)",
-          "runner": "unspecified",
-          "steps_count": 0,
+          "name": "PostHog SDK compliance tests (${{ matrix.compression }})",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
           "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/sdk-compliance.yml",
-          "source_job": "compliance",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/sdk-compliance.yml",
-          "source_job": "compliance-v1",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
+      "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
           "adapter-tests": 0.0,
-          "compliance": 0.0,
-          "compliance-v1": 0.0
+          "compliance": 0.0
         },
         "pagerank": {
-          "adapter-tests": 0.333333,
-          "compliance": 0.333333,
-          "compliance-v1": 0.333333
+          "adapter-tests": 0.5,
+          "compliance": 0.5
         },
         "downstream_impact": {
           "adapter-tests": [],
-          "compliance": [],
-          "compliance-v1": []
+          "compliance": []
         },
         "critical_nodes": [
           "adapter-tests",
-          "compliance",
-          "compliance-v1"
+          "compliance"
         ],
         "max_blast_radius": 0
       },
@@ -1087,8 +1016,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 26,
-          "end_line": 26,
+          "start_line": 24,
+          "end_line": 24,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1098,31 +1027,20 @@
           "message": "Job 'adapter-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 15,
-          "end_line": 28,
+          "start_line": 13,
+          "end_line": 26,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'compliance' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'compliance' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 30,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'compliance-v1' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 40,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 47,
+          "end_line": 47,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },

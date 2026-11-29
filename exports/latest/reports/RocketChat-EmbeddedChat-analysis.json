@@ -1,34 +1,39 @@
 {
   "repository": "RocketChat/EmbeddedChat",
-  "sha": "24b623cdd58f6155a7af040073433d8056e01632",
+  "sha": "b87c70c75c7c6acaf4285efb8531b77f5a00eb91",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 710,
-    "loc": 46278,
-    "sloc": 42177,
-    "component_count": 129,
-    "avg_cyclomatic_complexity": 3.48,
-    "max_cyclomatic_complexity": 168,
+    "files_analyzed": 723,
+    "loc": 49535,
+    "sloc": 45246,
+    "component_count": 139,
+    "avg_cyclomatic_complexity": 3.64,
+    "max_cyclomatic_complexity": 170,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.45,
-    "max_cognitive_complexity": 235,
-    "duplication_pct": 84.32,
-    "dead_code_count": 8,
+    "avg_cognitive_complexity": 3.74,
+    "max_cognitive_complexity": 238,
+    "duplication_pct": 82.78,
+    "dead_code_count": 12,
     "dead_code_symbols": [
+      {
+        "name": "resolveId",
+        "file": "packages/ai-adapter/rollup.config.js",
+        "line": 16
+      },
       {
         "name": "buildChatMessages",
         "file": "packages/ai-adapter/src/BaseAIAdapter.ts",
-        "line": 13
+        "line": 18
       },
       {
         "name": "getSuggestions",
         "file": "packages/ai-adapter/src/BaseAIAdapter.ts",
-        "line": 48
+        "line": 53
       },
       {
         "name": "summarize",
         "file": "packages/ai-adapter/src/BaseAIAdapter.ts",
-        "line": 119
+        "line": 124
       },
       {
         "name": "DDPSDK",
@@ -54,20 +59,35 @@
         "name": "extendConfiguration",
         "file": "packages/rc-app/EmbeddedChatApp.ts",
         "line": 32
+      },
+      {
+        "name": "resolveId",
+        "file": "packages/ui-kit/rollup.config.js",
+        "line": 22
+      },
+      {
+        "name": "constructor",
+        "file": "packages/ui-kit/src/generated/GeneratedUiSurface.js",
+        "line": 30
+      },
+      {
+        "name": "getDerivedStateFromError",
+        "file": "packages/ui-kit/src/generated/GeneratedUiSurface.js",
+        "line": 35
       }
     ],
     "file_complexities": [
       {
         "file": "packages/react/src/views/ChatInput/ChatInput.js",
-        "loc": 962,
-        "cyclomatic": 168,
-        "cognitive": 235
+        "loc": 973,
+        "cyclomatic": 170,
+        "cognitive": 238
       },
       {
         "file": "packages/api/src/EmbeddedChatApi.ts",
-        "loc": 982,
+        "loc": 985,
         "cyclomatic": 151,
-        "cognitive": 206
+        "cognitive": 207
       },
       {
         "file": "packages/layout_editor/src/views/ThemeLab/AIThemePanel.jsx",
@@ -77,9 +97,21 @@
       },
       {
         "file": "packages/react/src/views/ChatHeader/ChatHeader.js",
-        "loc": 597,
-        "cyclomatic": 63,
-        "cognitive": 100
+        "loc": 610,
+        "cyclomatic": 64,
+        "cognitive": 102
+      },
+      {
+        "file": "packages/ui-kit/generated-ui.mjs",
+        "loc": 358,
+        "cyclomatic": 67,
+        "cognitive": 101
+      },
+      {
+        "file": "packages/layout_editor/src/views/ThemeLab/AICodePanel.jsx",
+        "loc": 695,
+        "cyclomatic": 56,
+        "cognitive": 92
       },
       {
         "file": "packages/react/src/views/AttachmentHandler/TextAttachment.js",
@@ -100,16 +132,34 @@
         "cognitive": 76
       },
       {
+        "file": "packages/auth/src/RocketChatAuth.ts",
+        "loc": 357,
+        "cyclomatic": 48,
+        "cognitive": 74
+      },
+      {
+        "file": "packages/react/src/views/ChatInput/ChatInputFormattingToolbar.js",
+        "loc": 473,
+        "cyclomatic": 43,
+        "cognitive": 71
+      },
+      {
+        "file": "packages/react/src/views/Message/MessageToolbox.js",
+        "loc": 462,
+        "cyclomatic": 43,
+        "cognitive": 70
+      },
+      {
+        "file": "packages/ui-kit/src/generated/GeneratedUiSurface.js",
+        "loc": 380,
+        "cyclomatic": 49,
+        "cognitive": 69
+      },
+      {
         "file": "packages/layout_editor/src/lib/themeGenerationService.js",
         "loc": 379,
         "cyclomatic": 73,
         "cognitive": 67
-      },
-      {
-        "file": "packages/react/src/views/ChatInput/ChatInputFormattingToolbar.js",
-        "loc": 396,
-        "cyclomatic": 38,
-        "cognitive": 62
       },
       {
         "file": "packages/react/src/views/Message/Message.js",
@@ -124,10 +174,10 @@
         "cognitive": 58
       },
       {
-        "file": "packages/react/src/views/Message/MessageToolbox.js",
-        "loc": 385,
-        "cyclomatic": 36,
-        "cognitive": 57
+        "file": "packages/react/src/views/EmbeddedChat.js",
+        "loc": 410,
+        "cyclomatic": 31,
+        "cognitive": 55
       },
       {
         "file": "packages/react/src/hooks/useFetchChatData.js",
@@ -160,12 +210,6 @@
         "cognitive": 46
       },
       {
-        "file": "packages/react/src/views/EmbeddedChat.js",
-        "loc": 368,
-        "cyclomatic": 24,
-        "cognitive": 39
-      },
-      {
         "file": "packages/react/src/views/Mentions/MembersList.js",
         "loc": 200,
         "cyclomatic": 20,
@@ -182,30 +226,6 @@
         "loc": 193,
         "cyclomatic": 26,
         "cognitive": 37
-      },
-      {
-        "file": "packages/react/src/hooks/useAIComposer.js",
-        "loc": 225,
-        "cyclomatic": 28,
-        "cognitive": 35
-      },
-      {
-        "file": "packages/ui-elements/src/components/Flex/FlexContainer.js",
-        "loc": 69,
-        "cyclomatic": 27,
-        "cognitive": 33
-      },
-      {
-        "file": "packages/react-native/src/components/ChatInput/ChatInput.js",
-        "loc": 175,
-        "cyclomatic": 14,
-        "cognitive": 32
-      },
-      {
-        "file": "packages/react/src/views/QuoteMessage/QuoteMessage.js",
-        "loc": 132,
-        "cyclomatic": 14,
-        "cognitive": 32
       }
     ],
     "import_edges": [
@@ -261,12 +281,22 @@
       },
       {
         "source_file": "packages/ai-adapter/src/BaseAIAdapter.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/BaseAIAdapter.ts",
         "target_symbol": "Message",
         "confidence": 1.0
       },
       {
         "source_file": "packages/ai-adapter/src/BaseAIAdapter.ts",
         "target_symbol": "context",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/BaseAIAdapter.ts",
+        "target_symbol": "generateUIBlocks",
         "confidence": 0.8
       },
       {
@@ -306,6 +336,11 @@
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/GeminiAdapter.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/GeminiAdapter.ts",
         "target_symbol": "Record",
         "confidence": 0.8
       },
@@ -318,6 +353,36 @@
         "source_file": "packages/ai-adapter/src/adapters/GeminiAdapter.ts",
         "target_symbol": "text",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "AIContext",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "AIResponse",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "BaseAIAdapter",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "text",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/MockAdapter.ts",
+        "target_symbol": "validateAndExtractBlocks",
+        "confidence": 1.0
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
@@ -341,8 +406,23 @@
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
         "target_symbol": "Record",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
+        "target_symbol": "UI_KIT_GENERATION_SYSTEM_PROMPT",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
+        "target_symbol": "UI_KIT_JSON_SCHEMA",
+        "confidence": 1.0
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
@@ -365,6 +445,11 @@
         "confidence": 0.8
       },
       {
+        "source_file": "packages/ai-adapter/src/adapters/OllamaAdapter.ts",
+        "target_symbol": "validateAndExtractBlocks",
+        "confidence": 1.0
+      },
+      {
         "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
         "target_symbol": "AIContext",
         "confidence": 1.0
@@ -386,8 +471,23 @@
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
         "target_symbol": "Record",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
+        "target_symbol": "UI_KIT_GENERATION_SYSTEM_PROMPT",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
+        "target_symbol": "UI_KIT_JSON_SCHEMA",
+        "confidence": 1.0
       },
       {
         "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
@@ -403,6 +503,11 @@
         "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
         "target_symbol": "text",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/OpenAIAdapter.ts",
+        "target_symbol": "validateAndExtractBlocks",
+        "confidence": 1.0
       },
       {
         "source_file": "packages/ai-adapter/src/index.ts",
@@ -436,6 +541,11 @@
       },
       {
         "source_file": "packages/ai-adapter/src/index.ts",
+        "target_symbol": "MockAdapter",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/index.ts",
         "target_symbol": "OllamaAdapter",
         "confidence": 0.8
       },
@@ -443,6 +553,16 @@
         "source_file": "packages/ai-adapter/src/index.ts",
         "target_symbol": "OpenAIAdapter",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/index.ts",
+        "target_symbol": "validateAndExtractBlocks",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/types.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
       },
       {
         "source_file": "packages/ai-adapter/src/types.ts",
@@ -457,6 +577,11 @@
       {
         "source_file": "packages/ai-adapter/src/types.ts",
         "target_symbol": "context",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/types.ts",
+        "target_symbol": "generateUIBlocks",
         "confidence": 0.8
       },
       {
@@ -483,6 +608,26 @@
         "source_file": "packages/ai-adapter/src/types.ts",
         "target_symbol": "text",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/utils/validation.ts",
+        "target_symbol": "LayoutBlock",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/ai-adapter/src/utils/validation.ts",
+        "target_symbol": "UI_KIT_JSON_SCHEMA",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/utils/validation.ts",
+        "target_symbol": "text",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/utils/validation.ts",
+        "target_symbol": "validateGeneratedUiBlocks",
+        "confidence": 1.0
       },
       {
         "source_file": "packages/api/playground/playground.js",
@@ -583,131 +728,6 @@
         "source_file": "packages/api/rollup.config.js",
         "target_symbol": "dts",
         "confidence": 0.5
-      },
-      {
-        "source_file": "packages/api/rollup.config.js",
-        "target_symbol": "esbuild",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/api/rollup.config.js",
-        "target_symbol": "fileURLToPath",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/api/rollup.config.js",
-        "target_symbol": "input",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/rollup.config.js",
-        "target_symbol": "path",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "ApiError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "DDPSDK",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "File",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "IRocketChatAuthOptions",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "ROCKETCHAT_APP_ID",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "RocketChatAuth",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "cloneArray",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "deleteToken",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "endpoint",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "findIndex",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "getCurrentUser",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "getToken",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "load",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "loginWithOAuthServiceToken",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "loginWithPassword",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "logout",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "onAuthChange",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "options",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "removeAuthListener",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "saveToken",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/api/src/EmbeddedChatApi.ts",
-        "target_symbol": "text",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 4,
@@ -1758,6 +1778,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -1776,6 +1803,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -1825,9 +1853,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -1858,6 +1888,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -1876,6 +1913,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -1926,8 +1964,10 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -1958,6 +1998,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -1976,6 +2023,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2025,9 +2073,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -2058,6 +2108,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2076,6 +2133,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2126,9 +2184,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithSearch"
       ]
@@ -2158,6 +2218,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2176,6 +2243,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2226,7 +2294,119 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
+        "WithAuthToken",
+        "WithGenUi",
+        "WithHeader",
+        "WithOAuth",
+        "WithSearch"
+      ]
+    },
+    {
+      "name": "WithGenUi",
+      "type": "UI_COMPONENT",
+      "file": "packages/react/src/stories/WithGenUi.stories.js",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "API_src_index",
+        "Avatar",
+        "AvatarContainer",
+        "Azure_Sky",
+        "CircleVariant",
+        "CodeBlockStyles",
+        "ColorElementStyles",
+        "ContextBlockItemStyles",
+        "ContextElement",
+        "ContextElementItem",
+        "CustomSize",
+        "CustomStyle",
+        "Default",
+        "Disabled",
+        "Div",
+        "ECRoute",
+        "ECRouteProvider",
+        "EmojiStyles",
+        "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
+        "Ghost",
+        "GoogleIcon",
+        "Home",
+        "HomepageFeatures",
+        "IconSet",
+        "ImageBlockStyles",
+        "ImageElementStyles",
+        "InlineElementsStyles",
+        "InviteMemberStyles",
+        "Large",
+        "Level1",
+        "Level2",
+        "Level3",
+        "Level4",
+        "Level5",
+        "Level6",
+        "LinearScaleElementStyles",
+        "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
+        "MOBILE_BREAKPOINT",
+        "MarkupInteractionContext",
+        "MessageAggregator",
+        "MessageBody",
+        "MessageBodyStyles",
+        "MessageContext",
+        "MessageContextProvider",
+        "MessageDivider",
+        "MessageMetrics",
+        "MessageMetricsStyles",
+        "MessageReactions",
+        "MessageToolbox",
+        "Modal",
+        "ModalClose",
+        "ModalContent",
+        "ModalContentStyles",
+        "ModalFooter",
+        "ModalFooterStyles",
+        "ModalHeader",
+        "ModalHeaderStyles",
+        "ModalThumb",
+        "ModalThumbStyles",
+        "ModalTitle",
+        "ModalTitleStyles",
+        "MultiSelect",
+        "Password",
+        "Pine_Whisper",
+        "PopupHeader",
+        "Primary",
+        "RCInstanceProvider",
+        "RectVariant",
+        "RoomMemberItemStyles",
+        "Secondary",
+        "Secure_Auth",
+        "SidebarHeaderStyles",
+        "Simple",
+        "SingleSelect",
+        "Small",
+        "Span",
+        "Stormy_Seas",
+        "Surface",
+        "SurfaceContext",
+        "Swiper",
+        "SwiperSlide",
+        "TaskListBlockStyles",
+        "Text",
+        "ThemeContext",
+        "ThemeProvider",
+        "TotpModal",
+        "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
+        "UiKitContext",
+        "WithAIAdapter",
         "WithAuthToken",
         "WithHeader",
         "WithOAuth",
@@ -2258,6 +2438,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2276,6 +2463,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2325,9 +2513,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -2357,6 +2547,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2375,6 +2572,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2424,9 +2622,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -2457,6 +2657,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2475,6 +2682,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2524,9 +2732,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -2556,6 +2766,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2574,6 +2791,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2624,9 +2842,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -2656,6 +2876,13 @@
         "ECRouteProvider",
         "EmojiStyles",
         "FileMetrics",
+        "GENERATED_UI_COMPONENT_TYPES",
+        "GENERATED_UI_CONFIGURATION_SCHEMA",
+        "GENERATED_UI_CONFIGURATION_VERSION",
+        "GENERATED_UI_PLACEMENTS",
+        "GENERATED_UI_SURFACES",
+        "GeneratedUiContent",
+        "GeneratedUiSurface",
         "Ghost",
         "GoogleIcon",
         "Home",
@@ -2674,6 +2901,7 @@
         "Level6",
         "LinearScaleElementStyles",
         "LoginForm",
+        "MAX_GENERATED_UI_BYTES",
         "MOBILE_BREAKPOINT",
         "MarkupInteractionContext",
         "MessageAggregator",
@@ -2724,9 +2952,11 @@
         "ThemeProvider",
         "TotpModal",
         "TypingUsers",
+        "UI_KIT_JSON_SCHEMA",
         "UiKitContext",
         "WithAIAdapter",
         "WithAuthToken",
+        "WithGenUi",
         "WithHeader",
         "WithOAuth",
         "WithSearch"
@@ -3500,6 +3730,55 @@
       "dependencies": []
     },
     {
+      "name": "GENERATED_UI_CONFIGURATION_VERSION",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "GENERATED_UI_SURFACES",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "GENERATED_UI_COMPONENT_TYPES",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "GENERATED_UI_PLACEMENTS",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "MAX_GENERATED_UI_BYTES",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "UI_KIT_JSON_SCHEMA",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "GENERATED_UI_CONFIGURATION_SCHEMA",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/generated-ui.mjs",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "ImageBlockStyles",
       "type": "UI_COMPONENT",
       "file": "packages/ui-kit/src/blocks/blocks.styles.js",
@@ -3558,6 +3837,24 @@
       "dependencies": []
     },
     {
+      "name": "GeneratedUiContent",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/src/generated/GeneratedUiSurface.js",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "UiKitContext"
+      ]
+    },
+    {
+      "name": "GeneratedUiSurface",
+      "type": "UI_COMPONENT",
+      "file": "packages/ui-kit/src/generated/GeneratedUiSurface.js",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "UiKitContext"
+      ]
+    },
+    {
       "name": "Surface",
       "type": "UI_COMPONENT",
       "file": "packages/ui-kit/src/surfaces/Surface.js",
@@ -3568,31 +3865,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 34.62,
+    "overall_score": 33.21,
     "overall_grade": "F",
-    "technical_debt_score": 65.38,
-    "remediation_hours": 196.21,
+    "technical_debt_score": 66.79,
+    "remediation_hours": 314.75,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 32.08,
+        "score": 27.44,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.48, max_cc=168, duplication=84.32%, dead_code=8"
+        "details": "avg_cc=3.64, max_cc=170, duplication=82.78%, dead_code=12"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=116, secrets=0, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.45, max_cognitive=235, fitness_violations=53, oversized_files=4"
+        "details": "avg_cognitive=3.74, max_cognitive=238, fitness_violations=53, oversized_files=5"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3603,10 +3900,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 81.81,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=341, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=345, outdated=0, vulnerable=22, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3642,7 +3939,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-67mh-4wv8-2f99"
+      ]
     },
     {
       "name": "husky",
@@ -3707,7 +4006,31 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-39q2-94rc-95cp",
+        "GHSA-55q2-fjhq-7xh7",
+        "GHSA-6688-9rhm-gjv2",
+        "GHSA-76mc-f452-cxcm",
+        "GHSA-c2j3-45gr-mqc4",
+        "GHSA-c6gr-qvv4-5v3f",
+        "GHSA-cj63-jhhr-wcxv",
+        "GHSA-cjmm-f4jc-qw8r",
+        "GHSA-cmwh-pvxp-8882",
+        "GHSA-crv5-9vww-q3g8",
+        "GHSA-gvmj-g25r-r7wr",
+        "GHSA-h7mw-gpvr-xq4m",
+        "GHSA-h8r8-wccr-v5f2",
+        "GHSA-hpcv-96wg-7vj8",
+        "GHSA-mrv2-3pqr-j5jr",
+        "GHSA-r47g-fvhr-h676",
+        "GHSA-rp9w-3fw7-7cwq",
+        "GHSA-v2wj-7wpq-c8vv",
+        "GHSA-v8jm-5vwx-cfxm",
+        "GHSA-v9jr-rg53-9pgp",
+        "GHSA-vhxf-7vqr-mrjg",
+        "GHSA-vxr8-fq34-vvx9",
+        "GHSA-x4vx-rjvf-j5p4"
+      ]
     },
     {
       "name": "validator",
@@ -3720,6 +4043,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-9965-vmph-33xx",
+        "GHSA-vghf-hv5q-vc2g"
+      ]
+    },
+    {
+      "name": "@embeddedchat/ui-kit",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40embeddedchat/ui-kit",
+      "manifest_file": "packages/ai-adapter/package.json",
+      "line": 33,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
       "vulnerability_ids": []
     },
     {
@@ -3728,7 +4067,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@2.8.1",
       "manifest_file": "packages/ai-adapter/package.json",
-      "line": 33,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3741,12 +4080,15 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup@3.23.0",
       "manifest_file": "packages/ai-adapter/package.json",
-      "line": 34,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-dts",
@@ -3754,7 +4096,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-dts@6.0.1",
       "manifest_file": "packages/ai-adapter/package.json",
-      "line": 35,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3767,7 +4109,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-esbuild@5.0.0",
       "manifest_file": "packages/ai-adapter/package.json",
-      "line": 36,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3780,7 +4122,20 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.0.0",
       "manifest_file": "packages/ai-adapter/package.json",
-      "line": 37,
+      "line": 38,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@rocket.chat/ui-kit",
+      "version": "0.31.25",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40rocket.chat/ui-kit@0.31.25",
+      "manifest_file": "packages/ai-adapter/package.json",
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3811,7 +4166,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-dts",
@@ -3915,7 +4273,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-dts",
@@ -4253,7 +4614,29 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-356w-63v5-8wf4",
+        "GHSA-4r4m-qw57-chr8",
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-64vr-g452-qvp3",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-859w-5945-r5v3",
+        "GHSA-8jhw-289h-jh2g",
+        "GHSA-93m4-6634-74q7",
+        "GHSA-9cwx-2883-4wfx",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-c27g-q93r-2cwf",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-g4jq-h2w9-997c",
+        "GHSA-jqfw-vq24-v9c3",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v6wh-96g9-6wx3",
+        "GHSA-vg6x-rcgg-rjx6",
+        "GHSA-x574-m823-4x7w",
+        "GHSA-xcj6-pq6g-qj4x"
+      ]
     },
     {
       "name": "@embeddedchat/react",
@@ -4331,7 +4714,31 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-353f-5xf4-qw67",
+        "GHSA-356w-63v5-8wf4",
+        "GHSA-4r4m-qw57-chr8",
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-64vr-g452-qvp3",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-859w-5945-r5v3",
+        "GHSA-8jhw-289h-jh2g",
+        "GHSA-93m4-6634-74q7",
+        "GHSA-9cwx-2883-4wfx",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-c24v-8rfc-w8vw",
+        "GHSA-c27g-q93r-2cwf",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-g4jq-h2w9-997c",
+        "GHSA-jqfw-vq24-v9c3",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v6wh-96g9-6wx3",
+        "GHSA-vg6x-rcgg-rjx6",
+        "GHSA-x574-m823-4x7w",
+        "GHSA-xcj6-pq6g-qj4x"
+      ]
     },
     {
       "name": "vite-plugin-css-injected-by-js",
@@ -4412,12 +4819,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "@embeddedchat/ui-kit",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40embeddedchat/ui-kit",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 19,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "react",
       "version": "19.0.0",
       "ecosystem": "npm",
       "purl": "pkg:npm/react@19.0.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 19,
+      "line": 20,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4430,7 +4850,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-color@2.19.3",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 20,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4443,7 +4863,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom@19.0.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4456,7 +4876,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-resizable-panels@2.0.20",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4469,7 +4889,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-syntax-highlighter@15.5.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4482,7 +4902,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/babel-preset-css-prop@11.11.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4495,7 +4915,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40vitejs/plugin-react@4.2.1",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4508,7 +4928,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@8.56.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4521,7 +4941,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react@7.34.4",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4534,7 +4954,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react-hooks@4.6.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 30,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4547,7 +4967,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react-refresh@0.4.5",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 31,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4560,12 +4980,34 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vite@5.1.0",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 32,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-356w-63v5-8wf4",
+        "GHSA-4r4m-qw57-chr8",
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-64vr-g452-qvp3",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-859w-5945-r5v3",
+        "GHSA-8jhw-289h-jh2g",
+        "GHSA-93m4-6634-74q7",
+        "GHSA-9cwx-2883-4wfx",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-c27g-q93r-2cwf",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-g4jq-h2w9-997c",
+        "GHSA-jqfw-vq24-v9c3",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v6wh-96g9-6wx3",
+        "GHSA-vg6x-rcgg-rjx6",
+        "GHSA-x574-m823-4x7w",
+        "GHSA-xcj6-pq6g-qj4x"
+      ]
     },
     {
       "name": "zustand",
@@ -4573,7 +5015,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zustand@4.3.8",
       "manifest_file": "packages/layout_editor/package.json",
-      "line": 33,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4591,7 +5033,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/plugin-proposal-private-property-in-object",
@@ -4994,7 +5438,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-analyzer",
@@ -5566,7 +6013,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/eslint-parser",
@@ -5774,7 +6223,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/plugin-proposal-private-property-in-object",
@@ -6320,7 +6771,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-analyzer",
@@ -6411,7 +6865,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f2ph-cmg5-wxc8",
+        "GHSA-px85-f4q5-jh77"
+      ]
     },
     {
       "name": "@embeddedchat/api",
@@ -6632,7 +7089,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hmx5-qpq5-p643"
+      ]
     },
     {
       "name": "zustand",
@@ -6658,7 +7117,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/plugin-proposal-private-property-in-object",
@@ -7204,7 +7665,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-analyzer",
@@ -7308,7 +7772,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f2ph-cmg5-wxc8",
+        "GHSA-px85-f4q5-jh77"
+      ]
     },
     {
       "name": "typescript",
@@ -7407,12 +7874,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/core@7.17.7",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 28,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/plugin-proposal-private-property-in-object",
@@ -7420,7 +7889,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/plugin-proposal-private-property-in-object@7.21.11",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 29,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7433,7 +7902,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-env@7.16.11",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 30,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7446,7 +7915,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-react@7.16.7",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 31,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7459,7 +7928,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/babel-plugin@11.11.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 32,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7472,7 +7941,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40open-wc/building-rollup@3.0.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 33,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7485,7 +7954,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-babel@5.3.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 34,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7498,7 +7967,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-commonjs@21.0.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 35,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7511,7 +7980,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-node-resolve@13.1.3",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 36,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7524,7 +7993,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-replace@5.0.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 37,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7537,7 +8006,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/react@12.1.4",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 38,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7550,7 +8019,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/babel-jest@27.5.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 39,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7563,7 +8032,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/concurrently@7.2.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 40,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7576,7 +8045,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/cross-env@7.0.3",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 41,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7589,7 +8058,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/deepmerge@4.3.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 42,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7602,7 +8071,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@8.30.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 43,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7615,7 +8084,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-config-airbnb@19.0.4",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 44,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7628,7 +8097,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-config-prettier@8.5.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 45,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7641,7 +8110,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-import@2.26.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 46,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7654,7 +8123,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-jest@26.5.3",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 47,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7667,7 +8136,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-jsx-a11y@6.6.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 48,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7680,7 +8149,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-prettier@4.2.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 49,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7693,7 +8162,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react@7.31.11",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 50,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7706,7 +8175,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react-hooks@4.6.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 51,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7719,7 +8188,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-storybook@0.6.12",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 52,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7732,7 +8201,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/identity-obj-proxy@3.0.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 53,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7745,7 +8214,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@27.5.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 54,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7758,7 +8227,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/lint-staged@12.4.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 55,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7771,7 +8240,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/npm-run-all@4.1.5",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 56,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7784,7 +8253,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@2.8.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 57,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7797,7 +8266,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react@19.0.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 58,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7810,7 +8279,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom@19.0.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 59,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7823,7 +8292,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rimraf@5.0.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 60,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7836,12 +8305,15 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup@2.70.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 61,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-gcx4-mw62-g8wm",
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-analyzer",
@@ -7849,7 +8321,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-analyzer@4.0.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 62,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7862,7 +8334,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-dts@6.1.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 63,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7875,7 +8347,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-peer-deps-external@2.2.4",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 64,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7888,7 +8360,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-postcss@4.0.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 65,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7901,7 +8373,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-terser@7.0.2",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 66,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7914,7 +8386,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sass@1.66.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 67,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7927,7 +8399,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/schedule@0.4.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 68,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7940,7 +8412,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.5.3",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 69,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7953,7 +8425,20 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40embeddedchat/markups",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 76,
+      "line": 78,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@embeddedchat/ui-elements",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40embeddedchat/ui-elements",
+      "manifest_file": "packages/ui-kit/package.json",
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7966,7 +8451,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/babel-preset-css-prop@11.11.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 77,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7979,7 +8464,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40emotion/react@11.7.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 78,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7992,12 +8477,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/message-parser@0.31.29",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 79,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6375-pg5j-8wph"
+      ]
     },
     {
       "name": "@rollup/plugin-json",
@@ -8005,7 +8492,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-json@6.0.0",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 80,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8018,7 +8505,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/color@4.2.3",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 81,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8031,7 +8518,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/normalize.css@8.0.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 82,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8044,7 +8531,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prop-types@15.8.1",
       "manifest_file": "packages/ui-kit/package.json",
-      "line": 83,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8052,7 +8539,1516 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-67mh-4wv8-2f99",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.17.19",
+      "installed_version": "0.17.19",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 22
+    },
+    {
+      "id": "GHSA-39q2-94rc-95cp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-55q2-fjhq-7xh7",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-6688-9rhm-gjv2",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-76mc-f452-cxcm",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-c2j3-45gr-mqc4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-c6gr-qvv4-5v3f",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-cj63-jhhr-wcxv",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-cjmm-f4jc-qw8r",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-cmwh-pvxp-8882",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-crv5-9vww-q3g8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-gvmj-g25r-r7wr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-h7mw-gpvr-xq4m",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-h8r8-wccr-v5f2",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-hpcv-96wg-7vj8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-mrv2-3pqr-j5jr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-r47g-fvhr-h676",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-rp9w-3fw7-7cwq",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-v2wj-7wpq-c8vv",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-v8jm-5vwx-cfxm",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-v9jr-rg53-9pgp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-vhxf-7vqr-mrjg",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-vxr8-fq34-vvx9",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-x4vx-rjvf-j5p4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.1.6",
+      "installed_version": "3.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-9965-vmph-33xx",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.15.15",
+      "installed_version": "13.15.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-vghf-hv5q-vc2g",
+      "package": "validator",
+      "purl": "pkg:npm/validator@13.15.15",
+      "installed_version": "13.15.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ai-adapter/package.json",
+      "line": 35
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ai-adapter/package.json",
+      "line": 35
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/api/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/api/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/auth/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@3.23.0",
+      "installed_version": "3.23.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/auth/package.json",
+      "line": 20
+    },
+    {
+      "id": "GHSA-356w-63v5-8wf4",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-4r4m-qw57-chr8",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-64vr-g452-qvp3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-859w-5945-r5v3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-8jhw-289h-jh2g",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-93m4-6634-74q7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-9cwx-2883-4wfx",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-c27g-q93r-2cwf",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-g4jq-h2w9-997c",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-jqfw-vq24-v9c3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-vg6x-rcgg-rjx6",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-x574-m823-4x7w",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-xcj6-pq6g-qj4x",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/e2e-react/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-353f-5xf4-qw67",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-356w-63v5-8wf4",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-4r4m-qw57-chr8",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-64vr-g452-qvp3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-859w-5945-r5v3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-8jhw-289h-jh2g",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-93m4-6634-74q7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-9cwx-2883-4wfx",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-c24v-8rfc-w8vw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-c27g-q93r-2cwf",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-g4jq-h2w9-997c",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-jqfw-vq24-v9c3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-vg6x-rcgg-rjx6",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-x574-m823-4x7w",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-xcj6-pq6g-qj4x",
+      "package": "vite",
+      "purl": "pkg:npm/vite@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/htmlembed/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-356w-63v5-8wf4",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-4r4m-qw57-chr8",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-64vr-g452-qvp3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-859w-5945-r5v3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-8jhw-289h-jh2g",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-93m4-6634-74q7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-9cwx-2883-4wfx",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-c27g-q93r-2cwf",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-g4jq-h2w9-997c",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-jqfw-vq24-v9c3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-vg6x-rcgg-rjx6",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-x574-m823-4x7w",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-xcj6-pq6g-qj4x",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/layout_editor/package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.17.7",
+      "installed_version": "7.17.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/markups/package.json",
+      "line": 28
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/markups/package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/markups/package.json",
+      "line": 59
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.19.3",
+      "installed_version": "7.19.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/react-native/package.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.17.7",
+      "installed_version": "7.17.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/react/package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/react/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/react/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-f2ph-cmg5-wxc8",
+      "package": "storybook",
+      "purl": "pkg:npm/storybook@8.6.18",
+      "installed_version": "8.6.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "packages/react/package.json",
+      "line": 79
+    },
+    {
+      "id": "GHSA-px85-f4q5-jh77",
+      "package": "storybook",
+      "purl": "pkg:npm/storybook@8.6.18",
+      "installed_version": "8.6.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "packages/react/package.json",
+      "line": 79
+    },
+    {
+      "id": "GHSA-hmx5-qpq5-p643",
+      "package": "swiper",
+      "purl": "pkg:npm/swiper@11.1.0",
+      "installed_version": "11.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/react/package.json",
+      "line": 102
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.17.7",
+      "installed_version": "7.17.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-elements/package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-elements/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-elements/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-f2ph-cmg5-wxc8",
+      "package": "storybook",
+      "purl": "pkg:npm/storybook@8.6.18",
+      "installed_version": "8.6.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "packages/ui-elements/package.json",
+      "line": 80
+    },
+    {
+      "id": "GHSA-px85-f4q5-jh77",
+      "package": "storybook",
+      "purl": "pkg:npm/storybook@8.6.18",
+      "installed_version": "8.6.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "packages/ui-elements/package.json",
+      "line": 80
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.17.7",
+      "installed_version": "7.17.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-kit/package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-gcx4-mw62-g8wm",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-kit/package.json",
+      "line": 63
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@2.70.1",
+      "installed_version": "2.70.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/ui-kit/package.json",
+      "line": 63
+    },
+    {
+      "id": "GHSA-6375-pg5j-8wph",
+      "package": "@rocket.chat/message-parser",
+      "purl": "pkg:npm/%40rocket.chat/message-parser@0.31.29",
+      "installed_version": "0.31.29",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/ui-kit/package.json",
+      "line": 82
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -8150,7 +10146,111 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithGenUi -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
       "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithAuthToken -> WithOAuth -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithAuthToken -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithAuthToken -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithGenUi -> WithOAuth -> WithAuthToken -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8189,6 +10289,45 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithAuthToken -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> WithGenUi -> WithAuthToken -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
       "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
@@ -8215,7 +10354,111 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithGenUi -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
       "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithAIAdapter -> WithOAuth -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithAIAdapter -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithOAuth -> Azure_Sky)",
+      "source_component": "Azure_Sky",
+      "target_component": "Default",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithGenUi -> WithOAuth -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8254,7 +10497,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithAIAdapter -> WithGenUi -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8267,7 +10510,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAIAdapter -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithGenUi -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8280,7 +10523,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAIAdapter -> WithAuthToken -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithAuthToken -> WithOAuth -> WithGenUi -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8293,7 +10536,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAuthToken -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8306,7 +10549,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithOAuth -> WithAuthToken -> WithAIAdapter -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8319,7 +10562,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> WithAuthToken -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8332,7 +10575,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8345,7 +10588,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithAuthToken -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8358,7 +10601,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithAuthToken -> WithOAuth -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8371,7 +10614,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithOAuth -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAuthToken -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8384,7 +10627,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> Stormy_Seas -> WithOAuth -> WithAuthToken -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAuthToken -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8397,7 +10640,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAuthToken -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8410,7 +10653,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Stormy_Seas -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAuthToken -> WithOAuth -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8423,7 +10666,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> Stormy_Seas -> WithOAuth -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithAuthToken -> WithOAuth -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8436,7 +10679,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithOAuth -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8449,254 +10692,7 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithAuthToken -> WithOAuth -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> Stormy_Seas -> WithAuthToken -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAIAdapter -> WithOAuth -> WithAuthToken -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithAIAdapter -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> Stormy_Seas -> WithOAuth -> WithAIAdapter -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithAIAdapter -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithAIAdapter -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithAIAdapter -> Stormy_Seas -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithAIAdapter -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithAIAdapter -> WithOAuth -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithOAuth -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithOAuth -> Stormy_Seas -> Azure_Sky)",
-      "source_component": "Azure_Sky",
-      "target_component": "Default",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/react/src/stories/CurveVariantStories/Simplistic.stories.js",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> WithAuthToken -> WithOAuth -> Stormy_Seas -> WithAIAdapter -> Azure_Sky)",
+      "message": "Circular dependency detected between architectural components. (Azure_Sky -> Default -> Pine_Whisper -> Secure_Auth -> Simple -> Stormy_Seas -> WithGenUi -> WithOAuth -> WithAIAdapter -> Azure_Sky)",
       "source_component": "Azure_Sky",
       "target_component": "Default",
       "source_layer": "UI_COMPONENT",
@@ -8709,7 +10705,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.32) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (82.78) exceeds policy threshold (15.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -8722,7 +10718,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (235.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (238.0) exceeds policy threshold (25.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -8735,7 +10731,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (168.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (170.0) exceeds policy threshold (20.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -8844,7 +10840,9 @@
       "path": "packages/ai-adapter",
       "ecosystem": "react_ts_js",
       "manager": "yarn",
-      "internal_dependencies": []
+      "internal_dependencies": [
+        "@embeddedchat/ui-kit"
+      ]
     },
     {
       "name": "@embeddedchat/api",
@@ -8888,7 +10886,8 @@
       "internal_dependencies": [
         "@embeddedchat/ai-adapter",
         "@embeddedchat/markups",
-        "@embeddedchat/ui-elements"
+        "@embeddedchat/ui-elements",
+        "@embeddedchat/ui-kit"
       ]
     },
     {
@@ -8942,7 +10941,8 @@
       "ecosystem": "react_ts_js",
       "manager": "yarn",
       "internal_dependencies": [
-        "@embeddedchat/markups"
+        "@embeddedchat/markups",
+        "@embeddedchat/ui-elements"
       ]
     }
   ],

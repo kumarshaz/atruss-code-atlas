@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 # Repository Architecture Analysis: nextcloud/groupfolders
 
 ## Metadata
-- **SHA**: `3475e3c8f3456e02d186fcd0bfc8ef9fc36a94ad`
+- **SHA**: `38f2e598472ff50c839d3380cdafb1a2a5553111`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 100 entry(ies)
-- **loc**: 37695
+- **loc**: 37719
 - **max_cognitive_complexity**: 6
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 20114
+- **sloc**: 20128
 - **test_file_count**: 160
 
 # Architecture: nextcloud/groupfolders
 
 ## Context
 - **Repository**: `nextcloud/groupfolders`
-- **SHA**: `3475e3c8f3456e02d186fcd0bfc8ef9fc36a94ad`
+- **SHA**: `38f2e598472ff50c839d3380cdafb1a2a5553111`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/groupfolders
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -153,22 +154,33 @@ Showing top 60 representative components out of 243 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.24/100)
-- **Technical Debt Score**: 40.76
-- **Estimated Remediation Effort**: 64.03h
+- **Overall Grade**: `F` (59.14/100)
+- **Technical Debt Score**: 40.86
+- **Estimated Remediation Effort**: 73.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 93.72 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.19%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=999, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.30 | 0.15 | dependencies=1002, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.52, max_cognitive=6, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=1, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 999 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 1002 | **Vulnerabilities**: 9 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/phpunit-sqlite-s3.yml:81` (`MINIO_ROOT_PASSWORD: bWlu***REDACTED***`)
@@ -204,12 +216,13 @@ Showing top 60 representative components out of 243 across 4 module group(s):
 - `@nextcloud/paths` `3.0.0` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
 - `@nextcloud/router` `3.0.1` (npm, `package.json`)
-- ... (+969 more dependencies)
+- ... (+972 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -230,6 +243,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/groupfolders
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/templates
 # Repository Architecture Analysis: appwrite/templates
 
 ## Metadata
-- **SHA**: `d7dba0f5df33380de7c7e3a014a53b690bc20e74`
+- **SHA**: `f7ccd49c1fd1f9f0e86b59a3da5a78b1ddc8200c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for appwrite/templates
 
 ## Context
 - **Repository**: `appwrite/templates`
-- **SHA**: `d7dba0f5df33380de7c7e3a014a53b690bc20e74`
+- **SHA**: `f7ccd49c1fd1f9f0e86b59a3da5a78b1ddc8200c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for appwrite/templates
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — appwrite/templates
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -105,17 +106,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.07/100)
-- **Technical Debt Score**: 33.93
-- **Estimated Remediation Effort**: 32.87h
+- **Overall Grade**: `F` (48.13/100)
+- **Technical Debt Score**: 51.87
+- **Estimated Remediation Effort**: 311.35h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 48.84 | 0.20 | avg_cc=3.54, max_cc=23, duplication=16.92%, dead_code=6 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1449, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.78 | 0.15 | dependencies=1465, outdated=0, vulnerable=65, has_lockfile=True |
 | Maintainability | `D` | 64.00 | 0.15 | avg_cognitive=2.58, max_cognitive=32, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 24.00 | 0.15 | workflows=3, operational_antipatterns=24, parallel_branches=True |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=274, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -126,7 +127,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1449 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1465 | **Vulnerabilities**: 274 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `5.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `PyJWT` `2.10` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g92-w8c5-73pq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42vr-xj54-vc7v`** `PyJWT` `2.10` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42vr-xj54-vc7v`** `pyjwt` `2.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4992-7rv2-5pvq`** `undici` `6.18.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `Appwrite` `0.21.2` (NuGet, `dotnet/starter/StarterTemplate.csproj`)
@@ -159,12 +202,13 @@ graph TD;
 - `algolia/algoliasearch-client-php` `3.4` (composer, `php/sync-with-algolia/composer.json`)
 - `appwrite/appwrite` `10.0` (composer, `php/sync-with-meilisearch/composer.json`)
 - `appwrite/appwrite` `18.0.1` (composer, `php/starter/composer.json`)
-- ... (+1419 more dependencies)
+- ... (+1435 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -189,6 +233,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/templates
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

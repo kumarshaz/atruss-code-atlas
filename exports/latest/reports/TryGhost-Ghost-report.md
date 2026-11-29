@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/Ghost
 # Repository Architecture Analysis: TryGhost/Ghost
 
 ## Metadata
-- **SHA**: `c2617d08d01ccc96ce88f3f8bd99c9383b518a7b`
+- **SHA**: `a6a9ba9806af97a3e4b0e46e6b425d7560b19411`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.37
-- **avg_cyclomatic_complexity**: 4.04
-- **component_count**: 2000
-- **dead_code_count**: 13
-- **dead_code_symbols**: 13 entry(ies)
-- **duplication_pct**: 88.86
+- **avg_cognitive_complexity**: 4.26
+- **avg_cyclomatic_complexity**: 4.0
+- **component_count**: 2085
+- **dead_code_count**: 14
+- **dead_code_symbols**: 14 entry(ies)
+- **duplication_pct**: 88.87
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 7432
+- **files_analyzed**: 7781
 - **fitness_passed**: False
 - **fitness_violation_count**: 58
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1254592
-- **max_cognitive_complexity**: 356
+- **loc**: 1334955
+- **max_cognitive_complexity**: 357
 - **max_cyclomatic_complexity**: 120
-- **sloc**: 1031503
-- **test_file_count**: 2990
+- **sloc**: 1096858
+- **test_file_count**: 3144
 
 # Architecture: TryGhost/Ghost
 
 ## Context
 - **Repository**: `TryGhost/Ghost`
-- **SHA**: `c2617d08d01ccc96ce88f3f8bd99c9383b518a7b`
+- **SHA**: `a6a9ba9806af97a3e4b0e46e6b425d7560b19411`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Ghost
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,35 +49,35 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["TryGhost/Ghost (2000 components)"]):::atlasRoot
-    subgraph sg_dir_0_apps["apps (1068)"]
+    repo_root(["TryGhost/Ghost (2085 components)"]):::atlasRoot
+    subgraph sg_dir_0_clients["clients (1125)"]
       direction TB
-      dir_0_apps["apps (1068)"]:::atlasCategory
-      sub_0_0_shade["shade (557)"]:::atlasWorkflow
-      dir_0_apps --> sub_0_0_shade
-      sub_0_1_admin["admin (378)"]:::atlasWorkflow
-      dir_0_apps --> sub_0_1_admin
+      dir_0_clients["clients (1125)"]:::atlasCategory
+      sub_0_0_shade["shade (586)"]:::atlasWorkflow
+      dir_0_clients --> sub_0_0_shade
+      sub_0_1_admin["admin (404)"]:::atlasWorkflow
+      dir_0_clients --> sub_0_1_admin
       sub_0_2_portal["portal (40)"]:::atlasWorkflow
-      dir_0_apps --> sub_0_2_portal
-      sub_0_more["+7 more submodules (93)"]:::atlasMore
-      dir_0_apps --> sub_0_more
+      dir_0_clients --> sub_0_2_portal
+      sub_0_more["+7 more submodules (95)"]:::atlasMore
+      dir_0_clients --> sub_0_more
     end
-    repo_root --> dir_0_apps
-    subgraph sg_dir_1_ghost["ghost (457)"]
+    repo_root --> dir_0_clients
+    subgraph sg_dir_1_ghost["ghost (480)"]
       direction TB
-      dir_1_ghost["ghost (457)"]:::atlasCategory
-      sub_1_0_core["core (430)"]:::atlasWorkflow
+      dir_1_ghost["ghost (480)"]:::atlasCategory
+      sub_1_0_core["core (442)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_0_core
-      sub_1_1_test["test (26)"]:::atlasWorkflow
+      sub_1_1_test["test (37)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_1_test
       sub_1_2__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_2__module_root_
     end
     repo_root --> dir_1_ghost
-    subgraph sg_dir_2_koenig["koenig (407)"]
+    subgraph sg_dir_2_koenig["koenig (408)"]
       direction TB
-      dir_2_koenig["koenig (407)"]:::atlasCategory
-      sub_2_0_koenig_lexical["koenig-lexical (391)"]:::atlasWorkflow
+      dir_2_koenig["koenig (408)"]:::atlasCategory
+      sub_2_0_koenig_lexical["koenig-lexical (392)"]:::atlasWorkflow
       dir_2_koenig --> sub_2_0_koenig_lexical
       sub_2_1_kg_unsplash_selector["kg-unsplash-selector (5)"]:::atlasWorkflow
       dir_2_koenig --> sub_2_1_kg_unsplash_selector
@@ -86,133 +87,133 @@ graph TD;
       dir_2_koenig --> sub_2_more
     end
     repo_root --> dir_2_koenig
-    subgraph sg_dir_3_e2e["e2e (30)"]
+    subgraph sg_dir_3_e2e["e2e (33)"]
       direction TB
-      dir_3_e2e["e2e (30)"]:::atlasCategory
-      sub_3_0_helpers["helpers (29)"]:::atlasWorkflow
+      dir_3_e2e["e2e (33)"]:::atlasCategory
+      sub_3_0_helpers["helpers (32)"]:::atlasWorkflow
       dir_3_e2e --> sub_3_0_helpers
       sub_3_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_3_e2e --> sub_3_1__module_root_
     end
     repo_root --> dir_3_e2e
-    subgraph sg_dir_4_packages["packages (24)"]
+    subgraph sg_dir_4_packages["packages (25)"]
       direction TB
-      dir_4_packages["packages (24)"]:::atlasCategory
+      dir_4_packages["packages (25)"]:::atlasCategory
       sub_4_0_adapters["adapters (11)"]:::atlasWorkflow
       dir_4_packages --> sub_4_0_adapters
       sub_4_1_limit_service["limit-service (2)"]:::atlasWorkflow
       dir_4_packages --> sub_4_1_limit_service
       sub_4_2__template["_template (1)"]:::atlasWorkflow
       dir_4_packages --> sub_4_2__template
-      sub_4_more["+10 more submodules (10)"]:::atlasMore
+      sub_4_more["+11 more submodules (11)"]:::atlasMore
       dir_4_packages --> sub_4_more
     end
     repo_root --> dir_4_packages
     dir_other_modules["+5 more modules (14)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_0_shade -.->|"1488 deps"| sub_0_1_admin
-    sub_0_1_admin -.->|"523 deps"| sub_1_0_core
-    sub_0_0_shade -.->|"262 deps"| sub_0_2_portal
+    sub_0_0_shade -.->|"1533 deps"| sub_0_1_admin
+    sub_1_1_test -.->|"988 deps"| sub_1_0_core
+    sub_0_1_admin -.->|"545 deps"| sub_1_0_core
+    sub_0_0_shade -.->|"292 deps"| sub_0_2_portal
     sub_1_0_core -.->|"226 deps"| sub_0_1_admin
-    sub_1_1_test -.->|"180 deps"| sub_1_0_core
-    sub_0_0_shade -.->|"179 deps"| sub_0_more
+    sub_0_0_shade -.->|"194 deps"| sub_0_more
     sub_0_0_shade -.->|"144 deps"| sub_2_0_koenig_lexical
     sub_0_2_portal -.->|"66 deps"| sub_0_1_admin
-    sub_1_0_core -.->|"66 deps"| sub_0_more
     sub_0_more -.->|"64 deps"| sub_0_1_admin
+    sub_1_0_core -.->|"64 deps"| sub_0_more
+    sub_0_2_portal -.->|"57 deps"| sub_0_more
     sub_2_0_koenig_lexical -.->|"57 deps"| sub_0_1_admin
-    sub_0_2_portal -.->|"53 deps"| sub_0_more
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 2000 across 10 module group(s):
+Showing top 60 representative components out of 2085 across 10 module group(s):
 
-- **Module `apps`** (1068 components — UI_COMPONENT: 1058, MODULE: 10)
-- **Module `ghost`** (457 components — API_ROUTE: 323, SERVICE: 97, DATA_ACCESS_LAYER: 30)
-- **Module `koenig`** (407 components — UI_COMPONENT: 392, MODULE: 13, SERVICE: 2)
-- **Module `e2e`** (30 components — API_ROUTE: 23, SERVICE: 6, MODULE: 1)
-- **Module `packages`** (24 components — MODULE: 20, SERVICE: 4)
+- **Module `clients`** (1125 components — UI_COMPONENT: 1115, MODULE: 10)
+- **Module `ghost`** (480 components — API_ROUTE: 344, SERVICE: 99, DATA_ACCESS_LAYER: 30)
+- **Module `koenig`** (408 components — UI_COMPONENT: 393, MODULE: 13, SERVICE: 2)
+- **Module `e2e`** (33 components — API_ROUTE: 26, SERVICE: 6, MODULE: 1)
+- **Module `packages`** (25 components — MODULE: 21, SERVICE: 4)
 - **Module `tools`** (9 components — MODULE: 9)
 - **Module `contracts`** (2 components — MODULE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `.github`** (1 components — MODULE: 1)
 - **Module `docker`** (1 components — module: 1)
 
-- **AppDetails** (`apps/admin/src/apps/app-details.tsx`): UI_COMPONENT (deps: ACCOUNT_ACCESS_INTRO, AccessIndicator, AppAuthor, AppBanner, AppIcon, AppNavIcon (+269 more))
-- **AppPage** (`apps/admin/src/apps/app-page.tsx`): UI_COMPONENT (deps: AdminFrame, AppsGate, BillingFrame, CommentsFrame, DELETE_:id, DELETE_:id_dislike (+264 more))
-- **InMemoryClickEventRepository** (`ghost/test/unit/server/services/recommendations/service/recommendation-service.test.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+85 more))
-- **InMemoryRecommendationRepository** (`ghost/test/unit/server/services/recommendations/service/in-memory-recommendation-repository.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+84 more))
-- **CheckoutService** (`ghost/core/server/services/stripe-checkout-config/checkout-service.ts`): SERVICE (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+82 more))
+- **AppPage** (`clients/admin/src/apps/app-page.tsx`): UI_COMPONENT (deps: AdminFrame, AppCanvas, AppFooter, AppOverlay, AppOverlayContext, AppsGate (+282 more))
+- **AppDetails** (`clients/admin/src/apps/app-details.tsx`): UI_COMPONENT (deps: AccessChanges, AccessIndicator, AccessLines, AppAuthor, AppBanner, AppIcon (+280 more))
+- **GET_missing** (`ghost/test/unit/server/api/endpoints/utils/permissions.test.ts`): API_ROUTE (deps: DELETE_:id, DELETE_:id_dislike, DELETE_:id_like, DELETE_db, DELETE_emails_analytics, DELETE_integrations_:id (+265 more))
+- **GET_plain** (`ghost/test/unit/server/api/endpoints/utils/permissions.test.ts`): API_ROUTE (deps: DELETE_:id, DELETE_:id_dislike, DELETE_:id_like, DELETE_db, DELETE_emails_analytics, DELETE_integrations_:id (+265 more))
+- **GET_things_bare** (`ghost/test/unit/server/api/endpoints/utils/permissions.test.ts`): API_ROUTE (deps: DELETE_:id, DELETE_:id_dislike, DELETE_:id_like, DELETE_db, DELETE_emails_analytics, DELETE_integrations_:id (+265 more))
+- **InMemoryClickEventRepository** (`ghost/test/unit/server/services/recommendations/service/recommendation-service.test.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+82 more))
+- **InMemoryRecommendationRepository** (`ghost/test/unit/server/services/recommendations/service/in-memory-recommendation-repository.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+81 more))
+- **CheckoutService** (`ghost/core/server/services/stripe-checkout-config/checkout-service.ts`): SERVICE (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+79 more))
+- **API_endpoints_index** (`ghost/core/server/api/endpoints/index.js`): API_ROUTE (deps: AUTOMATIONS_MASK_ATTRIBUTE, ArchivedListField, AutomationPerformanceStatsSchema, AutomationRunSchema, AutomationRunsResponseSchema, CollectRow (+32 more))
 - **EMAIL_EDITOR_CARD_CONFIG** (`koenig/koenig-lexical/src/components/EmailEditor.tsx`): UI_COMPONENT (deps: BASIC_TRANSFORMERS, BookmarkPlugin, ButtonPlugin, CODE_BLOCK, CUSTOM_TEXT_FORMAT_TRANSFORMERS, CallToActionPlugin (+31 more))
-- **API_endpoints_index** (`ghost/core/server/api/endpoints/index.js`): API_ROUTE (deps: AUTOMATIONS_MASK_ATTRIBUTE, ArchivedListField, AutomationPerformanceStatsSchema, AutomationRunSchema, AutomationRunsResponseSchema, CollectRow (+28 more))
 - **AllDefaultPlugins** (`koenig/koenig-lexical/src/plugins/AllDefaultPlugins.tsx`): UI_COMPONENT (deps: AudioPlugin, BookmarkPlugin, ButtonPlugin, CallToActionPlugin, CalloutPlugin, CardMenuPlugin (+22 more))
-- **CompleteExample** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **FieldsetExample** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **HorizontalOrientation** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **InputField** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **LegendVariants** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **MultipleErrors** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **NestedFieldGroups** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **ResponsiveLayout** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **SelectField** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **SeparatorWithContent** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **TextareaField** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **TitleDescriptionSpacing** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **VerticalOrientation** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **WithFieldContent** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
-- **WithValidationError** (`apps/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField (+20 more))
+- **CompleteExample** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **EditorScreen** (`clients/admin/src/editor/editor-screen.tsx`): UI_COMPONENT (deps: EditorHeaderActions, EditorLoading, EditorSessionCreatedProvider, EditorSessionKeyProvider, EditorStatus, EmailSizeWarning (+19 more))
+- **FieldsetExample** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **HorizontalOrientation** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **InputField** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **LegendVariants** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **MultipleErrors** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **NestedFieldGroups** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **ResponsiveLayout** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **SelectField** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **SeparatorWithContent** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **TextareaField** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **TitleDescriptionSpacing** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **VerticalOrientation** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **WithFieldContent** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
+- **WithValidationError** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+19 more))
 - **API_output_index** (`ghost/core/server/api/endpoints/utils/serializers/output/index.js`): API_ROUTE (deps: AUTOMATIONS_MASK_ATTRIBUTE, ArchivedListField, CollectRow, DEV_BASE, Destination, FacebookCardPreview (+18 more))
-- **Default** (`apps/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+17 more))
-- **HeadingTone** (`apps/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+17 more))
-- **SecondaryAndTruncated** (`apps/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+17 more))
-- **Default** (`apps/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog (+16 more))
-- **HeaderCard** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v2/HeaderCard.tsx`): UI_COMPONENT (deps: Button, ButtonGroupSetting, ColorOptionSetting, ColorPickerSetting, DropdownSetting, EMAIL_CARD_EASE (+16 more))
-- **NestedOverlayEscape** (`apps/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog (+16 more))
-- **PlacementExample** (`apps/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog (+16 more))
-- **ScrollingOverlay** (`apps/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog (+16 more))
-- **SignupCard** (`koenig/koenig-lexical/src/components/ui/cards/SignupCard.tsx`): UI_COMPONENT (deps: ButtonGroupSetting, ColorOptionSetting, ColorPickerSetting, DropdownSetting, EMAIL_CARD_EASE, EmailCardClickedLinks (+15 more))
-- **Default** (`apps/shade/src/components/ui/card.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AutomationCard, AutomationCardHeader, BackButtonStyles, DislikeButton (+13 more))
+- **Default** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+18 more))
+- **HeaderCard** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v2/HeaderCard.tsx`): UI_COMPONENT (deps: Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting, CommentsAnalyticsService (+18 more))
+- **HeadingTone** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+18 more))
+- **SecondaryAndTruncated** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+18 more))
+- **SignupCard** (`koenig/koenig-lexical/src/components/ui/cards/SignupCard.tsx`): UI_COMPONENT (deps: ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting, CommentsAnalyticsService, DropdownSetting (+17 more))
+- **Default** (`clients/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog, DisableCommentingDialog (+15 more))
+- **NestedOverlayEscape** (`clients/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog, DisableCommentingDialog (+15 more))
+- **PlacementExample** (`clients/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog, DisableCommentingDialog (+15 more))
+- **ScrollingOverlay** (`clients/shade/src/components/ui/dialog.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AskAdminDialog, BackButtonStyles, CreateCustomFieldPopover, DirtyConfirmDialog, DisableCommentingDialog (+15 more))
+- **VideoCard** (`koenig/koenig-lexical/src/components/ui/cards/VideoCard.tsx`): UI_COMPONENT (deps: ButtonGroupSetting, CardCaptionEditor, CardSettingsPanel, CardText, ColorOptionSetting, ColorPickerSetting (+14 more))
 - **EditableCards** (`koenig/koenig-lexical/src/components/ui/ToolbarMenu.stories.tsx`): UI_COMPONENT (deps: Add, Bold, Edit, HeadingThree, HeadingTwo, ImgFull (+13 more))
 - **Gallery** (`koenig/koenig-lexical/src/components/ui/ToolbarMenu.stories.tsx`): UI_COMPONENT (deps: Add, Bold, Edit, HeadingThree, HeadingTwo, ImgFull (+13 more))
 - **Image** (`koenig/koenig-lexical/src/components/ui/ToolbarMenu.stories.tsx`): UI_COMPONENT (deps: Add, Bold, Edit, HeadingThree, HeadingTwo, ImgFull (+13 more))
 - **NonEditableCards** (`koenig/koenig-lexical/src/components/ui/ToolbarMenu.stories.tsx`): UI_COMPONENT (deps: Add, Bold, Edit, HeadingThree, HeadingTwo, ImgFull (+13 more))
-- **PopupModal** (`apps/sodo-search/src/components/popup-modal.tsx`): UI_COMPONENT (deps: AdminFrame, AppContext, AppContextProvider, BillingFrame, CircleAnimatedIcon, ClearIcon (+13 more))
-- **Ruled** (`apps/shade/src/components/ui/card.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, AutomationCard, AutomationCardHeader, BackButtonStyles, DislikeButton (+13 more))
-- **Search** (`apps/sodo-search/src/components/popup-modal.tsx`): UI_COMPONENT (deps: AdminFrame, AppContext, AppContextProvider, BillingFrame, CircleAnimatedIcon, ClearIcon (+13 more))
+- **PopupModal** (`clients/sodo-search/src/components/popup-modal.tsx`): UI_COMPONENT (deps: AdminFrame, AppContext, AppContextProvider, BillingFrame, CircleAnimatedIcon, ClearIcon (+13 more))
+- **Search** (`clients/sodo-search/src/components/popup-modal.tsx`): UI_COMPONENT (deps: AdminFrame, AppContext, AppContextProvider, BillingFrame, CircleAnimatedIcon, ClearIcon (+13 more))
 - **Text** (`koenig/koenig-lexical/src/components/ui/ToolbarMenu.stories.tsx`): UI_COMPONENT (deps: Add, Bold, Edit, HeadingThree, HeadingTwo, ImgFull (+13 more))
-- **VideoCard** (`koenig/koenig-lexical/src/components/ui/cards/VideoCard.tsx`): UI_COMPONENT (deps: ButtonGroupSetting, CardCaptionEditor, CardText, ColorOptionSetting, ColorPickerSetting, DropdownSetting (+13 more))
+- **ToggleNodeComponent** (`koenig/koenig-lexical/src/nodes/ToggleNodeComponent.tsx`): UI_COMPONENT (deps: ActionToolbar, CardSettingsPanel, DELETE_CARD_COMMAND, DESELECT_CARD_COMMAND, EDIT_CARD_COMMAND, HIDE_CARD_VISIBILITY_SETTINGS_COMMAND (+13 more))
 - **API_mappers_index** (`ghost/core/server/api/endpoints/utils/serializers/output/mappers/index.js`): API_ROUTE (deps: ArchivedListField, CollectRow, Destination, EditorHeaderActions, IMPLEMENTED_POST_ACTIONS, ListField (+12 more))
-- **ButtonAsChild** (`apps/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
-- **Default** (`apps/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **ButtonAsChild** (`clients/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **Default** (`clients/shade/src/components/ui/card.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AutomationCard, AutomationCardHeader, BackButtonStyles, DislikeButton, EditableEmailCard (+12 more))
+- **Default** (`clients/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **EmailCtaCard** (`koenig/koenig-lexical/src/components/ui/cards/EmailCtaCard.tsx`): UI_COMPONENT (deps: Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting, DropdownSetting (+12 more))
 - **EmailCtaNodeComponent** (`koenig/koenig-lexical/src/nodes/EmailCtaNodeComponent.tsx`): UI_COMPONENT (deps: ActionToolbar, DELETE_CARD_COMMAND, DESELECT_CARD_COMMAND, EDIT_CARD_COMMAND, EmailCtaCard, HIDE_CARD_VISIBILITY_SETTINGS_COMMAND (+12 more))
 - **EmailNodeComponent** (`koenig/koenig-lexical/src/nodes/EmailNodeComponent.tsx`): UI_COMPONENT (deps: ActionToolbar, DELETE_CARD_COMMAND, DESELECT_CARD_COMMAND, EDIT_CARD_COMMAND, EmailCard, HIDE_CARD_VISIBILITY_SETTINGS_COMMAND (+12 more))
-- **External** (`apps/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
-- **InFieldDescription** (`apps/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
-- **InlineInMutedText** (`apps/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
-- **PostSettingsSidebar** (`apps/admin/src/editor/settings/post-settings-sidebar.tsx`): UI_COMPONENT (deps: AccessSection, AuthorsSection, CodeInjectionSection, DeleteSection, EditorFontSection, KeyboardShortcutsSection (+12 more))
-- **ToggleNodeComponent** (`koenig/koenig-lexical/src/nodes/ToggleNodeComponent.tsx`): UI_COMPONENT (deps: ActionToolbar, DELETE_CARD_COMMAND, DESELECT_CARD_COMMAND, EDIT_CARD_COMMAND, HIDE_CARD_VISIBILITY_SETTINGS_COMMAND, INSERT_CARD_COMMAND (+12 more))
-- **Toolbar** (`apps/admin-toolbar/src/components.ts`): UI_COMPONENT (deps: AUTOMATIONS_MASK_ATTRIBUTE, CircleAnimatedIcon, ClearIcon, CompletedGlyph, DEV_BASE, EditorHeaderActions (+12 more))
-- **API_input_index** (`ghost/core/server/api/endpoints/utils/serializers/input/index.js`): API_ROUTE (deps: ArchivedListField, AutomationPerformanceStatsSchema, AutomationRunSchema, AutomationRunsResponseSchema, CollectRow, Destination (+11 more))
-- **Checked** (`apps/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton (+11 more))
-- **Controlled** (`apps/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton (+11 more))
-- **Default** (`apps/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton (+11 more))
-- **Disabled** (`apps/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton (+11 more))
-- **DisabledChecked** (`apps/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AppPinButton, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton (+11 more))
+- **External** (`clients/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **HEADER_COLORS** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v1/HeaderCard.tsx`): UI_COMPONENT (deps: BackgroundImagePicker, Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting (+12 more))
+- **HEADER_TEXT_COLORS** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v1/HeaderCard.tsx`): UI_COMPONENT (deps: BackgroundImagePicker, Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting (+12 more))
+- **HeaderCard** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v1/HeaderCard.tsx`): UI_COMPONENT (deps: BackgroundImagePicker, Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting (+12 more))
+- **InFieldDescription** (`clients/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **InlineInMutedText** (`clients/shade/src/components/ui/link.stories.tsx`): UI_COMPONENT (deps: AdminLink, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField, ButtonStyleField (+12 more))
+- **LinkInputWithSearch** (`koenig/koenig-lexical/src/components/ui/LinkInputWithSearch.tsx`): UI_COMPONENT (deps: CommentsAnalyticsService, EMAIL_CARD_EASE, EmailCardClickedLinks, EmailCardCollapse, EmailCardMetrics, INPUT_CLASSES (+12 more))
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (30.67/100)
-- **Technical Debt Score**: 69.33
-- **Estimated Remediation Effort**: 303.85h
+- **Overall Grade**: `F` (29.66/100)
+- **Technical Debt Score**: 70.34
+- **Estimated Remediation Effort**: 1652.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 25.84 | 0.20 | avg_cc=4.04, max_cc=120, duplication=88.86%, dead_code=13 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1372, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=4.37, max_cognitive=356, fitness_violations=58, oversized_files=23 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=75, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=19 |
+| Code Quality | `F` | 26.00 | 0.20 | avg_cc=4.00, max_cc=120, duplication=88.87%, dead_code=14 |
+| Dependency Health | `A` | 93.09 | 0.15 | dependencies=1389, outdated=0, vulnerable=192, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=4.26, max_cognitive=357, fitness_violations=58, oversized_files=22 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=76, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1348, secrets=0, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -260,20 +261,20 @@ Showing top 60 representative components out of 2000 across 10 module group(s):
 - ... (+18 more fitness violations)
 
 ### Workspace Packages
-- **@tryghost/activitypub** (`apps/activitypub`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @tryghost/admin-x-framework, @tryghost/shade`
-- **@tryghost/admin** (`apps/admin`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-eslint-react, @internal/cfg-test-workers, @tryghost/activitypub, @tryghost/admin-x-framework, @tryghost/app-contracts, @tryghost/app-sdk, @tryghost/checkout, @tryghost/i18n, @tryghost/kg-clean-basic-html, @tryghost/kg-converters, @tryghost/kg-unsplash-selector, @tryghost/koenig-lexical, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/shade, @tryghost/test-data`
-- **@tryghost/admin-toolbar** (`apps/admin-toolbar`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app`
-- **@tryghost/admin-x-framework** (`apps/admin-x-framework`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @tryghost/adapter-base-upgrade, @tryghost/app-contracts, @tryghost/checkout, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/shade`
-- **@tryghost/announcement-bar** (`apps/announcement-bar`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app`
-- **@tryghost/comments-ui** (`apps/comments-ui`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-typescript, @internal/cfg-vite-public-app, @tryghost/i18n`
-- **@tryghost/portal** (`apps/portal`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app, @tryghost/checkout, @tryghost/i18n, @tryghost/metafield-types`
-- **@tryghost/shade** (`apps/shade`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react`
-- **@tryghost/signup-form** (`apps/signup-form`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-typescript, @internal/cfg-vite-public-app, @tryghost/i18n`
-- **@tryghost/sodo-search** (`apps/sodo-search`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app, @tryghost/i18n`
+- **@tryghost/activitypub** (`clients/activitypub`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @tryghost/admin-x-framework, @tryghost/shade`
+- **@tryghost/admin** (`clients/admin`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-eslint-react, @internal/cfg-test-workers, @tryghost/activitypub, @tryghost/admin-x-framework, @tryghost/app-contracts, @tryghost/app-sdk, @tryghost/checkout, @tryghost/i18n, @tryghost/kg-clean-basic-html, @tryghost/kg-converters, @tryghost/kg-unsplash-selector, @tryghost/koenig-lexical, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/shade, @tryghost/test-data`
+- **@tryghost/admin-toolbar** (`clients/admin-toolbar`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app`
+- **@tryghost/admin-x-framework** (`clients/admin-x-framework`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @tryghost/adapter-base-upgrade, @tryghost/app-contracts, @tryghost/checkout, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/shade`
+- **@tryghost/announcement-bar** (`clients/announcement-bar`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app`
+- **@tryghost/comments-ui** (`clients/comments-ui`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-typescript, @internal/cfg-vite-public-app, @tryghost/i18n`
+- **@tryghost/portal** (`clients/portal`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app, @tryghost/checkout, @tryghost/i18n, @tryghost/metafield-types`
+- **@tryghost/shade** (`clients/shade`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react`
+- **@tryghost/signup-form** (`clients/signup-form`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-typescript, @internal/cfg-vite-public-app, @tryghost/i18n`
+- **@tryghost/sodo-search** (`clients/sodo-search`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint-react, @internal/cfg-vite-public-app, @tryghost/i18n`
 - **@tryghost/app-contracts** (`contracts/app-contracts`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
 - **@tryghost/metafield-types** (`contracts/metafield-types`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
 - **@tryghost/e2e** (`e2e`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-test-workers, @tryghost/adapter-base-upgrade, @tryghost/app-sdk, @tryghost/checkout, @tryghost/metafield-types, @tryghost/test-data`
-- **ghost** (`ghost`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-test-workers, @tryghost/adapter-base-cache, @tryghost/adapter-base-jobs, @tryghost/adapter-base-redirects, @tryghost/adapter-base-route-settings, @tryghost/adapter-base-scheduling, @tryghost/adapter-base-sso, @tryghost/adapter-base-upgrade, @tryghost/admin-api-schema, @tryghost/api-framework, @tryghost/app-contracts, @tryghost/checkout, @tryghost/i18n, @tryghost/image-transform, @tryghost/kg-card-factory, @tryghost/kg-converters, @tryghost/kg-default-cards, @tryghost/kg-default-nodes, @tryghost/kg-html-to-lexical, @tryghost/kg-lexical-html-renderer, @tryghost/kg-markdown-html-renderer, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/parse-email-address, ghost-storage-base`
+- **ghost** (`ghost`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-test-workers, @tryghost/adapter-base-cache, @tryghost/adapter-base-jobs, @tryghost/adapter-base-redirects, @tryghost/adapter-base-route-settings, @tryghost/adapter-base-scheduling, @tryghost/adapter-base-sso, @tryghost/adapter-base-upgrade, @tryghost/admin-api-schema, @tryghost/api-framework, @tryghost/app-contracts, @tryghost/checkout, @tryghost/domain-events, @tryghost/i18n, @tryghost/image-transform, @tryghost/kg-card-factory, @tryghost/kg-converters, @tryghost/kg-default-cards, @tryghost/kg-default-nodes, @tryghost/kg-html-to-lexical, @tryghost/kg-lexical-html-renderer, @tryghost/kg-markdown-html-renderer, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/parse-email-address, ghost-storage-base`
 - **@tryghost/kg-card-factory** (`koenig/kg-card-factory`, react_ts_js, pnpm)
 - **@tryghost/kg-clean-basic-html** (`koenig/kg-clean-basic-html`, react_ts_js, pnpm)
 - **@tryghost/kg-converters** (`koenig/kg-converters`, react_ts_js, pnpm)
@@ -299,67 +300,110 @@ Showing top 60 representative components out of 2000 across 10 module group(s):
 - **@tryghost/api-framework** (`packages/api-framework`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
 - **@tryghost/app-sdk** (`packages/app-sdk`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest, @tryghost/app-contracts`
 - **@tryghost/checkout** (`packages/checkout`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest, @tryghost/metafield-types`
-- **@tryghost/i18n** (`packages/i18n`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
+- **@tryghost/domain-events** (`packages/domain-events`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1372 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1389 | **Vulnerabilities**: 1348 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2234-fmw7-43wr`** `hono` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gcr-mfcq-wcc3`** `hono` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2vg6-77g8-24mp`** `better-auth` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2x7j-588g-ccc2`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2x7j-588g-ccc2`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@anthropic-ai/sdk` `0.137.0` (npm, `.github/scripts/i18n-review/package-lock.json`)
 - `@anthropic-ai/sdk` `0.137.0` (npm, `.github/scripts/i18n-review/package.json`)
 - `@aws-sdk/client-s3` `3.1161.0` (npm, `ghost/package.json`)
+- `@better-auth/core` `*` (npm, `ghost/package.json`)
+- `@better-auth/oauth-provider` `*` (npm, `ghost/package.json`)
 - `@better-auth/test-utils` `*` (npm, `ghost/package.json`)
 - `@breejs/later` `*` (npm, `ghost/package.json`)
 - `@codemirror/autocomplete` `*` (npm, `koenig/koenig-lexical/package.json`)
 - `@codemirror/commands` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@codemirror/lang-css` `*` (npm, `apps/admin/package.json`)
+- `@codemirror/lang-css` `*` (npm, `clients/admin/package.json`)
 - `@codemirror/lang-css` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@codemirror/lang-html` `*` (npm, `apps/admin/package.json`)
+- `@codemirror/lang-html` `*` (npm, `clients/admin/package.json`)
 - `@codemirror/lang-html` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@codemirror/lang-javascript` `*` (npm, `apps/admin/package.json`)
+- `@codemirror/lang-javascript` `*` (npm, `clients/admin/package.json`)
 - `@codemirror/lang-javascript` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@codemirror/lang-json` `*` (npm, `apps/admin/package.json`)
-- `@codemirror/lang-markdown` `*` (npm, `apps/admin/package.json`)
-- `@codemirror/lang-yaml` `*` (npm, `apps/admin/package.json`)
+- `@codemirror/lang-json` `*` (npm, `clients/admin/package.json`)
+- `@codemirror/lang-markdown` `*` (npm, `clients/admin/package.json`)
+- `@codemirror/lang-yaml` `*` (npm, `clients/admin/package.json`)
 - `@codemirror/language` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@codemirror/search` `*` (npm, `apps/admin/package.json`)
-- `@codemirror/state` `*` (npm, `apps/admin/package.json`)
-- `@codemirror/state` `*` (npm, `apps/shade/package.json`)
-- `@codemirror/theme-one-dark` `*` (npm, `apps/admin/package.json`)
+- `@codemirror/search` `*` (npm, `clients/admin/package.json`)
+- `@codemirror/state` `*` (npm, `clients/admin/package.json`)
+- `@codemirror/state` `*` (npm, `clients/shade/package.json`)
+- `@codemirror/theme-one-dark` `*` (npm, `clients/admin/package.json`)
 - `@codemirror/view` `*` (npm, `koenig/koenig-lexical/package.json`)
-- `@dnd-kit/core` `*` (npm, `apps/admin/package.json`)
-- `@dnd-kit/core` `*` (npm, `apps/shade/package.json`)
-- `@dnd-kit/sortable` `*` (npm, `apps/admin/package.json`)
-- `@dnd-kit/sortable` `*` (npm, `apps/shade/package.json`)
-- `@dnd-kit/utilities` `*` (npm, `apps/admin/package.json`)
-- `@dnd-kit/utilities` `*` (npm, `apps/shade/package.json`)
-- `@doist/react-interpolate` `2.2.4` (npm, `apps/comments-ui/package.json`)
-- `@doist/react-interpolate` `2.2.4` (npm, `apps/portal/package.json`)
-- ... (+1342 more dependencies)
+- `@dnd-kit/core` `*` (npm, `clients/admin/package.json`)
+- `@dnd-kit/core` `*` (npm, `clients/shade/package.json`)
+- `@dnd-kit/sortable` `*` (npm, `clients/admin/package.json`)
+- `@dnd-kit/sortable` `*` (npm, `clients/shade/package.json`)
+- `@dnd-kit/utilities` `*` (npm, `clients/admin/package.json`)
+- `@dnd-kit/utilities` `*` (npm, `clients/shade/package.json`)
+- ... (+1359 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_scripts_i18n_review[".github/scripts/i18n-review"]:::atlasCategory
-        mod_apps_admin["apps/admin"]:::atlasCategory
-        mod_apps_admin_toolbar["apps/admin-toolbar"]:::atlasCategory
-        mod_apps_admin_toolbar_test["apps/admin-toolbar/test"]:::atlasCategory
-        mod_apps_announcement_bar["apps/announcement-bar"]:::atlasCategory
-        mod_apps_announcement_bar_test["apps/announcement-bar/test"]:::atlasCategory
-        mod_apps_comments_ui["apps/comments-ui"]:::atlasCategory
-        mod_apps_portal["apps/portal"]:::atlasCategory
-        mod_apps_shade["apps/shade"]:::atlasCategory
-        mod_apps_signup_form["apps/signup-form"]:::atlasCategory
-        mod_apps_sodo_search["apps/sodo-search"]:::atlasCategory
-        mod_apps_sodo_search_test["apps/sodo-search/test"]:::atlasCategory
-        mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5["c4c5c378-0bed-4b3a-a75f-c1f274362df5"]:::atlasCategory
+        mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242["8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242"]:::atlasCategory
+        mod_clients_admin["clients/admin"]:::atlasCategory
+        mod_clients_admin_toolbar["clients/admin-toolbar"]:::atlasCategory
+        mod_clients_admin_toolbar_test["clients/admin-toolbar/test"]:::atlasCategory
+        mod_clients_announcement_bar["clients/announcement-bar"]:::atlasCategory
+        mod_clients_announcement_bar_test["clients/announcement-bar/test"]:::atlasCategory
+        mod_clients_comments_ui["clients/comments-ui"]:::atlasCategory
+        mod_clients_portal["clients/portal"]:::atlasCategory
+        mod_clients_shade["clients/shade"]:::atlasCategory
+        mod_clients_signup_form["clients/signup-form"]:::atlasCategory
+        mod_clients_sodo_search["clients/sodo-search"]:::atlasCategory
+        mod_clients_sodo_search_test["clients/sodo-search/test"]:::atlasCategory
         mod_contracts_app_contracts_test["contracts/app-contracts/test"]:::atlasCategory
         mod_contracts_metafield_types_test["contracts/metafield-types/test"]:::atlasCategory
         mod_docker_dev_gateway["docker/dev-gateway"]:::atlasCategory
@@ -388,6 +432,7 @@ flowchart LR
         mod_packages_api_framework_test["packages/api-framework/test"]:::atlasCategory
         mod_packages_app_sdk_test["packages/app-sdk/test"]:::atlasCategory
         mod_packages_checkout_test["packages/checkout/test"]:::atlasCategory
+        mod_packages_domain_events_test["packages/domain-events/test"]:::atlasCategory
         mod_packages_i18n["packages/i18n"]:::atlasCategory
         mod_packages_i18n_test["packages/i18n/test"]:::atlasCategory
         mod_packages_image_transform_test["packages/image-transform/test"]:::atlasCategory
@@ -412,6 +457,7 @@ flowchart LR
         job_ci_yml_job_acceptance_tests["ci.yml#job_acceptance-tests"]:::atlasJob
         job_ci_yml_job_app_version_bump_check["ci.yml#job_app_version_bump_check"]:::atlasJob
         job_ci_yml_job_apps_acceptance_tests["ci.yml#job_apps_acceptance-tests"]:::atlasJob
+        job_ci_yml_job_better_auth_tests["ci.yml#job_better-auth-tests"]:::atlasJob
         job_ci_yml_job_build_admin["ci.yml#job_build_admin"]:::atlasJob
         job_ci_yml_job_build_e2e_public_apps["ci.yml#job_build_e2e_public_apps"]:::atlasJob
         job_ci_yml_job_docker["ci.yml#job_docker"]:::atlasJob
@@ -466,42 +512,42 @@ flowchart LR
     job_publish_packages_yml_publish -->|DEPLOYS_TO| env_npm_release
     mod__github_scripts_i18n_review -->|BUILT_BY| job_i18n_review_checks_yml_check
     mod__github_scripts_i18n_review -->|BUILT_BY| job_translation_review_yml_review
-    mod_apps_admin -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
-    mod_apps_admin -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_admin -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
-    mod_apps_admin -->|PACKAGED_BY| art_Dockerfile_production
-    mod_apps_admin -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_admin_toolbar -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_admin_toolbar -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_admin_toolbar_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
-    mod_apps_admin_toolbar_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
-    mod_apps_admin_toolbar_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_admin_toolbar_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_apps_announcement_bar -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_announcement_bar -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_announcement_bar_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
-    mod_apps_announcement_bar_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
-    mod_apps_announcement_bar_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_announcement_bar_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_apps_comments_ui -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_comments_ui -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_portal -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_portal -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_shade -->|BUILT_BY| job_shade_docs_yml_build
-    mod_apps_signup_form -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_signup_form -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_sodo_search -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
-    mod_apps_sodo_search -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_sodo_search_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
-    mod_apps_sodo_search_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
-    mod_apps_sodo_search_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
-    mod_apps_sodo_search_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|BUILT_BY| job_ci_yml_job_docker
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|BUILT_BY| job_docker_nightly_yml_build
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
-    mod_c4c5c378_0bed_4b3a_a75f_c1f274362df5 -->|PACKAGED_BY| art_Dockerfile_production
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|BUILT_BY| job_ci_yml_job_docker
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|BUILT_BY| job_docker_nightly_yml_build
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
+    mod_8b5b1c1a_1e0b_4c4b_9d5b_ee5c4bb62242 -->|PACKAGED_BY| art_Dockerfile_production
+    mod_clients_admin -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_clients_admin -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_admin -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
+    mod_clients_admin -->|PACKAGED_BY| art_Dockerfile_production
+    mod_clients_admin -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_admin_toolbar -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_admin_toolbar -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_admin_toolbar_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
+    mod_clients_admin_toolbar_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
+    mod_clients_admin_toolbar_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_admin_toolbar_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
+    mod_clients_announcement_bar -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_announcement_bar -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_announcement_bar_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
+    mod_clients_announcement_bar_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
+    mod_clients_announcement_bar_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_announcement_bar_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
+    mod_clients_comments_ui -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_comments_ui -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_portal -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_portal -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_shade -->|BUILT_BY| job_shade_docs_yml_build
+    mod_clients_signup_form -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_signup_form -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_sodo_search -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_clients_sodo_search -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_sodo_search_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
+    mod_clients_sodo_search_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
+    mod_clients_sodo_search_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_clients_sodo_search_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
     mod_contracts_app_contracts_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_contracts_app_contracts_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_contracts_app_contracts_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
@@ -523,6 +569,7 @@ flowchart LR
     mod_docker_tb_cli -->|BUILT_BY| job_ci_yml_job_e2e_tests
     mod_docker_tb_cli -->|PACKAGED_BY| art_docker_tb_cli_Dockerfile
     mod_e2e -->|BUILT_BY| job_ci_yml_job_acceptance_tests
+    mod_e2e -->|BUILT_BY| job_ci_yml_job_better_auth_tests
     mod_e2e -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
     mod_e2e -->|BUILT_BY| job_ci_yml_job_docker
     mod_e2e -->|BUILT_BY| job_ci_yml_job_e2e_tests
@@ -539,6 +586,7 @@ flowchart LR
     mod_e2e -->|PACKAGED_BY| art_e2e_Dockerfile_runner
     mod_ghost -->|BUILT_BY| job_ci_yml_job_acceptance_tests
     mod_ghost -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_ghost -->|BUILT_BY| job_ci_yml_job_better_auth_tests
     mod_ghost -->|BUILT_BY| job_ci_yml_job_build_admin
     mod_ghost -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
     mod_ghost -->|BUILT_BY| job_ci_yml_job_docker
@@ -642,6 +690,10 @@ flowchart LR
     mod_packages_checkout_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_packages_checkout_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
     mod_packages_checkout_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
+    mod_packages_domain_events_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
+    mod_packages_domain_events_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
+    mod_packages_domain_events_test -->|PACKAGED_BY| art_e2e_Dockerfile_e2e
+    mod_packages_domain_events_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
     mod_packages_i18n -->|PACKAGED_BY| art_Dockerfile_production
     mod_packages_i18n_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_packages_i18n_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
@@ -708,44 +760,45 @@ flowchart LR
 - `publish-packages.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-release` (environment)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `i18n-review-checks.yml#check` (ci_job)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `translation-review.yml#review` (ci_job)
-- `apps/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_apps_acceptance-tests` (ci_job)
-- `apps/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_upload_sourcemaps` (ci_job)
-- `apps/admin` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `apps/admin` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/admin-toolbar` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/admin-toolbar` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `apps/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `apps/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
-- `apps/announcement-bar` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/announcement-bar` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `apps/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `apps/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
-- `apps/comments-ui` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/comments-ui` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/portal` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/portal` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/shade` (code_module) --[BUILT_BY]--> `shade-docs.yml#build` (ci_job)
-- `apps/signup-form` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/signup-form` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/sodo-search` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
-- `apps/sodo-search` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/sodo-search/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `apps/sodo-search/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `apps/sodo-search/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
-- `apps/sodo-search/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
-- `c4c5c378-0bed-4b3a-a75f-c1f274362df5` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
-- `c4c5c378-0bed-4b3a-a75f-c1f274362df5` (code_module) --[BUILT_BY]--> `ci.yml#job_e2e_tests` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[BUILT_BY]--> `ci.yml#job_e2e_tests` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[BUILT_BY]--> `docker-nightly.yml#build` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[DEPLOYED_BY]--> `e2e-runner-image.yml#publish` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[DEPLOYED_BY]--> `publish-tb-cli.yml#publish` (ci_job)
+- `8b5b1c1a-1e0b-4c4b-9d5b-ee5c4bb62242` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
+- `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_apps_acceptance-tests` (ci_job)
+- `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_upload_sourcemaps` (ci_job)
+- `clients/admin` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
+- `clients/admin` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/admin-toolbar` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/admin-toolbar` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
+- `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
+- `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
+- `clients/announcement-bar` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/announcement-bar` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
+- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
+- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
+- `clients/comments-ui` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/comments-ui` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/portal` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/portal` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/shade` (code_module) --[BUILT_BY]--> `shade-docs.yml#build` (ci_job)
+- `clients/signup-form` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/signup-form` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
+- `clients/sodo-search` (code_module) --[BUILT_BY]--> `ci.yml#job_build_e2e_public_apps` (ci_job)
+- `clients/sodo-search` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.e2e` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Ghost
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -815,9 +868,9 @@ graph TD;
     end
     pipeline_root --> wf_15_Release
   end
-  subgraph sg_grp_2_CI___Verification["CI & Verification (6 workflows · 43 jobs)"]
+  subgraph sg_grp_2_CI___Verification["CI & Verification (6 workflows · 45 jobs)"]
     direction TB
-    subgraph sg_wf_0_CI["CI (34 jobs)"]
+    subgraph sg_wf_0_CI["CI (36 jobs)"]
       direction TB
       wf_0_CI(["Trigger: CI"]):::atlasWorkflow
       job_0_job_setup["job_setup"]:::atlasJob

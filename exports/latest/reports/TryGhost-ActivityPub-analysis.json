@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/ActivityPub",
-  "sha": "6a28ff8930161f1b755d218766acbc340a9436cc",
+  "sha": "b939a6aeb7a6e203844c95384766ba7dddfaff95",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 293,
-    "loc": 75070,
-    "sloc": 60997,
-    "component_count": 66,
-    "avg_cyclomatic_complexity": 3.27,
+    "files_analyzed": 304,
+    "loc": 79683,
+    "sloc": 64605,
+    "component_count": 69,
+    "avg_cyclomatic_complexity": 3.22,
     "max_cyclomatic_complexity": 44,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.51,
+    "avg_cognitive_complexity": 2.48,
     "max_cognitive_complexity": 90,
-    "duplication_pct": 91.23,
+    "duplication_pct": 91.09,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -24,15 +24,15 @@
     "file_complexities": [
       {
         "file": "src/dispatchers.ts",
-        "loc": 1360,
-        "cyclomatic": 155,
-        "cognitive": 240
+        "loc": 1396,
+        "cyclomatic": 160,
+        "cognitive": 249
       },
       {
         "file": "src/http/api/views/account.posts.view.ts",
-        "loc": 897,
-        "cyclomatic": 99,
-        "cognitive": 129
+        "loc": 923,
+        "cyclomatic": 100,
+        "cognitive": 133
       },
       {
         "file": "src/account/account.service.ts",
@@ -53,6 +53,12 @@
         "cognitive": 82
       },
       {
+        "file": "src/integration/bluesky.service.ts",
+        "loc": 1053,
+        "cyclomatic": 82,
+        "cognitive": 81
+      },
+      {
         "file": "jobs/reconcile-account-topics/lib/AccountTopicReconciler.ts",
         "loc": 515,
         "cyclomatic": 63,
@@ -65,15 +71,15 @@
         "cognitive": 75
       },
       {
-        "file": "src/mq/gcloud-pubsub-push/mq.ts",
-        "loc": 625,
-        "cyclomatic": 48,
-        "cognitive": 60
+        "file": "src/http/middleware/role-guard.ts",
+        "loc": 436,
+        "cyclomatic": 43,
+        "cognitive": 63
       },
       {
-        "file": "src/http/middleware/role-guard.ts",
-        "loc": 420,
-        "cyclomatic": 41,
+        "file": "src/mq/gcloud-pubsub-push/mq.ts",
+        "loc": 669,
+        "cyclomatic": 48,
         "cognitive": 60
       },
       {
@@ -114,9 +120,9 @@
       },
       {
         "file": "src/http/api/views/account.view.ts",
-        "loc": 456,
-        "cyclomatic": 50,
-        "cognitive": 35
+        "loc": 467,
+        "cyclomatic": 51,
+        "cognitive": 36
       },
       {
         "file": "src/mq/gcloud-pubsub-push/error-utils.ts",
@@ -126,13 +132,13 @@
       },
       {
         "file": "src/feed/feed.service.ts",
-        "loc": 700,
+        "loc": 706,
         "cyclomatic": 32,
         "cognitive": 35
       },
       {
         "file": "src/configuration/registrations.ts",
-        "loc": 620,
+        "loc": 638,
         "cyclomatic": 30,
         "cognitive": 31
       },
@@ -150,7 +156,7 @@
       },
       {
         "file": "src/notification/notification.service.ts",
-        "loc": 538,
+        "loc": 540,
         "cyclomatic": 28,
         "cognitive": 27
       },
@@ -162,15 +168,9 @@
       },
       {
         "file": "src/account/utils.ts",
-        "loc": 137,
-        "cyclomatic": 46,
-        "cognitive": 24
-      },
-      {
-        "file": "src/http/api/like.controller.ts",
-        "loc": 281,
-        "cyclomatic": 21,
-        "cognitive": 23
+        "loc": 161,
+        "cyclomatic": 49,
+        "cognitive": 25
       }
     ],
     "import_edges": [
@@ -466,6 +466,11 @@
       },
       {
         "source_file": "features/step_definitions/follow_steps.js",
+        "target_symbol": "request",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "features/step_definitions/follow_steps.js",
         "target_symbol": "waitForFollowerToBeAdded",
         "confidence": 1.0
       },
@@ -477,6 +482,11 @@
       {
         "source_file": "features/step_definitions/follow_steps.js",
         "target_symbol": "waitForFollowingToBeAdded",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "features/step_definitions/follow_steps.js",
+        "target_symbol": "waitForRequest",
         "confidence": 1.0
       },
       {
@@ -663,19 +673,9 @@
         "source_file": "features/step_definitions/jwks_cache_steps.js",
         "target_symbol": "After",
         "confidence": 0.8
-      },
-      {
-        "source_file": "features/step_definitions/jwks_cache_steps.js",
-        "target_symbol": "Given",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "features/step_definitions/jwks_cache_steps.js",
-        "target_symbol": "When",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 121,
+    "test_file_count": 126,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1203,7 +1203,6 @@
           "secrets": "inherit"
         },
         "test": {
-          "needs": "build",
           "permissions": {
             "contents": "read"
           },
@@ -1273,7 +1272,7 @@
           "if": "always()",
           "steps": [
             {
-              "uses": "tryghost/actions/actions/slack-build@516d65b026aa7b540df44e83a5c0de29dd682af5",
+              "uses": "tryghost/actions/actions/slack-build@fba0696d9d263d21a6d684f1532eeecb8492f724",
               "if": "contains(needs.*.result, 'failure') && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "failure"
@@ -1299,9 +1298,7 @@
           "name": "test",
           "runner": "unspecified",
           "steps_count": 0,
-          "needs": [
-            "build"
-          ],
+          "needs": [],
           "environment": null
         },
         {
@@ -1352,17 +1349,12 @@
       ],
       "dag_metrics": {
         "node_count": 6,
-        "edge_count": 10,
+        "edge_count": 9,
         "is_valid_dag": true,
         "max_depth": 3
       },
       "findings": [
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'push' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'deploy-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'slack-notify' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -1373,64 +1365,9 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cicd.yml",
-          "start_line": 58,
-          "end_line": 65,
+          "start_line": 57,
+          "end_line": 64,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 26,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 34,
-          "end_line": 40,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 42,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 58,
-          "end_line": 65,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cicd.yml",
-          "start_line": 67,
-          "end_line": 76,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1439,8 +1376,8 @@
           "message": "Job 'slack-notify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cicd.yml",
-          "start_line": 78,
-          "end_line": 89,
+          "start_line": 77,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1481,25 +1418,24 @@
           "build": 0.0,
           "deploy": 0.0,
           "deploy-pr": 0.0,
-          "push": 0.05,
+          "push": 0.1,
           "slack-notify": 0.0,
-          "test": 0.05
+          "test": 0.0
         },
         "pagerank": {
-          "build": 0.09524,
-          "deploy": 0.164501,
-          "deploy-pr": 0.164501,
-          "push": 0.122224,
-          "slack-notify": 0.33131,
-          "test": 0.122224
+          "build": 0.096663,
+          "deploy": 0.163078,
+          "deploy-pr": 0.163078,
+          "push": 0.137744,
+          "slack-notify": 0.342775,
+          "test": 0.096663
         },
         "downstream_impact": {
           "build": [
             "deploy",
             "deploy-pr",
             "push",
-            "slack-notify",
-            "test"
+            "slack-notify"
           ],
           "deploy": [
             "slack-notify"
@@ -1520,12 +1456,12 @@
         "critical_nodes": [
           "slack-notify",
           "push",
-          "test",
           "deploy",
           "deploy-pr",
-          "build"
+          "build",
+          "test"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 4
       }
     },
     {
@@ -2490,7 +2426,7 @@
             {
               "name": "Get GitHub App token",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ secrets.TRYGHOST_RENOVATE_APP_ID }}",
                 "private-key": "${{ secrets.TRYGHOST_RENOVATE_APP_PRIVATE_KEY }}",
@@ -2500,7 +2436,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@266fef21329c44765ad42f9dea1f01f5d2d91084",
+              "uses": "renovatebot/github-action@1376d90bcd3a4d4e7393ae762eea56ac684aee38",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}"
               },
@@ -2571,67 +2507,54 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "name": "Download ActivityPub image",
-              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-              "with": {
-                "name": "activitypub-amd64",
-                "path": "/tmp"
-              }
-            },
-            {
-              "name": "Download Migrations image",
-              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-              "with": {
-                "name": "activitypub-migrations-amd64",
-                "path": "/tmp"
-              }
-            },
-            {
-              "name": "Load Docker images",
-              "run": "docker load < /tmp/activitypub-amd64.tar\ndocker load < /tmp/activitypub-migrations-amd64.tar\n"
+              "name": "Prepare test environment",
+              "run": "docker compose build activitypub-testing migrate-testing fake-gcs &\nbuild=$!\ndocker compose pull --quiet redis-testing pubsub-testing &\npull=$!\ndocker compose up -d mysql-testing\nwait $build\nwait $pull\n"
             },
             {
               "name": "Run Tests",
-              "run": "docker compose run --rm migrate-testing up && pnpm test:all"
+              "run": "pnpm test:all"
             }
           ]
         },
-        "e2e": {
-          "name": "E2E",
+        "e2e-shard": {
+          "name": "E2E (${{ matrix.shard }}/3)",
           "runs-on": "ubuntu-latest",
           "if": "${{ !inputs.skip-tests }}",
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "shard": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
           "steps": [
             {
               "name": "Checkout",
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "name": "Set up pnpm",
-              "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
-            },
-            {
-              "name": "Download ActivityPub image",
-              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-              "with": {
-                "name": "activitypub-amd64",
-                "path": "/tmp"
-              }
-            },
-            {
-              "name": "Download Migrations image",
-              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
-              "with": {
-                "name": "activitypub-migrations-amd64",
-                "path": "/tmp"
-              }
-            },
-            {
-              "name": "Load Docker images",
-              "run": "docker load < /tmp/activitypub-amd64.tar\ndocker load < /tmp/activitypub-migrations-amd64.tar\n"
+              "name": "Prepare test environment",
+              "run": "docker compose build activitypub-testing migrate-testing fake-gcs &\nbuild=$!\ndocker compose pull --quiet redis-testing pubsub-testing caddy-testing ghost-wiremock external-wiremock &\npull=$!\ndocker compose up -d mysql-testing\nwait $build\nwait $pull\n"
             },
             {
               "name": "Run E2E Tests",
-              "run": "pnpm test:cucumber"
+              "run": "docker compose run --rm cucumber-tests \\\n  /opt/activitypub/node_modules/.bin/cucumber-js --shard ${{ matrix.shard }}/3\n"
+            }
+          ]
+        },
+        "e2e": {
+          "name": "E2E",
+          "runs-on": "ubuntu-latest",
+          "needs": "e2e-shard",
+          "if": "${{ !cancelled() && !inputs.skip-tests }}",
+          "steps": [
+            {
+              "name": "Check E2E shards passed",
+              "if": "needs.e2e-shard.result != 'success'",
+              "run": "echo \"::error::E2E shards finished with result: ${{ needs.e2e-shard.result }}\"\nexit 1\n"
             }
           ]
         }
@@ -2641,7 +2564,15 @@
           "id": "vitest",
           "name": "Vitest",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 4,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "e2e-shard",
+          "name": "E2E (${{ matrix.shard }}/3)",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -2649,20 +2580,23 @@
           "id": "e2e",
           "name": "E2E",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
-          "needs": [],
+          "steps_count": 1,
+          "needs": [
+            "e2e-shard"
+          ],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
+        "node_count": 3,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'vitest' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'e2e-shard' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -2685,7 +2619,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 13,
-          "end_line": 42,
+          "end_line": 35,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'e2e-shard' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test.yml",
+          "start_line": 37,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2695,8 +2640,8 @@
           "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 44,
-          "end_line": 73,
+          "start_line": 64,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2704,21 +2649,27 @@
       "blast_radius": {
         "betweenness_centrality": {
           "e2e": 0.0,
+          "e2e-shard": 0.0,
           "vitest": 0.0
         },
         "pagerank": {
-          "e2e": 0.5,
-          "vitest": 0.5
+          "e2e": 0.48052,
+          "e2e-shard": 0.25974,
+          "vitest": 0.25974
         },
         "downstream_impact": {
           "e2e": [],
+          "e2e-shard": [
+            "e2e"
+          ],
           "vitest": []
         },
         "critical_nodes": [
           "e2e",
+          "e2e-shard",
           "vitest"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     }
   ],
@@ -2927,6 +2878,13 @@
       "dependencies": []
     },
     {
+      "name": "AtprotoDidController",
+      "type": "API_ROUTE",
+      "file": "src/http/api/atproto-did.controller.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "BlockController",
       "type": "API_ROUTE",
       "file": "src/http/api/block.controller.ts",
@@ -3095,9 +3053,23 @@
       "dependencies": []
     },
     {
+      "name": "BlueskyEventService",
+      "type": "SERVICE",
+      "file": "src/integration/bluesky-event.service.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "BlueskyService",
       "type": "SERVICE",
       "file": "src/integration/bluesky.service.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "BridgyFedClient",
+      "type": "SERVICE",
+      "file": "src/integration/bridgy-fed.client.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -3186,17 +3158,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 38.18,
+    "overall_score": 38.22,
     "overall_grade": "F",
-    "technical_debt_score": 61.82,
-    "remediation_hours": 100.45,
+    "technical_debt_score": 61.78,
+    "remediation_hours": 99.91,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 46.92,
+        "score": 47.12,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.27, max_cc=44, duplication=91.23%, dead_code=1"
+        "details": "avg_cc=3.22, max_cc=44, duplication=91.09%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -3210,7 +3182,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.51, max_cognitive=90, fitness_violations=3, oversized_files=15"
+        "details": "avg_cognitive=2.48, max_cognitive=90, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3224,23 +3196,23 @@
         "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=51, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=52, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=8, operational_antipatterns=31, parallel_branches=True"
+        "details": "workflows=8, operational_antipatterns=27, parallel_branches=True"
       }
     }
   },
   "dependencies": [
     {
       "name": "@fedify/vocab",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/vocab@2.4.5",
+      "purl": "pkg:npm/%40fedify/vocab@2.4.6",
       "manifest_file": "jobs/reconcile-account-topics/package.json",
       "line": 5,
       "is_direct": true,
@@ -3251,9 +3223,9 @@
     },
     {
       "name": "@fedify/webfinger",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/webfinger@2.4.5",
+      "purl": "pkg:npm/%40fedify/webfinger@2.4.6",
       "manifest_file": "jobs/reconcile-account-topics/package.json",
       "line": 6,
       "is_direct": true,
@@ -3277,9 +3249,9 @@
     },
     {
       "name": "@biomejs/biome",
-      "version": "2.6.6",
+      "version": "2.6.8",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40biomejs/biome@2.6.6",
+      "purl": "pkg:npm/%40biomejs/biome@2.6.8",
       "manifest_file": "package.json",
       "line": 51,
       "is_direct": true,
@@ -3316,9 +3288,9 @@
     },
     {
       "name": "@fedify/cli",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/cli@2.4.5",
+      "purl": "pkg:npm/%40fedify/cli@2.4.6",
       "manifest_file": "package.json",
       "line": 54,
       "is_direct": true,
@@ -3381,9 +3353,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.1",
       "manifest_file": "package.json",
       "line": 59,
       "is_direct": true,
@@ -3459,9 +3431,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.1",
       "manifest_file": "package.json",
       "line": 65,
       "is_direct": true,
@@ -3485,9 +3457,9 @@
     },
     {
       "name": "@fedify/fedify",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/fedify@2.4.5",
+      "purl": "pkg:npm/%40fedify/fedify@2.4.6",
       "manifest_file": "package.json",
       "line": 69,
       "is_direct": true,
@@ -3498,9 +3470,9 @@
     },
     {
       "name": "@fedify/hono",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/hono@2.4.5",
+      "purl": "pkg:npm/%40fedify/hono@2.4.6",
       "manifest_file": "package.json",
       "line": 70,
       "is_direct": true,
@@ -3511,9 +3483,9 @@
     },
     {
       "name": "@fedify/redis",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/redis@2.4.5",
+      "purl": "pkg:npm/%40fedify/redis@2.4.6",
       "manifest_file": "package.json",
       "line": 71,
       "is_direct": true,
@@ -3524,9 +3496,9 @@
     },
     {
       "name": "@fedify/vocab",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/vocab@2.4.5",
+      "purl": "pkg:npm/%40fedify/vocab@2.4.6",
       "manifest_file": "package.json",
       "line": 72,
       "is_direct": true,
@@ -3537,9 +3509,9 @@
     },
     {
       "name": "@fedify/vocab-runtime",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/vocab-runtime@2.4.5",
+      "purl": "pkg:npm/%40fedify/vocab-runtime@2.4.6",
       "manifest_file": "package.json",
       "line": 73,
       "is_direct": true,
@@ -3550,9 +3522,9 @@
     },
     {
       "name": "@fedify/webfinger",
-      "version": "2.4.5",
+      "version": "2.4.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40fedify/webfinger@2.4.5",
+      "purl": "pkg:npm/%40fedify/webfinger@2.4.6",
       "manifest_file": "package.json",
       "line": 74,
       "is_direct": true,
@@ -3563,9 +3535,9 @@
     },
     {
       "name": "@google-cloud/pubsub",
-      "version": "6.3.2",
+      "version": "6.4.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40google-cloud/pubsub@6.3.2",
+      "purl": "pkg:npm/%40google-cloud/pubsub@6.4.1",
       "manifest_file": "package.json",
       "line": 75,
       "is_direct": true,
@@ -3576,9 +3548,9 @@
     },
     {
       "name": "@google-cloud/storage",
-      "version": "8.4.0",
+      "version": "9.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40google-cloud/storage@8.4.0",
+      "purl": "pkg:npm/%40google-cloud/storage@9.0.0",
       "manifest_file": "package.json",
       "line": 76,
       "is_direct": true,
@@ -3589,9 +3561,9 @@
     },
     {
       "name": "@hono/node-server",
-      "version": "2.1.6",
+      "version": "2.1.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40hono/node-server@2.1.6",
+      "purl": "pkg:npm/%40hono/node-server@2.1.11",
       "manifest_file": "package.json",
       "line": 77,
       "is_direct": true,
@@ -3641,9 +3613,9 @@
     },
     {
       "name": "@opentelemetry/core",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40opentelemetry/core@3.1.0",
+      "purl": "pkg:npm/%40opentelemetry/core@3.1.1",
       "manifest_file": "package.json",
       "line": 81,
       "is_direct": true,
@@ -3654,9 +3626,9 @@
     },
     {
       "name": "@sentry/node",
-      "version": "11.11.0",
+      "version": "11.17.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.11.0",
+      "purl": "pkg:npm/%40sentry/node@11.17.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -3667,9 +3639,9 @@
     },
     {
       "name": "awilix",
-      "version": "13.0.5",
+      "version": "14.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/awilix@13.0.5",
+      "purl": "pkg:npm/awilix@14.0.0",
       "manifest_file": "package.json",
       "line": 83,
       "is_direct": true,
@@ -3692,12 +3664,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "hono",
-      "version": "4.13.17",
+      "name": "google-auth-library",
+      "version": "11.3.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/hono@4.13.17",
+      "purl": "pkg:npm/google-auth-library@11.3.4",
       "manifest_file": "package.json",
       "line": 85,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "hono",
+      "version": "4.13.21",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/hono@4.13.21",
+      "manifest_file": "package.json",
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3710,7 +3695,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/html-to-text@10.0.1",
       "manifest_file": "package.json",
-      "line": 86,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3723,7 +3708,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ioredis@5.11.1",
       "manifest_file": "package.json",
-      "line": 87,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3736,7 +3721,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonwebtoken@9.0.3",
       "manifest_file": "package.json",
-      "line": 88,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3749,7 +3734,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/knex@3.3.0",
       "manifest_file": "package.json",
-      "line": 89,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3762,7 +3747,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ky@2.2.0",
       "manifest_file": "package.json",
-      "line": 90,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3775,7 +3760,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/linkify-html@4.4.0",
       "manifest_file": "package.json",
-      "line": 91,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3788,7 +3773,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/linkifyjs@4.4.0",
       "manifest_file": "package.json",
-      "line": 92,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3801,7 +3786,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/mysql2@3.24.6",
       "manifest_file": "package.json",
-      "line": 93,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3814,7 +3799,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/node-html-parser@9.0.7",
       "manifest_file": "package.json",
-      "line": 94,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3827,7 +3812,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/reflect-metadata@0.2.2",
       "manifest_file": "package.json",
-      "line": 95,
+      "line": 96,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3836,11 +3821,11 @@
     },
     {
       "name": "sanitize-html",
-      "version": "2.18.1",
+      "version": "2.18.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/sanitize-html@2.18.1",
+      "purl": "pkg:npm/sanitize-html@2.18.2",
       "manifest_file": "package.json",
-      "line": 96,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3853,7 +3838,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sharp@0.35.5",
       "manifest_file": "package.json",
-      "line": 97,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3866,7 +3851,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/uuid@14.0.3",
       "manifest_file": "package.json",
-      "line": 98,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3879,7 +3864,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/x-forwarded-fetch@0.2.0",
       "manifest_file": "package.json",
-      "line": 99,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3892,7 +3877,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zod@4.6.7",
       "manifest_file": "package.json",
-      "line": 100,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3919,7 +3904,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (91.23) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (91.09) exceeds policy threshold (15.0).",
       "source_component": "src/dispatchers.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4006,21 +3991,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "c644d53b-2645-4fe6-a7b2-e81f6f51c7e8",
+      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
       "source_type": "code_module",
       "target": "build.yml#build-main-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c644d53b-2645-4fe6-a7b2-e81f6f51c7e8",
+      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "c644d53b-2645-4fe6-a7b2-e81f6f51c7e8",
+      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
@@ -4093,6 +4078,13 @@
       "source": "migrate",
       "source_type": "code_module",
       "target": "build.yml#build-main-images",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "migrate",
+      "source_type": "code_module",
+      "target": "test.yml#e2e-shard",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

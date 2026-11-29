@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/auron
 # Repository Architecture Analysis: apache/auron
 
 ## Metadata
-- **SHA**: `40a7b7febe8cfe3201ef5e954b3a08c3cdb8c9cd`
+- **SHA**: `62b377cd115ef0c9011f7a3885e656cebe6c176c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.59
 - **avg_cyclomatic_complexity**: 1.47
-- **component_count**: 232
+- **component_count**: 239
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 19.53
+- **duplication_pct**: 17.94
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 343
+- **files_analyzed**: 350
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 96806
+- **loc**: 105435
 - **max_cognitive_complexity**: 40
 - **max_cyclomatic_complexity**: 34
-- **sloc**: 74680
-- **test_file_count**: 591
+- **sloc**: 82600
+- **test_file_count**: 592
 
 # Architecture: apache/auron
 
 ## Context
 - **Repository**: `apache/auron`
-- **SHA**: `40a7b7febe8cfe3201ef5e954b3a08c3cdb8c9cd`
+- **SHA**: `62b377cd115ef0c9011f7a3885e656cebe6c176c`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for apache/auron
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/auron
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/auron (232 components)"]):::atlasRoot
-    subgraph sg_dir_0_native_engine["native-engine (201)"]
+    repo_root(["apache/auron (239 components)"]):::atlasRoot
+    subgraph sg_dir_0_native_engine["native-engine (208)"]
       direction TB
-      dir_0_native_engine["native-engine (201)"]:::atlasCategory
-      sub_0_0_datafusion_ext_plans["datafusion-ext-plans (109)"]:::atlasWorkflow
+      dir_0_native_engine["native-engine (208)"]:::atlasCategory
+      sub_0_0_datafusion_ext_plans["datafusion-ext-plans (116)"]:::atlasWorkflow
       dir_0_native_engine --> sub_0_0_datafusion_ext_plans
       sub_0_1_datafusion_ext_commons["datafusion-ext-commons (29)"]:::atlasWorkflow
       dir_0_native_engine --> sub_0_1_datafusion_ext_commons
@@ -87,9 +88,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 232 across 13 module group(s):
+Showing top 60 representative components out of 239 across 13 module group(s):
 
-- **Module `native-engine`** (201 components — module: 201)
+- **Module `native-engine`** (208 components — module: 208)
 - **Module `auron-spark-tests`** (9 components — MODULE: 9)
 - **Module `thirdparty`** (6 components — MODULE: 6)
 - **Module `auron-flink-extension`** (4 components — MODULE: 4)
@@ -146,6 +147,7 @@ Showing top 60 representative components out of 232 across 13 module group(s):
 - **boolean** (`native-engine/datafusion-ext-commons/src/arrow/boolean.rs`): module
 - **broadcast_join_build_hash_map_exec** (`native-engine/datafusion-ext-plans/src/broadcast_join_build_hash_map_exec.rs`): module
 - **broadcast_join_exec** (`native-engine/datafusion-ext-plans/src/broadcast_join_exec.rs`): module
+- **broadcast_nest_loop_join_exec** (`native-engine/datafusion-ext-plans/src/joins/bnlj/broadcast_nest_loop_join_exec.rs`): module
 - **bucket_repartitioner** (`native-engine/datafusion-ext-plans/src/joins/bucket_repartitioner.rs`): module
 - **bucketed_group** (`native-engine/datafusion-ext-plans/src/joins/bucketed_group.rs`): module
 - **buffered_data** (`native-engine/datafusion-ext-plans/src/shuffle/buffered_data.rs`): module
@@ -161,26 +163,25 @@ Showing top 60 representative components out of 232 across 13 module group(s):
 - **conf** (`native-engine/auron-jni-bridge/src/conf.rs`): module
 - **count** (`native-engine/datafusion-ext-plans/src/agg/count.rs`): module
 - **cume_dist_processor** (`native-engine/datafusion-ext-plans/src/window/processors/cume_dist_processor.rs`): module
-- **debug_exec** (`native-engine/datafusion-ext-plans/src/debug_exec.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.20/100)
-- **Technical Debt Score**: 55.80
-- **Estimated Remediation Effort**: 96.36h
+- **Overall Grade**: `F` (48.78/100)
+- **Technical Debt Score**: 51.22
+- **Estimated Remediation Effort**: 305.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=1.47, max_cc=34, duplication=19.53%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=851, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=1.47, max_cc=34, duplication=17.94%, dead_code=0 |
+| Dependency Health | `A` | 94.51 | 0.15 | dependencies=874, outdated=0, vulnerable=96, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.59, max_cognitive=40, fitness_violations=3, oversized_files=5 |
-| Pipeline Health | `F` | 21.00 | 0.15 | workflows=18, operational_antipatterns=28, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=36 |
+| Pipeline Health | `F` | 57.00 | 0.15 | workflows=18, operational_antipatterns=16, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=217, secrets=0, pipeline_security_findings=36 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (19.53) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (17.94) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (40.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (34.0) exceeds policy threshold (20.0).
 
@@ -196,7 +197,49 @@ Showing top 60 representative components out of 232 across 13 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 851 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 874 | **Vulnerabilities**: 217 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2c59-37c4-qrx5`** `org.apache.parquet:parquet-avro` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-api-java` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-planner_2.12` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-planner_2.12` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-389x-839f-4rhx`** `io.netty:netty-common` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-389x-839f-4rhx`** `io.netty:netty-common` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-43w2-9j62-hq99`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-43w2-9j62-hq99`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4gg5-vx3j-xwc7`** `com.google.protobuf:protobuf-java` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-53wx-pr6q-m3j5`** `org.apache.parquet:parquet-avro` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55m5-whcv-c49c`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-55m5-whcv-c49c`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5r9g-j7jj-hw6c`** `futures-util` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-66p5-j55p-32r9`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-66p5-j55p-32r9`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69gw-hgj3-45m7`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69gw-hgj3-45m7`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g88-99wj-8mgg`** `org.apache.flink:flink-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-735f-pc8j-v9w8`** `com.google.protobuf:protobuf-java` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7cjc-hvxf-gqh7`** `bitvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7j44-fv4x-79g9`** `once_cell` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.github.scopt:scopt_${scalaVersion}` `4.1.0` (Maven, `dev/auron-it/pom.xml`)
@@ -229,12 +272,13 @@ Showing top 60 representative components out of 232 across 13 module group(s):
 - `org.apache.arrow:arrow-c-data` `*` (Maven, `spark-extension/pom.xml`)
 - `org.apache.arrow:arrow-compression` `*` (Maven, `auron-core/pom.xml`)
 - `org.apache.arrow:arrow-compression` `*` (Maven, `auron-flink-extension/auron-flink-planner/pom.xml`)
-- ... (+821 more dependencies)
+- ... (+844 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -340,6 +384,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/auron
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

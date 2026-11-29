@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "grafana-zabbix",
-  "sha": "4e486f090c036b2db61547da01eb60edc167095d",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "98bdadb40a386e4a3ab4f7de0a42fa28391bb98e",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "add-to-project.yml",
@@ -50,19 +50,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'add-to-project' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/add-to-project.yml",
-          "start_line": 11,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "integration.yml",
@@ -114,7 +102,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration.yml",
           "start_line": 20,
-          "end_line": 97,
+          "end_line": 101,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -173,16 +161,69 @@
       ]
     },
     {
-      "id": "publish.yaml",
-      "path": ".github/workflows/publish.yaml",
-      "name": "Plugins - CD",
+      "id": "pr-title.yml",
+      "path": ".github/workflows/pr-title.yml",
+      "name": "PR Title",
       "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "check-title",
+          "name": "Validate Conventional Commits format",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check-title": 0.0
+        },
+        "pagerank": {
+          "check-title": 1.0
+        },
+        "downstream_impact": {
+          "check-title": []
+        },
+        "critical_nodes": [
+          "check-title"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-title' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-title.yml",
+          "start_line": 19,
+          "end_line": 47,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "publish.yml",
+      "path": ".github/workflows/publish.yml",
+      "name": "Plugins - Publish plugin",
+      "triggers": [
+        "release",
         "workflow_dispatch"
       ],
       "jobs": [
         {
-          "id": "cd",
-          "name": "CD",
+          "id": "publish",
+          "name": "Publish",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
@@ -196,24 +237,24 @@
       },
       "cross_workflow_edges": [
         {
-          "source_workflow": ".github/workflows/publish.yaml",
-          "source_job": "cd",
-          "target_workflow": "grafana/plugin-ci-workflows/.github/workflows/cd.yml",
+          "source_workflow": ".github/workflows/publish.yml",
+          "source_job": "publish",
+          "target_workflow": "grafana/data-sources-ci-workflows/.github/workflows/datasource-publish.yml",
           "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "cd": 0.0
+          "publish": 0.0
         },
         "pagerank": {
-          "cd": 1.0
+          "publish": 1.0
         },
         "downstream_impact": {
-          "cd": []
+          "publish": []
         },
         "critical_nodes": [
-          "cd"
+          "publish"
         ],
         "max_blast_radius": 0
       },
@@ -222,33 +263,22 @@
           "rule_id": "ATRUSS-PIPE-001",
           "type": "NO_TEST_GATE",
           "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'cd' performs deployment without upstream test gates ('needs:' block is empty).",
+          "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yaml",
-          "start_line": 24,
-          "end_line": 38,
+          "file_source": ".github/workflows/publish.yml",
+          "start_line": 28,
+          "end_line": 45,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'cd' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yaml",
-          "start_line": 24,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
     {
-      "id": "push.yaml",
-      "path": ".github/workflows/push.yaml",
-      "name": "Plugins - CI",
+      "id": "push.yml",
+      "path": ".github/workflows/push.yml",
+      "name": "Plugins - CI/CD",
       "triggers": [
-        "push",
-        "pull_request"
+        "pull_request",
+        "push"
       ],
       "jobs": [
         {
@@ -257,48 +287,76 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
+        },
+        {
+          "id": "cicd",
+          "name": "CI/CD",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
       "cross_workflow_edges": [
         {
-          "source_workflow": ".github/workflows/push.yaml",
+          "source_workflow": ".github/workflows/push.yml",
           "source_job": "ci",
           "target_workflow": "grafana/plugin-ci-workflows/.github/workflows/ci.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/push.yml",
+          "source_job": "cicd",
+          "target_workflow": "grafana/data-sources-ci-workflows/.github/workflows/datasource-cicd.yml",
           "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "ci": 0.0
+          "ci": 0.0,
+          "cicd": 0.0
         },
         "pagerank": {
-          "ci": 1.0
+          "ci": 0.5,
+          "cicd": 0.5
         },
         "downstream_impact": {
-          "ci": []
+          "ci": [],
+          "cicd": []
         },
         "critical_nodes": [
-          "ci"
+          "ci",
+          "cicd"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'cicd' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/push.yaml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "file_source": ".github/workflows/push.yml",
+          "start_line": 32,
+          "end_line": 44,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/push.yml",
+          "start_line": 32,
+          "end_line": 44,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         }
       ]
     },
@@ -347,19 +405,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/stale.yml",
-          "start_line": 9,
-          "end_line": 13,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "update-create-plugin.yml",

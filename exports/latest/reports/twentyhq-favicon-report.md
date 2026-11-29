@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for twentyhq/favicon
 # Repository Architecture Analysis: twentyhq/favicon
 
 ## Metadata
-- **SHA**: `fb84fc14394ee60a675fa88a892b912cb4329557`
+- **SHA**: `e625aede7f33a0bcf894742a50c3c98617508cbc`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for twentyhq/favicon
 
 ## Context
 - **Repository**: `twentyhq/favicon`
-- **SHA**: `fb84fc14394ee60a675fa88a892b912cb4329557`
+- **SHA**: `e625aede7f33a0bcf894742a50c3c98617508cbc`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for twentyhq/favicon
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — twentyhq/favicon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -77,17 +78,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (83.60/100)
-- **Technical Debt Score**: 16.40
-- **Estimated Remediation Effort**: 16.72h
+- **Overall Grade**: `B` (80.62/100)
+- **Technical Debt Score**: 19.38
+- **Estimated Remediation Effort**: 19.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.83, max_cc=7, duplication=40.59%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.81 | 0.15 | dependencies=42, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.92, max_cognitive=7, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Security | `C` | 74.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -96,20 +97,24 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 42 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 42 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-5v7r-6r5c-r473`** `file-type` `21` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j47w-4g3g-c36v`** `file-type` `21` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@aws-sdk/client-s3` `3.1034.0` (npm, `package.json`)
 - `@aws-sdk/credential-providers` `3.1034.0` (npm, `package.json`)
 - `@eslint/eslintrc` `3.2.0` (npm, `package.json`)
 - `@nestjs/cli` `11.0.21` (npm, `package.json`)
-- `@nestjs/common` `11.2.7` (npm, `package.json`)
+- `@nestjs/common` `11.2.10` (npm, `package.json`)
 - `@nestjs/config` `4.0.4` (npm, `package.json`)
-- `@nestjs/core` `11.2.7` (npm, `package.json`)
-- `@nestjs/platform-express` `11.2.7` (npm, `package.json`)
+- `@nestjs/core` `11.2.10` (npm, `package.json`)
+- `@nestjs/platform-express` `11.2.10` (npm, `package.json`)
 - `@nestjs/schedule` `6.1.3` (npm, `package.json`)
 - `@nestjs/schematics` `11.1.0` (npm, `package.json`)
-- `@nestjs/testing` `11.2.7` (npm, `package.json`)
+- `@nestjs/testing` `11.2.10` (npm, `package.json`)
 - `@types/express` `4.17.17` (npm, `package.json`)
 - `@types/inquirer` `8.1.3` (npm, `package.json`)
 - `@types/jest` `30.0.0` (npm, `package.json`)
@@ -135,6 +140,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -155,6 +161,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — twentyhq/favicon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

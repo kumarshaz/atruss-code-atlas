@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "mail",
-  "sha": "c43e29b6b0be392898ecdcd4f0bf9944a67ef9aa",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "49b434f4e3e4044316fd11f3d6a99938ca35a31c",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -359,6 +359,58 @@
           "file_source": ".github/workflows/fixup.yml",
           "start_line": 23,
           "end_line": 36,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "issue-triage-label.yml",
+      "path": ".github/workflows/issue-triage-label.yml",
+      "name": "Issue triage label",
+      "triggers": [
+        "issues"
+      ],
+      "jobs": [
+        {
+          "id": "label",
+          "name": "label",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "label": 0.0
+        },
+        "pagerank": {
+          "label": 1.0
+        },
+        "downstream_impact": {
+          "label": []
+        },
+        "critical_nodes": [
+          "label"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/issue-triage-label.yml",
+          "start_line": 14,
+          "end_line": 25,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -748,6 +800,112 @@
           "file_source": ".github/workflows/lint-php.yml",
           "start_line": 64,
           "end_line": 76,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "lint-rector.yml",
+      "path": ".github/workflows/lint-rector.yml",
+      "name": "Lint rector",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "changes",
+          "name": "changes",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "rector",
+          "name": "rector",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "changes"
+          ]
+        },
+        {
+          "id": "summary",
+          "name": "rector-summary",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": [
+            "changes",
+            "rector"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 3,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "changes": 0.0,
+          "rector": 0.0,
+          "summary": 0.0
+        },
+        "pagerank": {
+          "changes": 0.19758,
+          "rector": 0.281551,
+          "summary": 0.520869
+        },
+        "downstream_impact": {
+          "changes": [
+            "rector",
+            "summary"
+          ],
+          "rector": [
+            "summary"
+          ],
+          "summary": []
+        },
+        "critical_nodes": [
+          "summary",
+          "rector",
+          "changes"
+        ],
+        "max_blast_radius": 2
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-rector.yml",
+          "start_line": 16,
+          "end_line": 41,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'rector' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-rector.yml",
+          "start_line": 42,
+          "end_line": 76,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-rector.yml",
+          "start_line": 78,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1551,7 +1709,7 @@
         {
           "id": "frontend-unit-test",
           "name": "Front-end unit tests",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": [
             "changes"
@@ -1689,8 +1847,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 338,
-          "end_line": 338,
+          "start_line": 344,
+          "end_line": 344,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1712,7 +1870,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 63,
-          "end_line": 114,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1722,8 +1880,8 @@
           "message": "Job 'integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 116,
-          "end_line": 317,
+          "start_line": 118,
+          "end_line": 323,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1733,8 +1891,8 @@
           "message": "Job 'frontend-unit-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 318,
-          "end_line": 342,
+          "start_line": 324,
+          "end_line": 348,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1744,8 +1902,8 @@
           "message": "Job 'matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 344,
-          "end_line": 356,
+          "start_line": 350,
+          "end_line": 362,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1755,8 +1913,8 @@
           "message": "Job 'frontend-e2e-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 358,
-          "end_line": 424,
+          "start_line": 364,
+          "end_line": 430,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1766,8 +1924,8 @@
           "message": "Job 'codecov-empty' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 426,
-          "end_line": 439,
+          "start_line": 432,
+          "end_line": 445,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1777,8 +1935,8 @@
           "message": "Job 'user-migration-smoke-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 441,
-          "end_line": 514,
+          "start_line": 447,
+          "end_line": 520,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1788,8 +1946,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 515,
-          "end_line": 538,
+          "start_line": 521,
+          "end_line": 544,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1799,8 +1957,8 @@
           "message": "Job 'frontend-e2e-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 380,
-          "end_line": 380,
+          "start_line": 386,
+          "end_line": 386,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

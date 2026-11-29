@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 # Repository Architecture Analysis: PostHog/context-mill
 
 ## Metadata
-- **SHA**: `bb107ab103f56941b88864b7b4fe40a91d72221a`
+- **SHA**: `e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.71
-- **avg_cyclomatic_complexity**: 2.25
-- **component_count**: 228
-- **dead_code_count**: 16
-- **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 67.27
+- **avg_cognitive_complexity**: 3.11
+- **avg_cyclomatic_complexity**: 3.02
+- **component_count**: 230
+- **dead_code_count**: 17
+- **dead_code_symbols**: 17 entry(ies)
+- **duplication_pct**: 67.87
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 420
+- **files_analyzed**: 426
 - **fitness_passed**: False
 - **fitness_violation_count**: 20
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 28446
-- **max_cognitive_complexity**: 61
-- **max_cyclomatic_complexity**: 27
-- **sloc**: 22542
-- **test_file_count**: 48
+- **loc**: 31605
+- **max_cognitive_complexity**: 139
+- **max_cyclomatic_complexity**: 75
+- **sloc**: 25210
+- **test_file_count**: 49
 
 # Architecture: PostHog/context-mill
 
 ## Context
 - **Repository**: `PostHog/context-mill`
-- **SHA**: `bb107ab103f56941b88864b7b4fe40a91d72221a`
+- **SHA**: `e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — PostHog/context-mill
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,15 +49,15 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/context-mill (228 components)"]):::atlasRoot
-    subgraph sg_dir_0_example_apps["example-apps (227)"]
+    repo_root(["PostHog/context-mill (230 components)"]):::atlasRoot
+    subgraph sg_dir_0_example_apps["example-apps (229)"]
       direction TB
-      dir_0_example_apps["example-apps (227)"]:::atlasCategory
-      sub_0_0_laravel["laravel (32)"]:::atlasWorkflow
+      dir_0_example_apps["example-apps (229)"]:::atlasCategory
+      sub_0_0_laravel["laravel (33)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_0_laravel
       sub_0_1_fastapi["fastapi (14)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_1_fastapi
-      sub_0_2_elixir["elixir (11)"]:::atlasWorkflow
+      sub_0_2_elixir["elixir (12)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_2_elixir
       sub_0_more["+36 more submodules (170)"]:::atlasMore
       dir_0_example_apps --> sub_0_more
@@ -65,16 +66,16 @@ graph TD;
     dir_1__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_1__root_
     sub_0_1_fastapi -.->|"15 deps"| sub_0_0_laravel
-    sub_0_0_laravel -.->|"2 deps"| sub_0_more
     sub_0_more -.->|"2 deps"| sub_0_0_laravel
+    sub_0_0_laravel -.->|"1 dep"| sub_0_more
     linkStyle 6 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 228 across 2 module group(s):
+Showing top 60 representative components out of 230 across 2 module group(s):
 
-- **Module `example-apps`** (227 components — UI_COMPONENT: 88, API_ROUTE: 51, module: 47)
+- **Module `example-apps`** (229 components — UI_COMPONENT: 86, API_ROUTE: 54, module: 49)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **App** (`example-apps/react-react-router-7-framework/app/root.tsx`): UI_COMPONENT (deps: AuthProvider, ErrorBoundary, Header, Layout, Root, RootErrorBoundary (+1 more))
@@ -101,7 +102,6 @@ Showing top 60 representative components out of 228 across 2 module group(s):
 - **AuthService** (`example-apps/angular/src/app/services/auth.service.ts`): SERVICE (deps: PostHogService)
 - **Burrito** (`example-apps/react-vite/src/pages/Burrito.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **Burrito** (`example-apps/remix/app/routes/burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
-- **BurritoController** (`example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/BurritoController.java`): API_ROUTE (deps: PostHogConfiguration)
 - **BurritoPage** (`example-apps/react-react-router-6/src/routes/Burrito.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **BurritoPage** (`example-apps/react-react-router-7-data/app/routes/burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
 - **BurritoPage** (`example-apps/react-react-router-7-declarative/src/routes/Burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
@@ -137,20 +137,21 @@ Showing top 60 representative components out of 228 across 2 module group(s):
 - **dashboard** (`example-apps/fastapi/app/routers/main.py`): API_ROUTE (deps: User)
 - **dashboard** (`example-apps/flask/app/main/routes.py`): API_ROUTE (deps: User)
 - **home** (`example-apps/fastapi/app/routers/main.py`): API_ROUTE (deps: User)
+- **home** (`example-apps/flask/app/main/routes.py`): API_ROUTE (deps: User)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.20/100)
-- **Technical Debt Score**: 52.80
-- **Estimated Remediation Effort**: 99.65h
+- **Overall Grade**: `F` (31.30/100)
+- **Technical Debt Score**: 68.70
+- **Estimated Remediation Effort**: 2991.50h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.00 | 0.20 | avg_cc=2.25, max_cc=27, duplication=67.27%, dead_code=16 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=13900, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.71, max_cognitive=61, fitness_violations=20, oversized_files=2 |
+| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=67.87%, dead_code=17 |
+| Dependency Health | `A` | 96.80 | 0.15 | dependencies=13932, outdated=0, vulnerable=893, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.11, max_cognitive=139, fitness_violations=20, oversized_files=1 |
 | Pipeline Health | `F` | 2.00 | 0.15 | workflows=9, operational_antipatterns=16, parallel_branches=True |
-| Security | `C` | 70.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2889, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -172,13 +173,55 @@ Showing top 60 representative components out of 228 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ErrorBoundary -> Layout -> ErrorBoundary)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HomeScreen -> RootNavigator -> HomeScreen)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ProfileScreen -> RootNavigator -> ProfileScreen)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (67.27) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (61.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (67.87) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (139.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (75.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 13900 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 13932 | **Vulnerabilities**: 2889 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-105660`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-108525`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-108529`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-109584`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-110314`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-110499`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-111101`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-113436`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-115269`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-116078`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-117645`** `phoenix_html` `4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-39803`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-39804`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-39805`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-39807`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-42786`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-42788`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56811`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-56812`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-64941`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-74836`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-75484`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.android.tools.build:gradle` `*` (Maven, `example-apps/react-native/android/build.gradle`)
@@ -198,10 +241,10 @@ Showing top 60 representative components out of 228 across 2 module group(s):
 - `fastapi` `0.109.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `itsdangerous` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `jinja2` `3.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
-- `posthog` `7` (PyPI, `example-apps/django/requirements.txt`)
-- `posthog` `7` (PyPI, `example-apps/fastapi/requirements.txt`)
-- `posthog` `7` (PyPI, `example-apps/flask/requirements.txt`)
-- `posthog` `7` (PyPI, `example-apps/python/requirements.txt`)
+- `posthog` `8` (PyPI, `example-apps/django/requirements.txt`)
+- `posthog` `8` (PyPI, `example-apps/fastapi/requirements.txt`)
+- `posthog` `8` (PyPI, `example-apps/flask/requirements.txt`)
+- `posthog` `8` (PyPI, `example-apps/python/requirements.txt`)
 - `pydantic` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `pydantic-settings` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `python-dotenv` `1.0.0` (PyPI, `example-apps/django/requirements.txt`)
@@ -211,12 +254,13 @@ Showing top 60 representative components out of 228 across 2 module group(s):
 - `python-multipart` `0.0.9` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `sqlalchemy` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `uvicorn` `0.27.0` (PyPI, `example-apps/fastapi/requirements.txt`)
-- ... (+13870 more dependencies)
+- ... (+13902 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -237,6 +281,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — PostHog/context-mill
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

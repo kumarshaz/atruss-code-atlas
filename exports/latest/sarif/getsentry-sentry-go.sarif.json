@@ -46,6 +46,86 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GO-2026-5912",
+              "name": "VULNERABILITY_GO-2026-5912",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5912 affecting github.com/gofiber/fiber/v3."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-5932",
+              "name": "VULNERABILITY_GO-2026-5932",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5932 affecting golang.org/x/crypto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6278",
+              "name": "VULNERABILITY_GO-2026-6278",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6860",
+              "name": "VULNERABILITY_GO-2026-6860",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6860 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6866",
+              "name": "VULNERABILITY_GO-2026-6866",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6866 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -160,30 +240,549 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "GO-2026-5912",
+          "level": "warning",
           "message": {
-            "text": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "[GO-2026-5912] github.com/gofiber/fiber/v3 3.3.0: Vulnerable package github.com/gofiber/fiber/v3"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/validate-pr.yml",
+                  "uri": "crosstest/go.mod",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8,
-                  "endLine": 16
+                  "startLine": 37,
+                  "endLine": 37
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-go",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.57.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crosstest/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 111,
+                  "endLine": 111
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crosstest/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "endLine": 113
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crosstest/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "endLine": 113
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "echo/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "echo/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5912",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5912] github.com/gofiber/fiber/v3 3.3.0: Vulnerable package github.com/gofiber/fiber/v3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fiberv3/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.57.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fiberv3/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fiberv3/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fiberv3/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.57.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gin/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "endLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gin/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gin/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "grpc/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "grpc/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6278",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "iris/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "endLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.57.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "iris/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "endLine": 70
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "iris/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "endLine": 72
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "iris/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "endLine": 72
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "otel/otlp/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.60.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "otel/otlp/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-go"
           }
         }
       ]

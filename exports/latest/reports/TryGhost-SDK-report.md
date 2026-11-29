@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 # Repository Architecture Analysis: TryGhost/SDK
 
 ## Metadata
-- **SHA**: `8d3c1c470472f1a64b694725d511a9a219fe758c`
+- **SHA**: `19327d434a99d04676f4847928f95f200fabd20c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 
 ## Context
 - **Repository**: `TryGhost/SDK`
-- **SHA**: `8d3c1c470472f1a64b694725d511a9a219fe758c`
+- **SHA**: `19327d434a99d04676f4847928f95f200fabd20c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/SDK
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_03602c6f_e01b_471b_9fb0_7b6ff7e2d10e["03602c6f-e01b-471b-9fb0-7b6ff7e2d10e : MODULE"]:::atlasJob
+    n_8f5a9c93_ac00_4b43_a38e_728f38e684a8["8f5a9c93-ac00-4b43-a38e-728f38e684a8 : MODULE"]:::atlasJob
     _tryghost_admin_api["@tryghost/admin-api : MODULE"]:::atlasJob
     _tryghost_color_utils["@tryghost/color-utils : MODULE"]:::atlasJob
     _tryghost_config_url_helpers["@tryghost/config-url-helpers : MODULE"]:::atlasJob
@@ -80,11 +81,11 @@ graph TD;
     repo_root --> _tryghost_string
     repo_root --> _tryghost_timezone_data
     repo_root --> _tryghost_url_utils
-    repo_root --> n_03602c6f_e01b_471b_9fb0_7b6ff7e2d10e
+    repo_root --> n_8f5a9c93_ac00_4b43_a38e_728f38e684a8
 ```
 
 ## Component Details
-- **03602c6f-e01b-471b-9fb0-7b6ff7e2d10e** (`package.json`): MODULE
+- **8f5a9c93-ac00-4b43-a38e-728f38e684a8** (`package.json`): MODULE
 - **@tryghost/admin-api** (`packages/admin-api/package.json`): MODULE
 - **@tryghost/color-utils** (`packages/color-utils/package.json`): MODULE
 - **@tryghost/config-url-helpers** (`packages/config-url-helpers/package.json`): MODULE
@@ -150,14 +151,14 @@ graph TD;
 - `@babel/core` `7.29.13` (npm, `packages/helpers/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/content-api/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/helpers/package.json`)
-- `@babel/preset-env` `7.29.7` (npm, `packages/content-api/package.json`)
-- `@babel/preset-env` `7.29.7` (npm, `packages/helpers-gatsby/package.json`)
+- `@babel/preset-env` `7.29.14` (npm, `packages/content-api/package.json`)
+- `@babel/preset-env` `7.29.14` (npm, `packages/helpers-gatsby/package.json`)
 - `@babel/preset-react` `7.29.7` (npm, `packages/helpers-gatsby/package.json`)
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `9.39.5` (npm, `package.json`)
 - `@gatsbyjs/reach-router` `2.0.1` (npm, `packages/helpers-gatsby/package.json`)
-- `@nx/js` `24.0.6` (npm, `package.json`)
+- `@nx/js` `24.0.7` (npm, `package.json`)
 - `@rollup/plugin-babel` `7.1.0` (npm, `packages/content-api/package.json`)
 - `@rollup/plugin-babel` `7.1.0` (npm, `packages/helpers/package.json`)
 - `@rollup/plugin-json` `6.1.0` (npm, `packages/content-api/package.json`)
@@ -172,7 +173,7 @@ graph TD;
 - `@rollup/plugin-typescript` `12.3.1` (npm, `packages/color-utils/package.json`)
 - `@rollup/plugin-typescript` `12.3.1` (npm, `packages/timezone-data/package.json`)
 - `@tryghost/config-url-helpers` `1.0.32` (npm, `packages/url-utils/package.json`)
-- `@tryghost/errors` `3.4.7` (npm, `packages/release-utils/package.json`)
+- `@tryghost/errors` `3.4.8` (npm, `packages/release-utils/package.json`)
 - `@tryghost/helpers` `1.1.111` (npm, `packages/helpers-gatsby/package.json`)
 - ... (+130 more dependencies)
 
@@ -181,6 +182,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/SDK
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

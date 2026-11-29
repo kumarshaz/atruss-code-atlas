@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "context-mill",
-  "sha": "bb107ab103f56941b88864b7b4fe40a91d72221a",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "build-release.yml",
@@ -24,7 +24,7 @@
           "id": "build-and-release",
           "name": "Build, tag, upload assets, publish release",
           "runner": "ubuntu-latest",
-          "steps_count": 24,
+          "steps_count": 22,
           "needs": [
             "check-version"
           ]
@@ -100,7 +100,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-release.yml",
           "start_line": 83,
-          "end_line": 460,
+          "end_line": 405,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

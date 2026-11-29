@@ -1,9 +1,79 @@
 {
   "org": "supabase",
   "repository": "mcp",
-  "sha": "9092ab9055509fcdfbedcb75edf02d9412feed37",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "47dd4eb86ecbcfd3319e65d47bb5484701c70937",
+  "analyzed_at": "2026-11-29T16:13:07Z",
   "workflows": [
+    {
+      "id": "auto-approve-management-api-types.yml",
+      "path": ".github/workflows/auto-approve-management-api-types.yml",
+      "name": "Auto-approve Management API Types PR",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "approve-and-merge",
+          "name": "Approve and enable auto-merge",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/tests.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/auto-approve-management-api-types.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "approve-and-merge": 0.0
+        },
+        "pagerank": {
+          "approve-and-merge": 1.0
+        },
+        "downstream_impact": {
+          "approve-and-merge": []
+        },
+        "critical_nodes": [
+          "approve-and-merge"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'approve-and-merge' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/auto-approve-management-api-types.yml",
+          "start_line": 11,
+          "end_line": 141,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'approve-and-merge' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/auto-approve-management-api-types.yml",
+          "start_line": 11,
+          "end_line": 141,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "biome.yml",
       "path": ".github/workflows/biome.yml",
@@ -195,7 +265,7 @@
           "id": "release-please",
           "name": "release-please",
           "runner": "ubuntu-latest",
-          "steps_count": 16,
+          "steps_count": 15,
           "needs": []
         }
       ],
@@ -230,7 +300,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 236,
+          "end_line": 216,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -252,7 +322,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 236,
+          "end_line": 216,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -263,7 +333,8 @@
       "name": "Sync Management API Types",
       "triggers": [
         "schedule",
-        "workflow_dispatch"
+        "workflow_dispatch",
+        "workflow_run"
       ],
       "jobs": [
         {
@@ -280,7 +351,14 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/check-management-api-types.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/sync-management-api-types.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "sync": 0.0
@@ -304,8 +382,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-management-api-types.yml",
-          "start_line": 27,
-          "end_line": 27,
+          "start_line": 35,
+          "end_line": 35,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -315,8 +393,8 @@
           "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-management-api-types.yml",
-          "start_line": 9,
-          "end_line": 43,
+          "start_line": 16,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -338,6 +416,20 @@
           "needs": []
         },
         {
+          "id": "e2e",
+          "name": "e2e",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        },
+        {
+          "id": "ui-test",
+          "name": "ui-test",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
           "id": "coveralls",
           "name": "coveralls",
           "runner": "ubuntu-latest",
@@ -348,7 +440,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
+        "node_count": 4,
         "edge_count": 1,
         "is_valid_dag": true,
         "max_depth": 1
@@ -357,21 +449,29 @@
       "blast_radius": {
         "betweenness_centrality": {
           "coveralls": 0.0,
-          "test": 0.0
+          "e2e": 0.0,
+          "test": 0.0,
+          "ui-test": 0.0
         },
         "pagerank": {
-          "coveralls": 0.649123,
-          "test": 0.350877
+          "coveralls": 0.381443,
+          "e2e": 0.206186,
+          "test": 0.206186,
+          "ui-test": 0.206186
         },
         "downstream_impact": {
           "coveralls": [],
+          "e2e": [],
           "test": [
             "coveralls"
-          ]
+          ],
+          "ui-test": []
         },
         "critical_nodes": [
           "coveralls",
-          "test"
+          "test",
+          "e2e",
+          "ui-test"
         ],
         "max_blast_radius": 1
       },
@@ -383,8 +483,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 20,
-          "end_line": 20,
+          "start_line": 18,
+          "end_line": 18,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -405,8 +505,8 @@
           "message": "Job 'coveralls' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 37,
-          "end_line": 52,
+          "start_line": 67,
+          "end_line": 82,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -416,8 +516,8 @@
           "message": "Job 'test' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 14,
-          "end_line": 14,
+          "start_line": 12,
+          "end_line": 12,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

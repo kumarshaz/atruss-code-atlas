@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/charts
 # Repository Architecture Analysis: backstage/charts
 
 ## Metadata
-- **SHA**: `9487804d669853142d6f0e39cc6c838904454b90`
+- **SHA**: `662b9bfb0fdac1ea4ccd6a01b8fc9920c092db76`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for backstage/charts
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 2739
+- **loc**: 2755
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 2234
+- **sloc**: 2247
 - **test_file_count**: 14
 
 # Architecture: backstage/charts
 
 ## Context
 - **Repository**: `backstage/charts`
-- **SHA**: `9487804d669853142d6f0e39cc6c838904454b90`
+- **SHA**: `662b9bfb0fdac1ea4ccd6a01b8fc9920c092db76`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for backstage/charts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — backstage/charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -128,6 +129,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -182,6 +184,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — backstage/charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

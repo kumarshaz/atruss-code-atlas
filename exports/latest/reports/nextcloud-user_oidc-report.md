@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 # Repository Architecture Analysis: nextcloud/user_oidc
 
 ## Metadata
-- **SHA**: `49b5830c27d636dd2f8ed8bd75c507ba50be1501`
+- **SHA**: `decec1829cdb2bcc77baae09aa00cd23e70c59b8`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 111
+- **component_count**: 112
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 111
+- **files_analyzed**: 112
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 12845
+- **loc**: 12975
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9043
-- **test_file_count**: 32
+- **sloc**: 9138
+- **test_file_count**: 33
 
 # Architecture: nextcloud/user_oidc
 
 ## Context
 - **Repository**: `nextcloud/user_oidc`
-- **SHA**: `49b5830c27d636dd2f8ed8bd75c507ba50be1501`
+- **SHA**: `decec1829cdb2bcc77baae09aa00cd23e70c59b8`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/user_oidc
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/user_oidc (111 components)"]):::atlasRoot
+    repo_root(["nextcloud/user_oidc (112 components)"]):::atlasRoot
     subgraph sg_dir_0_lib["lib (78)"]
       direction TB
       dir_0_lib["lib (78)"]:::atlasCategory
@@ -62,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (27)"]
+    subgraph sg_dir_1_tests["tests (28)"]
       direction TB
-      dir_1_tests["tests (27)"]:::atlasCategory
-      sub_1_0_unit["unit (13)"]:::atlasWorkflow
+      dir_1_tests["tests (28)"]:::atlasCategory
+      sub_1_0_unit["unit (14)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_unit
       sub_1_1_stubs["stubs (12)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_stubs
@@ -87,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 111 across 6 module group(s):
+Showing top 60 representative components out of 112 across 6 module group(s):
 
 - **Module `lib`** (78 components — module: 78)
-- **Module `tests`** (27 components — module: 27)
+- **Module `tests`** (28 components — module: 28)
 - **Module `templates`** (3 components — module: 3)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `appinfo`** (1 components — module: 1)
@@ -117,6 +118,7 @@ Showing top 60 representative components out of 111 across 6 module group(s):
 - **ExternalTokenRequestedListener** (`lib/Listener/ExternalTokenRequestedListener.php`): module
 - **GetExternalTokenFailedException** (`lib/Exception/GetExternalTokenFailedException.php`): module
 - **HttpClientHelper** (`lib/Helper/HttpClientHelper.php`): module
+- **HttpClientHelperTest** (`tests/unit/Helper/HttpClientHelperTest.php`): module
 - **IBearerTokenValidator** (`lib/User/Validator/IBearerTokenValidator.php`): module
 - **ID4MeService** (`lib/Service/ID4MeService.php`): module
 - **IProvisioningStrategy** (`lib/User/Provisioning/IProvisioningStrategy.php`): module
@@ -155,26 +157,42 @@ Showing top 60 representative components out of 111 across 6 module group(s):
 - **SettingsController** (`lib/Controller/SettingsController.php`): module
 - **SettingsService** (`lib/Service/SettingsService.php`): module
 - **SettingsServiceTest** (`tests/unit/Service/SettingsServiceTest.php`): module
-- **Test** (`tests/integration/Test.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.50/100)
-- **Technical Debt Score**: 39.50
-- **Estimated Remediation Effort**: 47.88h
+- **Overall Grade**: `D` (60.38/100)
+- **Technical Debt Score**: 39.62
+- **Estimated Remediation Effort**: 62.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1245, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.20 | 0.15 | dependencies=1245, outdated=0, vulnerable=20, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 0 | **Secrets**: 3
+- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 15 | **Secrets**: 3
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.10.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gh4j-gqv2-49f6`** `fast-xml-parser` `4.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:13` (`"Failed to decrypt the ID4ME provider client secret" : "ID4M***REDACTED***",`)
@@ -218,6 +236,7 @@ Showing top 60 representative components out of 111 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -245,6 +264,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/user_oidc
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

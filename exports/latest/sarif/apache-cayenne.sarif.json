@@ -138,6 +138,134 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-2f88-5hg8-9x2x",
+              "name": "VULNERABILITY_GHSA-2f88-5hg8-9x2x",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2f88-5hg8-9x2x affecting org.apache.maven:maven-core."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4p6w-m9wc-c9c9",
+              "name": "VULNERABILITY_GHSA-4p6w-m9wc-c9c9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4p6w-m9wc-c9c9 affecting org.apache.ant:ant."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5v34-g2px-j4fw",
+              "name": "VULNERABILITY_GHSA-5v34-g2px-j4fw",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5v34-g2px-j4fw affecting org.apache.ant:ant."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-f62v-xpxf-3v68",
+              "name": "VULNERABILITY_GHSA-f62v-xpxf-3v68",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-f62v-xpxf-3v68 affecting org.apache.ant:ant."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-j288-q9x7-2f5v",
+              "name": "VULNERABILITY_GHSA-j288-q9x7-2f5v",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-j288-q9x7-2f5v affecting org.apache.commons:commons-lang3."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-q5r4-cfpx-h6fh",
+              "name": "VULNERABILITY_GHSA-q5r4-cfpx-h6fh",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-q5r4-cfpx-h6fh affecting org.apache.ant:ant."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vmfg-rjjm-rjrj",
+              "name": "VULNERABILITY_GHSA-vmfg-rjjm-rjrj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vmfg-rjjm-rjrj affecting ch.qos.logback:logback-classic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vmq6-5m68-f53m",
+              "name": "VULNERABILITY_GHSA-vmq6-5m68-f53m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vmq6-5m68-f53m affecting ch.qos.logback:logback-classic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -195,33 +323,6 @@
             "category": "pipeline",
             "repository": "apache/cayenne",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release-dist.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 204,
-                  "endLine": 212
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "apache/cayenne",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -441,10 +542,270 @@
           }
         },
         {
+          "ruleId": "GHSA-4p6w-m9wc-c9c9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4p6w-m9wc-c9c9] org.apache.ant:ant : Vulnerable package org.apache.ant:ant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-ant/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-5v34-g2px-j4fw",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5v34-g2px-j4fw] org.apache.ant:ant : Vulnerable package org.apache.ant:ant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-ant/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-f62v-xpxf-3v68",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f62v-xpxf-3v68] org.apache.ant:ant : Vulnerable package org.apache.ant:ant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-ant/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-q5r4-cfpx-h6fh",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q5r4-cfpx-h6fh] org.apache.ant:ant : Vulnerable package org.apache.ant:ant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-ant/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-j288-q9x7-2f5v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-j288-q9x7-2f5v] org.apache.commons:commons-lang3 : Vulnerable package org.apache.commons:commons-lang3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-cgen/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-2f88-5hg8-9x2x",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2f88-5hg8-9x2x] org.apache.maven:maven-core : Vulnerable package org.apache.maven:maven-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-maven-plugin/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "endLine": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-2f88-5hg8-9x2x",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2f88-5hg8-9x2x] org.apache.maven:maven-compat : Vulnerable package org.apache.maven:maven-compat"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-maven-plugin/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "endLine": 65
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-vmfg-rjjm-rjrj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vmfg-rjjm-rjrj] ch.qos.logback:logback-classic : Vulnerable package ch.qos.logback:logback-classic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-mcp-server/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 75,
+                  "endLine": 75
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-vmq6-5m68-f53m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vmq6-5m68-f53m] ch.qos.logback:logback-classic : Vulnerable package ch.qos.logback:logback-classic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-mcp-server/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 75,
+                  "endLine": 75
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
+          "ruleId": "GHSA-j288-q9x7-2f5v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-j288-q9x7-2f5v] org.apache.commons:commons-lang3 : Vulnerable package org.apache.commons:commons-lang3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-velocity/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (93.88) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (93.7) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

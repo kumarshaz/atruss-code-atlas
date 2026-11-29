@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/joinmastodon
 # Repository Architecture Analysis: mastodon/joinmastodon
 
 ## Metadata
-- **SHA**: `9fc722c2276c3e33e6274d1e89dff49e477fbaa7`
+- **SHA**: `7fcc10c56d1ab7476807d5b35c42119b6d409146`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for mastodon/joinmastodon
 
 ## Context
 - **Repository**: `mastodon/joinmastodon`
-- **SHA**: `9fc722c2276c3e33e6274d1e89dff49e477fbaa7`
+- **SHA**: `7fcc10c56d1ab7476807d5b35c42119b6d409146`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for mastodon/joinmastodon
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mastodon/joinmastodon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -104,17 +105,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (49.45/100)
-- **Technical Debt Score**: 50.55
-- **Estimated Remediation Effort**: 56.76h
+- **Overall Grade**: `F` (48.17/100)
+- **Technical Debt Score**: 51.83
+- **Estimated Remediation Effort**: 105.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 61.00 | 0.20 | avg_cc=2.89, max_cc=19, duplication=78.11%, dead_code=4 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=47, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.81 | 0.15 | dependencies=47, outdated=0, vulnerable=3, has_lockfile=False |
 | Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.55, max_cognitive=40, fitness_violations=2, oversized_files=4 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 4.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -124,7 +125,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 47 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 47 | **Vulnerabilities**: 48 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39w2-rjm5-chcv`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g8h-86w9-wvmq`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x4c-7xq6-9pq8`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4633-3j49-mh5q`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-492v-c6pp-mqqv`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-4ccg-62r3`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jqv-mc3x-m676`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5f7q-jpqc-wp7h`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68g3-v927-f742`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6gpp-xcg3-4w24`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-89xv-2m56-2m9x`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8h8q-6873-q5fj`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-955p-x3mx-jcvp`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9g9p-9gw9-jx7f`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9qr9-h5gf-34mp`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c4j6-fc7j-m34r`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cjq9-62q9-8jv4`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f87g-xv8r-7p7x`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ffhc-5mcf-pf4q`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ggv3-7p47-pfv8`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gx5p-jg67-6x7h`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h25m-26qc-wcjf`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h64f-5h5j-jqjh`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m99w-x7hq-7vfj`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mcj8-r9mp-w47p`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mg66-mrh9-m8jx`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.25.76` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mwv6-3258-q52c`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p293-qw3h-jr36`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p3m5-59mp-jv5r`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p9j2-gv94-2wf4`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pc58-hwjq-p385`** `next` `16.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@eslint/eslintrc` `3.3.6` (npm, `package.json`)
@@ -163,12 +206,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b989623f_5d3a_4f3d_a637_76d357d216a4["b989623f-5d3a-4f3d-a637-76d357d216a4"]:::atlasCategory
+        mod_6c4cc239_e380_4383_83eb_43bfaa44c883["6c4cc239-e380-4383-83eb-43bfaa44c883"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -180,22 +224,22 @@ flowchart LR
         job_release_staging_yml_build_and_push_image["release-staging.yml#build-and-push-image"]:::atlasJob
         job_release_yml_build_and_push_image["release.yml#build-and-push-image"]:::atlasJob
     end
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|BUILT_BY| job_crowdin_download_yml_download_translations
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|BUILT_BY| job_crowdin_upload_yml_upload_translations
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|BUILT_BY| job_lint_yml_lint
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|BUILT_BY| job_release_staging_yml_build_and_push_image
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|BUILT_BY| job_release_yml_build_and_push_image
-    mod_b989623f_5d3a_4f3d_a637_76d357d216a4 -->|PACKAGED_BY| art_Dockerfile
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_crowdin_download_yml_download_translations
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_crowdin_upload_yml_upload_translations
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_lint_yml_lint
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_release_staging_yml_build_and_push_image
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_release_yml_build_and_push_image
+    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_release_staging_yml_build_and_push_image
     art_Dockerfile -->|BUILT_BY| job_release_yml_build_and_push_image
 ```
 
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[BUILT_BY]--> `crowdin-download.yml#download-translations` (ci_job)
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[BUILT_BY]--> `crowdin-upload.yml#upload-translations` (ci_job)
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
-- `b989623f-5d3a-4f3d-a637-76d357d216a4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `crowdin-download.yml#download-translations` (ci_job)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `crowdin-upload.yml#upload-translations` (ci_job)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
+- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
 
@@ -204,6 +248,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mastodon/joinmastodon
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

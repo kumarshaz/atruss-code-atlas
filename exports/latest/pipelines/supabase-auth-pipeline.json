@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "auth",
-  "sha": "3e79d8513b67d7dc3f234153aacc074daf82db5f",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "0725a1d90cd9fbbb2a26f3baf18afd400a436f66",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "conventional-commits.yml",
@@ -288,17 +288,6 @@
           "file_source": ".github/workflows/release.yml",
           "start_line": 16,
           "end_line": 220,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 221,
-          "end_line": 228,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

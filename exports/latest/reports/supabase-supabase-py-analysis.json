@@ -1,121 +1,237 @@
 {
   "repository": "supabase/supabase-py",
-  "sha": "fd9ff93616616ee5b87aee2893c58c15fc773076",
+  "sha": "54af20697b2bb18f5cabc095b1074d76c8b92ed9",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 208,
-    "loc": 42569,
-    "sloc": 34458,
-    "component_count": 106,
-    "avg_cyclomatic_complexity": 1.42,
-    "max_cyclomatic_complexity": 18,
+    "files_analyzed": 291,
+    "loc": 71145,
+    "sloc": 57588,
+    "component_count": 182,
+    "avg_cyclomatic_complexity": 1.46,
+    "max_cyclomatic_complexity": 20,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.48,
-    "max_cognitive_complexity": 19,
-    "duplication_pct": 86.93,
-    "dead_code_count": 8,
+    "avg_cognitive_complexity": 0.56,
+    "max_cognitive_complexity": 46,
+    "duplication_pct": 87.71,
+    "dead_code_count": 18,
     "dead_code_symbols": [
       {
         "name": "_str_from_base64url",
         "file": "src/auth/src/supabase_auth/helpers.py",
-        "line": 180
+        "line": 234
+      },
+      {
+        "name": "_realtime_filter",
+        "file": "src/postgrest/src/postgrest/filter.py",
+        "line": 985
+      },
+      {
+        "name": "_receive",
+        "file": "src/realtime/src/realtime/channel.py",
+        "line": 355
+      },
+      {
+        "name": "_on_connection_lost",
+        "file": "src/realtime/src/realtime/channel.py",
+        "line": 436
+      },
+      {
+        "name": "_on_client_stopped",
+        "file": "src/realtime/src/realtime/channel.py",
+        "line": 450
+      },
+      {
+        "name": "_rejoin",
+        "file": "src/realtime/src/realtime/channel.py",
+        "line": 592
       },
       {
         "name": "_close_if_unused",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 236
+        "line": 394
       },
       {
-        "name": "_get_message_or_raise",
+        "name": "_next_message",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 303
+        "line": 578
       },
       {
         "name": "_remove_channel",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 373
+        "line": 688
+      },
+      {
+        "name": "_access_token",
+        "file": "src/realtime/src/realtime/client.py",
+        "line": 749
       },
       {
         "name": "_send_token_if_changed",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 450
+        "line": 771
       },
       {
         "name": "_send_no_wait",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 491
+        "line": 829
+      },
+      {
+        "name": "_on_join",
+        "file": "src/realtime/src/realtime/presence.py",
+        "line": 125
       },
       {
         "name": "_on_state_event",
         "file": "src/realtime/src/realtime/presence.py",
-        "line": 62
+        "line": 133
       },
       {
         "name": "_on_diff_event",
         "file": "src/realtime/src/realtime/presence.py",
-        "line": 68
+        "line": 145
+      },
+      {
+        "name": "_on_unsubscribe",
+        "file": "src/realtime/src/realtime/presence.py",
+        "line": 155
+      },
+      {
+        "name": "_metadata",
+        "file": "src/realtime/src/realtime/types.py",
+        "line": 235
+      },
+      {
+        "name": "_query",
+        "file": "src/realtime/src/realtime/types.py",
+        "line": 238
       }
     ],
     "file_complexities": [
       {
         "file": "src/auth/src/supabase_auth/client.py",
-        "loc": 1807,
-        "cyclomatic": 161,
-        "cognitive": 183
+        "loc": 1975,
+        "cyclomatic": 177,
+        "cognitive": 233
       },
       {
-        "file": "src/postgrest/src/postgrest/request_builder.py",
-        "loc": 1440,
-        "cyclomatic": 100,
-        "cognitive": 108
+        "file": "src/realtime/src/realtime/channel.py",
+        "loc": 1117,
+        "cyclomatic": 107,
+        "cognitive": 141
+      },
+      {
+        "file": "src/storage/src/storage3/resumable.py",
+        "loc": 698,
+        "cyclomatic": 101,
+        "cognitive": 137
       },
       {
         "file": "src/realtime/src/realtime/client.py",
-        "loc": 499,
-        "cyclomatic": 67,
+        "loc": 837,
+        "cyclomatic": 117,
+        "cognitive": 136
+      },
+      {
+        "file": "src/utils/src/supabase_utils/http/io.py",
+        "loc": 594,
+        "cyclomatic": 68,
+        "cognitive": 115
+      },
+      {
+        "file": "src/postgrest/src/postgrest/request_builder.py",
+        "loc": 1674,
+        "cyclomatic": 111,
+        "cognitive": 112
+      },
+      {
+        "file": "src/postgrest/src/postgrest/_projection.py",
+        "loc": 373,
+        "cyclomatic": 70,
         "cognitive": 77
       },
       {
         "file": "src/auth/src/supabase_auth/session.py",
-        "loc": 672,
+        "loc": 715,
         "cyclomatic": 73,
         "cognitive": 75
       },
       {
         "file": "src/postgrest/src/postgrest/table_executor.py",
-        "loc": 533,
+        "loc": 524,
         "cyclomatic": 77,
-        "cognitive": 65
+        "cognitive": 69
       },
       {
         "file": "src/supabase/src/supabase/client.py",
-        "loc": 935,
-        "cyclomatic": 53,
-        "cognitive": 52
+        "loc": 941,
+        "cyclomatic": 62,
+        "cognitive": 63
       },
       {
-        "file": "src/storage/src/storage3/file_api.py",
-        "loc": 647,
-        "cyclomatic": 33,
-        "cognitive": 36
-      },
-      {
-        "file": "src/realtime/src/realtime/channel.py",
-        "loc": 467,
-        "cyclomatic": 27,
-        "cognitive": 33
+        "file": "src/storage/src/storage3/download.py",
+        "loc": 428,
+        "cyclomatic": 58,
+        "cognitive": 62
       },
       {
         "file": "src/auth/src/supabase_auth/helpers.py",
-        "loc": 275,
-        "cyclomatic": 31,
-        "cognitive": 31
+        "loc": 415,
+        "cyclomatic": 59,
+        "cognitive": 61
       },
       {
-        "file": "src/utils/src/supabase_utils/http/io.py",
-        "loc": 239,
-        "cyclomatic": 22,
-        "cognitive": 31
+        "file": "src/storage/src/storage3/file_api.py",
+        "loc": 1215,
+        "cyclomatic": 53,
+        "cognitive": 57
+      },
+      {
+        "file": "src/postgrest/src/postgrest/relation.py",
+        "loc": 506,
+        "cyclomatic": 34,
+        "cognitive": 42
+      },
+      {
+        "file": "src/postgrest/src/postgrest/filter.py",
+        "loc": 1193,
+        "cyclomatic": 63,
+        "cognitive": 39
+      },
+      {
+        "file": "src/storage/tests/test_resumable.py",
+        "loc": 773,
+        "cyclomatic": 28,
+        "cognitive": 38
+      },
+      {
+        "file": ".github/scripts/check_docstrings.py",
+        "loc": 182,
+        "cyclomatic": 27,
+        "cognitive": 38
+      },
+      {
+        "file": "src/postgrest/src/postgrest/partial_row.py",
+        "loc": 358,
+        "cyclomatic": 46,
+        "cognitive": 36
+      },
+      {
+        "file": "src/postgrest/src/postgrest/utils.py",
+        "loc": 275,
+        "cyclomatic": 41,
+        "cognitive": 35
+      },
+      {
+        "file": "src/utils/src/supabase_utils/http/retry.py",
+        "loc": 208,
+        "cyclomatic": 31,
+        "cognitive": 32
+      },
+      {
+        "file": "src/postgrest/src/postgrest/exceptions.py",
+        "loc": 164,
+        "cyclomatic": 29,
+        "cognitive": 32
       },
       {
         "file": ".github/scripts/check_markdown_snippets.py",
@@ -124,91 +240,100 @@
         "cognitive": 29
       },
       {
-        "file": "src/utils/src/supabase_utils/http/retry.py",
-        "loc": 190,
+        "file": "src/utils/src/supabase_utils/http/adapters/httpx.py",
+        "loc": 272,
         "cyclomatic": 27,
-        "cognitive": 28
-      },
-      {
-        "file": "src/auth/src/supabase_auth/admin_api.py",
-        "loc": 461,
-        "cyclomatic": 17,
         "cognitive": 25
       },
       {
-        "file": "src/postgrest/src/postgrest/filter.py",
-        "loc": 736,
-        "cyclomatic": 38,
-        "cognitive": 21
-      },
-      {
-        "file": "src/postgrest/src/postgrest/utils.py",
-        "loc": 110,
-        "cyclomatic": 20,
-        "cognitive": 18
-      },
-      {
-        "file": "src/realtime/tests/test_access_token.py",
-        "loc": 340,
-        "cyclomatic": 16,
-        "cognitive": 17
+        "file": "src/functions/src/supabase_functions/client.py",
+        "loc": 393,
+        "cyclomatic": 23,
+        "cognitive": 22
       },
       {
         "file": "src/realtime/src/realtime/_serializer.py",
-        "loc": 118,
-        "cyclomatic": 17,
-        "cognitive": 16
-      },
-      {
-        "file": "src/utils/src/supabase_utils/http/adapters/httpx.py",
-        "loc": 159,
-        "cyclomatic": 16,
-        "cognitive": 16
-      },
-      {
-        "file": "src/utils/src/supabase_utils/http/request.py",
-        "loc": 251,
-        "cyclomatic": 14,
-        "cognitive": 16
-      },
-      {
-        "file": "src/storage/src/storage3/vectors.py",
-        "loc": 302,
-        "cyclomatic": 16,
-        "cognitive": 15
-      },
-      {
-        "file": "src/functions/src/supabase_functions/client.py",
-        "loc": 282,
-        "cyclomatic": 16,
-        "cognitive": 15
-      },
-      {
-        "file": "src/realtime/tests/test_lazy_connection.py",
-        "loc": 360,
-        "cyclomatic": 14,
-        "cognitive": 15
-      },
-      {
-        "file": "src/realtime/tests/test_connection.py",
-        "loc": 605,
-        "cyclomatic": 16,
-        "cognitive": 14
-      },
-      {
-        "file": "src/realtime/src/realtime/presence.py",
-        "loc": 145,
-        "cyclomatic": 15,
-        "cognitive": 13
-      },
-      {
-        "file": "src/realtime/tests/test_reconnection.py",
-        "loc": 214,
-        "cyclomatic": 12,
-        "cognitive": 12
+        "loc": 124,
+        "cyclomatic": 20,
+        "cognitive": 21
       }
     ],
     "import_edges": [
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "ast",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "end",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "list",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "match",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "offset",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "os",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "problems",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "raw",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "start",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "value",
+        "confidence": 0.8
+      },
       {
         "source_file": ".github/scripts/check_markdown_snippets.py",
         "target_symbol": "Path",
@@ -247,6 +372,11 @@
       {
         "source_file": ".github/scripts/check_markdown_snippets.py",
         "target_symbol": "match",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_markdown_snippets.py",
+        "target_symbol": "min",
         "confidence": 0.8
       },
       {
@@ -301,6 +431,11 @@
       },
       {
         "source_file": ".github/scripts/ci_matrix.py",
+        "target_symbol": "paths",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/ci_matrix.py",
         "target_symbol": "set",
         "confidence": 0.8
       },
@@ -337,6 +472,11 @@
       {
         "source_file": "src/auth/scripts/run-unasync.py",
         "target_symbol": "list",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/auth/scripts/run-unasync.py",
+        "target_symbol": "paths",
         "confidence": 0.8
       },
       {
@@ -618,102 +758,12 @@
         "source_file": "src/auth/src/supabase_auth/__init__.py",
         "target_symbol": "OAuthClientGrantType",
         "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientListResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientRegistrationType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientResponseType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientTokenEndpointAuthMethod",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "Pagination",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "Provider",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "Resend",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ResendCredentials",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ResendEmailBody",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ResendEmailCredentials",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ResendPhoneBody",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ResendPhoneCredentials",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "SSOResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "Session",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "SignInWithEmailAndPasswordCredentials",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 138,
+    "test_file_count": 201,
     "framework": "Unknown",
     "fitness_passed": false,
-    "fitness_violation_count": 1
+    "fitness_violation_count": 2
   },
   "pipelines": [
     {
@@ -771,6 +821,14 @@
             {
               "name": "Check formatting",
               "run": "uv run --frozen ruff format --check"
+            },
+            {
+              "name": "Check docstrings",
+              "run": "uv run --frozen python .github/scripts/check_docstrings.py"
+            },
+            {
+              "name": "Check docstrings against signatures",
+              "run": "uv run --frozen pydoclint --quiet src/*/src"
             }
           ]
         },
@@ -791,7 +849,7 @@
             },
             {
               "name": "Import each package without httpx",
-              "run": "set -eu\ncheck() {\n  package=$1\n  shift\n  echo \"::group::$package $*\"\n  export UV_PROJECT_ENVIRONMENT=\"$RUNNER_TEMP/venv-$package-$#\"\n  uv sync --frozen --no-dev --no-default-groups --package \"$package\" \"$@\"\n  uv run --no-sync python -I .github/scripts/import_without_httpx.py \"$package\"\n  echo \"::endgroup::\"\n}\nfor package in supabase_utils supabase_functions postgrest storage3 supabase_auth realtime supabase; do\n  check \"$package\"\ndone\ncheck supabase --extra aiohttp\n"
+              "run": "set -eu\ncheck() {\n  package=$1\n  shift\n  echo \"::group::$package $*\"\n  export UV_PROJECT_ENVIRONMENT=\"$RUNNER_TEMP/venv-$package-$#\"\n  uv sync --frozen --no-dev --no-default-groups --package \"$package\" \"$@\"\n  uv run --no-sync python -I .github/scripts/import_without_httpx.py \"$package\"\n  echo \"::endgroup::\"\n}\nfor package in supabase_utils supabase_functions postgrest storage3 supabase_auth realtime; do\n  check \"$package\"\ndone\ncheck supabase_utils --extra aiohttp\n"
             }
           ]
         },
@@ -1038,7 +1096,7 @@
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": [],
           "environment": null
         },
@@ -1140,8 +1198,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 229,
-          "end_line": 253,
+          "start_line": 234,
+          "end_line": 258,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1151,8 +1209,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 22,
-          "end_line": 46,
+          "start_line": 21,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1162,8 +1220,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 47,
-          "end_line": 63,
+          "start_line": 46,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1173,8 +1231,8 @@
           "message": "Job 'import-without-httpx' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 65,
-          "end_line": 93,
+          "start_line": 70,
+          "end_line": 98,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1184,8 +1242,8 @@
           "message": "Job 'markdown-snippets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 94,
-          "end_line": 110,
+          "start_line": 99,
+          "end_line": 115,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1195,8 +1253,8 @@
           "message": "Job 'finish_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 194,
-          "end_line": 208,
+          "start_line": 199,
+          "end_line": 213,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1206,8 +1264,8 @@
           "message": "Job 'ci-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 210,
-          "end_line": 228,
+          "start_line": 215,
+          "end_line": 233,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1217,8 +1275,8 @@
           "message": "Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 229,
-          "end_line": 253,
+          "start_line": 234,
+          "end_line": 258,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1228,8 +1286,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 254,
-          "end_line": 278,
+          "start_line": 259,
+          "end_line": 283,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1549,9 +1607,7 @@
                 "days-before-issue-stale": 365,
                 "days-before-issue-close": -1,
                 "stale-issue-message": "This issue is stale because it has been open for 365 days with no activity.\n",
-                "stale-pr-message": "This pull request is stale because it has been open for 365 days with no activity.\n",
-                "close-issue-message": "This issue has been marked as stale and closed due to inactivity.\n",
-                "close-pr-message": "This pull request has been marked as stale and closed due to inactivity.\n"
+                "stale-pr-message": "This pull request is stale because it has been open for 365 days with no activity.\n"
               }
             }
           ]
@@ -1584,8 +1640,8 @@
           "message": "Job 'mark_stale' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/stale.yml",
-          "start_line": 13,
-          "end_line": 30,
+          "start_line": 12,
+          "end_line": 25,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1620,7 +1676,7 @@
             "contents": "write",
             "pull-requests": "write"
           },
-          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@c5e199597c2ea682313854e7083cad05cfa203c1",
+          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@9fa01486d9d7b03732bceb7c72d39ea735d134c4",
           "secrets": {
             "client-id": "${{ secrets.GH_APP_ID }}",
             "private-key": "${{ secrets.GH_APP_PRIVATE_KEY }}"
@@ -1643,22 +1699,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sync-compliance.yml",
-          "start_line": 9,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/sync-compliance.yml",
@@ -1693,7 +1735,7 @@
       ],
       "jobs": {
         "validate": {
-          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@c5e199597c2ea682313854e7083cad05cfa203c1"
+          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@9fa01486d9d7b03732bceb7c72d39ea735d134c4"
         }
       },
       "job_nodes": [
@@ -1712,22 +1754,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-capabilities.yml",
-          "start_line": 14,
-          "end_line": 15,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/validate-capabilities.yml",
@@ -1767,6 +1795,51 @@
       "file": "src/auth/src/supabase_auth/errors.py",
       "ecosystem": "python",
       "dependencies": []
+    },
+    {
+      "name": "_PendingSecureEmailChange",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/helpers.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthOtpResponse",
+        "AuthResponse",
+        "GenerateLinkProperties",
+        "GenerateLinkResponse",
+        "JWK",
+        "JWKSet",
+        "JWTHeader",
+        "JWTPayload",
+        "LinkIdentityResponse",
+        "Pagination",
+        "RawApiError",
+        "SSOResponse",
+        "Session",
+        "User",
+        "UserResponse"
+      ]
+    },
+    {
+      "name": "_AsyncSessionManager",
+      "type": "SERVICE",
+      "file": "src/auth/src/supabase_auth/session.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Session",
+        "Subscription",
+        "UserResponse"
+      ]
+    },
+    {
+      "name": "_SyncSessionManager",
+      "type": "SERVICE",
+      "file": "src/auth/src/supabase_auth/session.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Session",
+        "Subscription",
+        "UserResponse"
+      ]
     },
     {
       "name": "AMREntry",
@@ -1818,7 +1891,7 @@
       "dependencies": []
     },
     {
-      "name": "UserList",
+      "name": "Pagination",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/auth/src/supabase_auth/types.py",
       "ecosystem": "python",
@@ -2049,23 +2122,392 @@
       "dependencies": []
     },
     {
-      "name": "Pagination",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/auth/src/supabase_auth/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "OAuthClientListResponse",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/auth/src/supabase_auth/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
       "name": "APIErrorFromJSON",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/src/postgrest/exceptions.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Message"
+      ]
+    },
+    {
+      "name": "ItemRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_derived_expression.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "StrictItemRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_derived_expression.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AliasedRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_partial_row.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "ConstrainedRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_partial_row.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "PricedRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_partial_row.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "AuthorsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReviewsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorName",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "EarlyCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "LateAuthor",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelTitle",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelAuthor",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Rating",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TaggedRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Tagged",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Unknown",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Mismatch",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorBirth",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Book",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Cycle",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelOfCycle",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Ambiguous",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Card",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Twice",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Clash",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorsColumnRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Empty",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_projection.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_relation.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_relation.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReviewsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_relation.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ItemRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_schema_switch.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Cover",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_typed_builder.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "Insert",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_typed_builder.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "TicketsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_typed_builder.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BooksRow"
+      ]
+    },
+    {
+      "name": "Event",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_write_bodies.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BooksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookTitlesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PlacesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NovelsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_async/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "NovelCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_async/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "AuthorWithNovels",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_async/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "AuthorCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_sync/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "NovelCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_sync/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "AuthorWithNovels",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/_sync/test_relation_integration.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "AuthorsRow"
+      ]
+    },
+    {
+      "name": "AuthorName",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typecheck/projections.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookCard",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typecheck/projections.py",
       "ecosystem": "python",
       "dependencies": []
     },
@@ -2074,157 +2516,392 @@
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "JoinMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "PostgresRowChange",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ReplyPostgresChanges",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "SuccessReplyMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ErrorReplyMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ReplyMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "SuccessSystemPayload",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ErrorSystemPayload",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "SystemMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "HeartbeatPayload",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "HeartbeatMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "AccessTokenPayload",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "AccessTokenMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "PostgresChangesMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "BroadcastMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "PresenceMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "PresenceStateMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "PresenceDiffMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ChannelErrorMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ChannelCloseMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
     },
     {
       "name": "ChannelLeaveMessage",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/message.py",
       "ecosystem": "python",
+      "dependencies": [
+        "BroadcastPayload",
+        "PostgresChangesPayload",
+        "RawPresenceDiff",
+        "RealtimeChannelOptionsPayload"
+      ]
+    },
+    {
+      "name": "PostgresChangesColumn",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PostgresChangesPayload",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BroadcastMeta",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BroadcastPayload",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Presence",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReplayOption",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimeChannelBroadcastConfig",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimeChannelPresenceConfig",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimeChannelConfig",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimeChannelOptionsPayload",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PresenceMeta",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RawPresenceStateEntry",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RawPresenceDiff",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PresenceDiff",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimePresenceJoinPayload",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RealtimePresenceLeavePayload",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
       "dependencies": []
     },
     {
       "name": "SignupMessageResponse",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/tests/test_connection.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "BroadcastMessage",
+        "ChannelCloseMessage",
+        "Message",
+        "PostgresChangesMessage",
+        "SystemMessage"
+      ]
+    },
+    {
+      "name": "MessagesRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/tests/test_connection.py",
       "ecosystem": "python",
@@ -2263,6 +2940,51 @@
       ]
     },
     {
+      "name": "BooksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/tests/test_typed_postgres_changes.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "StorageApiErrorMessage",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/exceptions.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_AnalyticsApiErrorDetail",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/exceptions.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_AnalyticsApiErrorMessage",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/exceptions.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_UploadJsonResponse",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/file_api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "CreateSignedUrlBody",
+        "CreateSignedUrlsBody",
+        "FileObject",
+        "ListBody",
+        "ListResult",
+        "MessageResponse",
+        "SignedUploadUrlResponse",
+        "SignedUrlJsonResponse",
+        "UploadResponse"
+      ]
+    },
+    {
       "name": "Bucket",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
@@ -2271,13 +2993,6 @@
     },
     {
       "name": "BucketName",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/storage/src/storage3/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "ListBody",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
       "ecosystem": "python",
@@ -2319,6 +3034,27 @@
       "dependencies": []
     },
     {
+      "name": "NoncurrentVersionExpiration",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "LifecycleRule",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_LifecycleConfiguration",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/storage/src/storage3/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "FileObject",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
@@ -2326,35 +3062,28 @@
       "dependencies": []
     },
     {
-      "name": "SearchV2Object",
+      "name": "ListBody",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
       "ecosystem": "python",
       "dependencies": []
     },
     {
-      "name": "SearchV2Folder",
+      "name": "ListObject",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
       "ecosystem": "python",
       "dependencies": []
     },
     {
-      "name": "SearchV2Body",
+      "name": "ListFolder",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
       "ecosystem": "python",
       "dependencies": []
     },
     {
-      "name": "SearchV2Result",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/storage/src/storage3/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "ListFileObject",
+      "name": "ListResult",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
       "ecosystem": "python",
@@ -2508,6 +3237,13 @@
       "dependencies": []
     },
     {
+      "name": "BooksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/supabase/tests/test_typed_api.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "Item",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/utils/tests/test_request.py",
@@ -2516,31 +3252,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 62.1,
-    "overall_grade": "D",
-    "technical_debt_score": 37.9,
-    "remediation_hours": 57.86,
+    "overall_score": 53.89,
+    "overall_grade": "F",
+    "technical_debt_score": 46.11,
+    "remediation_hours": 72.57,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 54.5,
+        "score": 47.5,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.42, max_cc=18, duplication=86.93%, dead_code=8"
+        "details": "avg_cc=1.46, max_cc=20, duplication=87.71%, dead_code=18"
       },
       "security": {
         "name": "Security",
-        "score": 28.0,
+        "score": 14.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=4, pipeline_security_findings=0"
+        "details": "vulnerabilities=2, secrets=4, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 74.0,
-        "grade": "C",
+        "score": 43.0,
+        "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.48, max_cognitive=19, fitness_violations=1, oversized_files=8"
+        "details": "avg_cognitive=0.56, max_cognitive=46, fitness_violations=2, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2551,17 +3287,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 98.27,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=193, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=202, outdated=0, vulnerable=7, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 60.0,
+        "score": 66.0,
         "grade": "D",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=14, parallel_branches=True"
+        "details": "workflows=7, operational_antipatterns=12, parallel_branches=True"
       }
     }
   },
@@ -2598,12 +3334,15 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mr82-8j83-vxmv",
+        "PYSEC-2026-1812"
+      ]
     },
     {
       "name": "pyjwt",
@@ -2611,7 +3350,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyjwt@2.15.1",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2624,7 +3363,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2637,7 +3376,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/faker@37.4.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 36,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2650,7 +3389,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 37,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2663,7 +3402,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-mock@3.14.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 38,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2676,7 +3415,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 39,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2689,7 +3428,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-depends@1.0.1",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2702,7 +3441,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2715,7 +3454,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyotp@2.9.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2728,7 +3467,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.12.1",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 46,
+      "line": 47,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "src/auth/pyproject.toml",
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2741,7 +3493,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/unasync@0.6.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 47,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2754,7 +3506,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "src/auth/pyproject.toml",
-      "line": 49,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2793,7 +3545,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.12.2",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2806,7 +3558,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2819,7 +3571,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.20.1",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2832,7 +3584,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyjwt@2.15.1",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 37,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2845,7 +3597,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 38,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2858,7 +3610,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 39,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2871,7 +3623,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2884,162 +3636,6 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.12.1",
       "manifest_file": "src/functions/pyproject.toml",
-      "line": 44,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pyrefly",
-      "version": "1.4.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pyrefly@1.4.0",
-      "manifest_file": "src/functions/pyproject.toml",
-      "line": 46,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "python-lsp-ruff",
-      "version": "2.2.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 1,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "python-lsp-server",
-      "version": "1.12.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-lsp-server@1.12.2",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 1,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pydantic",
-      "version": "2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pydantic@2",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 27,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "yarl",
-      "version": "1.20.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/yarl@1.20.1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 28,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "supabase_utils",
-      "version": "3.0.0-a1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 29,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "typing-extensions",
-      "version": "4.12.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/typing-extensions@4.12.0",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 30,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest",
-      "version": "9.0.3",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest@9.0.3",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 41,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest-cov",
-      "version": "6.2.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-cov@6.2.1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 42,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest-depends",
-      "version": "1.0.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-depends@1.0.1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 43,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest-asyncio",
-      "version": "1.3.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 44,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "unasync",
-      "version": "0.6.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/unasync@0.6.0",
-      "manifest_file": "src/postgrest/pyproject.toml",
       "line": 45,
       "is_direct": true,
       "license": null,
@@ -3048,219 +3644,11 @@
       "vulnerability_ids": []
     },
     {
-      "name": "ruff",
-      "version": "0.12.1",
+      "name": "pydoclint",
+      "version": "0.12.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.12.1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 49,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pyrefly",
-      "version": "1.4.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pyrefly@1.4.0",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 51,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "mypy",
-      "version": "2.4.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/mypy@2.4.1",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 52,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pyright",
-      "version": "1.1.414",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pyright@1.1.414",
-      "manifest_file": "src/postgrest/pyproject.toml",
-      "line": 53,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pydantic",
-      "version": "2.11.7",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pydantic@2.11.7",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 1,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "python-lsp-ruff",
-      "version": "2.2.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 1,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "python-lsp-server",
-      "version": "1.12.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-lsp-server@1.12.2",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 1,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "supabase_utils",
-      "version": "3.0.0-a1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 24,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "websockets",
-      "version": "14",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/websockets@14",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 25,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "yarl",
-      "version": "1.22.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/yarl@1.22.0",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 27,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "aiohttp",
-      "version": "3.14.4",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/aiohttp@3.14.4",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 38,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest",
-      "version": "9.0.3",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest@9.0.3",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 39,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest-cov",
-      "version": "6.2.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-cov@6.2.1",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 40,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "python-dotenv",
-      "version": "1.2.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-dotenv@1.2.2",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 41,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest-asyncio",
-      "version": "1.3.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 42,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pudb",
-      "version": "2025.1.5",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pudb@2025.1.5",
-      "manifest_file": "src/realtime/pyproject.toml",
-      "line": 43,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "ruff",
-      "version": "0.12.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.12.1",
-      "manifest_file": "src/realtime/pyproject.toml",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "src/functions/pyproject.toml",
       "line": 46,
       "is_direct": true,
       "license": null,
@@ -3273,7 +3661,7 @@
       "version": "1.4.0",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
-      "manifest_file": "src/realtime/pyproject.toml",
+      "manifest_file": "src/functions/pyproject.toml",
       "line": 48,
       "is_direct": true,
       "license": null,
@@ -3286,6 +3674,422 @@
       "version": "2.2.2",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-server",
+      "version": "1.12.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-server@1.12.2",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.12",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydantic@2.12",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 28,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "yarl",
+      "version": "1.20.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/yarl@1.20.1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 29,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase_utils",
+      "version": "3.0.0-a1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 30,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/typing-extensions@4.12.0",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 31,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.0.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest@9.0.3",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-cov",
+      "version": "6.2.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-cov@6.2.1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-depends",
+      "version": "1.0.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-depends@1.0.1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 44,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.3.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 45,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "unasync",
+      "version": "0.6.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/unasync@0.6.0",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 46,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.12.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/ruff@0.12.1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 50,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 51,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyrefly",
+      "version": "1.4.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyrefly@1.4.0",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 53,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 54,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyright",
+      "version": "1.1.414",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyright@1.1.414",
+      "manifest_file": "src/postgrest/pyproject.toml",
+      "line": 55,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.11.7",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydantic@2.11.7",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-ruff",
+      "version": "2.2.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-server",
+      "version": "1.12.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-server@1.12.2",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "postgrest",
+      "version": "3.0.0-a1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/postgrest@3.0.0-a1",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 25,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase_utils",
+      "version": "3.0.0-a1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 26,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "websockets",
+      "version": "14",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/websockets@14",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 27,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "yarl",
+      "version": "1.22.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/yarl@1.22.0",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 29,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.4",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/aiohttp@3.14.4",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 40,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.0.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest@9.0.3",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 41,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-cov",
+      "version": "6.2.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-cov@6.2.1",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-dotenv@1.2.2",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.3.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 44,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pudb",
+      "version": "2025.1.5",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pudb@2025.1.5",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 45,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.12.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/ruff@0.12.1",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 48,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 49,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyrefly",
+      "version": "1.4.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyrefly@1.4.0",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 51,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-ruff",
+      "version": "2.2.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
       "manifest_file": "src/storage/pyproject.toml",
       "line": 1,
       "is_direct": true,
@@ -3313,7 +4117,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.11.7",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3326,7 +4130,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.20.1",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3339,7 +4143,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 30,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3352,7 +4156,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyiceberg@0.11.0",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 35,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3365,7 +4169,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.12.1",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 46,
+      "line": 47,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "src/storage/pyproject.toml",
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3378,7 +4195,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/unasync@0.6.0",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 47,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3391,7 +4208,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 49,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3404,7 +4221,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 56,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3417,7 +4234,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 57,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3430,7 +4247,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 58,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3443,7 +4260,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.2",
       "manifest_file": "src/storage/pyproject.toml",
-      "line": 59,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3547,7 +4364,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/supabase/pyproject.toml",
-      "line": 58,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3560,7 +4377,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/supabase/pyproject.toml",
-      "line": 59,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3573,7 +4390,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/supabase/pyproject.toml",
-      "line": 60,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3586,7 +4403,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.2",
       "manifest_file": "src/supabase/pyproject.toml",
-      "line": 61,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3599,7 +4416,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/unasync@0.6.0",
       "manifest_file": "src/supabase/pyproject.toml",
-      "line": 65,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3611,6 +4428,19 @@
       "version": "0.12.1",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.12.1",
+      "manifest_file": "src/supabase/pyproject.toml",
+      "line": 65,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 66,
       "is_direct": true,
@@ -3638,7 +4468,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.12.2",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 22,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3651,7 +4481,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrsistent@0.20.0",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 23,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3664,7 +4494,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.22.0",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 24,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3677,7 +4507,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpx@0.28",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 28,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3690,7 +4520,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/aiohttp@3.14.4",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 29,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3703,7 +4533,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-utils",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 31,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3716,7 +4546,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 43,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3729,7 +4559,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 44,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3742,7 +4572,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 45,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3755,7 +4585,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "src/utils/pyproject.toml",
-      "line": 48,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3984,12 +4814,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "docstring-parser-fork",
+      "version": "0.0.16",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/docstring-parser-fork@0.0.16",
+      "manifest_file": "uv.lock",
+      "line": 631,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "docstring-to-markdown",
       "version": "0.17",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/docstring-to-markdown@0.17",
       "manifest_file": "uv.lock",
-      "line": 631,
+      "line": 640,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4002,7 +4845,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/faker@37.11.0",
       "manifest_file": "uv.lock",
-      "line": 644,
+      "line": 653,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4015,7 +4858,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/frozenlist@1.8.0",
       "manifest_file": "uv.lock",
-      "line": 656,
+      "line": 665,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4028,7 +4871,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/fsspec@2026.6.0",
       "manifest_file": "uv.lock",
-      "line": 745,
+      "line": 754,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4041,7 +4884,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/future-fstrings@1.2.0",
       "manifest_file": "uv.lock",
-      "line": 754,
+      "line": 763,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4054,7 +4897,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/h11@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 763,
+      "line": 772,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4067,7 +4910,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/h2@4.4.1",
       "manifest_file": "uv.lock",
-      "line": 772,
+      "line": 781,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4080,7 +4923,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hpack@4.2.0",
       "manifest_file": "uv.lock",
-      "line": 785,
+      "line": 794,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4093,7 +4936,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpcore@1.0.9",
       "manifest_file": "uv.lock",
-      "line": 794,
+      "line": 803,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4106,7 +4949,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpx@0.28.1",
       "manifest_file": "uv.lock",
-      "line": 807,
+      "line": 816,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4119,7 +4962,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hyperframe@6.1.0",
       "manifest_file": "uv.lock",
-      "line": 827,
+      "line": 836,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4132,7 +4975,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/idna@3.20",
       "manifest_file": "uv.lock",
-      "line": 836,
+      "line": 845,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4145,7 +4988,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/importlib-metadata@8.7.0",
       "manifest_file": "uv.lock",
-      "line": 845,
+      "line": 854,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4158,7 +5001,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/iniconfig@2.1.0",
       "manifest_file": "uv.lock",
-      "line": 857,
+      "line": 866,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4171,7 +5014,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/jedi@0.19.2",
       "manifest_file": "uv.lock",
-      "line": 866,
+      "line": 875,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4184,7 +5027,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/librt@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 878,
+      "line": 887,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4197,7 +5040,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/lsprotocol@2025.0.0",
       "manifest_file": "uv.lock",
-      "line": 979,
+      "line": 988,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4210,7 +5053,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/markdown-it-py@4.0.0",
       "manifest_file": "uv.lock",
-      "line": 992,
+      "line": 1001,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4223,7 +5066,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mdurl@0.1.2",
       "manifest_file": "uv.lock",
-      "line": 1004,
+      "line": 1013,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4236,7 +5079,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mmh3@5.3.1",
       "manifest_file": "uv.lock",
-      "line": 1013,
+      "line": 1022,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4249,7 +5092,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/multidict@6.9.1",
       "manifest_file": "uv.lock",
-      "line": 1144,
+      "line": 1153,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4262,7 +5105,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy@2.4.1",
       "manifest_file": "uv.lock",
-      "line": 1282,
+      "line": 1291,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4275,7 +5118,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy-extensions@1.1.0",
       "manifest_file": "uv.lock",
-      "line": 1336,
+      "line": 1345,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4288,7 +5131,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/networkx@3.5",
       "manifest_file": "uv.lock",
-      "line": 1345,
+      "line": 1354,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4301,7 +5144,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/nodeenv@1.12.0",
       "manifest_file": "uv.lock",
-      "line": 1354,
+      "line": 1363,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4314,7 +5157,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/packaging@25.0",
       "manifest_file": "uv.lock",
-      "line": 1363,
+      "line": 1372,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4327,7 +5170,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/parso@0.8.5",
       "manifest_file": "uv.lock",
-      "line": 1372,
+      "line": 1381,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4340,7 +5183,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pathspec@1.1.1",
       "manifest_file": "uv.lock",
-      "line": 1381,
+      "line": 1390,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4353,7 +5196,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/platformdirs@4.5.0",
       "manifest_file": "uv.lock",
-      "line": 1390,
+      "line": 1399,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4366,7 +5209,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pluggy@1.6.0",
       "manifest_file": "uv.lock",
-      "line": 1399,
+      "line": 1408,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4379,7 +5222,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/postgrest@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 1408,
+      "line": 1417,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4392,7 +5235,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/propcache@0.4.1",
       "manifest_file": "uv.lock",
-      "line": 1491,
+      "line": 1504,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4405,7 +5248,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pudb@2025.1.5",
       "manifest_file": "uv.lock",
-      "line": 1575,
+      "line": 1588,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4418,7 +5261,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyarrow@26.0.1",
       "manifest_file": "uv.lock",
-      "line": 1592,
+      "line": 1605,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4431,7 +5274,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pycparser@2.23",
       "manifest_file": "uv.lock",
-      "line": 1642,
+      "line": 1655,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4444,7 +5287,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.14.2",
       "manifest_file": "uv.lock",
-      "line": 1651,
+      "line": 1664,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4457,7 +5300,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic-core@2.50.2",
       "manifest_file": "uv.lock",
-      "line": 1666,
+      "line": 1679,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydoclint",
+      "version": "0.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydoclint@0.12.0",
+      "manifest_file": "uv.lock",
+      "line": 1785,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4470,7 +5326,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pygments@2.20.0",
       "manifest_file": "uv.lock",
-      "line": 1772,
+      "line": 1798,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4483,7 +5339,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyiceberg@0.12.0",
       "manifest_file": "uv.lock",
-      "line": 1781,
+      "line": 1807,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4496,7 +5352,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyjwt@2.15.1",
       "manifest_file": "uv.lock",
-      "line": 1829,
+      "line": 1855,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4509,7 +5365,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyotp@2.9.0",
       "manifest_file": "uv.lock",
-      "line": 1843,
+      "line": 1869,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4522,7 +5378,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyparsing@3.2.5",
       "manifest_file": "uv.lock",
-      "line": 1852,
+      "line": 1878,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4535,7 +5391,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "uv.lock",
-      "line": 1861,
+      "line": 1887,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4548,7 +5404,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyright@1.1.414",
       "manifest_file": "uv.lock",
-      "line": 1880,
+      "line": 1906,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4561,7 +5417,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyroaring@1.2.0",
       "manifest_file": "uv.lock",
-      "line": 1893,
+      "line": 1919,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4574,7 +5430,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrsistent@0.20.0",
       "manifest_file": "uv.lock",
-      "line": 1973,
+      "line": 1999,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4587,7 +5443,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.2.0",
       "manifest_file": "uv.lock",
-      "line": 1988,
+      "line": 2014,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4600,7 +5456,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.4.1.post1",
       "manifest_file": "uv.lock",
-      "line": 2004,
+      "line": 2030,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4613,7 +5469,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.3.0",
       "manifest_file": "uv.lock",
-      "line": 2017,
+      "line": 2043,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4626,7 +5482,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-depends@1.0.1",
       "manifest_file": "uv.lock",
-      "line": 2031,
+      "line": 2057,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4639,7 +5495,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-mock@3.15.1",
       "manifest_file": "uv.lock",
-      "line": 2046,
+      "line": 2072,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4652,7 +5508,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "manifest_file": "uv.lock",
-      "line": 2058,
+      "line": 2084,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4665,7 +5521,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.4",
       "manifest_file": "uv.lock",
-      "line": 2070,
+      "line": 2096,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4678,7 +5534,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-jsonrpc@1.1.2",
       "manifest_file": "uv.lock",
-      "line": 2079,
+      "line": 2105,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4691,7 +5547,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-ruff@2.3.0",
       "manifest_file": "uv.lock",
-      "line": 2091,
+      "line": 2117,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4704,7 +5560,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-server@1.13.1",
       "manifest_file": "uv.lock",
-      "line": 2106,
+      "line": 2132,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4717,7 +5573,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytokens@0.4.1",
       "manifest_file": "uv.lock",
-      "line": 2123,
+      "line": 2149,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4730,7 +5586,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/realtime@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2152,
+      "line": 2178,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4743,7 +5599,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/requests@2.34.2",
       "manifest_file": "uv.lock",
-      "line": 2227,
+      "line": 2259,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4756,7 +5612,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/rich@14.2.0",
       "manifest_file": "uv.lock",
-      "line": 2242,
+      "line": 2274,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4769,7 +5625,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.14.0",
       "manifest_file": "uv.lock",
-      "line": 2255,
+      "line": 2287,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4782,7 +5638,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/setuptools@84.1.0",
       "manifest_file": "uv.lock",
-      "line": 2281,
+      "line": 2313,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4795,7 +5651,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/six@1.17.0",
       "manifest_file": "uv.lock",
-      "line": 2290,
+      "line": 2322,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4808,7 +5664,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/storage3@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2299,
+      "line": 2331,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4821,7 +5677,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/strictyaml@1.7.3",
       "manifest_file": "uv.lock",
-      "line": 2387,
+      "line": 2423,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4834,7 +5690,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2399,
+      "line": 2435,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4847,7 +5703,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-auth@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2491,
+      "line": 2527,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4860,7 +5716,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-functions@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2576,
+      "line": 2616,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4873,7 +5729,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/supabase-utils@3.0.0a1",
       "manifest_file": "uv.lock",
-      "line": 2645,
+      "line": 2689,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4886,7 +5742,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tenacity@9.1.2",
       "manifest_file": "uv.lock",
-      "line": 2711,
+      "line": 2755,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4899,7 +5755,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tokenize-rt@6.2.0",
       "manifest_file": "uv.lock",
-      "line": 2720,
+      "line": 2764,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4912,7 +5768,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.16.0",
       "manifest_file": "uv.lock",
-      "line": 2729,
+      "line": 2773,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4925,7 +5781,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-inspection@0.4.4",
       "manifest_file": "uv.lock",
-      "line": 2738,
+      "line": 2782,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4938,7 +5794,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tzdata@2025.2",
       "manifest_file": "uv.lock",
-      "line": 2750,
+      "line": 2794,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4951,7 +5807,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ujson@5.13.0",
       "manifest_file": "uv.lock",
-      "line": 2759,
+      "line": 2803,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4964,7 +5820,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/unasync@0.6.0",
       "manifest_file": "uv.lock",
-      "line": 2825,
+      "line": 2869,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4977,7 +5833,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urllib3@2.8.0",
       "manifest_file": "uv.lock",
-      "line": 2838,
+      "line": 2882,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4990,7 +5846,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urwid@4.0.7",
       "manifest_file": "uv.lock",
-      "line": 2847,
+      "line": 2891,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5003,7 +5859,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urwid-readline@0.15.1",
       "manifest_file": "uv.lock",
-      "line": 2860,
+      "line": 2904,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5016,7 +5872,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/wcwidth@0.8.1",
       "manifest_file": "uv.lock",
-      "line": 2869,
+      "line": 2913,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5029,7 +5885,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/websockets@17.4",
       "manifest_file": "uv.lock",
-      "line": 2878,
+      "line": 2922,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5042,7 +5898,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.25.1",
       "manifest_file": "uv.lock",
-      "line": 3013,
+      "line": 3057,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5055,7 +5911,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zipp@3.23.0",
       "manifest_file": "uv.lock",
-      "line": 3129,
+      "line": 3173,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5068,7 +5924,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zstandard@0.25.0",
       "manifest_file": "uv.lock",
-      "line": 3138,
+      "line": 3182,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5076,15 +5932,42 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-mr82-8j83-vxmv",
+      "package": "pydantic",
+      "purl": "pkg:pypi/pydantic@2",
+      "installed_version": "2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/auth/pyproject.toml",
+      "line": 24
+    },
+    {
+      "id": "PYSEC-2026-1812",
+      "package": "pydantic",
+      "purl": "pkg:pypi/pydantic@2",
+      "installed_version": "2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/auth/pyproject.toml",
+      "line": 24
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "src/functions/tests/_async/test_function_client.py",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 104,
+      "end_line": 104,
       "redacted_snippet": "valid_token = \"eyJh***REDACTED***\"",
       "entropy": 5.3318,
       "message": "High-entropy credential candidate (H=5.33 > 4.5) detected."
@@ -5094,8 +5977,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "src/functions/tests/_sync/test_function_client.py",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 100,
+      "end_line": 100,
       "redacted_snippet": "valid_token = \"eyJh***REDACTED***\"",
       "entropy": 5.3318,
       "message": "High-entropy credential candidate (H=5.33 > 4.5) detected."
@@ -5128,9 +6011,22 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.93) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (87.71) exceeds policy threshold (15.0).",
       "source_component": "src/auth/src/supabase_auth/client.py",
       "target_component": "duplication_pct",
+      "source_layer": "REPOSITORY",
+      "target_layer": "THRESHOLD",
+      "file_source": "src/auth/src/supabase_auth/client.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-005",
+      "type": "COMPLEXITY_THRESHOLD",
+      "severity": "MEDIUM",
+      "message": "Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0).",
+      "source_component": "src/auth/src/supabase_auth/client.py",
+      "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
       "file_source": "src/auth/src/supabase_auth/client.py",
@@ -5181,6 +6077,7 @@
       "ecosystem": "python",
       "manager": "uv",
       "internal_dependencies": [
+        "postgrest",
         "supabase_utils"
       ]
     },

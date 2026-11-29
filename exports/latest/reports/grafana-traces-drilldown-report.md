@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/traces-drilldown
 # Repository Architecture Analysis: grafana/traces-drilldown
 
 ## Metadata
-- **SHA**: `54a8a1e0011d30d6cecc40b1a9c6017b105b5efe`
+- **SHA**: `e0506565b8fe10b4e27dff8887bbd8bb7e51bd1f`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.6
-- **avg_cyclomatic_complexity**: 2.92
+- **avg_cyclomatic_complexity**: 2.93
 - **component_count**: 54
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 76.24
+- **duplication_pct**: 76.25
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 219
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 29437
+- **loc**: 29469
 - **max_cognitive_complexity**: 102
 - **max_cyclomatic_complexity**: 63
-- **sloc**: 24522
+- **sloc**: 24548
 - **test_file_count**: 58
 
 # Architecture: grafana/traces-drilldown
 
 ## Context
 - **Repository**: `grafana/traces-drilldown`
-- **SHA**: `54a8a1e0011d30d6cecc40b1a9c6017b105b5efe`
+- **SHA**: `e0506565b8fe10b4e27dff8887bbd8bb7e51bd1f`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/traces-drilldown
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/traces-drilldown
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -128,29 +129,35 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.45/100)
-- **Technical Debt Score**: 43.55
-- **Estimated Remediation Effort**: 54.89h
+- **Overall Grade**: `F` (51.11/100)
+- **Technical Debt Score**: 48.89
+- **Estimated Remediation Effort**: 58.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.92, max_cc=63, duplication=76.24%, dead_code=1 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1287, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.93, max_cc=63, duplication=76.25%, dead_code=1 |
+| Dependency Health | `A` | 99.73 | 0.15 | dependencies=1287, outdated=0, vulnerable=7, has_lockfile=True |
 | Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=2.60, max_cognitive=102, fitness_violations=4, oversized_files=5 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=13, parallel_branches=False |
-| Security | `B` | 88.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Pipeline Health | `F` | 2.00 | 0.15 | workflows=13, operational_antipatterns=10, parallel_branches=False |
+| Security | `D` | 60.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ExceptionAccordionContent -> ExceptionsTable -> ExceptionAccordionContent)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.24) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.25) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (102.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (63.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1287 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1287 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `19.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@emotion/css` `11.10.6` (npm, `package.json`)
@@ -189,14 +196,15 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_c23dc9ab_5e4c_4234_b7ca_5d39a9c02b2d["c23dc9ab-5e4c-4234-b7ca-5d39a9c02b2d"]:::atlasCategory
         mod_devenv["devenv"]:::atlasCategory
+        mod_f94a9341_f33b_4a21_8b38_f10fe3d1d1ca["f94a9341-f33b-4a21-8b38-f10fe3d1d1ca"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -207,23 +215,24 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_devenv_docker_compose_yaml
-    mod_c23dc9ab_5e4c_4234_b7ca_5d39a9c02b2d -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_e2e_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_yaml
+    mod_f94a9341_f33b_4a21_8b38_f10fe3d1d1ca -->|PACKAGED_BY| art__config_docker_compose_base_yaml
 ```
 
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
-- `c23dc9ab-5e4c-4234-b7ca-5d39a9c02b2d` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.e2e.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
+- `f94a9341-f33b-4a21-8b38-f10fe3d1d1ca` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/traces-drilldown
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 # Repository Architecture Analysis: TryGhost/Starter
 
 ## Metadata
-- **SHA**: `ee2e9b8c7d4745809f973dbb87df644604111ab1`
+- **SHA**: `df9ce611337d22cfdd519e309e9c0d97b0c67a02`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 
 ## Context
 - **Repository**: `TryGhost/Starter`
-- **SHA**: `ee2e9b8c7d4745809f973dbb87df644604111ab1`
+- **SHA**: `df9ce611337d22cfdd519e309e9c0d97b0c67a02`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Starter
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -77,18 +78,18 @@ graph TD;
 - **Dependencies Parsed**: 14 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@babel/core` `8.1.2` (npm, `package.json`)
+- `@babel/core` `8.1.3` (npm, `package.json`)
 - `@babel/preset-env` `8.0.7` (npm, `package.json`)
 - `@rollup/plugin-babel` `7.1.0` (npm, `package.json`)
 - `@rollup/plugin-commonjs` `29.0.3` (npm, `package.json`)
 - `@rollup/plugin-node-resolve` `16.0.3` (npm, `package.json`)
 - `@rollup/plugin-terser` `1.0.2` (npm, `package.json`)
-- `bestzip` `4.0.3` (npm, `package.json`)
+- `bestzip` `4.0.4` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
-- `postcss` `8.5.32` (npm, `package.json`)
+- `postcss` `8.5.33` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
-- `postcss-preset-env` `11.6.2` (npm, `package.json`)
-- `rollup` `4.68.2` (npm, `package.json`)
+- `postcss-preset-env` `11.6.3` (npm, `package.json`)
+- `rollup` `4.68.8` (npm, `package.json`)
 - `rollup-plugin-livereload` `2.0.5` (npm, `package.json`)
 - `rollup-plugin-postcss` `4.0.2` (npm, `package.json`)
 
@@ -96,12 +97,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0699d779_a467_4861_92d1_c2be65609a78["0699d779-a467-4861-92d1-c2be65609a78"]:::atlasCategory
+        mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed["4a233963-6e8e-45e5-8c71-9aa0e07d22ed"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_theme_yml_deploy["deploy-theme.yml#deploy"]:::atlasJob
@@ -109,22 +111,23 @@ flowchart LR
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_0699d779_a467_4861_92d1_c2be65609a78 -->|BUILT_BY| job_deploy_theme_yml_test
-    mod_0699d779_a467_4861_92d1_c2be65609a78 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_0699d779_a467_4861_92d1_c2be65609a78 -->|BUILT_BY| job_test_yml_test
-    mod_0699d779_a467_4861_92d1_c2be65609a78 -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
+    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_deploy_theme_yml_test
+    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_test_yml_test
+    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
 ```
 
-- `0699d779-a467-4861-92d1-c2be65609a78` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
-- `0699d779-a467-4861-92d1-c2be65609a78` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `0699d779-a467-4861-92d1-c2be65609a78` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `0699d779-a467-4861-92d1-c2be65609a78` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
+- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
+- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Starter
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

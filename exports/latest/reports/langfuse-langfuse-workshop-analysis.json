@@ -1,47 +1,33 @@
 {
   "repository": "langfuse/langfuse-workshop",
-  "sha": "042dda2ef978c2ec739c05b091260e7842e16c2b",
+  "sha": "df8f386dd6594074ca31227b811c8472d377d595",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 18,
-    "loc": 3780,
-    "sloc": 3183,
+    "files_analyzed": 19,
+    "loc": 4492,
+    "sloc": 3844,
     "component_count": 5,
-    "avg_cyclomatic_complexity": 4.08,
-    "max_cyclomatic_complexity": 20,
+    "avg_cyclomatic_complexity": 4.46,
+    "max_cyclomatic_complexity": 40,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.61,
-    "max_cognitive_complexity": 36,
-    "duplication_pct": 49.53,
-    "dead_code_count": 5,
+    "avg_cognitive_complexity": 4.06,
+    "max_cognitive_complexity": 52,
+    "duplication_pct": 54.68,
+    "dead_code_count": 1,
     "dead_code_symbols": [
-      {
-        "name": "makeEdgeHexFactory",
-        "file": "scripts/import-trace-seed-otel.ts",
-        "line": 304
-      },
       {
         "name": "edgeTemplateSearchQuery",
         "file": "scripts/import-trace-seed-otel.ts",
         "line": 370
-      },
-      {
-        "name": "edgeRootAgentId",
-        "file": "scripts/import-trace-seed-otel.ts",
-        "line": 379
-      },
-      {
-        "name": "buildEdgeScores",
-        "file": "scripts/import-trace-seed-otel.ts",
-        "line": 385
-      },
-      {
-        "name": "buildEdgeBundle",
-        "file": "scripts/import-trace-seed-otel.ts",
-        "line": 431
       }
     ],
     "file_complexities": [
+      {
+        "file": "scripts/import-trace-seed-otel.ts",
+        "loc": 861,
+        "cyclomatic": 106,
+        "cognitive": 115
+      },
       {
         "file": "scripts/langfuse-trace-seed-lib.ts",
         "loc": 512,
@@ -50,9 +36,15 @@
       },
       {
         "file": "scripts/synthetic-trace-seed.ts",
-        "loc": 268,
-        "cyclomatic": 58,
+        "loc": 271,
+        "cyclomatic": 59,
         "cognitive": 67
+      },
+      {
+        "file": "scripts/seed-topics-traces.ts",
+        "loc": 709,
+        "cyclomatic": 52,
+        "cognitive": 66
       },
       {
         "file": "scripts/seed-error-analysis-annotations.ts",
@@ -71,12 +63,6 @@
         "loc": 458,
         "cyclomatic": 41,
         "cognitive": 30
-      },
-      {
-        "file": "scripts/import-trace-seed-otel.ts",
-        "loc": 861,
-        "cyclomatic": 26,
-        "cognitive": 29
       },
       {
         "file": "src/server/support-agent.ts",
@@ -209,6 +195,11 @@
       },
       {
         "source_file": "scripts/import-trace-seed-otel.ts",
+        "target_symbol": "api",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/import-trace-seed-otel.ts",
         "target_symbol": "chunkIngestionBatch",
         "confidence": 1.0
       },
@@ -266,6 +257,11 @@
         "source_file": "scripts/import-trace-seed-otel.ts",
         "target_symbol": "readTraceSeedSnapshot",
         "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/import-trace-seed-otel.ts",
+        "target_symbol": "shutdown",
+        "confidence": 0.8
       },
       {
         "source_file": "scripts/import-trace-seed-otel.ts",
@@ -380,6 +376,11 @@
       {
         "source_file": "scripts/run-dataset.ts",
         "target_symbol": "shutdown",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/run-dataset.ts",
+        "target_symbol": "task",
         "confidence": 0.8
       },
       {
@@ -518,6 +519,66 @@
         "confidence": 1.0
       },
       {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "ChatTurn",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "Guide",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "SyntheticTurn",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "assertBundlesMatch",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "buildSyntheticSnapshot",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "fileURLToPath",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "hasFlag",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "replaySnapshot",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "stepsAnswer",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/seed-topics-traces.ts",
+        "target_symbol": "userTurnCount",
+        "confidence": 1.0
+      },
+      {
         "source_file": "scripts/synthetic-trace-seed.ts",
         "target_symbol": "TraceSeedSnapshot",
         "confidence": 1.0
@@ -576,86 +637,11 @@
         "source_file": "src/client/App.tsx",
         "target_symbol": "ChatResponse",
         "confidence": 1.0
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "FormEvent",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "ReactMarkdown",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "SupportContext",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "remarkGfm",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "useEffect",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "useRef",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/App.tsx",
-        "target_symbol": "useState",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/main.tsx",
-        "target_symbol": "App",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/client/main.tsx",
-        "target_symbol": "React",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/main.tsx",
-        "target_symbol": "ReactDOM",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/client/main.tsx",
-        "target_symbol": "css",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/server/env.ts",
-        "target_symbol": "/load-env",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/server/index.ts",
-        "target_symbol": "/load-env",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/server/index.ts",
-        "target_symbol": "ChatRequest",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/server/index.ts",
-        "target_symbol": "DEFAULT_SUPPORT_CONTEXT",
-        "confidence": 1.0
       }
     ],
     "framework": "React (Vite)",
     "fitness_passed": false,
-    "fitness_violation_count": 2
+    "fitness_violation_count": 3
   },
   "pipelines": [
     {
@@ -789,31 +775,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 74.29,
-    "overall_grade": "C",
-    "technical_debt_score": 25.71,
-    "remediation_hours": 24.08,
+    "overall_score": 49.86,
+    "overall_grade": "F",
+    "technical_debt_score": 50.14,
+    "remediation_hours": 105.22,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 53.18,
+        "score": 42.16,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.08, max_cc=20, duplication=49.53%, dead_code=5"
+        "details": "avg_cc=4.46, max_cc=40, duplication=54.68%, dead_code=1"
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=72, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 54.0,
+        "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.61, max_cognitive=36, fitness_violations=2, oversized_files=2"
+        "details": "avg_cognitive=4.06, max_cognitive=52, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -824,10 +810,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 97.19,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=427, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=427, outdated=0, vulnerable=24, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1227,7 +1213,12 @@
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5375-pq7m-f5r2",
+        "GHSA-99f4-grh7-6pcq",
+        "GHSA-f596-whhp-79r4",
+        "GHSA-m9gg-hp2v-232j"
+      ]
     },
     {
       "name": "@grpc/proto-loader",
@@ -1448,7 +1439,9 @@
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8988-4f7v-96qf"
+      ]
     },
     {
       "name": "@opentelemetry/exporter-logs-otlp-grpc",
@@ -1669,7 +1662,9 @@
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-45rx-2jwx-cxfr"
+      ]
     },
     {
       "name": "@opentelemetry/resources",
@@ -2826,7 +2821,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-27r3-jxmh-p828",
+        "GHSA-v422-hmwv-36x6"
+      ]
     },
     {
       "name": "bundle-require",
@@ -3372,7 +3370,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g7r4-m6w7-qqqr"
+      ]
     },
     {
       "name": "escalade",
@@ -4841,7 +4841,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-28wg-ghj8-5hjv",
+        "GHSA-2v37-7h3g-55p8"
+      ]
     },
     {
       "name": "negotiator",
@@ -5049,7 +5052,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "postcss-load-config",
@@ -5088,7 +5094,11 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f38q-mgvj-vph7",
+        "GHSA-j3f2-48v5-ccww",
+        "GHSA-wcpc-wj8m-hjx6"
+      ]
     },
     {
       "name": "proxy-addr",
@@ -5101,7 +5111,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-jqcg-44mw-7w3h"
+      ]
     },
     {
       "name": "qs",
@@ -5114,7 +5126,12 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4mjr-xmp4-gh2g",
+        "GHSA-6pq8-jhm2-2vcw",
+        "GHSA-q8mj-m7cp-5q26",
+        "GHSA-x5fp-wj9c-mxmx"
+      ]
     },
     {
       "name": "range-parser",
@@ -5439,7 +5456,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-395f-4hp3-45gv",
+        "GHSA-w7jw-789q-3m8p"
+      ]
     },
     {
       "name": "side-channel",
@@ -5517,7 +5537,9 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68fv-2mgg-jv7q"
+      ]
     },
     {
       "name": "space-separated-tokens",
@@ -5985,7 +6007,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v6wh-96g9-6wx3"
+      ]
     },
     {
       "name": "wrap-ansi",
@@ -6076,7 +6106,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "zwitch",
@@ -6097,7 +6129,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40langfuse/client",
       "manifest_file": "package.json",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6110,7 +6142,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40langfuse/openai",
       "manifest_file": "package.json",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6123,7 +6155,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40langfuse/otel",
       "manifest_file": "package.json",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6136,7 +6168,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40langfuse/tracing",
       "manifest_file": "package.json",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6149,7 +6181,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40opentelemetry/sdk-node@0.218.0",
       "manifest_file": "package.json",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": "Apache-2.0",
       "is_outdated": false,
@@ -6162,7 +6194,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/dotenv",
       "manifest_file": "package.json",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": "BSD-2-Clause",
       "is_outdated": false,
@@ -6175,12 +6207,18 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/express",
       "manifest_file": "package.json",
-      "line": 30,
+      "line": 31,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cm5g-3pgc-8rg4",
+        "GHSA-gpvr-g6gh-9mc2",
+        "GHSA-jj78-5fmv-mv28",
+        "GHSA-qw6h-vgh9-j6wx",
+        "GHSA-rv95-896h-c2vc"
+      ]
     },
     {
       "name": "openai",
@@ -6188,7 +6226,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openai",
       "manifest_file": "package.json",
-      "line": 31,
+      "line": 32,
       "is_direct": true,
       "license": "Apache-2.0",
       "is_outdated": false,
@@ -6201,12 +6239,15 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react",
       "manifest_file": "package.json",
-      "line": 32,
+      "line": 33,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g53w-52xc-2j85",
+        "GHSA-hg79-j56m-fxgv"
+      ]
     },
     {
       "name": "react-dom",
@@ -6214,12 +6255,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom",
       "manifest_file": "package.json",
-      "line": 33,
+      "line": 34,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mvjj-gqq2-p4hw"
+      ]
     },
     {
       "name": "react-markdown",
@@ -6227,7 +6270,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-markdown",
       "manifest_file": "package.json",
-      "line": 34,
+      "line": 35,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6240,7 +6283,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/remark-gfm",
       "manifest_file": "package.json",
-      "line": 35,
+      "line": 36,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6253,12 +6296,15 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zod",
       "manifest_file": "package.json",
-      "line": 36,
+      "line": 37,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-m95q-7qp3-xv42",
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@types/express",
@@ -6266,7 +6312,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/express",
       "manifest_file": "package.json",
-      "line": 39,
+      "line": 40,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6279,7 +6325,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node",
       "manifest_file": "package.json",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6292,7 +6338,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react",
       "manifest_file": "package.json",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6305,7 +6351,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react-dom",
       "manifest_file": "package.json",
-      "line": 42,
+      "line": 43,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6318,7 +6364,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40vitejs/plugin-react",
       "manifest_file": "package.json",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6331,7 +6377,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/concurrently",
       "manifest_file": "package.json",
-      "line": 44,
+      "line": 45,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6344,12 +6390,14 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsup",
       "manifest_file": "package.json",
-      "line": 45,
+      "line": 46,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3mv9-4h5g-vhg3"
+      ]
     },
     {
       "name": "tsx",
@@ -6357,7 +6405,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx",
       "manifest_file": "package.json",
-      "line": 46,
+      "line": 47,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
@@ -6370,7 +6418,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript",
       "manifest_file": "package.json",
-      "line": 47,
+      "line": 48,
       "is_direct": true,
       "license": "Apache-2.0",
       "is_outdated": false,
@@ -6383,27 +6431,994 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vite",
       "manifest_file": "package.json",
-      "line": 48,
+      "line": 49,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-353f-5xf4-qw67",
+        "GHSA-356w-63v5-8wf4",
+        "GHSA-4r4m-qw57-chr8",
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-64vr-g452-qvp3",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-859w-5945-r5v3",
+        "GHSA-8g5g-mxqh-grgj",
+        "GHSA-8jhw-289h-jh2g",
+        "GHSA-92r3-m2mg-pj97",
+        "GHSA-93m4-6634-74q7",
+        "GHSA-9cwx-2883-4wfx",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-c24v-8rfc-w8vw",
+        "GHSA-c27g-q93r-2cwf",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-g4jq-h2w9-997c",
+        "GHSA-jqfw-vq24-v9c3",
+        "GHSA-mv48-hcvh-8jj8",
+        "GHSA-p9ff-h696-f583",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v2wj-q39q-566r",
+        "GHSA-v6wh-96g9-6wx3",
+        "GHSA-vfpm-58rq-9qcg",
+        "GHSA-vg6x-rcgg-rjx6",
+        "GHSA-x574-m823-4x7w",
+        "GHSA-xcj6-pq6g-qj4x"
+      ]
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5375-pq7m-f5r2",
+      "package": "@grpc/grpc-js",
+      "purl": "pkg:npm/%40grpc/grpc-js@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 514
+    },
+    {
+      "id": "GHSA-99f4-grh7-6pcq",
+      "package": "@grpc/grpc-js",
+      "purl": "pkg:npm/%40grpc/grpc-js@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 514
+    },
+    {
+      "id": "GHSA-f596-whhp-79r4",
+      "package": "@grpc/grpc-js",
+      "purl": "pkg:npm/%40grpc/grpc-js@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 514
+    },
+    {
+      "id": "GHSA-m9gg-hp2v-232j",
+      "package": "@grpc/grpc-js",
+      "purl": "pkg:npm/%40grpc/grpc-js@1.14.3",
+      "installed_version": "1.14.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 514
+    },
+    {
+      "id": "GHSA-8988-4f7v-96qf",
+      "package": "@opentelemetry/core",
+      "purl": "pkg:npm/%40opentelemetry/core@2.7.1",
+      "installed_version": "2.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 728
+    },
+    {
+      "id": "GHSA-45rx-2jwx-cxfr",
+      "package": "@opentelemetry/propagator-jaeger",
+      "purl": "pkg:npm/%40opentelemetry/propagator-jaeger@2.7.1",
+      "installed_version": "2.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1045
+    },
+    {
+      "id": "GHSA-27r3-jxmh-p828",
+      "package": "body-parser",
+      "purl": "pkg:npm/body-parser@2.2.2",
+      "installed_version": "2.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2167
+    },
+    {
+      "id": "GHSA-v422-hmwv-36x6",
+      "package": "body-parser",
+      "purl": "pkg:npm/body-parser@2.2.2",
+      "installed_version": "2.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2167
+    },
+    {
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.27.7",
+      "installed_version": "0.27.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2645
+    },
+    {
+      "id": "GHSA-28wg-ghj8-5hjv",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.12",
+      "installed_version": "3.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4450
+    },
+    {
+      "id": "GHSA-2v37-7h3g-55p8",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.12",
+      "installed_version": "3.3.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4450
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.14",
+      "installed_version": "8.5.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4635
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.14",
+      "installed_version": "8.5.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4635
+    },
+    {
+      "id": "GHSA-f38q-mgvj-vph7",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.0",
+      "installed_version": "7.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4717
+    },
+    {
+      "id": "GHSA-j3f2-48v5-ccww",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.0",
+      "installed_version": "7.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4717
+    },
+    {
+      "id": "GHSA-wcpc-wj8m-hjx6",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.0",
+      "installed_version": "7.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4717
+    },
+    {
+      "id": "GHSA-jqcg-44mw-7w3h",
+      "package": "proxy-addr",
+      "purl": "pkg:npm/proxy-addr@2.0.7",
+      "installed_version": "2.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4741
+    },
+    {
+      "id": "GHSA-4mjr-xmp4-gh2g",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4754
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4754
+    },
+    {
+      "id": "GHSA-q8mj-m7cp-5q26",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4754
+    },
+    {
+      "id": "GHSA-x5fp-wj9c-mxmx",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.1",
+      "installed_version": "6.15.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4754
+    },
+    {
+      "id": "GHSA-395f-4hp3-45gv",
+      "package": "shell-quote",
+      "purl": "pkg:npm/shell-quote@1.8.3",
+      "installed_version": "1.8.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5138
+    },
+    {
+      "id": "GHSA-w7jw-789q-3m8p",
+      "package": "shell-quote",
+      "purl": "pkg:npm/shell-quote@1.8.3",
+      "installed_version": "1.8.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5138
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "purl": "pkg:npm/source-map-js@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5233
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.12",
+      "installed_version": "8.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5706
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@4.4.3",
+      "installed_version": "4.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package-lock.json",
+      "line": 5858
+    },
+    {
+      "id": "GHSA-cm5g-3pgc-8rg4",
+      "package": "express",
+      "purl": "pkg:npm/express",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-gpvr-g6gh-9mc2",
+      "package": "express",
+      "purl": "pkg:npm/express",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-jj78-5fmv-mv28",
+      "package": "express",
+      "purl": "pkg:npm/express",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-qw6h-vgh9-j6wx",
+      "package": "express",
+      "purl": "pkg:npm/express",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-rv95-896h-c2vc",
+      "package": "express",
+      "purl": "pkg:npm/express",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-g53w-52xc-2j85",
+      "package": "react",
+      "purl": "pkg:npm/react",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-hg79-j56m-fxgv",
+      "package": "react",
+      "purl": "pkg:npm/react",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 33
+    },
+    {
+      "id": "GHSA-mvjj-gqq2-p4hw",
+      "package": "react-dom",
+      "purl": "pkg:npm/react-dom",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-m95q-7qp3-xv42",
+      "package": "zod",
+      "purl": "pkg:npm/zod",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-3mv9-4h5g-vhg3",
+      "package": "tsup",
+      "purl": "pkg:npm/tsup",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 46
+    },
+    {
+      "id": "GHSA-353f-5xf4-qw67",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-356w-63v5-8wf4",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-4r4m-qw57-chr8",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-64vr-g452-qvp3",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-859w-5945-r5v3",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-8g5g-mxqh-grgj",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-8jhw-289h-jh2g",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-92r3-m2mg-pj97",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-93m4-6634-74q7",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-9cwx-2883-4wfx",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-c24v-8rfc-w8vw",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-c27g-q93r-2cwf",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-g4jq-h2w9-997c",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-jqfw-vq24-v9c3",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-mv48-hcvh-8jj8",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-p9ff-h696-f583",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-v2wj-q39q-566r",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-vfpm-58rq-9qcg",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-vg6x-rcgg-rjx6",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-x574-m823-4x7w",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-xcj6-pq6g-qj4x",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 49
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (49.53) exceeds policy threshold (15.0).",
-      "source_component": "scripts/langfuse-trace-seed-lib.ts",
+      "message": "Repository duplication_pct (54.68) exceeds policy threshold (15.0).",
+      "source_component": "scripts/import-trace-seed-otel.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "scripts/langfuse-trace-seed-lib.ts",
+      "file_source": "scripts/import-trace-seed-otel.ts",
       "start_line": 1,
       "end_line": 1
     },
@@ -6411,19 +7426,32 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (36.0) exceeds policy threshold (25.0).",
-      "source_component": "scripts/langfuse-trace-seed-lib.ts",
+      "message": "Repository max_cognitive_complexity (52.0) exceeds policy threshold (25.0).",
+      "source_component": "scripts/import-trace-seed-otel.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "scripts/langfuse-trace-seed-lib.ts",
+      "file_source": "scripts/import-trace-seed-otel.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-005",
+      "type": "COMPLEXITY_THRESHOLD",
+      "severity": "MEDIUM",
+      "message": "Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).",
+      "source_component": "scripts/import-trace-seed-otel.ts",
+      "target_component": "max_cyclomatic_complexity",
+      "source_layer": "REPOSITORY",
+      "target_layer": "THRESHOLD",
+      "file_source": "scripts/import-trace-seed-otel.ts",
       "start_line": 1,
       "end_line": 1
     }
   ],
   "code_to_cloud_edges": [
     {
-      "source": "29107077-ffa9-4641-9d79-bca4abeae059",
+      "source": "f2a31da0-5b77-42dd-9b1e-764bcb56b472",
       "source_type": "code_module",
       "target": "sync-checkpoints.yml#sync",
       "target_type": "ci_job",

@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "grafana",
-  "sha": "3f36380cfd6240f348c2a6226f6fb07647746d60",
-  "analyzed_at": "2026-11-15T05:22:48Z",
+  "sha": "e09ef249c60d25e6f2786122ec5cd606f9c9c44b",
+  "analyzed_at": "2026-11-29T16:13:05Z",
   "workflows": [
     {
       "id": "actionlint.yml",
@@ -122,7 +122,7 @@
           "id": "gen-swagger",
           "name": "Alerting Swagger spec generation cron job",
           "runner": "ubuntu-arm64",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -157,7 +157,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/alerting-swagger-gen.yml",
           "start_line": 7,
-          "end_line": 39,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -208,8 +208,8 @@
           "message": "Job 'update-grafana' step 15 uses unpinned action 'grafana/shared-workflows/actions/send-slack-message@send-slack-message/v2.0.4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/alerting-update-module.yml",
-          "start_line": 166,
-          "end_line": 166,
+          "start_line": 205,
+          "end_line": 205,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -220,7 +220,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/alerting-update-module.yml",
           "start_line": 11,
-          "end_line": 175,
+          "end_line": 214,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -529,7 +529,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/backend-unit-tests.yml",
           "start_line": 71,
-          "end_line": 144,
+          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -688,7 +688,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v1.0.4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v3.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-docker-variants.yml",
           "start_line": 102,
@@ -719,7 +719,7 @@
       "jobs": [
         {
           "id": "build-go",
-          "name": "Build Go (${{ matrix.name }})",
+          "name": "Build Go (${{ matrix.goos }}/${{ matrix.arch }})",
           "runner": "ubuntu-x64-large",
           "steps_count": 7,
           "needs": []
@@ -763,11 +763,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'verify-rpm-stig' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v1.0.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'verify-rpm-stig' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v3.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-go-matrix.yml",
-          "start_line": 146,
-          "end_line": 146,
+          "start_line": 130,
+          "end_line": 130,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -777,8 +777,8 @@
           "message": "Job 'build-go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-go-matrix.yml",
-          "start_line": 37,
-          "end_line": 135,
+          "start_line": 43,
+          "end_line": 119,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -788,8 +788,8 @@
           "message": "Job 'verify-rpm-stig' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-go-matrix.yml",
-          "start_line": 137,
-          "end_line": 174,
+          "start_line": 121,
+          "end_line": 162,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1743,6 +1743,15 @@
           ]
         },
         {
+          "id": "comment-backend-only",
+          "name": "Comment that the PR is backend-only",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 1,
+          "needs": [
+            "check"
+          ]
+        },
+        {
           "id": "comment-building",
           "name": "Comment that the build started",
           "runner": "ubuntu-arm64-small",
@@ -1794,8 +1803,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 11,
+        "node_count": 8,
+        "edge_count": 12,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -1804,6 +1813,7 @@
         "betweenness_centrality": {
           "build": 0.0,
           "check": 0.0,
+          "comment-backend-only": 0.0,
           "comment-building": 0.0,
           "comment-cancelled": 0.0,
           "comment-failure": 0.0,
@@ -1811,13 +1821,14 @@
           "label": 0.0
         },
         "pagerank": {
-          "build": 0.113421,
-          "check": 0.099347,
-          "comment-building": 0.113421,
-          "comment-cancelled": 0.207418,
-          "comment-failure": 0.207418,
-          "deploy": 0.145556,
-          "label": 0.113421
+          "build": 0.101703,
+          "check": 0.090691,
+          "comment-backend-only": 0.101703,
+          "comment-building": 0.101703,
+          "comment-cancelled": 0.185989,
+          "comment-failure": 0.185989,
+          "deploy": 0.130519,
+          "label": 0.101703
         },
         "downstream_impact": {
           "build": [
@@ -1827,12 +1838,14 @@
           ],
           "check": [
             "build",
+            "comment-backend-only",
             "comment-building",
             "comment-cancelled",
             "comment-failure",
             "deploy",
             "label"
           ],
+          "comment-backend-only": [],
           "comment-building": [],
           "comment-cancelled": [],
           "comment-failure": [],
@@ -1847,11 +1860,12 @@
           "comment-failure",
           "deploy",
           "build",
+          "comment-backend-only",
           "comment-building",
           "label",
           "check"
         ],
-        "max_blast_radius": 6
+        "max_blast_radius": 7
       },
       "anti_patterns": [
         {
@@ -1861,8 +1875,8 @@
           "message": "Job 'deploy' step 4 uses unpinned action 'grafana/shared-workflows/actions/push-to-gcs@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 189,
-          "end_line": 189,
+          "start_line": 216,
+          "end_line": 216,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1872,8 +1886,8 @@
           "message": "Job 'deploy' step 5 uses unpinned action 'grafana/shared-workflows/actions/push-to-gcs@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 202,
-          "end_line": 202,
+          "start_line": 229,
+          "end_line": 229,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1883,8 +1897,8 @@
           "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 21,
-          "end_line": 65,
+          "start_line": 25,
+          "end_line": 71,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1894,8 +1908,19 @@
           "message": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 67,
-          "end_line": 87,
+          "start_line": 73,
+          "end_line": 93,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'comment-backend-only' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/deploy-frontend-preview.yml",
+          "start_line": 94,
+          "end_line": 112,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1905,8 +1930,8 @@
           "message": "Job 'comment-building' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 88,
-          "end_line": 106,
+          "start_line": 113,
+          "end_line": 133,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1916,8 +1941,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 107,
-          "end_line": 140,
+          "start_line": 134,
+          "end_line": 167,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1927,8 +1952,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 142,
-          "end_line": 245,
+          "start_line": 169,
+          "end_line": 274,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1938,8 +1963,8 @@
           "message": "Job 'comment-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 246,
-          "end_line": 264,
+          "start_line": 275,
+          "end_line": 293,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1949,8 +1974,8 @@
           "message": "Job 'comment-cancelled' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-frontend-preview.yml",
-          "start_line": 265,
-          "end_line": 287,
+          "start_line": 294,
+          "end_line": 316,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2011,17 +2036,6 @@
           "start_line": 15,
           "end_line": 38,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-pr-preview.yml",
-          "start_line": 15,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -2967,7 +2981,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/external-pr-notify-handler.yml",
           "start_line": 426,
-          "end_line": 519,
+          "end_line": 521,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3833,17 +3847,6 @@
           "start_line": 37,
           "end_line": 50,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-storybook' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/github-release.yml",
-          "start_line": 51,
-          "end_line": 59,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -3880,11 +3883,20 @@
           "needs": [
             "detect-changes"
           ]
+        },
+        {
+          "id": "lint-go-usetesting",
+          "name": "lint-go-usetesting",
+          "runner": "ubuntu-x64-xlarge",
+          "steps_count": 3,
+          "needs": [
+            "detect-changes"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 4,
+        "edge_count": 3,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -3893,27 +3905,32 @@
         "betweenness_centrality": {
           "detect-changes": 0.0,
           "go-fmt": 0.0,
-          "lint-go": 0.0
+          "lint-go": 0.0,
+          "lint-go-usetesting": 0.0
         },
         "pagerank": {
-          "detect-changes": 0.259741,
-          "go-fmt": 0.37013,
-          "lint-go": 0.37013
+          "detect-changes": 0.206186,
+          "go-fmt": 0.264605,
+          "lint-go": 0.264605,
+          "lint-go-usetesting": 0.264605
         },
         "downstream_impact": {
           "detect-changes": [
             "go-fmt",
-            "lint-go"
+            "lint-go",
+            "lint-go-usetesting"
           ],
           "go-fmt": [],
-          "lint-go": []
+          "lint-go": [],
+          "lint-go-usetesting": []
         },
         "critical_nodes": [
           "go-fmt",
           "lint-go",
+          "lint-go-usetesting",
           "detect-changes"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 3
       },
       "anti_patterns": [
         {
@@ -3923,8 +3940,8 @@
           "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/go-lint.yml",
-          "start_line": 21,
-          "end_line": 41,
+          "start_line": 22,
+          "end_line": 42,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3934,8 +3951,8 @@
           "message": "Job 'go-fmt' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/go-lint.yml",
-          "start_line": 43,
-          "end_line": 64,
+          "start_line": 44,
+          "end_line": 65,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3945,8 +3962,19 @@
           "message": "Job 'lint-go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/go-lint.yml",
-          "start_line": 65,
-          "end_line": 83,
+          "start_line": 66,
+          "end_line": 84,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'lint-go-usetesting' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/go-lint.yml",
+          "start_line": 86,
+          "end_line": 107,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -4275,19 +4303,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'verify-i18n' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/i18n-verify.yml",
-          "start_line": 18,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "issue-opened.yml",
@@ -5002,17 +5018,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build-docker-variants' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-build-grafana.yml",
-          "start_line": 123,
-          "end_line": 138,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'run-meticulous-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-build-grafana.yml",
@@ -5134,6 +5139,58 @@
           "file_source": ".github/workflows/pr-bundle-size.yml",
           "start_line": 107,
           "end_line": 137,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "pr-check-conventional-commits-title.yml",
+      "path": ".github/workflows/pr-check-conventional-commits-title.yml",
+      "name": "Check conventional commit pull request title",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "title-check",
+          "name": "Check conventional commit pull request title",
+          "runner": "ubuntu-x64-small",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "title-check": 0.0
+        },
+        "pagerank": {
+          "title-check": 1.0
+        },
+        "downstream_impact": {
+          "title-check": []
+        },
+        "critical_nodes": [
+          "title-check"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'title-check' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-check-conventional-commits-title.yml",
+          "start_line": 23,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -5533,17 +5590,6 @@
           "file_source": ".github/workflows/pr-e2e-tests.yml",
           "start_line": 17,
           "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'run-diagnostics-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-e2e-tests.yml",
-          "start_line": 201,
-          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6231,7 +6277,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-patch-check.yml",
           "start_line": 22,
-          "end_line": 137,
+          "end_line": 138,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6241,8 +6287,8 @@
           "message": "Job 'dispatch-job-fork' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-patch-check.yml",
-          "start_line": 138,
-          "end_line": 149,
+          "start_line": 139,
+          "end_line": 150,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -6339,6 +6385,72 @@
       "anti_patterns": []
     },
     {
+      "id": "pr-test-compat.yml",
+      "path": ".github/workflows/pr-test-compat.yml",
+      "name": "Compatibility Tests",
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "oss",
+          "name": "Compatibility (OSS)",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "enterprise",
+          "name": "Compatibility (Enterprise)",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/pr-test-compat.yml",
+          "source_job": "enterprise",
+          "target_workflow": ".github/workflows/run-compat-tests.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/pr-test-compat.yml",
+          "source_job": "oss",
+          "target_workflow": ".github/workflows/run-compat-tests.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "enterprise": 0.0,
+          "oss": 0.0
+        },
+        "pagerank": {
+          "enterprise": 0.5,
+          "oss": 0.5
+        },
+        "downstream_impact": {
+          "enterprise": [],
+          "oss": []
+        },
+        "critical_nodes": [
+          "enterprise",
+          "oss"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "pr-test-integration-pgvector.yml",
       "path": ".github/workflows/pr-test-integration-pgvector.yml",
       "name": "Integration Tests (pgvector)",
@@ -6385,8 +6497,8 @@
           "message": "Job 'pgvector' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration-pgvector.yml",
-          "start_line": 33,
-          "end_line": 70,
+          "start_line": 35,
+          "end_line": 73,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -6432,21 +6544,21 @@
           "id": "sqlite-enterprise",
           "name": "Sqlite Enterprise (${{ matrix.shard }})",
           "runner": "ubuntu-x64-large-io",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": []
         },
         {
           "id": "mysql-enterprise",
           "name": "MySQL Enterprise (${{ matrix.shard }})",
           "runner": "ubuntu-x64-large-io",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": []
         },
         {
           "id": "postgres-enterprise",
           "name": "Postgres Enterprise (${{ matrix.shard }})",
           "runner": "ubuntu-x64-large-io",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -6504,8 +6616,8 @@
           "message": "Potential hardcoded credential in job 'postgres' env 'PGPASSWORD'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 173,
-          "end_line": 173,
+          "start_line": 166,
+          "end_line": 166,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -6515,8 +6627,8 @@
           "message": "Potential hardcoded credential in job 'postgres-enterprise' env 'PGPASSWORD'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 389,
-          "end_line": 389,
+          "start_line": 326,
+          "end_line": 326,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -6526,8 +6638,8 @@
           "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 42,
-          "end_line": 61,
+          "start_line": 44,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6537,8 +6649,8 @@
           "message": "Job 'sqlite' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 64,
-          "end_line": 94,
+          "start_line": 66,
+          "end_line": 92,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6548,8 +6660,8 @@
           "message": "Job 'mysql' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 95,
-          "end_line": 152,
+          "start_line": 94,
+          "end_line": 145,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6559,8 +6671,8 @@
           "message": "Job 'postgres' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 154,
-          "end_line": 209,
+          "start_line": 147,
+          "end_line": 196,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6570,8 +6682,8 @@
           "message": "Job 'sqlite-enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 211,
-          "end_line": 275,
+          "start_line": 198,
+          "end_line": 237,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6581,8 +6693,8 @@
           "message": "Job 'mysql-enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 276,
-          "end_line": 367,
+          "start_line": 239,
+          "end_line": 303,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6592,8 +6704,8 @@
           "message": "Job 'postgres-enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration.yml",
-          "start_line": 369,
-          "end_line": 457,
+          "start_line": 305,
+          "end_line": 366,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -6747,7 +6859,7 @@
           "id": "publish",
           "name": "Publish",
           "runner": "${{ inputs.runs-on }}",
-          "steps_count": 4,
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -6782,7 +6894,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-artifact.yml",
           "start_line": 41,
-          "end_line": 88,
+          "end_line": 120,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -6803,8 +6915,30 @@
           "message": "Job 'publish' step 4 uses unpinned action 'grafana/shared-workflows/actions/push-to-gcs@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-artifact.yml",
-          "start_line": 80,
-          "end_line": 80,
+          "start_line": 82,
+          "end_line": 82,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 6 uses unpinned action 'grafana/shared-workflows/actions/push-to-gcs@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-artifact.yml",
+          "start_line": 98,
+          "end_line": 98,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 8 uses unpinned action 'grafana/shared-workflows/actions/push-to-gcs@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-artifact.yml",
+          "start_line": 112,
+          "end_line": 112,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -6815,7 +6949,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-artifact.yml",
           "start_line": 41,
-          "end_line": 88,
+          "end_line": 120,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -7604,7 +7738,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'verify-rpm-stig' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v1.0.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'verify-rpm-stig' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v3.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-build.yml",
           "start_line": 508,
@@ -7615,7 +7749,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build-windows' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v1.0.2'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build-windows' step 1 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v3.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-build.yml",
           "start_line": 631,
@@ -7626,7 +7760,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'run-meticulous-tests' step 3 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v1.0.4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'run-meticulous-tests' step 3 uses unpinned action 'grafana/shared-workflows/actions/dockerhub-login@dockerhub-login/v3.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-build.yml",
           "start_line": 964,
@@ -7736,176 +7870,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build-docker-linux-amd64' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 521,
-          "end_line": 536,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-docker-linux-arm64' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 538,
-          "end_line": 553,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-docker-linux-s390x' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 555,
-          "end_line": 570,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-docker-linux-armv7' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 572,
-          "end_line": 588,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'verify-targz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 591,
-          "end_line": 598,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'verify-packages' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 600,
-          "end_line": 610,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'build-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-build.yml",
           "start_line": 612,
           "end_line": 693,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-targz' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 695,
-          "end_line": 725,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-deb-rpm' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 727,
-          "end_line": 753,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-alpine' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 755,
-          "end_line": 780,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-alpine-slim' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 782,
-          "end_line": 807,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-ubuntu' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 809,
-          "end_line": 834,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-ubuntu-slim' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 836,
-          "end_line": 861,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-distroless' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 863,
-          "end_line": 888,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-docker-distroless-slim' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 890,
-          "end_line": 915,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-build.yml",
-          "start_line": 917,
-          "end_line": 937,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -8226,94 +8195,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'create_next_release_branch_grafana' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 62,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'create_next_release_branch_enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 76,
-          "end_line": 87,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'create_security_branch_enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 90,
-          "end_line": 101,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'migrate_prs_grafana' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 102,
-          "end_line": 115,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'migrate_prs_enterprise' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 116,
-          "end_line": 128,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'create_release_tag' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 136,
-          "end_line": 149,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'create_github_release' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 150,
-          "end_line": 166,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-comms.yml",
-          "start_line": 172,
-          "end_line": 184,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'attach_release_packages' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-comms.yml",
@@ -8330,6 +8211,191 @@
           "file_source": ".github/workflows/release-comms.yml",
           "start_line": 258,
           "end_line": 267,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "release-npm-independent-packages.yml",
+      "path": ".github/workflows/release-npm-independent-packages.yml",
+      "name": "Release NPM independent packages",
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "plan",
+          "name": "Plan the tags of the last release",
+          "runner": "ubuntu-x64",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
+          "id": "tag",
+          "name": "Tag ${{ matrix.tag }}",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "plan"
+          ]
+        },
+        {
+          "id": "release",
+          "name": "Prepare the next version pull request",
+          "runner": "ubuntu-x64",
+          "steps_count": 9,
+          "needs": [
+            "plan",
+            "tag"
+          ]
+        },
+        {
+          "id": "publish",
+          "name": "Publish the tagged packages",
+          "runner": "github-hosted-ubuntu-x64-small",
+          "steps_count": 10,
+          "needs": [
+            "plan",
+            "tag"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 4,
+        "edge_count": 5,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/release-npm-independent-packages.yml",
+          "source_job": "tag",
+          "target_workflow": ".github/workflows/create-release-tag.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "plan": 0.0,
+          "publish": 0.0,
+          "release": 0.0,
+          "tag": 0.0
+        },
+        "pagerank": {
+          "plan": 0.168327,
+          "publish": 0.307827,
+          "release": 0.307827,
+          "tag": 0.216019
+        },
+        "downstream_impact": {
+          "plan": [
+            "publish",
+            "release",
+            "tag"
+          ],
+          "publish": [],
+          "release": [],
+          "tag": [
+            "publish",
+            "release"
+          ]
+        },
+        "critical_nodes": [
+          "publish",
+          "release",
+          "tag",
+          "plan"
+        ],
+        "max_blast_radius": 3
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'plan' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 32,
+          "end_line": 73,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 91,
+          "end_line": 186,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 187,
+          "end_line": 249,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 215,
+          "end_line": 215,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 32,
+          "end_line": 73,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'plan' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 32,
+          "end_line": 73,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 91,
+          "end_line": 186,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-npm-independent-packages.yml",
+          "start_line": 187,
+          "end_line": 249,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -8523,17 +8589,6 @@
           "file_source": ".github/workflows/release-pr.yml",
           "start_line": 48,
           "end_line": 73,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'push-changelog-to-main' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-pr.yml",
-          "start_line": 75,
-          "end_line": 93,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -8895,16 +8950,16 @@
       "jobs": [
         {
           "id": "setup",
-          "name": "Setup opted-in teams",
+          "name": "Discover codeowners with frontend tests",
           "runner": "ubuntu-x64-small",
-          "steps_count": 1,
+          "steps_count": 6,
           "needs": []
         },
         {
           "id": "coverage-to-bench",
           "name": "Report coverage to Bench - ${{ matrix.codeowner }}",
           "runner": "ubuntu-x64-large",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": [
             "setup"
           ]
@@ -8943,11 +8998,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'coverage-to-bench' step 8 uses unpinned action 'grafana/shared-workflows/actions/get-vault-secrets@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'coverage-to-bench' step 10 uses unpinned action 'grafana/shared-workflows/actions/get-vault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/report-frontend-coverage-to-bench.yaml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 118,
+          "end_line": 118,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -8958,7 +9013,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/report-frontend-coverage-to-bench.yaml",
           "start_line": 11,
-          "end_line": 39,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -8968,9 +9023,72 @@
           "message": "Job 'coverage-to-bench' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/report-frontend-coverage-to-bench.yaml",
-          "start_line": 41,
-          "end_line": 134,
+          "start_line": 52,
+          "end_line": 157,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "run-compat-tests.yml",
+      "path": ".github/workflows/run-compat-tests.yml",
+      "name": "Run compatibility tests",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "compat",
+          "name": "Run",
+          "runner": "ubuntu-x64-large-io",
+          "steps_count": 21,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "compat": 0.0
+        },
+        "pagerank": {
+          "compat": 1.0
+        },
+        "downstream_impact": {
+          "compat": []
+        },
+        "critical_nodes": [
+          "compat"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'compat' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/run-compat-tests.yml",
+          "start_line": 56,
+          "end_line": 101,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/run-compat-tests.yml",
+          "start_line": 8,
+          "end_line": 19,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ]
     },

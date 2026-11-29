@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 # Repository Architecture Analysis: nextcloud/vm
 
 ## Metadata
-- **SHA**: `775ae1418ad212bbc7729874453d5c4a34f1210b`
+- **SHA**: `5d494b43dcb04be96131a3b52f6ea6d61de907ae`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 
 ## Context
 - **Repository**: `nextcloud/vm`
-- **SHA**: `775ae1418ad212bbc7729874453d5c4a34f1210b`
+- **SHA**: `5d494b43dcb04be96131a3b52f6ea6d61de907ae`
 - **Ecosystem**: PHP
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — nextcloud/vm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,23 +57,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (72.85/100)
-- **Technical Debt Score**: 27.15
-- **Estimated Remediation Effort**: 21.79h
+- **Overall Grade**: `C` (71.60/100)
+- **Technical Debt Score**: 28.40
+- **Estimated Remediation Effort**: 24.10h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `B` | 87.00 | 0.15 | workflows=6, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 4.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=8 |
+| Pipeline Health | `B` | 84.00 | 0.15 | workflows=6, operational_antipatterns=7, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -90,7 +92,8 @@ flowchart LR
         job_reviewdog_yml_misspell["reviewdog.yml#misspell"]:::atlasJob
         job_reviewdog_yml_shellcheck["reviewdog.yml#shellcheck"]:::atlasJob
         job_update_copyright_year_yml_update_copyright["update-copyright-year.yml#update-copyright"]:::atlasJob
-        job_update_wireguard_major_version_yml_update_wireguard["update-wireguard-major-version.yml#update-wireguard"]:::atlasJob
+        job_update_pinned_images_yml_update_runlike["update-pinned-images.yml#update-runlike"]:::atlasJob
+        job_update_pinned_images_yml_update_wireguard["update-pinned-images.yml#update-wireguard"]:::atlasJob
     end
     mod_migrate_docker -->|BUILT_BY| job_check_code_with_shellcheck_yml_shellcheck
     mod_migrate_docker -->|BUILT_BY| job_dependabot_auto_merge_yml_automerge
@@ -98,7 +101,8 @@ flowchart LR
     mod_migrate_docker -->|BUILT_BY| job_reviewdog_yml_misspell
     mod_migrate_docker -->|BUILT_BY| job_reviewdog_yml_shellcheck
     mod_migrate_docker -->|BUILT_BY| job_update_copyright_year_yml_update_copyright
-    mod_migrate_docker -->|BUILT_BY| job_update_wireguard_major_version_yml_update_wireguard
+    mod_migrate_docker -->|BUILT_BY| job_update_pinned_images_yml_update_runlike
+    mod_migrate_docker -->|BUILT_BY| job_update_pinned_images_yml_update_wireguard
     mod_migrate_docker -->|PACKAGED_BY| art_migrate_docker_docker_compose_yml
 ```
 
@@ -108,7 +112,8 @@ flowchart LR
 - `migrate/docker` (code_module) --[BUILT_BY]--> `reviewdog.yml#misspell` (ci_job)
 - `migrate/docker` (code_module) --[BUILT_BY]--> `reviewdog.yml#shellcheck` (ci_job)
 - `migrate/docker` (code_module) --[BUILT_BY]--> `update-copyright-year.yml#update-copyright` (ci_job)
-- `migrate/docker` (code_module) --[BUILT_BY]--> `update-wireguard-major-version.yml#update-wireguard` (ci_job)
+- `migrate/docker` (code_module) --[BUILT_BY]--> `update-pinned-images.yml#update-runlike` (ci_job)
+- `migrate/docker` (code_module) --[BUILT_BY]--> `update-pinned-images.yml#update-wireguard` (ci_job)
 - `migrate/docker` (code_module) --[PACKAGED_BY]--> `migrate/docker/docker-compose.yml` (container)
 
 
@@ -116,6 +121,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — nextcloud/vm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -124,7 +130,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/vm (6 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 4 jobs)"]
     direction TB
     subgraph sg_wf_2_install_smoke_test["install-smoke-test (1 jobs)"]
       direction TB
@@ -140,13 +146,15 @@ graph TD;
       wf_4_Update_Copyright_Year --> job_4_update_copyright
     end
     pipeline_root --> wf_4_Update_Copyright_Year
-    subgraph sg_wf_5_Update_WireGuard_Major_Version["Update WireGuard Major Version (1 jobs)"]
+    subgraph sg_wf_5_Update_Pinned_Images["Update Pinned Images (2 jobs)"]
       direction TB
-      wf_5_Update_WireGuard_Major_Version(["Trigger: Update WireGuard Major Version"]):::atlasWorkflow
+      wf_5_Update_Pinned_Images(["Trigger: Update Pinned Images"]):::atlasWorkflow
       job_5_update_wireguard["update-wireguard"]:::atlasJob
-      wf_5_Update_WireGuard_Major_Version --> job_5_update_wireguard
+      job_5_update_runlike["update-runlike"]:::atlasJob
+      wf_5_Update_Pinned_Images --> job_5_update_wireguard
+      wf_5_Update_Pinned_Images --> job_5_update_runlike
     end
-    pipeline_root --> wf_5_Update_WireGuard_Major_Version
+    pipeline_root --> wf_5_Update_Pinned_Images
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 3 jobs)"]
     direction TB

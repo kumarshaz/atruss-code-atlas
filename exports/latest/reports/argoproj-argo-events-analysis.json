@@ -1,11 +1,11 @@
 {
   "repository": "argoproj/argo-events",
-  "sha": "3b39ad67cca77a6b9988d2b763eabdd7141b2655",
+  "sha": "727b3155400a9b6d6659d385a3be64ee837ad7a4",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 489,
-    "loc": 135519,
-    "sloc": 121176,
+    "files_analyzed": 490,
+    "loc": 136192,
+    "sloc": 121770,
     "component_count": 281,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 232,
+    "test_file_count": 233,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -2808,6 +2808,12 @@
       "line": 1
     },
     {
+      "name": "start_test",
+      "type": "module",
+      "file": "pkg/eventsources/sources/redis_stream/start_test.go",
+      "line": 1
+    },
+    {
       "name": "validate",
       "type": "module",
       "file": "pkg/eventsources/sources/redis_stream/validate.go",
@@ -2841,12 +2847,6 @@
       "name": "validate",
       "type": "module",
       "file": "pkg/eventsources/sources/resource/validate.go",
-      "line": 1
-    },
-    {
-      "name": "validate_test",
-      "type": "module",
-      "file": "pkg/eventsources/sources/resource/validate_test.go",
       "line": 1
     },
     {
@@ -3037,10 +3037,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 64.7,
+    "overall_score": 64.58,
     "overall_grade": "D",
-    "technical_debt_score": 35.3,
-    "remediation_hours": 38.83,
+    "technical_debt_score": 35.42,
+    "remediation_hours": 48.86,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3054,7 +3054,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=14"
+        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=14"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3072,10 +3072,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 84.19,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=369, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=369, outdated=0, vulnerable=6, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3384,7 +3384,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2022-0635",
+        "GO-2022-0646"
+      ]
     },
     {
       "name": "github.com/blushft/go-diagrams",
@@ -3735,7 +3738,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5046",
+        "GO-2026-5047",
+        "GO-2026-5048"
+      ]
     },
     {
       "name": "github.com/itchyny/gojq",
@@ -4814,7 +4821,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6888"
+      ]
     },
     {
       "name": "github.com/antithesishq/antithesis-sdk-go",
@@ -5802,7 +5811,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mh63-6h87-95cp",
+        "GO-2025-3553"
+      ]
     },
     {
       "name": "github.com/golang-jwt/jwt/v4",
@@ -6023,7 +6035,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6278"
+      ]
     },
     {
       "name": "github.com/gregdel/pushover",
@@ -7154,7 +7168,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-4950"
+      ]
     },
     {
       "name": "github.com/x448/float16",
@@ -7885,12 +7901,143 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2022-0635",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.47.11",
+      "installed_version": "1.47.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2022-0646",
+      "package": "github.com/aws/aws-sdk-go",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.47.11",
+      "installed_version": "1.47.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 32
+    },
+    {
+      "id": "GO-2026-5046",
+      "package": "github.com/hamba/avro/v2",
+      "purl": "pkg:golang/github.com/hamba/avro/v2@2.31.0",
+      "installed_version": "2.31.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 59
+    },
+    {
+      "id": "GO-2026-5047",
+      "package": "github.com/hamba/avro/v2",
+      "purl": "pkg:golang/github.com/hamba/avro/v2@2.31.0",
+      "installed_version": "2.31.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 59
+    },
+    {
+      "id": "GO-2026-5048",
+      "package": "github.com/hamba/avro/v2",
+      "purl": "pkg:golang/github.com/hamba/avro/v2@2.31.0",
+      "installed_version": "2.31.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 59
+    },
+    {
+      "id": "GO-2026-6888",
+      "package": "github.com/andybalholm/brotli",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.0",
+      "installed_version": "1.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 145
+    },
+    {
+      "id": "GHSA-mh63-6h87-95cp",
+      "package": "github.com/golang-jwt/jwt",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt@3.2.2+incompatible",
+      "installed_version": "3.2.2+incompatible",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 221
+    },
+    {
+      "id": "GO-2025-3553",
+      "package": "github.com/golang-jwt/jwt",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt@3.2.2+incompatible",
+      "installed_version": "3.2.2+incompatible",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 221
+    },
+    {
+      "id": "GO-2026-6278",
+      "package": "github.com/gorilla/websocket",
+      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
+      "installed_version": "1.5.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 238
+    },
+    {
+      "id": "GO-2026-4950",
+      "package": "github.com/valyala/fasthttp",
+      "purl": "pkg:golang/github.com/valyala/fasthttp@1.52.0",
+      "installed_version": "1.52.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 325
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "35ff4ba7-313e-42eb-aa2c-9290e3ae3b46",
+      "source": "d796780a-317a-430c-b7f6-b31f1a3e12c8",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

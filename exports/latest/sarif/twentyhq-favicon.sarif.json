@@ -81,6 +81,38 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-5v7r-6r5c-r473",
+              "name": "VULNERABILITY_GHSA-5v7r-6r5c-r473",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5v7r-6r5c-r473 affecting file-type."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-j47w-4g3g-c36v",
+              "name": "VULNERABILITY_GHSA-j47w-4g3g-c36v",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-j47w-4g3g-c36v affecting file-type."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -165,6 +197,58 @@
             "category": "pipeline",
             "repository": "twentyhq/favicon",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "GHSA-5v7r-6r5c-r473",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5v7r-6r5c-r473] file-type 21: Vulnerable package file-type"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "twentyhq/favicon"
+          }
+        },
+        {
+          "ruleId": "GHSA-j47w-4g3g-c36v",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-j47w-4g3g-c36v] file-type 21: Vulnerable package file-type"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "twentyhq/favicon"
           }
         },
         {

@@ -29,6 +29,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-002",
+              "name": "NO_CACHE",
+              "shortDescription": {
+                "text": "Workflow installs dependencies without caching configured."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-003",
               "name": "NO_ARTIFACT_HANDOFF",
               "shortDescription": {
@@ -398,6 +417,60 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'cfn-lint' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 186,
+                  "endLine": 199
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "n8n-io/n8n-hosting",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "endLine": 199
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "n8n-io/n8n-hosting",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -411,8 +484,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 186,
-                  "endLine": 205
+                  "startLine": 200,
+                  "endLine": 219
                 }
               }
             }
@@ -438,8 +511,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 186,
-                  "endLine": 205
+                  "startLine": 200,
+                  "endLine": 219
                 }
               }
             }
@@ -465,8 +538,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 193,
-                  "endLine": 193
+                  "startLine": 207,
+                  "endLine": 207
                 }
               }
             }
@@ -492,8 +565,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 208,
-                  "endLine": 233
+                  "startLine": 222,
+                  "endLine": 247
                 }
               }
             }
@@ -519,8 +592,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 208,
-                  "endLine": 233
+                  "startLine": 222,
+                  "endLine": 247
                 }
               }
             }
@@ -546,8 +619,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 213,
-                  "endLine": 213
+                  "startLine": 227,
+                  "endLine": 227
                 }
               }
             }
@@ -573,8 +646,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 238,
-                  "endLine": 291
+                  "startLine": 252,
+                  "endLine": 305
                 }
               }
             }
@@ -600,8 +673,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 238,
-                  "endLine": 291
+                  "startLine": 252,
+                  "endLine": 305
                 }
               }
             }
@@ -627,8 +700,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 254,
-                  "endLine": 254
+                  "startLine": 268,
+                  "endLine": 268
                 }
               }
             }
@@ -654,8 +727,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 259,
-                  "endLine": 267
+                  "startLine": 273,
+                  "endLine": 281
                 }
               }
             }
@@ -681,8 +754,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 297,
-                  "endLine": 366
+                  "startLine": 311,
+                  "endLine": 380
                 }
               }
             }
@@ -708,8 +781,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 297,
-                  "endLine": 366
+                  "startLine": 311,
+                  "endLine": 380
                 }
               }
             }
@@ -735,8 +808,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 312,
-                  "endLine": 312
+                  "startLine": 326,
+                  "endLine": 326
                 }
               }
             }
@@ -762,8 +835,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 374,
-                  "endLine": 443
+                  "startLine": 388,
+                  "endLine": 457
                 }
               }
             }
@@ -789,8 +862,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 387,
-                  "endLine": 387
+                  "startLine": 401,
+                  "endLine": 401
                 }
               }
             }
@@ -816,8 +889,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 393,
-                  "endLine": 393
+                  "startLine": 407,
+                  "endLine": 407
                 }
               }
             }
@@ -843,8 +916,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 450,
-                  "endLine": 589
+                  "startLine": 464,
+                  "endLine": 603
                 }
               }
             }
@@ -870,8 +943,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 476,
-                  "endLine": 476
+                  "startLine": 490,
+                  "endLine": 490
                 }
               }
             }
@@ -897,8 +970,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 481,
-                  "endLine": 481
+                  "startLine": 495,
+                  "endLine": 495
                 }
               }
             }
@@ -924,8 +997,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 590,
-                  "endLine": 607
+                  "startLine": 604,
+                  "endLine": 621
                 }
               }
             }
@@ -951,8 +1024,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 604,
-                  "endLine": 604
+                  "startLine": 618,
+                  "endLine": 618
                 }
               }
             }
@@ -978,8 +1051,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 614,
-                  "endLine": 660
+                  "startLine": 628,
+                  "endLine": 675
                 }
               }
             }

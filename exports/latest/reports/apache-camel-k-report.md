@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 # Repository Architecture Analysis: apache/camel-k
 
 ## Metadata
-- **SHA**: `d37175cd7a0ffe02e1629eddb86ccc014b66fda5`
+- **SHA**: `a12c64f68f9ca4a791f4529770f02c1a706de36a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for apache/camel-k
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 910
+- **files_analyzed**: 923
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 217235
+- **loc**: 219071
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 181549
-- **test_file_count**: 260
+- **sloc**: 183001
+- **test_file_count**: 270
 
 # Architecture: apache/camel-k
 
 ## Context
 - **Repository**: `apache/camel-k`
-- **SHA**: `d37175cd7a0ffe02e1629eddb86ccc014b66fda5`
+- **SHA**: `a12c64f68f9ca4a791f4529770f02c1a706de36a`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/camel-k
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,27 +50,27 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["apache/camel-k (300 components)"]):::atlasRoot
-    subgraph sg_dir_0_pkg["pkg (159)"]
+    subgraph sg_dir_0_pkg["pkg (152)"]
       direction TB
-      dir_0_pkg["pkg (159)"]:::atlasCategory
+      dir_0_pkg["pkg (152)"]:::atlasCategory
       sub_0_0_apis["apis (132)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_0_apis
       sub_0_1_resources["resources (14)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_1_resources
-      sub_0_2_builder["builder (13)"]:::atlasWorkflow
+      sub_0_2_builder["builder (6)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_2_builder
     end
     repo_root --> dir_0_pkg
-    subgraph sg_dir_1_e2e["e2e (99)"]
+    subgraph sg_dir_1_e2e["e2e (106)"]
       direction TB
-      dir_1_e2e["e2e (99)"]:::atlasCategory
-      sub_1_0_common["common (50)"]:::atlasWorkflow
+      dir_1_e2e["e2e (106)"]:::atlasCategory
+      sub_1_0_common["common (54)"]:::atlasWorkflow
       dir_1_e2e --> sub_1_0_common
       sub_1_1_advanced["advanced (12)"]:::atlasWorkflow
       dir_1_e2e --> sub_1_1_advanced
       sub_1_2_support["support (12)"]:::atlasWorkflow
       dir_1_e2e --> sub_1_2_support
-      sub_1_more["+12 more submodules (25)"]:::atlasMore
+      sub_1_more["+12 more submodules (28)"]:::atlasMore
       dir_1_e2e --> sub_1_more
     end
     repo_root --> dir_1_e2e
@@ -92,8 +93,8 @@ graph TD;
 
 Showing top 60 representative components out of 300 across 5 module group(s):
 
-- **Module `pkg`** (159 components — module: 159)
-- **Module `e2e`** (99 components — module: 99)
+- **Module `pkg`** (152 components — module: 152)
+- **Module `e2e`** (106 components — module: 106)
 - **Module `install`** (28 components — module: 28)
 - **Module `helm`** (8 components — module: 8)
 - **Module `cmd`** (6 components — module: 6)
@@ -161,22 +162,25 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (58.25/100)
-- **Technical Debt Score**: 41.75
-- **Estimated Remediation Effort**: 63.94h
+- **Overall Grade**: `F` (58.19/100)
+- **Technical Debt Score**: 41.81
+- **Estimated Remediation Effort**: 64.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=126, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.60 | 0.15 | dependencies=126, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1, secrets=1, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 126 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 126 | **Vulnerabilities**: 1 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `pkg/trait/route_test.go:44` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -195,21 +199,21 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 - `github.com/google/go-github/v72` `72.0.0` (golang, `go.mod`)
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/jpillora/backoff` `1.1.0` (golang, `go.mod`)
-- `github.com/magiconair/properties` `1.18.12` (golang, `go.mod`)
-- `github.com/mattn/go-shellwords` `1.0.16` (golang, `go.mod`)
+- `github.com/magiconair/properties` `1.18.13` (golang, `go.mod`)
+- `github.com/mattn/go-shellwords` `1.0.17` (golang, `go.mod`)
 - `github.com/onsi/gomega` `1.44.0` (golang, `go.mod`)
 - `github.com/openshift/api` `0.0.0-20260708103422-b1cc68a860b3` (golang, `go.mod`)
-- `github.com/operator-framework/api` `0.46.0` (golang, `go.mod`)
-- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.95.1` (golang, `go.mod`)
+- `github.com/operator-framework/api` `0.47.1` (golang, `go.mod`)
+- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.95.2` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
 - `github.com/prometheus/client_model` `0.6.3` (golang, `go.mod`)
-- `github.com/prometheus/common` `0.73.1` (golang, `go.mod`)
+- `github.com/prometheus/common` `0.74.0` (golang, `go.mod`)
 - `github.com/rs/xid` `1.6.0` (golang, `go.mod`)
 - `github.com/sirupsen/logrus` `1.10.2` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
 - `github.com/spf13/pflag` `1.1.0` (golang, `go.mod`)
 - `github.com/spf13/viper` `1.21.0` (golang, `go.mod`)
-- `github.com/stoewer/go-strcase` `1.3.1` (golang, `go.mod`)
+- `github.com/stoewer/go-strcase` `1.4.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `go.uber.org/automaxprocs` `1.6.0` (golang, `go.mod`)
 - ... (+96 more dependencies)
@@ -218,6 +222,7 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -378,6 +383,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/camel-k
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

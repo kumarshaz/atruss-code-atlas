@@ -1,6 +1,6 @@
 {
   "repository": "supabase/dbdev",
-  "sha": "4528188cdbdf4f7715eb2912caa9f0e3eb040687",
+  "sha": "f4f945c6227849c49f4f2d06c35b27e27dff030e",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 119,
@@ -853,9 +853,7 @@
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'call-release-homebrew-tap' performs deployment without upstream test gates ('needs:' block is empty).",
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'call-release-scoop-bucket' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'call-release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'call-release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
       ],
       "anti_patterns": [
         {
@@ -890,28 +888,6 @@
           "start_line": 14,
           "end_line": 18,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/manual-release-brew-and-scoop.yaml",
-          "start_line": 14,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'call-release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/manual-release-brew-and-scoop.yaml",
-          "start_line": 20,
-          "end_line": 24,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -1500,9 +1476,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'release-homebrew-tap' performs deployment without an upstream test job in its 'needs:' chain.",
         "[HIGH] NO_TEST_GATE: HIGH: Job 'release-scoop-bucket' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[LOW] NO_TIMEOUT: Job 'create-release' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'create-release' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -1591,28 +1565,6 @@
           "file_source": ".github/workflows/release-cli.yaml",
           "start_line": 12,
           "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-homebrew-tap' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-cli.yaml",
-          "start_line": 193,
-          "end_line": 200,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-scoop-bucket' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-cli.yaml",
-          "start_line": 202,
-          "end_line": 208,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2376,10 +2328,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 54.68,
+    "overall_score": 45.58,
     "overall_grade": "F",
-    "technical_debt_score": 45.32,
-    "remediation_hours": 61.66,
+    "technical_debt_score": 54.42,
+    "remediation_hours": 167.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2390,10 +2342,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 44.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=2, pipeline_security_findings=1"
+        "details": "vulnerabilities=106, secrets=2, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2411,17 +2363,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 98.04,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1326, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=1326, outdated=0, vulnerable=52, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=26, parallel_branches=True"
+        "details": "workflows=10, operational_antipatterns=22, parallel_branches=True"
       }
     }
   },
@@ -2814,7 +2766,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "clap",
@@ -3243,7 +3197,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0221"
+      ]
     },
     {
       "name": "fastrand",
@@ -3555,7 +3511,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0258"
+      ]
     },
     {
       "name": "h2",
@@ -3568,7 +3526,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0258"
+      ]
     },
     {
       "name": "hashbrown",
@@ -4192,7 +4152,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0459"
+      ]
     },
     {
       "name": "linux-raw-sys",
@@ -4569,7 +4531,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0441"
+      ]
     },
     {
       "name": "pkcs1",
@@ -4699,7 +4663,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0338",
+        "RUSTSEC-2026-0339",
+        "RUSTSEC-2026-0340",
+        "RUSTSEC-2026-0341",
+        "RUSTSEC-2026-0342",
+        "RUSTSEC-2026-0523",
+        "RUSTSEC-2026-0524"
+      ]
     },
     {
       "name": "quinn-udp",
@@ -4712,7 +4684,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0538"
+      ]
     },
     {
       "name": "quote",
@@ -4751,7 +4725,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-cq8v-f236-94qc",
+        "RUSTSEC-2026-0097"
+      ]
     },
     {
       "name": "rand",
@@ -4959,7 +4936,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2023-0071"
+      ]
     },
     {
       "name": "rtoolbox",
@@ -4998,7 +4977,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0486"
+      ]
     },
     {
       "name": "rustls",
@@ -5011,7 +4992,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "rustls",
@@ -5024,7 +5011,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2mjx-qc3c-rqvc",
+        "GHSA-c8m5-c952-6cm4",
+        "GHSA-h2v8-394m-p7vv",
+        "GHSA-w44r-93j7-qv28",
+        "RUSTSEC-2026-0285",
+        "RUSTSEC-2026-0346",
+        "RUSTSEC-2026-0348",
+        "RUSTSEC-2026-0349"
+      ]
     },
     {
       "name": "rustls-native-certs",
@@ -5050,7 +5046,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0134"
+      ]
     },
     {
       "name": "rustls-pki-types",
@@ -5102,7 +5100,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82j2-j2ch-gfr8",
+        "GHSA-965h-392x-2mh5",
+        "GHSA-xgp8-3hg3-c2mh",
+        "RUSTSEC-2026-0098",
+        "RUSTSEC-2026-0099",
+        "RUSTSEC-2026-0104",
+        "RUSTSEC-2026-0382"
+      ]
     },
     {
       "name": "rustls-webpki",
@@ -5115,7 +5121,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0382"
+      ]
     },
     {
       "name": "rustversion",
@@ -5830,7 +5838,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-macros",
@@ -6168,7 +6178,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "utf8_iter",
@@ -6454,7 +6466,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0383"
+      ]
     },
     {
       "name": "webpki-roots",
@@ -6467,7 +6481,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0381"
+      ]
     },
     {
       "name": "webpki-roots",
@@ -6493,7 +6509,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0381"
+      ]
     },
     {
       "name": "whoami",
@@ -7390,7 +7408,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "clap",
@@ -7572,7 +7592,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "toml",
@@ -7598,7 +7620,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "uuid",
@@ -7758,9 +7782,9 @@
     },
     {
       "name": "@supabase/supabase-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/supabase-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/supabase-js@2.119.2",
       "manifest_file": "website/package.json",
       "line": 31,
       "is_direct": true,
@@ -7975,7 +7999,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vvgp-ww4w-46vf"
+      ]
     },
     {
       "name": "react",
@@ -8105,7 +8137,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@tailwindcss/forms",
@@ -8404,7 +8438,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/generator",
@@ -9730,7 +9766,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p498-v437-472g"
+      ]
     },
     {
       "name": "@humanwhocodes/module-importer",
@@ -11502,9 +11540,9 @@
     },
     {
       "name": "@supabase/auth-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/auth-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/auth-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1673,
       "is_direct": false,
@@ -11515,9 +11553,9 @@
     },
     {
       "name": "@supabase/functions-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/functions-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/functions-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1677,
       "is_direct": false,
@@ -11541,9 +11579,9 @@
     },
     {
       "name": "@supabase/postgrest-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/postgrest-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/postgrest-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1684,
       "is_direct": false,
@@ -11554,9 +11592,9 @@
     },
     {
       "name": "@supabase/realtime-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1688,
       "is_direct": false,
@@ -11567,9 +11605,9 @@
     },
     {
       "name": "@supabase/storage-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/storage-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/storage-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1692,
       "is_direct": false,
@@ -11580,9 +11618,9 @@
     },
     {
       "name": "@supabase/supabase-js",
-      "version": "2.117.2",
+      "version": "2.119.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/supabase-js@2.117.2",
+      "purl": "pkg:npm/%40supabase/supabase-js@2.119.2",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 1696,
       "is_direct": true,
@@ -12512,7 +12550,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-qxg6-89mg-rqv8",
+        "GHSA-xp26-3454-mjgp"
+      ]
     },
     {
       "name": "@vitest/spy",
@@ -13006,7 +13047,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -13019,7 +13067,14 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "braces",
@@ -13045,7 +13100,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-73wf-gq98-2v4g",
+        "GHSA-c83g-rgw3-j3cx"
+      ]
     },
     {
       "name": "call-bind-apply-helpers",
@@ -14007,7 +14065,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g7r4-m6w7-qqqr"
+      ]
     },
     {
       "name": "escalade",
@@ -15151,7 +15211,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5p2g-fcmc-qvqq",
+        "GHSA-w3rx-r6r6-pgpr"
+      ]
     },
     {
       "name": "import-fresh",
@@ -15749,7 +15812,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ]
     },
     {
       "name": "jsdom",
@@ -16880,7 +16948,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimist",
@@ -17010,7 +17080,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7qx7-33qx-rqx2",
+        "GHSA-f3mh-rxg3-f5g2",
+        "GHSA-mfr8-8qww-v76h",
+        "GHSA-pc58-hwjq-p385",
+        "GHSA-rhh4-g77r-r9qj",
+        "GHSA-vc7v-qv4w-wrv8",
+        "GHSA-vvgp-ww4w-46vf"
+      ]
     },
     {
       "name": "node-releases",
@@ -17452,7 +17530,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf"
+      ]
     },
     {
       "name": "postcss-selector-parser",
@@ -17465,7 +17545,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf",
+        "GHSA-w9m9-85wc-3x92"
+      ]
     },
     {
       "name": "postcss-selector-parser",
@@ -17478,7 +17561,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rj75-hqrm-r3gf",
+        "GHSA-w9m9-85wc-3x92"
+      ]
     },
     {
       "name": "postcss-value-parser",
@@ -18427,7 +18513,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68fv-2mgg-jv7q"
+      ]
     },
     {
       "name": "source-map-js",
@@ -19389,7 +19477,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v6wh-96g9-6wx3"
+      ]
     },
     {
       "name": "vitest",
@@ -19571,7 +19667,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "xml-name-validator",
@@ -19636,7 +19735,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "zod",
@@ -19649,7 +19750,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "zwitch",
@@ -19665,7 +19768,1386 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.43",
+      "installed_version": "0.4.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2026-0221",
+      "package": "event-listener",
+      "purl": "pkg:cargo/event-listener@5.4.1",
+      "installed_version": "5.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 63
+    },
+    {
+      "id": "RUSTSEC-2026-0258",
+      "package": "h2",
+      "purl": "pkg:cargo/h2@0.3.27",
+      "installed_version": "0.3.27",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 87
+    },
+    {
+      "id": "RUSTSEC-2026-0258",
+      "package": "h2",
+      "purl": "pkg:cargo/h2@0.4.13",
+      "installed_version": "0.4.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 88
+    },
+    {
+      "id": "RUSTSEC-2026-0459",
+      "package": "libsqlite3-sys",
+      "purl": "pkg:cargo/libsqlite3-sys@0.30.1",
+      "installed_version": "0.30.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 136
+    },
+    {
+      "id": "RUSTSEC-2026-0441",
+      "package": "pin-utils",
+      "purl": "pkg:cargo/pin-utils@0.1.0",
+      "installed_version": "0.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 165
+    },
+    {
+      "id": "RUSTSEC-2026-0338",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0339",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0340",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0341",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0342",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0523",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0524",
+      "package": "quinn-proto",
+      "purl": "pkg:cargo/quinn-proto@0.11.16",
+      "installed_version": "0.11.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 175
+    },
+    {
+      "id": "RUSTSEC-2026-0538",
+      "package": "quinn-udp",
+      "purl": "pkg:cargo/quinn-udp@0.5.14",
+      "installed_version": "0.5.14",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 176
+    },
+    {
+      "id": "GHSA-cq8v-f236-94qc",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.8.5",
+      "installed_version": "0.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 179
+    },
+    {
+      "id": "RUSTSEC-2026-0097",
+      "package": "rand",
+      "purl": "pkg:cargo/rand@0.8.5",
+      "installed_version": "0.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 179
+    },
+    {
+      "id": "RUSTSEC-2023-0071",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.9.10",
+      "installed_version": "0.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 195
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "package": "rustix",
+      "purl": "pkg:cargo/rustix@1.1.4",
+      "installed_version": "1.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 198
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 199
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 199
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 199
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 199
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.21.12",
+      "installed_version": "0.21.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 199
+    },
+    {
+      "id": "GHSA-2mjx-qc3c-rqvc",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "GHSA-c8m5-c952-6cm4",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "GHSA-h2v8-394m-p7vv",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "GHSA-w44r-93j7-qv28",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "package": "rustls",
+      "purl": "pkg:cargo/rustls@0.23.43",
+      "installed_version": "0.23.43",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 200
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "package": "rustls-pemfile",
+      "purl": "pkg:cargo/rustls-pemfile@1.0.4",
+      "installed_version": "1.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 202
+    },
+    {
+      "id": "GHSA-82j2-j2ch-gfr8",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "GHSA-965h-392x-2mh5",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "GHSA-xgp8-3hg3-c2mh",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "RUSTSEC-2026-0098",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "RUSTSEC-2026-0099",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "RUSTSEC-2026-0104",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.101.7",
+      "installed_version": "0.101.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 206
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "package": "rustls-webpki",
+      "purl": "pkg:cargo/rustls-webpki@0.103.15",
+      "installed_version": "0.103.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 207
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.53.1",
+      "installed_version": "1.53.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 262
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.5.8",
+      "installed_version": "2.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 288
+    },
+    {
+      "id": "RUSTSEC-2026-0383",
+      "package": "webpki-root-certs",
+      "purl": "pkg:cargo/webpki-root-certs@1.0.6",
+      "installed_version": "1.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 310
+    },
+    {
+      "id": "RUSTSEC-2026-0381",
+      "package": "webpki-roots",
+      "purl": "pkg:cargo/webpki-roots@0.25.4",
+      "installed_version": "0.25.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 311
+    },
+    {
+      "id": "RUSTSEC-2026-0381",
+      "package": "webpki-roots",
+      "purl": "pkg:cargo/webpki-roots@1.0.6",
+      "installed_version": "1.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 313
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.102",
+      "installed_version": "1.0.102",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.toml",
+      "line": 10
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.52.3",
+      "installed_version": "1.52.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.toml",
+      "line": 29
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.5.8",
+      "installed_version": "2.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "cli/Cargo.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 47
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.25.76",
+      "installed_version": "3.25.76",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/package.json",
+      "line": 57
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.28.6",
+      "installed_version": "7.28.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 201
+    },
+    {
+      "id": "GHSA-p498-v437-472g",
+      "package": "@humanfs/node",
+      "purl": "pkg:npm/%40humanfs/node@0.16.7",
+      "installed_version": "0.16.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 733
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@5.0.0",
+      "installed_version": "5.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2030
+    },
+    {
+      "id": "GHSA-xp26-3454-mjgp",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@5.0.0",
+      "installed_version": "5.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2030
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.13",
+      "installed_version": "1.1.13",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2184
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.3",
+      "installed_version": "2.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2187
+    },
+    {
+      "id": "GHSA-73wf-gq98-2v4g",
+      "package": "browserslist",
+      "purl": "pkg:npm/browserslist@4.28.1",
+      "installed_version": "4.28.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2194
+    },
+    {
+      "id": "GHSA-c83g-rgw3-j3cx",
+      "package": "browserslist",
+      "purl": "pkg:npm/browserslist@4.28.1",
+      "installed_version": "4.28.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2194
+    },
+    {
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.27.7",
+      "installed_version": "0.27.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2470
+    },
+    {
+      "id": "GHSA-5p2g-fcmc-qvqq",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2891
+    },
+    {
+      "id": "GHSA-w3rx-r6r6-pgpr",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2891
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3064
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3064
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3064
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3064
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3355
+    },
+    {
+      "id": "GHSA-7qx7-33qx-rqx2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-f3mh-rxg3-f5g2",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-mfr8-8qww-v76h",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-pc58-hwjq-p385",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-rhh4-g77r-r9qj",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-vc7v-qv4w-wrv8",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-vvgp-ww4w-46vf",
+      "package": "next",
+      "purl": "pkg:npm/next@16.4.1",
+      "installed_version": "16.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3396
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.0.10",
+      "installed_version": "6.0.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3563
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3567
+    },
+    {
+      "id": "GHSA-w9m9-85wc-3x92",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3567
+    },
+    {
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.1",
+      "installed_version": "7.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3571
+    },
+    {
+      "id": "GHSA-w9m9-85wc-3x92",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.1",
+      "installed_version": "7.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3571
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "purl": "pkg:npm/source-map-js@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3870
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.2",
+      "installed_version": "7.3.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4163
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4294
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4294
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.25.76",
+      "installed_version": "3.25.76",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4320
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@4.3.6",
+      "installed_version": "4.3.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4323
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",

@@ -6,12 +6,12 @@ description: Arc42 and Pipeline report for harness/harness-skills
 # Repository Architecture Analysis: harness/harness-skills
 
 ## Metadata
-- **SHA**: `9c274a3c1cebc5cf26e5501c118e1ff03b63502f`
+- **SHA**: `652f1aee1192a35c927d8ce7858322bf3b9ad19f`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.83
+- **avg_cognitive_complexity**: 3.82
 - **avg_cyclomatic_complexity**: 3.46
 - **component_count**: 0
 - **dead_code_count**: 1
@@ -23,10 +23,10 @@ description: Arc42 and Pipeline report for harness/harness-skills
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 5023
+- **loc**: 5039
 - **max_cognitive_complexity**: 95
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 4067
+- **sloc**: 4080
 - **test_file_count**: 4
 
 ## 6-Dimension Repository Scorecard
@@ -39,7 +39,7 @@ description: Arc42 and Pipeline report for harness/harness-skills
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 46.16 | 0.20 | avg_cc=3.46, max_cc=56, duplication=61.62%, dead_code=1 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.83, max_cognitive=95, fitness_violations=3, oversized_files=4 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.82, max_cognitive=95, fitness_violations=3, oversized_files=4 |
 | Pipeline Health | `A` | 93.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=3, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
@@ -64,6 +64,7 @@ description: Arc42 and Pipeline report for harness/harness-skills
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — harness/harness-skills
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "ai-plugins",
-  "sha": "c0fb6f6d22cefcef0311a47d5b5a6856297e94fa",
-  "analyzed_at": "2026-11-15T05:22:55Z",
+  "sha": "80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "atlassian-mcp-server-build.yml",
@@ -201,19 +201,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'audit' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/audit-external-plugin.yml",
-          "start_line": 11,
-          "end_line": 22,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "lint.yml",
@@ -328,19 +316,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/respond.yml",
-          "start_line": 16,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "review-code.yml",
@@ -387,106 +363,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "test-automation-mcp-server-test.yml",
-      "path": ".github/workflows/test-automation-mcp-server-test.yml",
-      "name": "Test Automation MCP Server Testing",
-      "triggers": [
-        "pull_request",
-        "push",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "testing",
-          "name": "Run tests",
-          "runner": "ubuntu-24.04",
-          "steps_count": 8,
-          "needs": []
-        },
-        {
-          "id": "launch",
-          "name": "Launch via .mcp.json",
-          "runner": "ubuntu-24.04",
-          "steps_count": 4,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "launch": 0.0,
-          "testing": 0.0
-        },
-        "pagerank": {
-          "launch": 0.5,
-          "testing": 0.5
-        },
-        "downstream_impact": {
-          "launch": [],
-          "testing": []
-        },
-        "critical_nodes": [
-          "launch",
-          "testing"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'testing' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 54,
-          "end_line": 59,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 28,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'launch' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 77,
-          "end_line": 133,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     }
   ]
 }

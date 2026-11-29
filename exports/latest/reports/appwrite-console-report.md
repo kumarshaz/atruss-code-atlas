@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for appwrite/console
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — appwrite/console
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.78/100)
-- **Technical Debt Score**: 64.22
-- **Estimated Remediation Effort**: 74.99h
+- **Overall Grade**: `F` (35.21/100)
+- **Technical Debt Score**: 64.79
+- **Estimated Remediation Effort**: 102.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 34.92 | 0.20 | avg_cc=3.27, max_cc=54, duplication=73.43%, dead_code=7 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=78, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.15 | 0.15 | dependencies=78, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.63, max_cognitive=38, fitness_violations=3, oversized_files=4 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=1, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +78,36 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 78 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 78 | **Vulnerabilities**: 27 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27mw-82g8-phjj`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29g2-3rmr-qm68`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3r8g-jcqq-3p5j`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6cf5-gc4q-fm3x`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `4.1.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-866w-xmhq-wj7x`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cg2g-xh64-v4q7`** `dompurify` `3.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fgmj-fm8m-jvvx`** `echarts` `5.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jf9x-2fg2-hx4w`** `@sveltejs/adapter-static` `3.0.10` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrv2-3pqr-j5jr`** `dompurify` `3.4.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mw6w-2fmv-pvw3`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pfhg-q3qv-9q6r`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rqp5-r3wg-vg35`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-v2wj-q39q-566r`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-v6wh-96g9-6wx3`** `vite` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wqjv-9729-c5q2`** `@sveltejs/kit` `2.61.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/routes/(console)/project-[region]-[project]/auth/(providers)/mainOAuth.svelte:345` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -119,12 +149,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f["dba78fe4-6a54-448a-a0db-9f036cc62a8f"]:::atlasCategory
+        mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f["5ccdc7c3-c713-4d65-925d-43d361d8b07f"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -146,18 +177,18 @@ flowchart LR
         env_staging["staging"]:::atlasTarget
     end
     job_staging_yml_build -->|DEPLOYS_TO| env_staging
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_copilot_setup_steps_yml_copilot_setup_steps
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_e2e_yml_e2e
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_production_yml_build
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_stale_yml_stale
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|BUILT_BY| job_tests_yml_build
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|DEPLOYED_BY| job_publish_yml_publish_cloud_no_regions
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|DEPLOYED_BY| job_publish_yml_publish_self_hosted
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|DEPLOYED_BY| job_staging_yml_build
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_dba78fe4_6a54_448a_a0db_9f036cc62a8f -->|PACKAGED_BY| art_Dockerfile
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_copilot_setup_steps_yml_copilot_setup_steps
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_e2e_yml_e2e
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_production_yml_build
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_stale_yml_stale
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|BUILT_BY| job_tests_yml_build
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|DEPLOYED_BY| job_publish_yml_publish_cloud_no_regions
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|DEPLOYED_BY| job_publish_yml_publish_self_hosted
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|DEPLOYED_BY| job_staging_yml_build
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_5ccdc7c3_c713_4d65_925d_43d361d8b07f -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish_cloud_no_regions
@@ -168,18 +199,18 @@ flowchart LR
 ```
 
 - `staging.yml#build` (ci_job) --[DEPLOYS_TO]--> `staging` (environment)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `copilot-setup-steps.yml#copilot-setup-steps` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `e2e.yml#e2e` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[BUILT_BY]--> `tests.yml#build` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-self-hosted` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[DEPLOYED_BY]--> `staging.yml#build` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `dba78fe4-6a54-448a-a0db-9f036cc62a8f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `copilot-setup-steps.yml#copilot-setup-steps` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `e2e.yml#e2e` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[BUILT_BY]--> `tests.yml#build` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-self-hosted` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[DEPLOYED_BY]--> `staging.yml#build` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `5ccdc7c3-c713-4d65-925d-43d361d8b07f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)
@@ -193,6 +224,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/console
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

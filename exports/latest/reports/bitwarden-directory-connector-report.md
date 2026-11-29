@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/directory-connector
 # Repository Architecture Analysis: bitwarden/directory-connector
 
 ## Metadata
-- **SHA**: `de6d86f26d3c4be07153476f2a6bdfaa796af0c3`
+- **SHA**: `b765632fd7b61d4e8b3c179a970313f2a1357f37`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.39
-- **avg_cyclomatic_complexity**: 2.83
+- **avg_cognitive_complexity**: 2.37
+- **avg_cyclomatic_complexity**: 2.82
 - **component_count**: 72
 - **dead_code_count**: 15
 - **dead_code_symbols**: 15 entry(ies)
-- **duplication_pct**: 73.43
+- **duplication_pct**: 73.66
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 234
+- **files_analyzed**: 236
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: Angular
 - **import_edges**: 100 entry(ies)
-- **loc**: 20703
+- **loc**: 21059
 - **max_cognitive_complexity**: 66
 - **max_cyclomatic_complexity**: 36
-- **sloc**: 16683
-- **test_file_count**: 27
+- **sloc**: 16966
+- **test_file_count**: 28
 
 # Architecture: bitwarden/directory-connector
 
 ## Context
 - **Repository**: `bitwarden/directory-connector`
-- **SHA**: `de6d86f26d3c4be07153476f2a6bdfaa796af0c3`
+- **SHA**: `b765632fd7b61d4e8b3c179a970313f2a1357f37`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Angular
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for bitwarden/directory-connector
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/directory-connector
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -154,17 +155,17 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.00/100)
-- **Technical Debt Score**: 64.00
-- **Estimated Remediation Effort**: 233.94h
+- **Overall Grade**: `F` (38.12/100)
+- **Technical Debt Score**: 61.88
+- **Estimated Remediation Effort**: 272.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.83, max_cc=36, duplication=73.43%, dead_code=15 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=2263, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.39, max_cognitive=66, fitness_violations=53, oversized_files=4 |
-| Pipeline Health | `F` | 30.00 | 0.15 | workflows=11, operational_antipatterns=23, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=7, pipeline_security_findings=25 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.82, max_cc=36, duplication=73.66%, dead_code=15 |
+| Dependency Health | `A` | 99.12 | 0.15 | dependencies=2263, outdated=0, vulnerable=40, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.37, max_cognitive=66, fitness_violations=53, oversized_files=4 |
+| Pipeline Health | `F` | 45.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=42, secrets=7, pipeline_security_findings=25 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -213,7 +214,49 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2263 | **Vulnerabilities**: 0 | **Secrets**: 7
+- **Dependencies Parsed**: 2263 | **Vulnerabilities**: 42 | **Secrets**: 7
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.8.5` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.9.2` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g9f8-wqj9-fjw5`** `russh-cryptovec` `0.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pqg4-j6r4-53mv`** `shell-quote` `1.9.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2023-0071`** `rsa` `0.9.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0007`** `bytes` `1.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0097`** `rand` `0.8.5` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `RUSTSEC-2026-0097`** `rand` `0.9.2` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `RUSTSEC-2026-0153`** `russh-cryptovec` `0.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.100` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.100` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0194`** `quick-xml` `0.39.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0195`** `quick-xml` `0.39.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0221`** `event-listener` `5.4.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0278`** `zbus_polkit` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0370`** `zvariant` `5.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0371`** `zbus_names` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0372`** `zvariant_derive` `5.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0386`** `tokio` `1.48.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0387`** `crypto-bigint` `0.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0486`** `rustix` `1.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/build.yml:652` (`APP_STORE_CONNECT_AUTH_KEY_PATH: ~/pr***REDACTED***`)
@@ -261,12 +304,13 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_106d940b_2cfa_4456_a30d_dbe8b1f6819f["106d940b-2cfa-4456-a30d-dbe8b1f6819f"]:::atlasCategory
+        mod_e1c5eacc_ba27_4da2_824c_42a156d391c9["e1c5eacc-ba27-4da2-824c-42a156d391c9"]:::atlasCategory
         mod_native["native"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -279,7 +323,7 @@ flowchart LR
         job_test_yml_rust["test.yml#rust"]:::atlasJob
         job_test_yml_testing["test.yml#testing"]:::atlasJob
     end
-    mod_106d940b_2cfa_4456_a30d_dbe8b1f6819f -->|PACKAGED_BY| art_docker_compose_yml
+    mod_e1c5eacc_ba27_4da2_824c_42a156d391c9 -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|BUILT_BY| job_build_yml_linux_cli
     mod_native -->|BUILT_BY| job_build_yml_macos_arm64_cli
     mod_native -->|BUILT_BY| job_build_yml_windows_cli
@@ -287,7 +331,7 @@ flowchart LR
     mod_native -->|BUILT_BY| job_test_yml_testing
 ```
 
-- `106d940b-2cfa-4456-a30d-dbe8b1f6819f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `e1c5eacc-ba27-4da2-824c-42a156d391c9` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#linux-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#macos-arm64-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#windows-cli` (ci_job)
@@ -299,6 +343,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/directory-connector
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

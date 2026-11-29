@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for immich-app/base-images
 # Repository Architecture Analysis: immich-app/base-images
 
 ## Metadata
-- **SHA**: `1e95d65c6d4c34906b78eb064e06644515d24e6e`
+- **SHA**: `64e0fd120c385a08069412a86f1209b39a0f7c45`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,16 +23,16 @@ description: Arc42 and Pipeline report for immich-app/base-images
 - **fitness_violation_count**: 0
 - **framework**: Docker Compose
 - **import_edges**: 0 entry(ies)
-- **loc**: 42
+- **loc**: 50
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 39
+- **sloc**: 47
 
 # Architecture: immich-app/base-images
 
 ## Context
 - **Repository**: `immich-app/base-images`
-- **SHA**: `1e95d65c6d4c34906b78eb064e06644515d24e6e`
+- **SHA**: `64e0fd120c385a08069412a86f1209b39a0f7c45`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for immich-app/base-images
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — immich-app/base-images
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -57,16 +58,16 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (82.75/100)
-- **Technical Debt Score**: 17.25
-- **Estimated Remediation Effort**: 14.81h
+- **Overall Grade**: `B` (84.10/100)
+- **Technical Debt Score**: 15.90
+- **Estimated Remediation Effort**: 12.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 57.00 | 0.15 | workflows=6, operational_antipatterns=13, parallel_branches=True |
+| Pipeline Health | `D` | 66.00 | 0.15 | workflows=6, operational_antipatterns=10, parallel_branches=True |
 | Security | `C` | 76.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
@@ -74,6 +75,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -94,6 +96,7 @@ flowchart LR
     mod_postgres -->|PACKAGED_BY| art_postgres_Dockerfile
     mod_postgres -->|PACKAGED_BY| art_postgres_docker_compose_yml
     mod_postgres -->|PACKAGED_BY| art_server_Dockerfile
+    mod_server -->|PACKAGED_BY| art_postgres_Dockerfile
     mod_server -->|PACKAGED_BY| art_server_Dockerfile
     art_postgres_Dockerfile -->|BUILT_BY| job_build_postgres_yml_build_and_push
     art_postgres_docker_compose_yml -->|BUILT_BY| job_build_postgres_yml_build_and_push
@@ -103,6 +106,7 @@ flowchart LR
 - `postgres` (code_module) --[PACKAGED_BY]--> `postgres/Dockerfile` (container)
 - `postgres` (code_module) --[PACKAGED_BY]--> `postgres/docker-compose.yml` (container)
 - `postgres` (code_module) --[PACKAGED_BY]--> `server/Dockerfile` (container)
+- `server` (code_module) --[PACKAGED_BY]--> `postgres/Dockerfile` (container)
 - `server` (code_module) --[PACKAGED_BY]--> `server/Dockerfile` (container)
 - `postgres/Dockerfile` (container) --[BUILT_BY]--> `build-postgres.yml#build_and_push` (ci_job)
 - `postgres/docker-compose.yml` (container) --[BUILT_BY]--> `build-postgres.yml#build_and_push` (ci_job)
@@ -112,6 +116,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — immich-app/base-images
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

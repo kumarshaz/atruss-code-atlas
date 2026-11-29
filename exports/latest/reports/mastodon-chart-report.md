@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/chart
 # Repository Architecture Analysis: mastodon/chart
 
 ## Metadata
-- **SHA**: `7b553728474820d5e44dfcef5f91612aed9bafa4`
+- **SHA**: `dc183e27c1c12dda597eef29dd20e82b0ce87549`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mastodon/chart
 
 ## Context
 - **Repository**: `mastodon/chart`
-- **SHA**: `7b553728474820d5e44dfcef5f91612aed9bafa4`
+- **SHA**: `dc183e27c1c12dda597eef29dd20e82b0ce87549`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mastodon/chart
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mastodon/chart
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -120,12 +121,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1635b4c7_8da3_4f16_a3e7_5ccb0559e4ca["1635b4c7-8da3-4f16-a3e7-5ccb0559e4ca"]:::atlasCategory
+        mod_dc2d60d6_25c7_4081_a4b8_735be257cebb["dc2d60d6-25c7-4081-a4b8-735be257cebb"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_chart_yml_lint_templates["test-chart.yml#lint-templates"]:::atlasJob
@@ -136,20 +138,21 @@ flowchart LR
     end
     job_test_chart_yml_lint_templates -->|DEPLOYS_TO| env_kubernetes
     job_test_chart_yml_test_install -->|DEPLOYS_TO| env_kubernetes
-    mod_1635b4c7_8da3_4f16_a3e7_5ccb0559e4ca -->|BUILT_BY| job_test_chart_yml_lint_templates
-    mod_1635b4c7_8da3_4f16_a3e7_5ccb0559e4ca -->|DEPLOYED_BY| job_test_chart_yml_test_install
+    mod_dc2d60d6_25c7_4081_a4b8_735be257cebb -->|BUILT_BY| job_test_chart_yml_lint_templates
+    mod_dc2d60d6_25c7_4081_a4b8_735be257cebb -->|DEPLOYED_BY| job_test_chart_yml_test_install
 ```
 
 - `test-chart.yml#lint-templates` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `test-chart.yml#test-install` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `1635b4c7-8da3-4f16-a3e7-5ccb0559e4ca` (code_module) --[BUILT_BY]--> `test-chart.yml#lint-templates` (ci_job)
-- `1635b4c7-8da3-4f16-a3e7-5ccb0559e4ca` (code_module) --[DEPLOYED_BY]--> `test-chart.yml#test-install` (ci_job)
+- `dc2d60d6-25c7-4081-a4b8-735be257cebb` (code_module) --[BUILT_BY]--> `test-chart.yml#lint-templates` (ci_job)
+- `dc2d60d6-25c7-4081-a4b8-735be257cebb` (code_module) --[DEPLOYED_BY]--> `test-chart.yml#test-install` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mastodon/chart
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

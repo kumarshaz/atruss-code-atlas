@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 # Repository Architecture Analysis: grafana/gcx
 
 ## Metadata
-- **SHA**: `465ba1e44cd1b63c82c4d69b810d9d7c857b0363`
+- **SHA**: `52c3f57eca10a47ca6874889c546ecd68cd9021d`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/gcx
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1976
+- **files_analyzed**: 2042
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 422309
+- **loc**: 438183
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 342454
-- **test_file_count**: 1008
+- **sloc**: 356024
+- **test_file_count**: 1038
 
 # Architecture: grafana/gcx
 
 ## Context
 - **Repository**: `grafana/gcx`
-- **SHA**: `465ba1e44cd1b63c82c4d69b810d9d7c857b0363`
+- **SHA**: `52c3f57eca10a47ca6874889c546ecd68cd9021d`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/gcx
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -138,20 +139,20 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 
 - **Overall Grade**: `C` (77.05/100)
 - **Technical Debt Score**: 22.95
-- **Estimated Remediation Effort**: 23.74h
+- **Estimated Remediation Effort**: 23.24h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=180, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=167, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=20, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=19, parallel_branches=True |
 | Security | `A` | 94.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 180 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 167 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `charm.land/glamour/v2` `2.0.1` (golang, `go.mod`)
@@ -159,14 +160,13 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - `charm.land/lipgloss/v2` `2.0.6` (golang, `go.mod`)
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `go.mod`)
 - `github.com/NimbleMarkets/ntcharts/v2` `2.9.0` (golang, `go.mod`)
+- `github.com/charmbracelet/colorprofile` `0.4.3` (golang, `go.mod`)
 - `github.com/dustin/go-humanize` `1.1.0` (golang, `go.mod`)
 - `github.com/fatih/color` `1.19.0` (golang, `go.mod`)
 - `github.com/fsnotify/fsnotify` `1.10.1` (golang, `go.mod`)
 - `github.com/go-chi/chi/v5` `5.5.0` (golang, `go.mod`)
 - `github.com/go-logfmt/logfmt` `0.6.1` (golang, `go.mod`)
 - `github.com/go-logr/logr` `1.4.4` (golang, `go.mod`)
-- `github.com/go-openapi/runtime` `0.33.4` (golang, `go.mod`)
-- `github.com/go-openapi/strfmt` `0.27.4` (golang, `go.mod`)
 - `github.com/goccy/go-yaml` `1.19.2` (golang, `go.mod`)
 - `github.com/godbus/dbus/v5` `5.2.4` (golang, `go.mod`)
 - `github.com/gofrs/flock` `0.13.1` (golang, `go.mod`)
@@ -176,26 +176,28 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - `github.com/grafana/authlib/types` `0.0.0-20260427145542-9c256e2dbcb2` (golang, `go.mod`)
 - `github.com/grafana/grafana-app-sdk/logging` `0.61.1` (golang, `go.mod`)
 - `github.com/grafana/grafana-foundation-sdk/go` `0.0.22` (golang, `go.mod`)
-- `github.com/grafana/grafana-openapi-client-go` `0.0.0-20260414120814-5b95bb183fae` (golang, `go.mod`)
-- `github.com/grafana/grafana/pkg/apimachinery` `0.0.0-20250903133002-4e28cba1c53a` (golang, `go.mod`)
 - `github.com/grafana/mcp-doc-server` `1.0.0` (golang, `go.mod`)
 - `github.com/grafana/mcp-grafana/lokiguard` `0.1.0` (golang, `go.mod`)
 - `github.com/grafana/otel-checker` `0.4.0` (golang, `go.mod`)
 - `github.com/grafana/promql-builder/go` `0.0.6` (golang, `go.mod`)
 - `github.com/invopop/jsonschema` `0.14.0` (golang, `go.mod`)
 - `github.com/itchyny/gojq` `0.12.20` (golang, `go.mod`)
-- ... (+150 more dependencies)
+- `github.com/olekukonko/tablewriter` `1.1.5` (golang, `go.mod`)
+- `github.com/open-policy-agent/opa` `1.22.0` (golang, `go.mod`)
+- `github.com/pmezard/go-difflib` `1.0.1-0.20181226105442-5d4384ee4fb2` (golang, `go.mod`)
+- ... (+137 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_59d72133_05f6_4b71_8e9c_003403b0ce64["59d72133-05f6-4b71-8e9c-003403b0ce64"]:::atlasCategory
+        mod_04d7caeb_72c7_4840_8438_59667e08ad03["04d7caeb-72c7-4840-8438-59667e08ad03"]:::atlasCategory
         mod_experimental_sandbox["experimental/sandbox"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -208,9 +210,9 @@ flowchart LR
         job_publish_gcx_wasm_yaml_publish["publish-gcx-wasm.yaml#publish"]:::atlasJob
         job_sandbox_yaml_sandbox["sandbox.yaml#sandbox"]:::atlasJob
     end
-    mod_59d72133_05f6_4b71_8e9c_003403b0ce64 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
-    mod_59d72133_05f6_4b71_8e9c_003403b0ce64 -->|PACKAGED_BY| art_Dockerfile
-    mod_59d72133_05f6_4b71_8e9c_003403b0ce64 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
+    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|PACKAGED_BY| art_Dockerfile
+    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|PACKAGED_BY| art_docker_compose_yml
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_build
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
     mod_experimental_sandbox -->|BUILT_BY| job_sandbox_yaml_sandbox
@@ -218,9 +220,9 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
 ```
 
-- `59d72133-05f6-4b71-8e9c-003403b0ce64` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
-- `59d72133-05f6-4b71-8e9c-003403b0ce64` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `59d72133-05f6-4b71-8e9c-003403b0ce64` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
+- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#build` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `sandbox.yaml#sandbox` (ci_job)
@@ -232,6 +234,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/gcx
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

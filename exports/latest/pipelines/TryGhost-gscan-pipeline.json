@@ -1,8 +1,8 @@
 {
   "org": "TryGhost",
   "repository": "gscan",
-  "sha": "afc49bb4b35fb9a6ce39d74b593a8f0075a5d478",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "0effa7cfa902cc5f31345e9379a1a20fc8e026fe",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "check-links.yml",
@@ -272,17 +272,6 @@
           "start_line": 22,
           "end_line": 109,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish.yml",
-          "start_line": 19,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",

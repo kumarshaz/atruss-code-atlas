@@ -1,12 +1,12 @@
 {
   "repository": "nextcloud/all-in-one",
-  "sha": "1061a6d697944407a1bb7950c53f1dffa8997e4b",
+  "sha": "5446eb3eb4f010c1449792df16ba05f4e45cd1fd",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 68,
-    "loc": 14754,
-    "sloc": 12778,
-    "component_count": 68,
+    "files_analyzed": 69,
+    "loc": 15162,
+    "sloc": 13002,
+    "component_count": 69,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 30,
+    "test_file_count": 32,
     "framework": "PHP Composer",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -38,11 +38,11 @@
           "steps": [
             {
               "name": "Check out code",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Check spelling",
-              "uses": "codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a",
+              "uses": "codespell-project/actions-codespell@v2.4.3",
               "with": {
                 "check_filenames": true,
                 "check_hidden": true
@@ -68,10 +68,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'codespell' step 2 uses unpinned action 'codespell-project/actions-codespell@v2.4.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'codespell' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'codespell' step 2 uses unpinned action 'codespell-project/actions-codespell@v2.4.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/codespell.yml",
+          "start_line": 17,
+          "end_line": 17,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -126,7 +138,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run collabora-profile-update",
@@ -134,10 +146,11 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "collabora-seccomp-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "collabora seccomp update",
                 "body": "Automated collabora seccomp profile update",
@@ -166,10 +179,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'collabora-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'collabora-update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'collabora-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/collabora.yml",
+          "start_line": 21,
+          "end_line": 21,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -189,7 +214,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/collabora.yml",
           "start_line": 9,
-          "end_line": 30,
+          "end_line": 31,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -225,7 +250,7 @@
           "steps": [
             {
               "name": "Checkout code",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Validate structure",
@@ -296,64 +321,25 @@
       }
     },
     {
-      "id": "dependabot-approve-merge.yml",
-      "path": ".github/workflows/dependabot-approve-merge.yml",
+      "id": "dependabot-approve.yml",
+      "path": ".github/workflows/dependabot-approve.yml",
       "name": "Auto approve Dependabot PRs",
       "triggers": [
-        "pull_request"
+        "push"
       ],
       "jobs": {
-        "auto-approve-merge": {
-          "if": "github.event.pull_request.user.login == 'dependabot[bot]'",
+        "auto-approve": {
+          "if": "github.actor == 'dependabot[bot]'",
           "runs-on": "ubuntu-latest-low",
-          "env": {
-            "ALLOW_MAJOR": false,
-            "ALLOW_MINOR": true,
-            "IGNORE_PATTERN": ""
-          },
           "permissions": {
-            "pull-requests": "write",
-            "contents": "write"
+            "pull-requests": "write"
           },
           "steps": [
             {
-              "name": "Disabled on forks",
-              "if": "${{ github.event.pull_request.head.repo.full_name != github.repository }}",
-              "run": "echo 'Can not approve PRs from forks'\nexit 1\n"
-            },
-            {
-              "uses": "mdecoleman/pr-branch-name@55795d86b4566d300d237883103f052125cc7508",
-              "id": "branchname",
-              "with": {
-                "repo-token": "${{ secrets.GITHUB_TOKEN }}"
-              }
-            },
-            {
-              "name": "Dependabot metadata",
-              "id": "metadata",
-              "if": "startsWith(steps.branchname.outputs.branch, 'dependabot/')",
-              "uses": "dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98",
-              "with": {
-                "github-token": "${{ secrets.GITHUB_TOKEN }}"
-              }
-            },
-            {
-              "name": "Check for ignored dependencies in the PR",
-              "id": "validate",
-              "if": "startsWith(steps.branchname.outputs.branch, 'dependabot/')",
-              "env": {
-                "IGNORE_PATTERN": "${{ env.IGNORE_PATTERN }}",
-                "DEPENDENCY_NAMES": "${{ steps.metadata.outputs.dependency-names }}"
-              },
-              "run": "if [[ -z ${IGNORE_PATTERN} ]]; then\n    echo \"ignore=false\" >> \"$GITHUB_OUTPUT\"\nelif [[ -z ${DEPENDENCY_NAMES} ]]; then\n    echo \"ignore=false\" >> \"$GITHUB_OUTPUT\"\nelif [[ ${DEPENDENCY_NAMES} =~ ${IGNORE_PATTERN} ]]; then\n    echo \"ignore=true\" >> \"$GITHUB_OUTPUT\"\nfi\n"
-            },
-            {
               "name": "GitHub actions bot approve",
-              "id": "auto_approve",
-              "if": "${{ startsWith(steps.branchname.outputs.branch, 'dependabot/') && steps.validate.outputs.ignore != 'true' }}",
-              "run": "gh pr review --approve \"$PR_URL\"",
+              "run": "for _ in 1 2 3 4 5 6; do\n  pr=$(gh pr view \"$GITHUB_REF_NAME\" --json number --jq .number) \\\n    && gh api --method POST \"repos/{owner}/{repo}/pulls/$pr/reviews\" \\\n      -f event=APPROVE -f commit_id=\"$GITHUB_SHA\" \\\n    && exit 0\n  sleep 10\ndone\nexit 1\n",
               "env": {
-                "PR_URL": "${{ github.event.pull_request.html_url }}",
+                "GH_REPO": "${{ github.repository }}",
                 "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               }
             }
@@ -362,10 +348,10 @@
       },
       "job_nodes": [
         {
-          "id": "auto-approve-merge",
-          "name": "auto-approve-merge",
+          "id": "auto-approve",
+          "name": "auto-approve",
           "runner": "ubuntu-latest-low",
-          "steps_count": 5,
+          "steps_count": 1,
           "needs": [],
           "environment": null
         }
@@ -377,34 +363,34 @@
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'auto-approve-merge' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'auto-approve' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'auto-approve-merge' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'auto-approve' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/dependabot-approve-merge.yml",
-          "start_line": 24,
-          "end_line": 83,
+          "file_source": ".github/workflows/dependabot-approve.yml",
+          "start_line": 21,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "auto-approve-merge": 0.0
+          "auto-approve": 0.0
         },
         "pagerank": {
-          "auto-approve-merge": 1.0
+          "auto-approve": 1.0
         },
         "downstream_impact": {
-          "auto-approve-merge": []
+          "auto-approve": []
         },
         "critical_nodes": [
-          "auto-approve-merge"
+          "auto-approve"
         ],
         "max_blast_radius": 0
       }
@@ -423,10 +409,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": 8.5,
                 "extensions": "apcu"
@@ -434,18 +420,19 @@
             },
             {
               "name": "Run dependency update script",
-              "run": "set -x\ncd ./php\ncomposer update --with-all-dependencies\n# Disable dependency updates for now\n# set +e\n# ALL_LINES=\"$(composer outdated | grep -v \"^$\\|Direct dependencies\\|Everything up to date\\|Transitive dependencies\")\"\n# set -e\n# while [ -n \"$ALL_LINES\" ]; do\n#   CURRENT_LINE=\"$(echo \"$ALL_LINES\" | head -1)\"\n#   composer require \"$(echo \"$CURRENT_LINE\" | awk '{print $1}')\" \"^$(echo \"$CURRENT_LINE\" | awk '{print $4}')\" --with-all-dependencies\n#   ALL_LINES=\"$(echo \"$ALL_LINES\" | sed '1d')\"\n# done\n# echo \"outdated dependencies:\n# $(composer outdated)\"\n"
+              "run": "set -x\ncd ./php\n# Only update the non-dev requirements (and their dependencies), skipping platform packages like php and ext-*\ncomposer update --with-all-dependencies $(jq -r '.require | keys[] | select(contains(\"/\"))' composer.json)\n# Disable dependency updates for now\n# set +e\n# ALL_LINES=\"$(composer outdated | grep -v \"^$\\|Direct dependencies\\|Everything up to date\\|Transitive dependencies\")\"\n# set -e\n# while [ -n \"$ALL_LINES\" ]; do\n#   CURRENT_LINE=\"$(echo \"$ALL_LINES\" | head -1)\"\n#   composer require \"$(echo \"$CURRENT_LINE\" | awk '{print $1}')\" \"^$(echo \"$CURRENT_LINE\" | awk '{print $4}')\" --with-all-dependencies\n#   ALL_LINES=\"$(echo \"$ALL_LINES\" | sed '1d')\"\n# done\n# echo \"outdated dependencies:\n# $(composer outdated)\"\n"
             },
             {
               "name": "Update apcu",
-              "run": "# APCU\napcu_version=\"$(\n  git ls-remote --tags https://github.com/krakjoe/apcu.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG APCU_VERSION=.*|ARG APCU_VERSION=$apcu_version|\" ./Containers/mastercontainer/Dockerfile ./php/tests/Containers/composer/Dockerfile\n\nimap_version=\"$(\n  git ls-remote --tags https://github.com/php/pecl-mail-imap.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|alpha|beta|\\^' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IMAP_VERSION=.*|ARG IMAP_VERSION=$imap_version|\" ./Containers/nextcloud/Dockerfile\n\nsmbclient_version=\"$(curl -s https://api.github.com/repos/eduardok/libsmbclient-php/releases/latest | jq -r '.tag_name')\"\nsed -i \"s|^ARG SMBCLIENT_VERSION=.*|ARG SMBCLIENT_VERSION=$smbclient_version|\" ./Containers/nextcloud/Dockerfile\n"
+              "run": "# Downloads the archive at <url> and pins its sha256 as ARG <name>_SHA256 in the given Dockerfiles\n# usage: update_sha256 <name> <url> <Dockerfile>...\nupdate_sha256() {\n  local name=\"$1\" url=\"$2\" sha\n  shift 2\n  curl -fsSL --retry 5 -o /tmp/archive.tar.gz \"$url\"\n  sha=\"$(sha256sum /tmp/archive.tar.gz | cut -d' ' -f1)\"\n  rm /tmp/archive.tar.gz\n  sed -i \"s|^ARG ${name}_SHA256=.*|ARG ${name}_SHA256=$sha|\" \"$@\"\n}\n\n# APCU\napcu_version=\"$(\n  git ls-remote --tags https://github.com/krakjoe/apcu.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG APCU_VERSION=.*|ARG APCU_VERSION=$apcu_version|\" ./Containers/mastercontainer/Dockerfile ./php/tests/Containers/composer/Dockerfile\nupdate_sha256 APCU \"https://github.com/krakjoe/apcu/archive/refs/tags/v$apcu_version.tar.gz\" ./Containers/mastercontainer/Dockerfile ./php/tests/Containers/composer/Dockerfile\n\nimap_version=\"$(\n  git ls-remote --tags https://github.com/php/pecl-mail-imap.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|alpha|beta|\\^' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IMAP_VERSION=.*|ARG IMAP_VERSION=$imap_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 IMAP \"https://github.com/php/pecl-mail-imap/archive/refs/tags/$imap_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\nsmbclient_version=\"$(curl -s https://api.github.com/repos/eduardok/libsmbclient-php/releases/latest | jq -r '.tag_name')\"\nsed -i \"s|^ARG SMBCLIENT_VERSION=.*|ARG SMBCLIENT_VERSION=$smbclient_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 SMBCLIENT \"https://github.com/eduardok/libsmbclient-php/archive/refs/tags/$smbclient_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n"
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "php dependency updates",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "PHP dependency updates",
                 "body": "Automated php dependency updates since dependabot does not support grouped updates",
@@ -474,10 +461,34 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'dependency_updates' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'dependency_updates' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'dependency_updates' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'dependency_updates' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dependency-updates.yml",
+          "start_line": 14,
+          "end_line": 14,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'dependency_updates' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dependency-updates.yml",
+          "start_line": 76,
+          "end_line": 76,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -497,7 +508,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dependency-updates.yml",
           "start_line": 9,
-          "end_line": 70,
+          "end_line": 86,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -603,7 +614,7 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Install hadolint",
@@ -678,7 +689,7 @@
           "steps": [
             {
               "name": "Check latest published release isn't a prerelease",
-              "uses": "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
+              "uses": "actions/github-script@v9.0.0",
               "with": {
                 "script": "// listReleases returns releases sorted by created_at descending,\n// so the first entry (skipping drafts) is the most recent release.\n// Note: we can't use getLatestRelease here because it deliberately\n// skips prereleases, which is exactly what we need to detect.\nconst releases = await github.rest.repos.listReleases({\n  owner: context.repo.owner,\n  repo: context.repo.repo,\n  per_page: 100\n});\n\nconst latestRelease = (releases.data || []).find(release => !release.draft);\n\nif (!latestRelease) {\n  core.info('No published releases found for this repository; skipping prerelease check.');\n  return;\n}\n\ncore.info(`Most recent release found: ${latestRelease.tag_name}`);\n\nif (latestRelease.prerelease) {\n  core.setFailed(`Release for tag ${latestRelease.tag_name} is a prerelease. Blocking merges to main as we need to wait for the prerelease to become stable.`);\n} else {\n  core.info(`Release for tag ${latestRelease.tag_name} is not a prerelease.`);\n}\n"
               }
@@ -762,11 +773,11 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Turnstyle",
-              "uses": "softprops/turnstyle@ec9869921df7799d5afea364f4026770f3760342",
+              "uses": "softprops/turnstyle@v3.3.5",
               "with": {
                 "continue-after-seconds": 180
               },
@@ -784,7 +795,7 @@
             },
             {
               "name": "Set up Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@v5.1.0",
               "with": {
                 "version": "v3.6.3"
               }
@@ -795,7 +806,7 @@
             },
             {
               "name": "Run chart-releaser",
-              "uses": "helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957",
+              "uses": "helm/chart-releaser-action@v1.9.0",
               "with": {
                 "mark_as_latest": false,
                 "charts_dir": "."
@@ -827,6 +838,9 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] UNPINNED_ACTION: Job 'release' step 2 uses unpinned action 'softprops/turnstyle@v3.3.5'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'release' step 5 uses unpinned action 'azure/setup-helm@v5.1.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'release' step 7 uses unpinned action 'helm/chart-releaser-action@v1.9.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -841,6 +855,39 @@
           "start_line": 14,
           "end_line": 56,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release' step 2 uses unpinned action 'softprops/turnstyle@v3.3.5'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/helm-release.yml",
+          "start_line": 24,
+          "end_line": 24,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release' step 5 uses unpinned action 'azure/setup-helm@v5.1.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/helm-release.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release' step 7 uses unpinned action 'helm/chart-releaser-action@v1.9.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/helm-release.yml",
+          "start_line": 49,
+          "end_line": 49,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -896,7 +943,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run imaginary-update",
@@ -904,10 +951,11 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "imaginary-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "Imaginary update",
                 "body": "Automated Imaginary container update",
@@ -936,10 +984,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'run_update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'run_update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'run_update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/imaginary-update.yml",
+          "start_line": 25,
+          "end_line": 25,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -959,7 +1019,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/imaginary-update.yml",
           "start_line": 9,
-          "end_line": 34,
+          "end_line": 35,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -995,7 +1055,7 @@
           "steps": [
             {
               "name": "Checkout code",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Validate Json",
@@ -1079,14 +1139,14 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "fetch-depth": 0
               }
             },
             {
               "name": "Install Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@v5.1.0",
               "with": {
                 "version": "v3.11.1"
               }
@@ -1116,6 +1176,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'lint-helm' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] UNPINNED_ACTION: Job 'lint-helm' step 2 uses unpinned action 'azure/setup-helm@v5.1.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'lint-helm' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -1130,6 +1191,17 @@
           "start_line": 10,
           "end_line": 24,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'lint-helm' step 2 uses unpinned action 'azure/setup-helm@v5.1.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-helm.yml",
+          "start_line": 19,
+          "end_line": 19,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -1193,14 +1265,14 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Set up php ${{ matrix.php-versions }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": "${{ matrix.php-versions }}",
                 "coverage": "none",
@@ -1259,10 +1331,22 @@
         "max_depth": 1
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'php-lint' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'php-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'php-lint' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-php.yml",
+          "start_line": 44,
+          "end_line": 44,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1323,14 +1407,14 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "GitHub action templates lint",
-              "uses": "ibiqlik/action-yamllint@2576378a8e339169678f9939646ee3ee325e845c",
+              "uses": "ibiqlik/action-yamllint@v3.1.1",
               "with": {
                 "file_or_dir": ".github/workflows",
                 "config_data": "line-length: warning\n"
@@ -1338,7 +1422,7 @@
             },
             {
               "name": "Install the latest version of uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@v10.4.0"
             },
             {
               "name": "Check GitHub actions",
@@ -1364,9 +1448,33 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'yaml-lint' step 2 uses unpinned action 'ibiqlik/action-yamllint@v3.1.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'yaml-lint' step 3 uses unpinned action 'astral-sh/setup-uv@v10.4.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'yaml-lint' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'yaml-lint' step 2 uses unpinned action 'ibiqlik/action-yamllint@v3.1.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-yaml.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'yaml-lint' step 3 uses unpinned action 'astral-sh/setup-uv@v10.4.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint-yaml.yml",
+          "start_line": 39,
+          "end_line": 39,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1408,7 +1516,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "dessant/lock-threads@89ae32b08ed1a541efecbab17912962a5e38981c",
+              "uses": "dessant/lock-threads@v6.0.2",
               "with": {
                 "issue-inactive-days": "14",
                 "process-only": "issues"
@@ -1434,9 +1542,21 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'action' step 1 uses unpinned action 'dessant/lock-threads@v6.0.2'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'action' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'action' step 1 uses unpinned action 'dessant/lock-threads@v6.0.2'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lock-threads.yml",
+          "start_line": 17,
+          "end_line": 17,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1480,19 +1600,20 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run nextcloud-update script",
               "id": "nextcloud_update",
-              "run": "# Inspired by https://github.com/nextcloud/docker/blob/master/update.sh\n\n# APCU\napcu_version=\"$(\n  git ls-remote --tags https://github.com/krakjoe/apcu.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG APCU_VERSION=.*|ARG APCU_VERSION=$apcu_version|\" ./Containers/nextcloud/Dockerfile\n\n# Memcached\nmemcached_version=\"$(\n  git ls-remote --tags https://github.com/php-memcached-dev/php-memcached.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^[rv]//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG MEMCACHED_VERSION=.*|ARG MEMCACHED_VERSION=$memcached_version|\" ./Containers/nextcloud/Dockerfile\n\n# Redis\nredis_version=\"$(\n  git ls-remote --tags https://github.com/phpredis/phpredis.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG REDIS_VERSION=.*|ARG REDIS_VERSION=$redis_version|\" ./Containers/nextcloud/Dockerfile\n\n# Imagick\nimagick_version=\"$(\n  git ls-remote --tags https://github.com/imagick/imagick.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IMAGICK_VERSION=.*|ARG IMAGICK_VERSION=$imagick_version|\" ./Containers/nextcloud/Dockerfile\n\n# Igbinary\nigbinary_version=\"$(\n  git ls-remote --tags https://github.com/igbinary/igbinary.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IGBINARY_VERSION=.*|ARG IGBINARY_VERSION=$igbinary_version|\" ./Containers/nextcloud/Dockerfile\n\n# Nextcloud\nNC_MAJOR=\"$(grep \"ENV NEXTCLOUD_VERSION\" ./Containers/nextcloud/Dockerfile | grep -oP '[23][0-9]')\"\nNCVERSION=$(curl -s -m 900 https://download.nextcloud.com/server/releases/ | sed --silent 's/.*href=\"nextcloud-\\([^\"]\\+\\).zip.asc\".*/\\1/p' | grep \"$NC_MAJOR\" | sort --version-sort | tail -1)\nif [ -n \"$NCVERSION\" ]; then\n  sed -i \"s|^ENV NEXTCLOUD_VERSION.*|ENV NEXTCLOUD_VERSION=$NCVERSION|\" ./Containers/nextcloud/Dockerfile\nfi\necho \"nc_version=$NCVERSION\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "# Inspired by https://github.com/nextcloud/docker/blob/master/update.sh\n\n# Downloads the archive at <url> and pins its sha256 as ARG <name>_SHA256 in the given Dockerfiles\n# usage: update_sha256 <name> <url> <Dockerfile>...\nupdate_sha256() {\n  local name=\"$1\" url=\"$2\" sha\n  shift 2\n  curl -fsSL --retry 5 -o /tmp/archive.tar.gz \"$url\"\n  sha=\"$(sha256sum /tmp/archive.tar.gz | cut -d' ' -f1)\"\n  rm /tmp/archive.tar.gz\n  sed -i \"s|^ARG ${name}_SHA256=.*|ARG ${name}_SHA256=$sha|\" \"$@\"\n}\n\n# APCU\napcu_version=\"$(\n  git ls-remote --tags https://github.com/krakjoe/apcu.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^v//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG APCU_VERSION=.*|ARG APCU_VERSION=$apcu_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 APCU \"https://github.com/krakjoe/apcu/archive/refs/tags/v$apcu_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\n# Memcached\nmemcached_version=\"$(\n  git ls-remote --tags https://github.com/php-memcached-dev/php-memcached.git \\\n    | cut -d/ -f3 \\\n    | grep -viE -- 'rc|b' \\\n    | sed -E 's/^[rv]//' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG MEMCACHED_VERSION=.*|ARG MEMCACHED_VERSION=$memcached_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 MEMCACHED \"https://github.com/php-memcached-dev/php-memcached/archive/refs/tags/v$memcached_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\n# Redis\nredis_version=\"$(\n  git ls-remote --tags https://github.com/phpredis/phpredis.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG REDIS_VERSION=.*|ARG REDIS_VERSION=$redis_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 REDIS \"https://github.com/phpredis/phpredis/archive/refs/tags/$redis_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\n# Imagick\nimagick_version=\"$(\n  git ls-remote --tags https://github.com/imagick/imagick.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IMAGICK_VERSION=.*|ARG IMAGICK_VERSION=$imagick_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 IMAGICK \"https://github.com/Imagick/imagick/archive/refs/tags/$imagick_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\n# Igbinary\nigbinary_version=\"$(\n  git ls-remote --tags https://github.com/igbinary/igbinary.git \\\n    | cut -d/ -f3 \\\n    | grep -viE '[a-z]' \\\n    | tr -d '^{}' \\\n    | sort -V \\\n    | tail -1\n)\"\nsed -i \"s|^ARG IGBINARY_VERSION=.*|ARG IGBINARY_VERSION=$igbinary_version|\" ./Containers/nextcloud/Dockerfile\nupdate_sha256 IGBINARY \"https://github.com/igbinary/igbinary/archive/refs/tags/$igbinary_version.tar.gz\" ./Containers/nextcloud/Dockerfile\n\n# Nextcloud\nNC_MAJOR=\"$(grep \"ENV NEXTCLOUD_VERSION\" ./Containers/nextcloud/Dockerfile | grep -oP '[23][0-9]')\"\nNCVERSION=$(curl -s -m 900 https://download.nextcloud.com/server/releases/ | sed --silent 's/.*href=\"nextcloud-\\([^\"]\\+\\).zip.asc\".*/\\1/p' | grep \"$NC_MAJOR\" | sort --version-sort | tail -1)\nif [ -n \"$NCVERSION\" ]; then\n  sed -i \"s|^ENV NEXTCLOUD_VERSION.*|ENV NEXTCLOUD_VERSION=$NCVERSION|\" ./Containers/nextcloud/Dockerfile\nfi\necho \"nc_version=$NCVERSION\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "nextcloud-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "Nextcloud dependency update to ${{ steps.nextcloud_update.outputs.nc_version }}",
                 "body": "Automated Nextcloud container update to version ${{ steps.nextcloud_update.outputs.nc_version }}.\n\nSee the [Nextcloud Server ${{ steps.nextcloud_update.outputs.nc_version }} release notes](https://github.com/nextcloud/server/releases/tag/v${{ steps.nextcloud_update.outputs.nc_version }}) for details.\n",
@@ -1521,10 +1642,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'run_update_sh' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'run_update_sh' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'run_update_sh' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nextcloud-update.yml",
+          "start_line": 100,
+          "end_line": 100,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -1544,7 +1677,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nextcloud-update.yml",
           "start_line": 10,
-          "end_line": 96,
+          "end_line": 113,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1579,11 +1712,11 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Set up php",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": 8.5,
                 "extensions": "apcu",
@@ -1614,10 +1747,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'phpdd' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'phpdd' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'phpdd' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/php-deprecation-detector.yml",
+          "start_line": 21,
+          "end_line": 21,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -1672,7 +1817,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run Playwright test for persisted defaults",
@@ -1694,6 +1839,10 @@
               "run": "./php/tests/run.sh ./php/tests/tests/desec-register.spec.js"
             },
             {
+              "name": "Run Playwright tests for desec start over",
+              "run": "./php/tests/run.sh ./php/tests/tests/desec-start-over.spec.js"
+            },
+            {
               "name": "Run Playwright tests for desec with existing account",
               "run": "./php/tests/run.sh ./php/tests/tests/desec-existing.spec.js"
             },
@@ -1702,7 +1851,11 @@
               "run": "./php/tests/run.sh ./php/tests/tests/desec-existing-slug.spec.js"
             },
             {
-              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "name": "Run Playwright tests for desec with another slug than the existing one",
+              "run": "./php/tests/run.sh ./php/tests/tests/desec-existing-other-slug.spec.js"
+            },
+            {
+              "uses": "actions/upload-artifact@v7.0.2",
               "if": "${{ !cancelled() }}",
               "with": {
                 "name": "playwright-report",
@@ -1719,7 +1872,7 @@
           "id": "test",
           "name": "test",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 10,
           "needs": [],
           "environment": null
         }
@@ -1788,7 +1941,7 @@
           "runs-on": "ubuntu-26.04",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run Playwright test for persisted defaults",
@@ -1820,6 +1973,13 @@
               "run": "./php/tests/run.sh ./php/tests/tests/desec-register.spec.js"
             },
             {
+              "name": "Run Playwright tests for desec start over",
+              "env": {
+                "TEST_CODE_FROM_IMAGE": true
+              },
+              "run": "./php/tests/run.sh ./php/tests/tests/desec-start-over.spec.js"
+            },
+            {
               "name": "Run Playwright tests for desec with existing account",
               "env": {
                 "TEST_CODE_FROM_IMAGE": true
@@ -1834,7 +1994,14 @@
               "run": "./php/tests/run.sh ./php/tests/tests/desec-existing-slug.spec.js"
             },
             {
-              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "name": "Run Playwright tests for desec with another slug than the existing one",
+              "env": {
+                "TEST_CODE_FROM_IMAGE": true
+              },
+              "run": "./php/tests/run.sh ./php/tests/tests/desec-existing-other-slug.spec.js"
+            },
+            {
+              "uses": "actions/upload-artifact@v7.0.2",
               "if": "${{ !cancelled() }}",
               "with": {
                 "name": "playwright-report",
@@ -1851,7 +2018,7 @@
           "id": "test",
           "name": "test",
           "runner": "ubuntu-26.04",
-          "steps_count": 8,
+          "steps_count": 10,
           "needs": [],
           "environment": null
         }
@@ -1932,11 +2099,11 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Set up php",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": 8.5,
                 "extensions": "apcu",
@@ -1951,12 +2118,11 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "Update psalm baseline",
-                "committer": "GitHub <noreply@github.com>",
-                "author": "nextcloud-command <nextcloud-command@users.noreply.github.com>",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "branch": "automated/noid/psalm-baseline-update",
                 "title": "[Automated] Update psalm-baseline.xml",
@@ -1985,10 +2151,34 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'update-psalm-baseline' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'update-psalm-baseline' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'update-psalm-baseline' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-psalm-baseline' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/psalm-update-baseline.yml",
+          "start_line": 16,
+          "end_line": 16,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-psalm-baseline' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/psalm-update-baseline.yml",
+          "start_line": 34,
+          "end_line": 34,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2008,7 +2198,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/psalm-update-baseline.yml",
           "start_line": 9,
-          "end_line": 47,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2044,14 +2234,14 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false
               }
             },
             {
               "name": "Set up php",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": 8.5,
                 "extensions": "apcu",
@@ -2086,9 +2276,21 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'static-analysis' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'static-analysis' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'static-analysis' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/psalm.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -2132,11 +2334,11 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run Shellcheck",
-              "uses": "ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38",
+              "uses": "ludeeus/action-shellcheck@2.0.0",
               "with": {
                 "check_together": "yes"
               },
@@ -2164,10 +2366,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@2.0.0'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@2.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/shellcheck.yml",
+          "start_line": 20,
+          "end_line": 20,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2237,14 +2451,14 @@
           "steps": [
             {
               "name": "Check actor permission",
-              "uses": "skjnldsv/check-actor-permission@69e92a3c4711150929bca9fcf34448c5bf5526e7",
+              "uses": "skjnldsv/check-actor-permission@v3.0",
               "with": {
                 "require": "admin"
               }
             },
             {
               "name": "Checkout workflow repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false,
                 "path": "source",
@@ -2253,7 +2467,7 @@
             },
             {
               "name": "Checkout app",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "persist-credentials": false,
                 "path": "target",
@@ -2266,7 +2480,7 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_WORKFLOWS }}",
                 "commit-message": "ci(actions): Update workflow templates from organization template repository",
@@ -2302,10 +2516,34 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'dispatch' step 1 uses unpinned action 'skjnldsv/check-actor-permission@v3.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'dispatch' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'dispatch' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'dispatch' step 1 uses unpinned action 'skjnldsv/check-actor-permission@v3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sync-workflow-templates.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'dispatch' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sync-workflow-templates.yml",
+          "start_line": 123,
+          "end_line": 123,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
@@ -2360,18 +2598,19 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run talk-container-update",
-              "run": "# Recording\nrecording_version=\"$(\n  git ls-remote https://github.com/nextcloud/nextcloud-talk-recording v* \\\n    | cut -d/ -f3 \\\n    | sort -V \\\n    | grep -E \"^v[0-9\\.]+$\" \\\n    | tail -1\n)\"\nsed -i \"s|^ENV RECORDING_VERSION.*$|ENV RECORDING_VERSION=$recording_version|\" ./Containers/talk-recording/Dockerfile\ncurl -L \"https://raw.githubusercontent.com/nextcloud/nextcloud-talk-recording/$recording_version/server.conf.in\" -o Containers/talk-recording/recording.conf\n\n# Signaling\nsignaling_version=\"$(\n  git ls-remote https://github.com/strukturag/nextcloud-spreed-signaling v*.*.* \\\n    | cut -d/ -f3 \\\n    | sort -V \\\n    | grep -E \"^v[0-9]+\\.[0-9]+\\.[0-9]+$\" \\\n    | tail -1\n)\"\ncurl -L \"https://raw.githubusercontent.com/strukturag/nextcloud-spreed-signaling/$signaling_version/server.conf.in\" -o Containers/talk/server.conf.in\n\n# Janus\njanus_version=\"$(\n  git ls-remote https://github.com/meetecho/janus-gateway v1.*.* \\\n    | cut -d/ -f3 \\\n    | sort -V \\\n    | grep -E \"^v[0-9]+\\.[0-9]+\\.[0-9]+$\" \\\n    | tail -1\n)\"\nsed -i \"s|^ARG JANUS_VERSION=.*$|ARG JANUS_VERSION=$janus_version|\" ./Containers/talk/Dockerfile\n"
+              "run": "# Recording\nrecording_version=\"$(\n  git ls-remote https://github.com/nextcloud/nextcloud-talk-recording v* \\\n    | cut -d/ -f3 \\\n    | sort -V \\\n    | grep -E \"^v[0-9\\.]+$\" \\\n    | tail -1\n)\"\nsed -i \"s|^ENV RECORDING_VERSION.*$|ENV RECORDING_VERSION=$recording_version|\" ./Containers/talk-recording/Dockerfile\n# pin the commit the tag points to (the peeled ^{} entry is listed last for annotated tags)\nrecording_commit=\"$(\n  git ls-remote https://github.com/nextcloud/nextcloud-talk-recording \"refs/tags/$recording_version\" \"refs/tags/$recording_version^{}\" \\\n    | tail -1 \\\n    | cut -f1\n)\"\nsed -i \"s|^ENV RECORDING_COMMIT.*$|ENV RECORDING_COMMIT=$recording_commit|\" ./Containers/talk-recording/Dockerfile\ncurl -L \"https://raw.githubusercontent.com/nextcloud/nextcloud-talk-recording/$recording_version/server.conf.in\" -o Containers/talk-recording/recording.conf\n\n# Signaling\nsignaling_version=\"$(\n  git ls-remote https://github.com/strukturag/nextcloud-spreed-signaling v*.*.* \\\n    | cut -d/ -f3 \\\n    | sort -V \\\n    | grep -E \"^v[0-9]+\\.[0-9]+\\.[0-9]+$\" \\\n    | tail -1\n)\"\ncurl -L \"https://raw.githubusercontent.com/strukturag/nextcloud-spreed-signaling/$signaling_version/server.conf.in\" -o Containers/talk/server.conf.in\n"
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "talk-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "talk container update",
                 "body": "Automated talk container update",
@@ -2400,10 +2639,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'talk-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'talk-update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'talk-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/talk.yml",
+          "start_line": 45,
+          "end_line": 45,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2423,7 +2674,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/talk.yml",
           "start_line": 9,
-          "end_line": 57,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2459,11 +2710,11 @@
           "steps": [
             {
               "name": "Checkout",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Set up php ${{ matrix.php-versions }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@2.40.0",
               "with": {
                 "php-version": 8.5,
                 "extensions": "apcu",
@@ -2494,9 +2745,21 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'twig-lint' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'twig-lint' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'twig-lint' step 2 uses unpinned action 'shivammathur/setup-php@2.40.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/twig-lint.yml",
+          "start_line": 30,
+          "end_line": 30,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -2539,7 +2802,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             }
           ]
         }
@@ -2620,7 +2883,7 @@
           "steps": [
             {
               "name": "Checkout code",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "uses": "actions/checkout@v7.0.1",
               "with": {
                 "fetch-depth": 0
               }
@@ -2642,9 +2905,10 @@
             {
               "name": "Create Pull Request",
               "if": "steps.target.outputs.branch != ''",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "commit-message": "Helm Chart updates",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "Helm Chart updates",
                 "body": "Automated Helm Chart updates for the yaml files. It can be merged if it looks good at any time which will automatically trigger a new release of the helm chart.",
@@ -2675,10 +2939,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'update-helm' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'update-helm' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-helm' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-helm.yml",
+          "start_line": 50,
+          "end_line": 50,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2698,7 +2974,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-helm.yml",
           "start_line": 9,
-          "end_line": 60,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2733,11 +3009,15 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Install skopeo",
               "run": "sudo apt-get install -y skopeo"
+            },
+            {
+              "name": "Update Playwright version",
+              "run": "playwright_version=\"$(npm view @playwright/test version)\"\ncd php/tests\nnpm install --save-dev --package-lock-only --no-audit --no-fund \"@playwright/test@^$playwright_version\"\nsed -i -E \"s|(mcr\\.microsoft\\.com/playwright:)v[0-9.]+@|\\1v$playwright_version@|\" compose.yaml\n"
             },
             {
               "name": "Run update script",
@@ -2749,13 +3029,14 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "chore(tests): update test container image references",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "Update test container image references",
-                "body": "Automated update of node and playwright image digests in php/tests/compose.yaml",
+                "body": "Automated update of the node playwright version and the playwright image digests in php/tests",
                 "labels": "dependencies, 3. to review",
                 "milestone": "next",
                 "branch": "update-test-container-image-references"
@@ -2769,7 +3050,7 @@
           "id": "update",
           "name": "Update test container image references",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         }
@@ -2781,10 +3062,34 @@
         "max_depth": 0
       },
       "findings": [
+        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+        "[HIGH] UNPINNED_ACTION: Job 'update' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-test-container-image-references.yml",
+          "start_line": 19,
+          "end_line": 23,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update' step 5 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-test-container-image-references.yml",
+          "start_line": 30,
+          "end_line": 30,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2804,7 +3109,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-test-container-image-references.yml",
           "start_line": 9,
-          "end_line": 31,
+          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2840,7 +3145,7 @@
           "steps": [
             {
               "name": "Checkout code",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "update yaml files",
@@ -2848,9 +3153,10 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "commit-message": "Yaml updates",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "Yaml updates",
                 "body": "Automated yaml updates for the docker-compose files. Should only be merged shortly before the next latest release.",
@@ -2880,10 +3186,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'update-yaml' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'update-yaml' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-yaml' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-yaml.yml",
+          "start_line": 19,
+          "end_line": 19,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2903,7 +3221,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-yaml.yml",
           "start_line": 9,
-          "end_line": 28,
+          "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2938,7 +3256,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run watchtower-container-update",
@@ -2948,10 +3266,11 @@
             {
               "name": "Create Pull Request",
               "id": "create_pr",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "watchtower-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "watchtower container update to ${{ steps.watchtower_update.outputs.watchtower_version }}",
                 "body": "Automated watchtower container update to version ${{ steps.watchtower_update.outputs.watchtower_version }}.\n\nSee the [Watchtower ${{ steps.watchtower_update.outputs.watchtower_version }} release notes](https://github.com/nicholas-fedor/watchtower/releases/tag/${{ steps.watchtower_update.outputs.watchtower_version }}) for details.\n",
@@ -2993,10 +3312,22 @@
         "max_depth": 0
       },
       "findings": [
+        "[HIGH] UNPINNED_ACTION: Job 'watchtower-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'watchtower-update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'watchtower-update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/watchtower-update.yml",
+          "start_line": 39,
+          "end_line": 39,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -3016,7 +3347,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/watchtower-update.yml",
           "start_line": 9,
-          "end_line": 126,
+          "end_line": 127,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3055,7 +3386,7 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Run wg-easy-update",
@@ -3063,10 +3394,11 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@v8.1.3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "wg-easy-update automated change",
+                "author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
                 "signoff": true,
                 "title": "wg-easy major update",
                 "body": "Automated wg-easy community container update to a new major release.\n\n:warning: Major releases may contain breaking changes. Please check the\n[release notes](https://github.com/wg-easy/wg-easy/releases) and that the\n`INIT_*` [setup variables](https://github.com/wg-easy/wg-easy/blob/master/docs/content/advanced/config/unattended-setup.md)\nstill work before merging.\n",
@@ -3096,6 +3428,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'run_update' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] UNPINNED_ACTION: Job 'run_update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'run_update' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -3107,8 +3440,19 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/wg-easy-update.yml",
           "start_line": 12,
-          "end_line": 74,
+          "end_line": 75,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'run_update' step 3 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/wg-easy-update.yml",
+          "start_line": 59,
+          "end_line": 59,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3118,7 +3462,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/wg-easy-update.yml",
           "start_line": 12,
-          "end_line": 74,
+          "end_line": 75,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3508,6 +3852,12 @@
       "line": 1
     },
     {
+      "name": "DomainUnavailableException",
+      "type": "module",
+      "file": "php/src/Desec/DomainUnavailableException.php",
+      "line": 1
+    },
+    {
       "name": "DockerActionManager",
       "type": "module",
       "file": "php/src/Docker/DockerActionManager.php",
@@ -3551,10 +3901,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.5,
-    "overall_grade": "D",
-    "technical_debt_score": 39.5,
-    "remediation_hours": 69.88,
+    "overall_score": 59.0,
+    "overall_grade": "F",
+    "technical_debt_score": 41.0,
+    "remediation_hours": 128.25,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3568,7 +3918,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=25"
+        "details": "vulnerabilities=15, secrets=0, pipeline_security_findings=53"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3586,17 +3936,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 90.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=16, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=15, outdated=0, vulnerable=3, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=31, operational_antipatterns=33, parallel_branches=False"
+        "details": "workflows=31, operational_antipatterns=34, parallel_branches=False"
       }
     }
   },
@@ -3612,7 +3962,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-53h4-8rc4-f539"
+      ]
     },
     {
       "name": "php-di/slim-bridge",
@@ -3638,7 +3990,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-94pj-82f3-465w",
+        "GHSA-cwxw-98qj-8qjx",
+        "GHSA-f283-ghqc-fg79",
+        "GHSA-f7vp-7xgx-4w4r",
+        "GHSA-g446-98w2-8p5w",
+        "GHSA-h95v-h523-3mw8",
+        "GHSA-v5mv-p594-2x33",
+        "GHSA-wm3w-8rrp-j577",
+        "GHSA-wpwq-4j6v-78m3"
+      ]
     },
     {
       "name": "guzzlehttp/psr7",
@@ -3651,7 +4013,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-34xg-wgjx-8xph",
+        "GHSA-c2w2-prh8-qm98",
+        "GHSA-hq7v-mx3g-29hw",
+        "GHSA-vm85-hxw5-5432",
+        "GHSA-wxmh-65f7-jcvw"
+      ]
     },
     {
       "name": "http-interop/http-factory-guzzle",
@@ -3746,9 +4114,9 @@
     },
     {
       "name": "@playwright/test",
-      "version": "1.56.1",
+      "version": "1.65.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40playwright/test@1.56.1",
+      "purl": "pkg:npm/%40playwright/test@1.65.1",
       "manifest_file": "php/tests/package-lock.json",
       "line": 15,
       "is_direct": true,
@@ -3758,25 +4126,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "fsevents",
-      "version": "2.3.2",
+      "name": "playwright",
+      "version": "1.65.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/fsevents@2.3.2",
+      "purl": "pkg:npm/playwright@1.65.1",
       "manifest_file": "php/tests/package-lock.json",
       "line": 31,
-      "is_direct": false,
-      "license": "MIT",
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "playwright",
-      "version": "1.56.1",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/playwright@1.56.1",
-      "manifest_file": "php/tests/package-lock.json",
-      "line": 46,
       "is_direct": false,
       "license": "Apache-2.0",
       "is_outdated": false,
@@ -3785,11 +4140,11 @@
     },
     {
       "name": "playwright-core",
-      "version": "1.56.1",
+      "version": "1.65.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright-core@1.56.1",
+      "purl": "pkg:npm/playwright-core@1.65.1",
       "manifest_file": "php/tests/package-lock.json",
-      "line": 65,
+      "line": 47,
       "is_direct": false,
       "license": "Apache-2.0",
       "is_outdated": false,
@@ -3798,9 +4153,9 @@
     },
     {
       "name": "@playwright/test",
-      "version": "1.56.1",
+      "version": "1.65.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40playwright/test@1.56.1",
+      "purl": "pkg:npm/%40playwright/test@1.65.1",
       "manifest_file": "php/tests/package.json",
       "line": 6,
       "is_direct": true,
@@ -3810,7 +4165,203 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-53h4-8rc4-f539",
+      "package": "slim/slim",
+      "purl": "pkg:composer/slim/slim@4.11",
+      "installed_version": "4.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 12
+    },
+    {
+      "id": "GHSA-94pj-82f3-465w",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-cwxw-98qj-8qjx",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-f283-ghqc-fg79",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-f7vp-7xgx-4w4r",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-g446-98w2-8p5w",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-h95v-h523-3mw8",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-v5mv-p594-2x33",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-wm3w-8rrp-j577",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-wpwq-4j6v-78m3",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle@7.5",
+      "installed_version": "7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-34xg-wgjx-8xph",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7@2.4",
+      "installed_version": "2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-c2w2-prh8-qm98",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7@2.4",
+      "installed_version": "2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-hq7v-mx3g-29hw",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7@2.4",
+      "installed_version": "2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-vm85-hxw5-5432",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7@2.4",
+      "installed_version": "2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 15
+    },
+    {
+      "id": "GHSA-wxmh-65f7-jcvw",
+      "package": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7@2.4",
+      "installed_version": "2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "php/composer.json",
+      "line": 15
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
@@ -4559,6 +5110,13 @@
     {
       "source": "php",
       "source_type": "code_module",
+      "target": "update-test-container-image-references.yml#update",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "php",
+      "source_type": "code_module",
       "target": "Containers/mastercontainer/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -4602,6 +5160,13 @@
       "source": "php/tests",
       "source_type": "code_module",
       "target": "playwright-on-workflow-dispatch.yml#test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "php/tests",
+      "source_type": "code_module",
+      "target": "update-test-container-image-references.yml#update",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for medusajs/examples
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/examples
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -170,17 +171,17 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.90/100)
-- **Technical Debt Score**: 44.10
-- **Estimated Remediation Effort**: 47.38h
+- **Overall Grade**: `F` (55.30/100)
+- **Technical Debt Score**: 44.70
+- **Estimated Remediation Effort**: 1341.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.77, max_cc=40, duplication=71.76%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=1147, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.03 | 0.15 | dependencies=1147, outdated=0, vulnerable=91, has_lockfile=False |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=2.14, max_cognitive=66, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1294, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -191,7 +192,49 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1147 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1147 | **Vulnerabilities**: 1294 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-238x-w2j9-gwwr`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g7p-5934-q4w7`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2pwp-2369-8fg3`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@babel/core` `7.17.5` (npm, `order-gift-message/storefront/package.json`)
@@ -231,6 +274,7 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/examples
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

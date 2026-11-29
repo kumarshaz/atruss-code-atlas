@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for saleor/cli
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — saleor/cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -58,17 +59,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (62.08/100)
-- **Technical Debt Score**: 37.92
-- **Estimated Remediation Effort**: 45.97h
+- **Overall Grade**: `F` (56.06/100)
+- **Technical Debt Score**: 43.94
+- **Estimated Remediation Effort**: 290.47h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 69.00 | 0.20 | avg_cc=2.13, max_cc=19, duplication=74.94%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1222, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.22 | 0.15 | dependencies=1222, outdated=0, vulnerable=68, has_lockfile=True |
 | Maintainability | `D` | 64.50 | 0.15 | avg_cognitive=1.52, max_cognitive=29, fitness_violations=2, oversized_files=2 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 28.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=243, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,7 +79,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1222 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1222 | **Vulnerabilities**: 243 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22r3-9w55-cj54`** `pkg` `5.8.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-22r3-9w55-cj54`** `pkg` `5.8.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `4.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `13.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-27p8-2357-5qqv`** `@xmldom/xmldom` `0.8.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `4.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `4.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p57-rm9w-gvfp`** `ip` `1.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2p57-rm9w-gvfp`** `ip` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `@xmldom/xmldom` `0.8.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `4.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `4.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `13.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `4.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `13.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g8h-86w9-wvmq`** `next` `13.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3h52-269p-cp9r`** `next` `13.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `4.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@graphql-codegen/cli` `5.0.0` (npm, `package.json`)
@@ -117,12 +160,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760["fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760"]:::atlasCategory
+        mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523["bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_clear_staging_cloud_yml_run_functional_tests["clear-staging-cloud.yml#run-functional-tests"]:::atlasJob
@@ -133,28 +177,29 @@ flowchart LR
         job_release_yml_publish["release.yml#publish"]:::atlasJob
         job_tests_nightly_yml_run_functional_tests["tests-nightly.yml#run-functional-tests"]:::atlasJob
     end
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|BUILT_BY| job_clear_staging_cloud_yml_run_functional_tests
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|BUILT_BY| job_pr_yml_build
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|BUILT_BY| job_pr_yml_lint
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|BUILT_BY| job_pr_yml_test
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|BUILT_BY| job_tests_nightly_yml_run_functional_tests
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|DEPLOYED_BY| job_prepare_release_yml_publish
-    mod_fa52fcf8_dcb2_4d47_b9ba_ebf02bf37760 -->|DEPLOYED_BY| job_release_yml_publish
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|BUILT_BY| job_clear_staging_cloud_yml_run_functional_tests
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|BUILT_BY| job_pr_yml_build
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|BUILT_BY| job_pr_yml_lint
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|BUILT_BY| job_pr_yml_test
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|BUILT_BY| job_tests_nightly_yml_run_functional_tests
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|DEPLOYED_BY| job_prepare_release_yml_publish
+    mod_bbd383c7_d7aa_4274_9bc8_6f5d6f0f6523 -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[BUILT_BY]--> `clear-staging-cloud.yml#run-functional-tests` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[BUILT_BY]--> `pr.yml#build` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[BUILT_BY]--> `pr.yml#lint` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[BUILT_BY]--> `pr.yml#test` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[BUILT_BY]--> `tests-nightly.yml#run-functional-tests` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#publish` (ci_job)
-- `fa52fcf8-dcb2-4d47-b9ba-ebf02bf37760` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[BUILT_BY]--> `clear-staging-cloud.yml#run-functional-tests` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[BUILT_BY]--> `pr.yml#build` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[BUILT_BY]--> `pr.yml#lint` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[BUILT_BY]--> `pr.yml#test` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[BUILT_BY]--> `tests-nightly.yml#run-functional-tests` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#publish` (ci_job)
+- `bbd383c7-d7aa-4274-9bc8-6f5d6f0f6523` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — saleor/cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,14 +1,15 @@
 {
   "org": "discourse",
   "repository": "discourse_docker",
-  "sha": "0ba1841d589e77df3bc923774abca2720a320ec2",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "e00572d3e3de9768dd609c1a35ee93cd40e7c8e5",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "build-web-only.yml",
       "path": ".github/workflows/build-web-only.yml",
       "name": "build-web-only.yml",
       "triggers": [
+        "workflow_dispatch",
         "push",
         "pull_request",
         "schedule"
@@ -84,8 +85,8 @@
           "message": "Job 'version' step 1 uses unpinned action 'ruby/setup-ruby@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 20,
-          "end_line": 20,
+          "start_line": 21,
+          "end_line": 21,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -95,8 +96,8 @@
           "message": "Job 'build' step 3 uses unpinned action 'docker/setup-buildx-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 71,
-          "end_line": 71,
+          "start_line": 72,
+          "end_line": 72,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -106,8 +107,8 @@
           "message": "Job 'build' step 4 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 74,
-          "end_line": 74,
+          "start_line": 75,
+          "end_line": 75,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -117,8 +118,8 @@
           "message": "Job 'manifest' step 1 uses unpinned action 'docker/setup-buildx-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 152,
-          "end_line": 152,
+          "start_line": 155,
+          "end_line": 155,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -128,8 +129,8 @@
           "message": "Job 'manifest' step 2 uses unpinned action 'docker/login-action@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 154,
-          "end_line": 154,
+          "start_line": 157,
+          "end_line": 157,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -140,7 +141,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
           "start_line": 1,
-          "end_line": 7,
+          "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -150,8 +151,8 @@
           "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 14,
-          "end_line": 49,
+          "start_line": 15,
+          "end_line": 50,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -161,8 +162,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 50,
-          "end_line": 145,
+          "start_line": 51,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -172,8 +173,8 @@
           "message": "Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-web-only.yml",
-          "start_line": 147,
-          "end_line": 170,
+          "start_line": 150,
+          "end_line": 173,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

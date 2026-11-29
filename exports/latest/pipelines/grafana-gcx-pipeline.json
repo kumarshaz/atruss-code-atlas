@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "gcx",
-  "sha": "465ba1e44cd1b63c82c4d69b810d9d7c857b0363",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "52c3f57eca10a47ca6874889c546ecd68cd9021d",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -320,17 +320,6 @@
           "start_line": 15,
           "end_line": 48,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'deploy-pr-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-pr-preview.yml",
-          "start_line": 15,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -413,8 +402,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-gcx-wasm.yaml",
-          "start_line": 175,
-          "end_line": 212,
+          "start_line": 188,
+          "end_line": 225,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -424,8 +413,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-gcx-wasm.yaml",
-          "start_line": 43,
-          "end_line": 99,
+          "start_line": 44,
+          "end_line": 103,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -435,8 +424,8 @@
           "message": "Job 'precompile' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-gcx-wasm.yaml",
-          "start_line": 101,
-          "end_line": 173,
+          "start_line": 105,
+          "end_line": 186,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -446,8 +435,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-gcx-wasm.yaml",
-          "start_line": 175,
-          "end_line": 212,
+          "start_line": 188,
+          "end_line": 225,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -626,8 +615,8 @@
           "message": "Job 'sandbox' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sandbox.yaml",
-          "start_line": 31,
-          "end_line": 85,
+          "start_line": 33,
+          "end_line": 91,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

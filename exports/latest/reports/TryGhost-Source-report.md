@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Source
 # Repository Architecture Analysis: TryGhost/Source
 
 ## Metadata
-- **SHA**: `09c51973edca1a5c4dc26356acf2fd810fdd10ce`
+- **SHA**: `9faa0b029561afe4ccc086b386ce2588e408d594`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Source
 
 ## Context
 - **Repository**: `TryGhost/Source`
-- **SHA**: `09c51973edca1a5c4dc26356acf2fd810fdd10ce`
+- **SHA**: `9faa0b029561afe4ccc086b386ce2588e408d594`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/Source
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Source
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -79,9 +80,9 @@ graph TD;
 - **Dependencies Parsed**: 16 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@tryghost/release-utils` `0.9.4` (npm, `package.json`)
+- `@tryghost/release-utils` `0.10.1` (npm, `package.json`)
 - `@tryghost/theme-translations` `0.0.22` (npm, `package.json`)
-- `autoprefixer` `10.6.2` (npm, `package.json`)
+- `autoprefixer` `10.7.0` (npm, `package.json`)
 - `beeper` `2.1.0` (npm, `package.json`)
 - `cssnano` `9.9.0` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
@@ -91,8 +92,8 @@ graph TD;
 - `gulp-postcss` `10.0.0` (npm, `package.json`)
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `6.1.0` (npm, `package.json`)
-- `inquirer` `14.3.0` (npm, `package.json`)
-- `postcss` `8.5.32` (npm, `package.json`)
+- `inquirer` `14.3.1` (npm, `package.json`)
+- `postcss` `8.5.33` (npm, `package.json`)
 - `postcss-easy-import` `4.0.0` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
 
@@ -100,29 +101,31 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_97ab6c85_12f5_4607_bf84_ac2d36601a79["97ab6c85-12f5-4607-bf84-ac2d36601a79"]:::atlasCategory
+        mod_9167a936_2cb9_4c9f_af71_e4dcf31ff625["9167a936-2cb9-4c9f-af71-e4dcf31ff625"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_97ab6c85_12f5_4607_bf84_ac2d36601a79 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_97ab6c85_12f5_4607_bf84_ac2d36601a79 -->|BUILT_BY| job_test_yml_test
+    mod_9167a936_2cb9_4c9f_af71_e4dcf31ff625 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_9167a936_2cb9_4c9f_af71_e4dcf31ff625 -->|BUILT_BY| job_test_yml_test
 ```
 
-- `97ab6c85-12f5-4607-bf84-ac2d36601a79` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `97ab6c85-12f5-4607-bf84-ac2d36601a79` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `9167a936-2cb9-4c9f-af71-e4dcf31ff625` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `9167a936-2cb9-4c9f-af71-e4dcf31ff625` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Source
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

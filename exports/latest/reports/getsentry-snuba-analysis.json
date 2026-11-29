@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/snuba",
-  "sha": "4784a75208454c7852b5a2ddf38199dd99985553",
+  "sha": "4456538dfa04bc9382be3d80f1ff148793080992",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 1376,
-    "loc": 244225,
-    "sloc": 208661,
-    "component_count": 180,
-    "avg_cyclomatic_complexity": 2.81,
+    "files_analyzed": 1370,
+    "loc": 242905,
+    "sloc": 207462,
+    "component_count": 179,
+    "avg_cyclomatic_complexity": 2.83,
     "max_cyclomatic_complexity": 84,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.58,
+    "avg_cognitive_complexity": 3.6,
     "max_cognitive_complexity": 212,
-    "duplication_pct": 81.01,
-    "dead_code_count": 147,
+    "duplication_pct": 80.9,
+    "dead_code_count": 145,
     "dead_code_symbols": [
       {
         "name": "_get_migration_changes",
@@ -287,9 +287,9 @@
       },
       {
         "file": "snuba/web/rpc/v1/endpoint_trace_item_table.py",
-        "loc": 1164,
-        "cyclomatic": 158,
-        "cognitive": 181
+        "loc": 1210,
+        "cyclomatic": 162,
+        "cognitive": 186
       },
       {
         "file": "snuba/query/validation/validators.py",
@@ -358,6 +358,12 @@
         "cognitive": 103
       },
       {
+        "file": "snuba/admin/static/clickhouse_queries/query_display.tsx",
+        "loc": 816,
+        "cyclomatic": 75,
+        "cognitive": 99
+      },
+      {
         "file": "snuba/web/views.py",
         "loc": 716,
         "cyclomatic": 68,
@@ -373,12 +379,6 @@
         "file": "snuba/web/db_query.py",
         "loc": 965,
         "cyclomatic": 73,
-        "cognitive": 90
-      },
-      {
-        "file": "snuba/admin/static/clickhouse_queries/query_display.tsx",
-        "loc": 767,
-        "cyclomatic": 64,
         "cognitive": 90
       },
       {
@@ -412,10 +412,10 @@
         "cognitive": 78
       },
       {
-        "file": "snuba/web/rpc/v1/endpoint_time_series.py",
-        "loc": 631,
-        "cyclomatic": 56,
-        "cognitive": 77
+        "file": "snuba/admin/static/query_editor.tsx",
+        "loc": 535,
+        "cyclomatic": 54,
+        "cognitive": 78
       }
     ],
     "import_edges": [
@@ -741,11 +741,6 @@
       },
       {
         "source_file": "scripts/generate_items.py",
-        "target_symbol": "to_bytes",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/generate_items.py",
         "target_symbol": "topic",
         "confidence": 0.8
       },
@@ -918,9 +913,14 @@
         "source_file": "snuba/admin/audit_log/base.py",
         "target_symbol": "post_message",
         "confidence": 0.8
+      },
+      {
+        "source_file": "snuba/admin/audit_log/base.py",
+        "target_symbol": "settings",
+        "confidence": 0.8
       }
     ],
-    "test_file_count": 461,
+    "test_file_count": 459,
     "framework": "Flask",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -944,7 +944,7 @@
               "name": "Checkout code"
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv python install"
@@ -1045,7 +1045,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv python install"
@@ -1154,7 +1154,7 @@
               "name": "Checkout code"
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -1185,7 +1185,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -1272,7 +1272,7 @@
               "name": "Checkout code"
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -2330,7 +2330,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@0911ee96d2d6c8def97122c36c5cadd93829a4b4",
+              "uses": "github/codeql-action/init@38112626f97ac1fd7acf3df7ebca51f4677c1b38",
               "with": {
                 "config-file": "./.github/codeql/codeql-config.yml",
                 "languages": "${{ matrix.language }}"
@@ -2338,11 +2338,11 @@
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@0911ee96d2d6c8def97122c36c5cadd93829a4b4"
+              "uses": "github/codeql-action/autobuild@38112626f97ac1fd7acf3df7ebca51f4677c1b38"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@0911ee96d2d6c8def97122c36c5cadd93829a4b4"
+              "uses": "github/codeql-action/analyze@38112626f97ac1fd7acf3df7ebca51f4677c1b38"
             }
           ]
         }
@@ -2426,7 +2426,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -2539,7 +2539,7 @@
             },
             {
               "name": "Dependency Review",
-              "uses": "actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294",
+              "uses": "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec",
               "with": {
                 "fail-on-severity": "high",
                 "allow-ghsas": "GHSA-wj6h-64fc-37mp"
@@ -2616,7 +2616,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -2719,7 +2719,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "enable-cache": false
               }
@@ -3851,8 +3851,7 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'cli-version' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'validate-schema' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'cli-version' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -3875,17 +3874,6 @@
           "file_source": ".github/workflows/validate-sentry-options.yml",
           "start_line": 16,
           "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-schema' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-sentry-options.yml",
-          "start_line": 32,
-          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4307,13 +4295,6 @@
       "name": "devserver",
       "type": "CLI_COMMAND",
       "file": "snuba/cli/devserver.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "dlq_consumer",
-      "type": "CLI_COMMAND",
-      "file": "snuba/cli/dlq_consumer.py",
       "ecosystem": "python",
       "dependencies": []
     },
@@ -5249,31 +5230,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 37.05,
+    "overall_score": 36.69,
     "overall_grade": "F",
-    "technical_debt_score": 62.95,
-    "remediation_hours": 174.19,
+    "technical_debt_score": 63.31,
+    "remediation_hours": 263.26,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.81, max_cc=84, duplication=81.01%, dead_code=147"
+        "details": "avg_cc=2.83, max_cc=84, duplication=80.90%, dead_code=145"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=33"
+        "details": "vulnerabilities=90, secrets=1, pipeline_security_findings=33"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.58, max_cognitive=212, fitness_violations=3, oversized_files=19"
+        "details": "avg_cognitive=3.60, max_cognitive=212, fitness_violations=3, oversized_files=19"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5284,17 +5265,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 97.57,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=845, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=845, outdated=0, vulnerable=41, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=15, operational_antipatterns=25, parallel_branches=True"
+        "details": "workflows=15, operational_antipatterns=24, parallel_branches=True"
       }
     }
   },
@@ -5401,7 +5382,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-68rp-wp8r-4726",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "flask-compress",
@@ -5570,7 +5556,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7gcm-g887-7qv7",
+        "PYSEC-2026-1805"
+      ]
     },
     {
       "name": "pyasn1",
@@ -5609,7 +5598,36 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2gx3-rcp4-g85q",
+        "GHSA-42vr-xj54-vc7v",
+        "GHSA-752w-5fwx-jx9f",
+        "GHSA-993g-76c3-p5m4",
+        "GHSA-9v7f-9g4p-ffgj",
+        "GHSA-ffc3-869f-jxw9",
+        "GHSA-fhv5-28vv-h8m8",
+        "GHSA-hxm8-2xgr-2p9m",
+        "GHSA-jwrc-g2q2-pq5p",
+        "GHSA-p4g4-x82p-q773",
+        "GHSA-pxh4-856f-4h89",
+        "GHSA-w7vc-732c-9m39",
+        "GHSA-x33g-cr3x-6449",
+        "GHSA-xgmm-8j9v-c9wx",
+        "PYSEC-2025-183",
+        "PYSEC-2026-120",
+        "PYSEC-2026-175",
+        "PYSEC-2026-177",
+        "PYSEC-2026-178",
+        "PYSEC-2026-179",
+        "PYSEC-2026-4140",
+        "PYSEC-2026-4141",
+        "PYSEC-2026-4144",
+        "PYSEC-2026-4145",
+        "PYSEC-2026-4147",
+        "PYSEC-2026-4148",
+        "PYSEC-2026-4149",
+        "PYSEC-2026-4183"
+      ]
     },
     {
       "name": "python-rapidjson",
@@ -5665,9 +5683,9 @@
     },
     {
       "name": "sentry-conventions",
-      "version": "0.33.0",
+      "version": "0.37.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-conventions@0.33.0",
+      "purl": "pkg:pypi/sentry-conventions@0.37.0",
       "manifest_file": "pyproject.toml",
       "line": 36,
       "is_direct": true,
@@ -5704,9 +5722,9 @@
     },
     {
       "name": "sentry-protos",
-      "version": "0.100.0",
+      "version": "0.130.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-protos@0.100.0",
+      "purl": "pkg:pypi/sentry-protos@0.130.0",
       "manifest_file": "pyproject.toml",
       "line": 39,
       "is_direct": true,
@@ -5743,9 +5761,9 @@
     },
     {
       "name": "sentry-sdk",
-      "version": "2.66.1",
+      "version": "2.74.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-sdk@2.66.1",
+      "purl": "pkg:pypi/sentry-sdk@2.74.0",
       "manifest_file": "pyproject.toml",
       "line": 42,
       "is_direct": true,
@@ -6155,7 +6173,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0056"
+      ]
     },
     {
       "name": "adler2",
@@ -6259,7 +6279,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "arc-swap",
@@ -6467,7 +6489,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0052"
+      ]
     },
     {
       "name": "async-stream",
@@ -6662,7 +6686,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0141"
+      ]
     },
     {
       "name": "bit-set",
@@ -6922,7 +6948,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "ciborium",
@@ -7195,7 +7223,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0204"
+      ]
     },
     {
       "name": "crossbeam-utils",
@@ -7572,7 +7602,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0221"
+      ]
     },
     {
       "name": "event-listener-strategy",
@@ -8053,7 +8085,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0258"
+      ]
     },
     {
       "name": "half",
@@ -8638,7 +8672,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0384"
+      ]
     },
     {
       "name": "integer-sqrt",
@@ -8950,7 +8986,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0418"
+      ]
     },
     {
       "name": "linked-hash-map",
@@ -9782,7 +9820,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0441"
+      ]
     },
     {
       "name": "piper",
@@ -10029,7 +10069,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-36hh-v3qg-5jq4",
+        "GHSA-chgr-c6px-7xpp",
+        "RUSTSEC-2026-0176",
+        "RUSTSEC-2026-0177"
+      ]
     },
     {
       "name": "pyo3-build-config",
@@ -10627,7 +10672,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0486"
+      ]
     },
     {
       "name": "rustls",
@@ -10653,7 +10700,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0134"
+      ]
     },
     {
       "name": "rustls-pki-types",
@@ -11771,7 +11820,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-macros",
@@ -12200,7 +12251,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2024-0449"
+      ]
     },
     {
       "name": "untrusted",
@@ -12252,7 +12305,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0592"
+      ]
     },
     {
       "name": "utf-8",
@@ -13409,7 +13464,17 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0395",
+        "RUSTSEC-2026-0397",
+        "RUSTSEC-2026-0399",
+        "RUSTSEC-2026-0400",
+        "RUSTSEC-2026-0401",
+        "RUSTSEC-2026-0402",
+        "RUSTSEC-2026-0403",
+        "RUSTSEC-2026-0404",
+        "RUSTSEC-2026-0406"
+      ]
     },
     {
       "name": "zstd-sys",
@@ -13435,7 +13500,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2025-0056"
+      ]
     },
     {
       "name": "anyhow",
@@ -13448,7 +13515,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0190"
+      ]
     },
     {
       "name": "chrono",
@@ -13461,7 +13530,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
     },
     {
       "name": "cityhash-rs",
@@ -13552,7 +13623,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-vvp9-7p8x-rfvv",
+        "RUSTSEC-2026-0041"
+      ]
     },
     {
       "name": "md5",
@@ -13643,7 +13717,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2vx6-fcw6-hpr6",
+        "GHSA-36hh-v3qg-5jq4",
+        "GHSA-47qc-857f-7w7f",
+        "GHSA-6jgw-rgmm-7cv6",
+        "GHSA-chgr-c6px-7xpp",
+        "GHSA-pph8-gcv7-4qj5",
+        "GHSA-vxcf-c7mx-pg53",
+        "RUSTSEC-2020-0074",
+        "RUSTSEC-2024-0378",
+        "RUSTSEC-2024-0409",
+        "RUSTSEC-2025-0020",
+        "RUSTSEC-2026-0013",
+        "RUSTSEC-2026-0176",
+        "RUSTSEC-2026-0177"
+      ]
     },
     {
       "name": "pyo3",
@@ -13656,7 +13745,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-36hh-v3qg-5jq4",
+        "GHSA-chgr-c6px-7xpp",
+        "RUSTSEC-2026-0176",
+        "RUSTSEC-2026-0177"
+      ]
     },
     {
       "name": "rand",
@@ -13851,7 +13945,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7gcf-g7xr-8hxj"
+      ]
     },
     {
       "name": "thiserror",
@@ -13877,7 +13973,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0386"
+      ]
     },
     {
       "name": "tokio-stream",
@@ -13955,7 +14053,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-434x-w66g-qw3r",
+        "RUSTSEC-2026-0007"
+      ]
     },
     {
       "name": "metrics-util",
@@ -14752,9 +14853,9 @@
     },
     {
       "name": "devservices",
-      "version": "1.5.0",
+      "version": "1.5.5",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/devservices@1.5.0",
+      "purl": "pkg:pypi/devservices@1.5.5",
       "manifest_file": "uv.lock",
       "line": 212,
       "is_direct": true,
@@ -15740,9 +15841,9 @@
     },
     {
       "name": "sentry-conventions",
-      "version": "0.33.0",
+      "version": "0.37.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-conventions@0.33.0",
+      "purl": "pkg:pypi/sentry-conventions@0.37.0",
       "manifest_file": "uv.lock",
       "line": 1038,
       "is_direct": true,
@@ -15792,9 +15893,9 @@
     },
     {
       "name": "sentry-protos",
-      "version": "0.100.0",
+      "version": "0.130.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-protos@0.100.0",
+      "purl": "pkg:pypi/sentry-protos@0.130.0",
       "manifest_file": "uv.lock",
       "line": 1084,
       "is_direct": true,
@@ -15831,9 +15932,9 @@
     },
     {
       "name": "sentry-sdk",
-      "version": "2.66.1",
+      "version": "2.74.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-sdk@2.66.1",
+      "purl": "pkg:pypi/sentry-sdk@2.74.0",
       "manifest_file": "uv.lock",
       "line": 1121,
       "is_direct": true,
@@ -16285,7 +16386,1178 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 15
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 15
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 15
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 15
+    },
+    {
+      "id": "GHSA-7gcm-g887-7qv7",
+      "package": "protobuf",
+      "purl": "pkg:pypi/protobuf@5.29.5",
+      "installed_version": "5.29.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 28
+    },
+    {
+      "id": "PYSEC-2026-1805",
+      "package": "protobuf",
+      "purl": "pkg:pypi/protobuf@5.29.5",
+      "installed_version": "5.29.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 28
+    },
+    {
+      "id": "GHSA-2gx3-rcp4-g85q",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-42vr-xj54-vc7v",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-752w-5fwx-jx9f",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-993g-76c3-p5m4",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-fhv5-28vv-h8m8",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-hxm8-2xgr-2p9m",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-jwrc-g2q2-pq5p",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-p4g4-x82p-q773",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-w7vc-732c-9m39",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-x33g-cr3x-6449",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2025-183",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-120",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-175",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-177",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-178",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-179",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4140",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4141",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4144",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4145",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4147",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4148",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4149",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "PYSEC-2026-4183",
+      "package": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 31
+    },
+    {
+      "id": "RUSTSEC-2025-0056",
+      "package": "adler",
+      "purl": "pkg:cargo/adler@1.0.2",
+      "installed_version": "1.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 2
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.102",
+      "installed_version": "1.0.102",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 10
+    },
+    {
+      "id": "RUSTSEC-2025-0052",
+      "package": "async-std",
+      "purl": "pkg:cargo/async-std@1.12.0",
+      "installed_version": "1.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 26
+    },
+    {
+      "id": "RUSTSEC-2025-0141",
+      "package": "bincode",
+      "purl": "pkg:cargo/bincode@1.3.3",
+      "installed_version": "1.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.45",
+      "installed_version": "0.4.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 61
+    },
+    {
+      "id": "RUSTSEC-2026-0204",
+      "package": "crossbeam-epoch",
+      "purl": "pkg:cargo/crossbeam-epoch@0.9.18",
+      "installed_version": "0.9.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 82
+    },
+    {
+      "id": "RUSTSEC-2026-0221",
+      "package": "event-listener",
+      "purl": "pkg:cargo/event-listener@5.3.0",
+      "installed_version": "5.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 111
+    },
+    {
+      "id": "RUSTSEC-2026-0258",
+      "package": "h2",
+      "purl": "pkg:cargo/h2@0.4.7",
+      "installed_version": "0.4.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 148
+    },
+    {
+      "id": "RUSTSEC-2024-0384",
+      "package": "instant",
+      "purl": "pkg:cargo/instant@0.1.12",
+      "installed_version": "0.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 193
+    },
+    {
+      "id": "RUSTSEC-2026-0418",
+      "package": "libz-sys",
+      "purl": "pkg:cargo/libz-sys@1.1.23",
+      "installed_version": "1.1.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 217
+    },
+    {
+      "id": "RUSTSEC-2026-0441",
+      "package": "pin-utils",
+      "purl": "pkg:cargo/pin-utils@0.1.0",
+      "installed_version": "0.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 281
+    },
+    {
+      "id": "GHSA-36hh-v3qg-5jq4",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 300
+    },
+    {
+      "id": "GHSA-chgr-c6px-7xpp",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 300
+    },
+    {
+      "id": "RUSTSEC-2026-0176",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 300
+    },
+    {
+      "id": "RUSTSEC-2026-0177",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 300
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "package": "rustix",
+      "purl": "pkg:cargo/rustix@1.1.4",
+      "installed_version": "1.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 346
+    },
+    {
+      "id": "RUSTSEC-2025-0134",
+      "package": "rustls-pemfile",
+      "purl": "pkg:cargo/rustls-pemfile@2.2.0",
+      "installed_version": "2.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 348
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.45.1",
+      "installed_version": "1.45.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 434
+    },
+    {
+      "id": "RUSTSEC-2024-0449",
+      "package": "unsafe-libyaml",
+      "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "installed_version": "0.2.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 467
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "package": "url",
+      "purl": "pkg:cargo/url@2.5.4",
+      "installed_version": "2.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 471
+    },
+    {
+      "id": "RUSTSEC-2026-0395",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0397",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0399",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0400",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0401",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0402",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0403",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0404",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2026-0406",
+      "package": "zstd-safe",
+      "purl": "pkg:cargo/zstd-safe@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.lock",
+      "line": 560
+    },
+    {
+      "id": "RUSTSEC-2025-0056",
+      "package": "adler",
+      "purl": "pkg:cargo/adler@1.0.2",
+      "installed_version": "1.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "purl": "pkg:cargo/anyhow@1.0.69",
+      "installed_version": "1.0.69",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 26
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.26",
+      "installed_version": "0.4.26",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 27
+    },
+    {
+      "id": "GHSA-vvp9-7p8x-rfvv",
+      "package": "lz4_flex",
+      "purl": "pkg:cargo/lz4_flex@0.11",
+      "installed_version": "0.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 34
+    },
+    {
+      "id": "RUSTSEC-2026-0041",
+      "package": "lz4_flex",
+      "purl": "pkg:cargo/lz4_flex@0.11",
+      "installed_version": "0.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 34
+    },
+    {
+      "id": "GHSA-2vx6-fcw6-hpr6",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-36hh-v3qg-5jq4",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-47qc-857f-7w7f",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-6jgw-rgmm-7cv6",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-chgr-c6px-7xpp",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-pph8-gcv7-4qj5",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-vxcf-c7mx-pg53",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2020-0074",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2024-0378",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2024-0409",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2025-0020",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0013",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0176",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0177",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-36hh-v3qg-5jq4",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-chgr-c6px-7xpp",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0176",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0177",
+      "package": "pyo3",
+      "purl": "pkg:cargo/pyo3@0.24.1",
+      "installed_version": "0.24.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "GHSA-7gcf-g7xr-8hxj",
+      "package": "serde_with",
+      "purl": "pkg:cargo/serde_with@3.8.1",
+      "installed_version": "3.8.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 78
+    },
+    {
+      "id": "RUSTSEC-2026-0386",
+      "package": "tokio",
+      "purl": "pkg:cargo/tokio@1.38.2",
+      "installed_version": "1.38.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 80
+    },
+    {
+      "id": "GHSA-434x-w66g-qw3r",
+      "package": "bytes",
+      "purl": "pkg:cargo/bytes@1.11",
+      "installed_version": "1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 86
+    },
+    {
+      "id": "RUSTSEC-2026-0007",
+      "package": "bytes",
+      "purl": "pkg:cargo/bytes@1.11",
+      "installed_version": "1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "rust_snuba/Cargo.toml",
+      "line": 86
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -16304,7 +17576,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (81.01) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (80.9) exceeds policy threshold (15.0).",
       "source_component": "snuba/web/rpc/common/common.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -16342,28 +17614,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "6329521d-2747-45d8-914a-6766ecbbc6d4",
+      "source": "450ecae4-2404-4bd0-b951-eba4480d066a",
       "source_type": "code_module",
       "target": "ci.yml#image-smoke-test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6329521d-2747-45d8-914a-6766ecbbc6d4",
+      "source": "450ecae4-2404-4bd0-b951-eba4480d066a",
       "source_type": "code_module",
       "target": "ci.yml#snuba-image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6329521d-2747-45d8-914a-6766ecbbc6d4",
+      "source": "450ecae4-2404-4bd0-b951-eba4480d066a",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "6329521d-2747-45d8-914a-6766ecbbc6d4",
+      "source": "450ecae4-2404-4bd0-b951-eba4480d066a",
       "source_type": "code_module",
       "target": "docker-compose.gcb.yml",
       "target_type": "container",

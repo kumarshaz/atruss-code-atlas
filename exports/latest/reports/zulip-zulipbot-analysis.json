@@ -1,18 +1,18 @@
 {
   "repository": "zulip/zulipbot",
-  "sha": "2e42a6b2f334734f28efbbef428e8bbf0c8a7344",
+  "sha": "abb73df186108c71b457d2a7216dce488179df6a",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 33,
-    "loc": 3637,
-    "sloc": 3036,
+    "files_analyzed": 38,
+    "loc": 4576,
+    "sloc": 3802,
     "component_count": 2,
-    "avg_cyclomatic_complexity": 4.65,
+    "avg_cyclomatic_complexity": 3.85,
     "max_cyclomatic_complexity": 19,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.58,
+    "avg_cognitive_complexity": 3.43,
     "max_cognitive_complexity": 26,
-    "duplication_pct": 79.71,
+    "duplication_pct": 75.95,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -30,8 +30,8 @@
       },
       {
         "file": "src/events/responses/pull-state.ts",
-        "loc": 189,
-        "cyclomatic": 29,
+        "loc": 193,
+        "cyclomatic": 30,
         "cognitive": 32
       },
       {
@@ -39,6 +39,12 @@
         "loc": 100,
         "cyclomatic": 16,
         "cognitive": 21
+      },
+      {
+        "file": "src/events/responses/moderation.ts",
+        "loc": 233,
+        "cyclomatic": 19,
+        "cognitive": 17
       },
       {
         "file": "src/events/issue.ts",
@@ -65,16 +71,16 @@
         "cognitive": 13
       },
       {
+        "file": "src/events/pull.ts",
+        "loc": 52,
+        "cyclomatic": 12,
+        "cognitive": 12
+      },
+      {
         "file": "src/events/responses/area-label.ts",
         "loc": 95,
         "cyclomatic": 10,
         "cognitive": 12
-      },
-      {
-        "file": "src/events/pull.ts",
-        "loc": 50,
-        "cyclomatic": 12,
-        "cognitive": 11
       },
       {
         "file": "src/structures/template.ts",
@@ -113,16 +119,34 @@
         "cognitive": 5
       },
       {
+        "file": "src/events/responses/moderation/screenshots.ts",
+        "loc": 55,
+        "cyclomatic": 7,
+        "cognitive": 4
+      },
+      {
         "file": "src/events/push.ts",
         "loc": 21,
         "cyclomatic": 4,
         "cognitive": 3
       },
       {
+        "file": "test/unit/events/responses/moderation.ts",
+        "loc": 448,
+        "cyclomatic": 6,
+        "cognitive": 1
+      },
+      {
         "file": "src/commands/abandon.ts",
         "loc": 36,
         "cyclomatic": 2,
         "cognitive": 1
+      },
+      {
+        "file": "test/unit/events/responses/moderation/screenshots.ts",
+        "loc": 89,
+        "cyclomatic": 3,
+        "cognitive": 0
       },
       {
         "file": "test/unit/commands/claim.ts",
@@ -138,31 +162,7 @@
       },
       {
         "file": "test/unit/events/pull.ts",
-        "loc": 161,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "test/unit/commands/add.ts",
-        "loc": 158,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "config/config-example.ts",
-        "loc": 144,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "config/default.ts",
-        "loc": 122,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "test/unit/commands/remove.ts",
-        "loc": 119,
+        "loc": 220,
         "cyclomatic": 1,
         "cognitive": 0
       }
@@ -186,6 +186,11 @@
       {
         "source_file": "config/config-example.ts",
         "target_symbol": "clearClosed",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "config/config-example.ts",
+        "target_symbol": "screenshots",
         "confidence": 0.8
       },
       {
@@ -219,8 +224,18 @@
         "confidence": 0.5
       },
       {
+        "source_file": "config/default.ts",
+        "target_symbol": "screenshots",
+        "confidence": 0.8
+      },
+      {
         "source_file": "eslint.config.js",
         "target_symbol": "defineConfig",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "eslint.config.js",
+        "target_symbol": "files",
         "confidence": 0.8
       },
       {
@@ -652,24 +667,9 @@
         "source_file": "src/events/member.ts",
         "target_symbol": "EmitterWebhookEvent",
         "confidence": 0.5
-      },
-      {
-        "source_file": "src/events/member.ts",
-        "target_symbol": "RestEndpointMethodTypes",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/events/member.ts",
-        "target_symbol": "assertPresent",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/events/member.ts",
-        "target_symbol": "assign",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 9,
+    "test_file_count": 12,
     "framework": "Express / Node API",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -916,17 +916,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 74.48,
+    "overall_score": 75.12,
     "overall_grade": "C",
-    "technical_debt_score": 25.52,
-    "remediation_hours": 30.82,
+    "technical_debt_score": 24.88,
+    "remediation_hours": 29.91,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 62.4,
+        "score": 65.6,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=4.65, max_cc=19, duplication=79.71%, dead_code=0"
+        "details": "avg_cc=3.85, max_cc=19, duplication=75.95%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -940,7 +940,7 @@
         "score": 79.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "avg_cognitive=4.58, max_cognitive=26, fitness_violations=2, oversized_files=0"
+        "details": "avg_cognitive=3.43, max_cognitive=26, fitness_violations=2, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1234,7 +1234,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (79.71) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (75.95) exceeds policy threshold (15.0).",
       "source_component": "src/events/activity.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1259,14 +1259,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "12d337ca-2a71-4512-87cd-a0eb66592f66",
+      "source": "20705975-f06f-4997-94bb-fdb5ae79efe2",
       "source_type": "code_module",
       "target": "node.js.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "12d337ca-2a71-4512-87cd-a0eb66592f66",
+      "source": "20705975-f06f-4997-94bb-fdb5ae79efe2",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",

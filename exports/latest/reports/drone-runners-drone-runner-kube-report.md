@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for drone-runners/drone-runner-kube
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — drone-runners/drone-runner-kube
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -156,22 +157,29 @@ Showing top 60 representative components out of 67 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.25/100)
-- **Technical Debt Score**: 15.75
-- **Estimated Remediation Effort**: 3.94h
+- **Overall Grade**: `C` (76.65/100)
+- **Technical Debt Score**: 23.35
+- **Estimated Remediation Effort**: 10.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=25, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 81.00 | 0.15 | dependencies=25, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `D` | 65.00 | 0.20 | vulnerabilities=5, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 25 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 25 | **Vulnerabilities**: 5 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-4f99-4q7p-p3gh`** `github.com/sirupsen/logrus` `1.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-685w-q87j-wqw3`** `github.com/docker/distribution` `2.8.0+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqxw-f8mx-cpmw`** `github.com/docker/distribution` `2.8.0+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2025-4188`** `github.com/sirupsen/logrus` `1.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6778`** `github.com/docker/distribution` `2.8.0+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/bmatcuk/doublestar` `1.1.1` (golang, `go.mod`)
@@ -204,6 +212,7 @@ Showing top 60 representative components out of 67 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -233,6 +242,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — drone-runners/drone-runner-kube
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

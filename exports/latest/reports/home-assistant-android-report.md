@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/android
 # Repository Architecture Analysis: home-assistant/android
 
 ## Metadata
-- **SHA**: `6f48337910158c5ca1a3965e499143114bd6a3d3`
+- **SHA**: `1c209fd329427c9b8b84feff06cad9f732cb83ed`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.56
-- **avg_cyclomatic_complexity**: 11.56
+- **avg_cognitive_complexity**: 6.62
+- **avg_cyclomatic_complexity**: 11.79
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 85.47
+- **duplication_pct**: 85.7
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1341
+- **files_analyzed**: 1358
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 195015
-- **max_cognitive_complexity**: 526
-- **max_cyclomatic_complexity**: 339
-- **sloc**: 156508
-- **test_file_count**: 296
+- **loc**: 201614
+- **max_cognitive_complexity**: 568
+- **max_cyclomatic_complexity**: 373
+- **sloc**: 161624
+- **test_file_count**: 302
 
 # Architecture: home-assistant/android
 
 ## Context
 - **Repository**: `home-assistant/android`
-- **SHA**: `6f48337910158c5ca1a3965e499143114bd6a3d3`
+- **SHA**: `1c209fd329427c9b8b84feff06cad9f732cb83ed`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for home-assistant/android
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,24 +57,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.35/100)
-- **Technical Debt Score**: 65.65
-- **Estimated Remediation Effort**: 172.51h
+- **Overall Grade**: `F` (34.32/100)
+- **Technical Debt Score**: 65.68
+- **Estimated Remediation Effort**: 172.56h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.56, max_cc=339, duplication=85.47%, dead_code=0 |
+| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.79, max_cc=373, duplication=85.70%, dead_code=0 |
 | Dependency Health | `A` | 100.00 | 0.15 | dependencies=2, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 32.32 | 0.15 | avg_cognitive=6.56, max_cognitive=526, fitness_violations=3, oversized_files=15 |
+| Maintainability | `F` | 32.14 | 0.15 | avg_cognitive=6.62, max_cognitive=568, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=12, operational_antipatterns=39, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=50 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.47) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (526.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (339.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (568.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (373.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -90,6 +91,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -176,6 +178,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/android
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

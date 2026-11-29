@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "documentation",
-  "sha": "962d63ba78cb757f0c50f2c0b97e4b42983768f1",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "a38b55526313b4b773362ebed66aec3f518a5df2",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "block-merge-eol.yml",
@@ -584,17 +584,6 @@
           "file_source": ".github/workflows/deploy-docs.yml",
           "start_line": 33,
           "end_line": 81,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-docs.yml",
-          "start_line": 85,
-          "end_line": 96,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1268,17 +1257,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sphinxbuild.yml",
-          "start_line": 27,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'link-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sphinxbuild.yml",
@@ -1395,8 +1373,7 @@
       "path": ".github/workflows/sync-workflow-templates.yml",
       "name": "Update workflows",
       "triggers": [
-        "workflow_dispatch",
-        "schedule"
+        "workflow_dispatch"
       ],
       "jobs": [
         {
@@ -1437,8 +1414,8 @@
           "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 85,
-          "end_line": 147,
+          "start_line": 83,
+          "end_line": 145,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1448,8 +1425,8 @@
           "message": "Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 21,
-          "end_line": 167,
+          "start_line": 19,
+          "end_line": 165,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

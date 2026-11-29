@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "wizard",
-  "sha": "39e6166812974bff7a02e1ee6a94e786b5c21e2a",
-  "analyzed_at": "2026-11-15T05:22:54Z",
+  "sha": "ae3685bc72782495854d184f188d63ac36adb674",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -226,47 +226,6 @@
         },
         "critical_nodes": [
           "validate-pr-title"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": []
-    },
-    {
-      "id": "provisioning-probe.yml",
-      "path": ".github/workflows/provisioning-probe.yml",
-      "name": "Provisioning Probe",
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "probe",
-          "name": "Provision a throwaway account (${{ inputs.region || 'us' }})",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "probe": 0.0
-        },
-        "pagerank": {
-          "probe": 1.0
-        },
-        "downstream_impact": {
-          "probe": []
-        },
-        "critical_nodes": [
-          "probe"
         ],
         "max_blast_radius": 0
       },

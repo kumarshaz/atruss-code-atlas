@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/parquet-java
 # Repository Architecture Analysis: apache/parquet-java
 
 ## Metadata
-- **SHA**: `ee88e9c3d0fcd78ac59b58261ef617ff620c6b3f`
+- **SHA**: `801fb5dcacbd95dc2eb0ce2bb56300e636353cfd`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.95
-- **avg_cyclomatic_complexity**: 1.69
+- **avg_cognitive_complexity**: 0.96
+- **avg_cyclomatic_complexity**: 1.7
 - **component_count**: 18
-- **dead_code_count**: 88
+- **dead_code_count**: 89
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 93.5
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 963
+- **files_analyzed**: 973
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 229477
+- **loc**: 233177
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 162069
-- **test_file_count**: 384
+- **sloc**: 164821
+- **test_file_count**: 390
 
 # Architecture: apache/parquet-java
 
 ## Context
 - **Repository**: `apache/parquet-java`
-- **SHA**: `ee88e9c3d0fcd78ac59b58261ef617ff620c6b3f`
+- **SHA**: `801fb5dcacbd95dc2eb0ce2bb56300e636353cfd`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for apache/parquet-java
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/parquet-java
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -109,17 +110,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (54.80/100)
-- **Technical Debt Score**: 45.20
-- **Estimated Remediation Effort**: 101.50h
+- **Overall Grade**: `F` (33.51/100)
+- **Technical Debt Score**: 66.49
+- **Estimated Remediation Effort**: 349.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.69, max_cc=56, duplication=93.50%, dead_code=88 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=168, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.95, max_cognitive=77, fitness_violations=3, oversized_files=22 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.50%, dead_code=89 |
+| Dependency Health | `C` | 76.37 | 0.15 | dependencies=168, outdated=0, vulnerable=29, has_lockfile=False |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=77, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=242, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -130,7 +131,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 168 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 168 | **Vulnerabilities**: 242 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2c59-37c4-qrx5`** `org.apache.parquet:parquet-avro` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2qrg-x229-3v8q`** `log4j:log4j` `1.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pjw-73gf-8qr5`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3wrr-7qpf-2prh`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x8x-79m2-3w2w`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4gq5-ch57-c2mg`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4w82-r329-3q67`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-53wx-pr6q-m3j5`** `org.apache.parquet:parquet-avro` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-57j2-w4cx-62h2`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-58pp-9c76-5625`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5949-rw7g-wx7w`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-599f-7c49-w659`** `org.apache.commons:commons-text` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5gvw-p9qm-jgwh`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5hh8-q8hv-fr38`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5jmj-h7xm-6q6v`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p34-5m6p-p58g`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5r5r-6hpj-8gg9`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5ww9-j83m-q7qx`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-645p-88qh-w398`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-65fg-84f6-3jq3`** `log4j:log4j` `1.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6fpp-rgj9-8rwc`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6wqp-v4v6-c87c`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-72hv-8253-57qq`** `com.fasterxml.jackson.core:jackson-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-758m-v56v-grj4`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7hhh-6rmp-j9qf`** `com.fasterxml.jackson.core:jackson-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7pwc-h2j2-rjgj`** `org.apache.thrift:libthrift` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `${jackson.datatype.groupId}:jackson-datatype-jsr310` `*` (Maven, `parquet-cli/pom.xml`)
@@ -151,7 +194,7 @@ graph TD;
 - `com.fasterxml.jackson.core:jackson-databind` `*` (Maven, `parquet-jackson/pom.xml`)
 - `com.github.luben:zstd-jni` `*` (Maven, `parquet-cli/pom.xml`)
 - `com.github.luben:zstd-jni` `*` (Maven, `parquet-hadoop/pom.xml`)
-- `com.google.api.grpc:proto-google-common-protos` `2.79.0` (Maven, `parquet-protobuf/pom.xml`)
+- `com.google.api.grpc:proto-google-common-protos` `2.82.0` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.code.findbugs:jsr305` `*` (Maven, `parquet-cli/pom.xml`)
 - `com.google.code.findbugs:jsr305` `*` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-avro/pom.xml`)
@@ -169,6 +212,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -201,6 +245,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/parquet-java
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

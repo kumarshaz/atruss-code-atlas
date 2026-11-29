@@ -1,13 +1,13 @@
 {
   "org": "supabase",
   "repository": "postgres",
-  "sha": "6fbb60ff60cae62c89ad1b8b4003f879ea98e939",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "74cea3717cd1f8bb4363b99da302e90859dc0122",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "ami-release-nix.yml",
       "path": ".github/workflows/ami-release-nix.yml",
-      "name": "Release AMI Nix",
+      "name": "Release AMI",
       "triggers": [
         "push",
         "workflow_dispatch"
@@ -24,7 +24,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ matrix.target.runner }}",
-          "steps_count": 23,
+          "steps_count": 25,
           "needs": [
             "prepare"
           ]
@@ -66,8 +66,8 @@
           "message": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 42,
-          "end_line": 272,
+          "start_line": 38,
+          "end_line": 324,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -77,31 +77,163 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 42,
-          "end_line": 272,
+          "start_line": 38,
+          "end_line": 324,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 30,
+          "end_line": 30,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 62,
-          "end_line": 62,
+          "start_line": 66,
+          "end_line": 66,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 73,
+          "end_line": 73,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 81,
+          "end_line": 81,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 142,
+          "end_line": 142,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 153,
+          "end_line": 153,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 164,
+          "end_line": 164,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 170,
+          "end_line": 170,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 18 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 219,
+          "end_line": 219,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 23 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 299,
+          "end_line": 299,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 24 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 316,
+          "end_line": 316,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 88,
+          "end_line": 92,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 20 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 244,
+          "end_line": 259,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 21 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 264,
+          "end_line": 279,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -110,27 +242,26 @@
           "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 25,
-          "end_line": 41,
+          "start_line": 21,
+          "end_line": 37,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
     {
-      "id": "check-shellscripts.yml",
-      "path": ".github/workflows/check-shellscripts.yml",
-      "name": "Check shell scripts",
+      "id": "check-extension-versions.yml",
+      "path": ".github/workflows/check-extension-versions.yml",
+      "name": "Check Extension Updates",
       "triggers": [
-        "pull_request",
-        "merge_group",
-        "workflow_dispatch"
+        "workflow_dispatch",
+        "schedule"
       ],
       "jobs": [
         {
-          "id": "build",
-          "name": "build",
-          "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "id": "check-extension-versions",
+          "name": "check-extension-versions",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -143,16 +274,16 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "check-extension-versions": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "check-extension-versions": 1.0
         },
         "downstream_impact": {
-          "build": []
+          "check-extension-versions": []
         },
         "critical_nodes": [
-          "build"
+          "check-extension-versions"
         ],
         "max_blast_radius": 0
       },
@@ -161,116 +292,41 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'check-extension-versions' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-shellscripts.yml",
-          "start_line": 20,
-          "end_line": 20,
+          "file_source": ".github/workflows/check-extension-versions.yml",
+          "start_line": 19,
+          "end_line": 19,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA.",
+          "message": "Job 'check-extension-versions' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-shellscripts.yml",
-          "start_line": 22,
-          "end_line": 22,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 3 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-shellscripts.yml",
-          "start_line": 29,
-          "end_line": 29,
+          "file_source": ".github/workflows/check-extension-versions.yml",
+          "start_line": 27,
+          "end_line": 27,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'check-extension-versions' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-shellscripts.yml",
-          "start_line": 16,
-          "end_line": 33,
+          "file_source": ".github/workflows/check-extension-versions.yml",
+          "start_line": 9,
+          "end_line": 42,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "ci.yml",
-      "path": ".github/workflows/ci.yml",
-      "name": "Check merge requirements",
-      "triggers": [
-        "pull_request",
-        "merge_group"
-      ],
-      "jobs": [
-        {
-          "id": "check-release-version",
-          "name": "check-release-version",
-          "runner": "ubuntu-latest",
-          "steps_count": 3,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "check-release-version": 0.0
-        },
-        "pagerank": {
-          "check-release-version": 1.0
-        },
-        "downstream_impact": {
-          "check-release-version": []
-        },
-        "critical_nodes": [
-          "check-release-version"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'check-release-version' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 15,
-          "end_line": 55,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'check-release-version' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 20,
-          "end_line": 20,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
     },
     {
       "id": "cleanup-stale-ec2.yml",
       "path": ".github/workflows/cleanup-stale-ec2.yml",
-      "name": "Cleanup Stale EC2 Instances",
+      "name": "Cleanup Stale Build Resources",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -278,33 +334,48 @@
       "jobs": [
         {
           "id": "cleanup",
-          "name": "Delete stale packer EC2 instances",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "name": "Delete stale build resources",
+          "runner": "blacksmith-4vcpu-ubuntu-2404",
+          "steps_count": 5,
           "needs": []
+        },
+        {
+          "id": "notify",
+          "name": "Notify Slack",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 5,
+          "needs": [
+            "cleanup"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "cleanup": 0.0
+          "cleanup": 0.0,
+          "notify": 0.0
         },
         "pagerank": {
-          "cleanup": 1.0
+          "cleanup": 0.350877,
+          "notify": 0.649123
         },
         "downstream_impact": {
-          "cleanup": []
+          "cleanup": [
+            "notify"
+          ],
+          "notify": []
         },
         "critical_nodes": [
+          "notify",
           "cleanup"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -315,18 +386,29 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup-stale-ec2.yml",
           "start_line": 10,
-          "end_line": 52,
+          "end_line": 51,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'cleanup' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup-stale-ec2.yml",
-          "start_line": 23,
-          "end_line": 23,
+          "start_line": 28,
+          "end_line": 28,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'notify' step 5 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cleanup-stale-ec2.yml",
+          "start_line": 99,
+          "end_line": 99,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -337,8 +419,30 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup-stale-ec2.yml",
           "start_line": 10,
-          "end_line": 52,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cleanup-stale-ec2.yml",
+          "start_line": 53,
+          "end_line": 104,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'cleanup' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cleanup-stale-ec2.yml",
+          "start_line": 25,
+          "end_line": 25,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -371,7 +475,7 @@
         {
           "id": "release",
           "name": "Create GitHub Release",
-          "runner": "ubuntu-latest",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 4,
           "needs": [
             "build-native",
@@ -422,19 +526,52 @@
           "message": "Potential hardcoded secret detected in run script of job 'test-portability'.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
-          "start_line": 122,
-          "end_line": 264,
+          "start_line": 121,
+          "end_line": 263,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build-native' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build-native' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 37,
+          "end_line": 37,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build-native' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-release.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build-native' step 4 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-release.yml",
+          "start_line": 45,
+          "end_line": 45,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release' step 4 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-release.yml",
+          "start_line": 455,
+          "end_line": 455,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -445,7 +582,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
           "start_line": 16,
-          "end_line": 80,
+          "end_line": 79,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -455,8 +592,8 @@
           "message": "Job 'test-portability' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
-          "start_line": 82,
-          "end_line": 391,
+          "start_line": 81,
+          "end_line": 390,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -467,7 +604,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
           "start_line": 16,
-          "end_line": 80,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -477,8 +614,8 @@
           "message": "Job 'test-portability' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
-          "start_line": 82,
-          "end_line": 391,
+          "start_line": 81,
+          "end_line": 390,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -488,9 +625,20 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-release.yml",
-          "start_line": 392,
-          "end_line": 460,
+          "start_line": 391,
+          "end_line": 459,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'build-native' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-release.yml",
+          "start_line": 34,
+          "end_line": 34,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -514,7 +662,7 @@
         {
           "id": "cli-smoke-test",
           "name": "CLI Smoke Test (PG ${{ matrix.pg_version }})",
-          "runner": "large-linux-arm",
+          "runner": "blacksmith-8vcpu-ubuntu-2404-arm",
           "steps_count": 8,
           "needs": [
             "check-changes"
@@ -523,7 +671,7 @@
         {
           "id": "skip-notification",
           "name": "CLI Smoke Test (Skipped)",
-          "runner": "ubuntu-latest",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 1,
           "needs": [
             "check-changes"
@@ -565,6 +713,50 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'check-changes' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-smoke-test.yml",
+          "start_line": 29,
+          "end_line": 29,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'check-changes' step 3 uses unpinned action '$/.github/actions/check-docker-image-changes'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-smoke-test.yml",
+          "start_line": 33,
+          "end_line": 33,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'cli-smoke-test' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-smoke-test.yml",
+          "start_line": 53,
+          "end_line": 53,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'cli-smoke-test' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cli-smoke-test.yml",
+          "start_line": 59,
+          "end_line": 59,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -572,7 +764,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-smoke-test.yml",
           "start_line": 17,
-          "end_line": 41,
+          "end_line": 36,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -582,8 +774,8 @@
           "message": "Job 'skip-notification' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli-smoke-test.yml",
-          "start_line": 103,
-          "end_line": 112,
+          "start_line": 93,
+          "end_line": 102,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -593,41 +785,30 @@
       "path": ".github/workflows/docker-image-test.yml",
       "name": "Docker Image Test",
       "triggers": [
-        "pull_request",
-        "push",
         "workflow_call",
         "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "check-changes",
-          "name": "Check Docker Image Changes",
+          "name": "\ud83d\udc33Changes",
           "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "docker-image-test",
-          "name": "Test ${{ matrix.name }}",
-          "runner": "large-linux-arm",
+          "name": "\ud83d\udc33${{ matrix.name }}",
+          "runner": "blacksmith-8vcpu-ubuntu-2404-arm",
           "steps_count": 10,
-          "needs": [
-            "check-changes"
-          ]
-        },
-        {
-          "id": "skip-notification",
-          "name": "Docker Image Test (Skipped)",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
           "needs": [
             "check-changes"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -635,30 +816,69 @@
       "blast_radius": {
         "betweenness_centrality": {
           "check-changes": 0.0,
-          "docker-image-test": 0.0,
-          "skip-notification": 0.0
+          "docker-image-test": 0.0
         },
         "pagerank": {
-          "check-changes": 0.259741,
-          "docker-image-test": 0.37013,
-          "skip-notification": 0.37013
+          "check-changes": 0.350877,
+          "docker-image-test": 0.649123
         },
         "downstream_impact": {
           "check-changes": [
-            "docker-image-test",
-            "skip-notification"
+            "docker-image-test"
           ],
-          "docker-image-test": [],
-          "skip-notification": []
+          "docker-image-test": []
         },
         "critical_nodes": [
           "docker-image-test",
-          "skip-notification",
           "check-changes"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 1
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'check-changes' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/docker-image-test.yml",
+          "start_line": 34,
+          "end_line": 34,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'check-changes' step 3 uses unpinned action '$/.github/actions/check-docker-image-changes'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/docker-image-test.yml",
+          "start_line": 38,
+          "end_line": 38,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'docker-image-test' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/docker-image-test.yml",
+          "start_line": 67,
+          "end_line": 67,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'docker-image-test' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/docker-image-test.yml",
+          "start_line": 73,
+          "end_line": 73,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -666,19 +886,8 @@
           "message": "Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docker-image-test.yml",
-          "start_line": 29,
-          "end_line": 52,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'skip-notification' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docker-image-test.yml",
-          "start_line": 135,
-          "end_line": 144,
+          "start_line": 23,
+          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -702,7 +911,7 @@
         {
           "id": "build",
           "name": "build",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-8vcpu-ubuntu-2404",
           "steps_count": 4,
           "needs": [
             "prepare"
@@ -711,7 +920,7 @@
         {
           "id": "build_release_image",
           "name": "build_release_image",
-          "runner": "${{ matrix.arch == 'amd64' && 'large-linux-x86' || 'large-linux-arm' }}",
+          "runner": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
           "steps_count": 7,
           "needs": [
             "prepare",
@@ -721,7 +930,7 @@
         {
           "id": "merge_manifest",
           "name": "merge_manifest",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-8vcpu-ubuntu-2404",
           "steps_count": 9,
           "needs": [
             "prepare",
@@ -732,7 +941,7 @@
         {
           "id": "combine_results",
           "name": "combine_results",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-8vcpu-ubuntu-2404",
           "steps_count": 7,
           "needs": [
             "prepare",
@@ -759,7 +968,7 @@
         {
           "source_workflow": ".github/workflows/dockerhub-release-matrix.yml",
           "source_job": "publish",
-          "target_workflow": ".github/workflows/mirror.yml",
+          "target_workflow": "$/.github/workflows/mirror.yml",
           "edge_type": "workflow_call"
         }
       ],
@@ -826,8 +1035,8 @@
           "message": "HIGH: Job 'build_release_image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 92,
-          "end_line": 155,
+          "start_line": 91,
+          "end_line": 154,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -837,15 +1046,15 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 271,
-          "end_line": 282,
+          "start_line": 270,
+          "end_line": 281,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
           "start_line": 24,
@@ -856,7 +1065,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
           "start_line": 77,
@@ -867,7 +1076,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build_release_image' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_release_image' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
           "start_line": 102,
@@ -878,7 +1087,40 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'merge_manifest' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_release_image' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 104,
+          "end_line": 104,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build_release_image' step 5 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 107,
+          "end_line": 107,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build_release_image' step 7 uses unpinned action 'docker/build-push-action@v7.4.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 144,
+          "end_line": 144,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'merge_manifest' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
           "start_line": 164,
@@ -889,7 +1131,29 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'combine_results' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'merge_manifest' step 3 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 165,
+          "end_line": 165,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'merge_manifest' step 4 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 166,
+          "end_line": 166,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'combine_results' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
           "start_line": 211,
@@ -903,8 +1167,8 @@
           "message": "Job 'build' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 80,
-          "end_line": 80,
+          "start_line": 79,
+          "end_line": 79,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -914,8 +1178,8 @@
           "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 18,
-          "end_line": 67,
+          "start_line": 17,
+          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -925,8 +1189,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 68,
-          "end_line": 91,
+          "start_line": 67,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -936,8 +1200,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 156,
-          "end_line": 205,
+          "start_line": 155,
+          "end_line": 204,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -947,19 +1211,71 @@
           "message": "Job 'combine_results' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 206,
-          "end_line": 270,
+          "start_line": 205,
+          "end_line": 269,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'merge_manifest' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
+          "start_line": 163,
+          "end_line": 163,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "integration-trigger.yml",
+      "path": ".github/workflows/integration-trigger.yml",
+      "name": "integration-trigger",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "trigger",
+          "name": "trigger",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "trigger": 0.0
+        },
+        "pagerank": {
+          "trigger": 1.0
+        },
+        "downstream_impact": {
+          "trigger": []
+        },
+        "critical_nodes": [
+          "trigger"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'trigger' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/dockerhub-release-matrix.yml",
-          "start_line": 271,
-          "end_line": 282,
+          "file_source": ".github/workflows/integration-trigger.yml",
+          "start_line": 14,
+          "end_line": 17,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -991,7 +1307,7 @@
         {
           "id": "build_release_image",
           "name": "build_release_image",
-          "runner": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'large-linux-arm' }}",
+          "runner": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
           "steps_count": 7,
           "needs": [
             "prepare",
@@ -1039,7 +1355,7 @@
         {
           "source_workflow": ".github/workflows/manual-docker-release.yml",
           "source_job": "publish",
-          "target_workflow": ".github/workflows/mirror.yml",
+          "target_workflow": "$/.github/workflows/mirror.yml",
           "edge_type": "workflow_call"
         }
       ],
@@ -1125,55 +1441,110 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 2 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 1 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 22,
-          "end_line": 22,
+          "start_line": 20,
+          "end_line": 20,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 74,
-          "end_line": 74,
+          "start_line": 75,
+          "end_line": 75,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build_release_image' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_release_image' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 99,
-          "end_line": 99,
+          "start_line": 100,
+          "end_line": 100,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'merge_manifest' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_release_image' step 4 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 171,
-          "end_line": 171,
+          "start_line": 102,
+          "end_line": 102,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'combine_results' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_release_image' step 5 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 218,
-          "end_line": 218,
+          "start_line": 105,
+          "end_line": 105,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build_release_image' step 7 uses unpinned action 'docker/build-push-action@v7.4.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/manual-docker-release.yml",
+          "start_line": 152,
+          "end_line": 152,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'merge_manifest' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/manual-docker-release.yml",
+          "start_line": 172,
+          "end_line": 172,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'merge_manifest' step 3 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/manual-docker-release.yml",
+          "start_line": 173,
+          "end_line": 173,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'merge_manifest' step 4 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/manual-docker-release.yml",
+          "start_line": 174,
+          "end_line": 174,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'combine_results' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/manual-docker-release.yml",
+          "start_line": 219,
+          "end_line": 219,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1232,15 +1603,15 @@
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'merge_manifest' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/manual-docker-release.yml",
-          "start_line": 278,
-          "end_line": 289,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "start_line": 171,
+          "end_line": 171,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -1309,11 +1680,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'version' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'version' step 2 uses unpinned action 'mikefarah/yq@v4.54.3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mirror-postgrest.yml",
-          "start_line": 21,
-          "end_line": 21,
+          "start_line": 23,
+          "end_line": 23,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1325,17 +1696,6 @@
           "file_source": ".github/workflows/mirror-postgrest.yml",
           "start_line": 15,
           "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'mirror' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/mirror-postgrest.yml",
-          "start_line": 27,
-          "end_line": 37,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1392,6 +1752,50 @@
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mirror.yml",
+          "start_line": 28,
+          "end_line": 28,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'mirror' step 2 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mirror.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'mirror' step 3 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mirror.yml",
+          "start_line": 35,
+          "end_line": 35,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'mirror' step 4 uses unpinned action 'akhilerm/tag-push-action@v2.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mirror.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1407,7 +1811,7 @@
     {
       "id": "nix-build.yml",
       "path": ".github/workflows/nix-build.yml",
-      "name": "Nix CI",
+      "name": "CI",
       "triggers": [
         "push",
         "pull_request",
@@ -1416,319 +1820,508 @@
       ],
       "jobs": [
         {
-          "id": "nix-eval",
-          "name": "nix-eval",
+          "id": "aarch64-darwin",
+          "name": "\ud83c\udf4earm",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
         },
         {
-          "id": "nix-build-packages-aarch64-linux",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (aarch64-linux)",
-          "runner": "${{ matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 3,
-          "needs": [
-            "nix-eval"
-          ]
-        },
-        {
-          "id": "nix-build-checks-aarch64-linux",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (aarch64-linux)",
-          "runner": "${{ matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 3,
-          "needs": [
-            "nix-eval",
-            "nix-build-packages-aarch64-linux"
-          ]
-        },
-        {
-          "id": "nix-build-packages-aarch64-darwin",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (aarch64-darwin)",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 4,
-          "needs": [
-            "nix-eval"
-          ]
-        },
-        {
-          "id": "nix-build-checks-aarch64-darwin",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (aarch64-darwin)",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 3,
-          "needs": [
-            "nix-eval",
-            "nix-build-packages-aarch64-darwin"
-          ]
-        },
-        {
-          "id": "nix-build-packages-x86_64-linux",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (x86_64-linux)",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 3,
-          "needs": [
-            "nix-eval"
-          ]
-        },
-        {
-          "id": "nix-build-checks-x86_64-linux",
-          "name": "${{ matrix.name }}${{ matrix.postgresql_version && format(' - Postgres {0}', matrix.postgresql_version) || '' }} (x86_64-linux)",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-          "steps_count": 3,
-          "needs": [
-            "nix-eval",
-            "nix-build-packages-x86_64-linux"
-          ]
-        },
-        {
-          "id": "run-testinfra",
-          "name": "run-testinfra",
+          "id": "aarch64-linux",
+          "name": "\ud83d\udc27arm",
           "runner": "unspecified",
           "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "x86_64-linux",
+          "name": "\ud83d\udc27x86",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
+          "id": "check",
+          "name": "CI \u2705",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 1,
           "needs": [
-            "nix-eval",
-            "nix-build-packages-aarch64-linux",
-            "nix-build-packages-aarch64-darwin",
-            "nix-build-packages-x86_64-linux"
+            "aarch64-darwin",
+            "aarch64-linux",
+            "x86_64-linux"
           ]
         },
         {
-          "id": "run-tests",
-          "name": "run-tests",
-          "runner": "unspecified",
-          "steps_count": 0,
+          "id": "version-diff-comment",
+          "name": "\ud83d\udce6Post version diff comment",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 5,
           "needs": [
-            "nix-eval",
-            "nix-build-packages-aarch64-linux",
-            "nix-build-packages-aarch64-darwin",
-            "nix-build-packages-x86_64-linux"
-          ]
-        },
-        {
-          "id": "docker-image-test",
-          "name": "docker-image-test",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "nix-build-packages-aarch64-linux"
+            "x86_64-linux",
+            "aarch64-linux"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 10,
-        "edge_count": 18,
+        "node_count": 5,
+        "edge_count": 5,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/nix-build.yml",
-          "source_job": "docker-image-test",
-          "target_workflow": ".github/workflows/docker-image-test.yml",
+          "source_job": "aarch64-darwin",
+          "target_workflow": "$/.github/workflows/nix-ci-per-system.yml",
           "edge_type": "workflow_call"
         },
         {
           "source_workflow": ".github/workflows/nix-build.yml",
-          "source_job": "nix-eval",
-          "target_workflow": ".github/workflows/nix-eval.yml",
+          "source_job": "aarch64-linux",
+          "target_workflow": "$/.github/workflows/nix-ci-per-system.yml",
           "edge_type": "workflow_call"
         },
         {
           "source_workflow": ".github/workflows/nix-build.yml",
-          "source_job": "run-testinfra",
-          "target_workflow": ".github/workflows/testinfra-ami-build.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/nix-build.yml",
-          "source_job": "run-tests",
-          "target_workflow": ".github/workflows/test.yml",
+          "source_job": "x86_64-linux",
+          "target_workflow": "$/.github/workflows/nix-ci-per-system.yml",
           "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "docker-image-test": 0.0,
-          "nix-build-checks-aarch64-darwin": 0.0,
-          "nix-build-checks-aarch64-linux": 0.0,
-          "nix-build-checks-x86_64-linux": 0.0,
-          "nix-build-packages-aarch64-darwin": 0.0,
-          "nix-build-packages-aarch64-linux": 0.013889,
-          "nix-build-packages-x86_64-linux": 0.0,
-          "nix-eval": 0.0,
-          "run-testinfra": 0.0,
-          "run-tests": 0.0
+          "aarch64-darwin": 0.0,
+          "aarch64-linux": 0.0,
+          "check": 0.0,
+          "version-diff-comment": 0.0,
+          "x86_64-linux": 0.0
         },
         "pagerank": {
-          "docker-image-test": 0.090343,
-          "nix-build-checks-aarch64-darwin": 0.103847,
-          "nix-build-checks-aarch64-linux": 0.098115,
-          "nix-build-checks-x86_64-linux": 0.103847,
-          "nix-build-packages-aarch64-darwin": 0.08092,
-          "nix-build-packages-aarch64-linux": 0.08092,
-          "nix-build-packages-x86_64-linux": 0.08092,
-          "nix-eval": 0.073148,
-          "run-testinfra": 0.14397,
-          "run-tests": 0.14397
+          "aarch64-darwin": 0.13245,
+          "aarch64-linux": 0.13245,
+          "check": 0.357616,
+          "version-diff-comment": 0.245033,
+          "x86_64-linux": 0.13245
         },
         "downstream_impact": {
-          "docker-image-test": [],
-          "nix-build-checks-aarch64-darwin": [],
-          "nix-build-checks-aarch64-linux": [],
-          "nix-build-checks-x86_64-linux": [],
-          "nix-build-packages-aarch64-darwin": [
-            "nix-build-checks-aarch64-darwin",
-            "run-testinfra",
-            "run-tests"
+          "aarch64-darwin": [
+            "check"
           ],
-          "nix-build-packages-aarch64-linux": [
-            "docker-image-test",
-            "nix-build-checks-aarch64-linux",
-            "run-testinfra",
-            "run-tests"
+          "aarch64-linux": [
+            "check",
+            "version-diff-comment"
           ],
-          "nix-build-packages-x86_64-linux": [
-            "nix-build-checks-x86_64-linux",
-            "run-testinfra",
-            "run-tests"
-          ],
-          "nix-eval": [
-            "docker-image-test",
-            "nix-build-checks-aarch64-darwin",
-            "nix-build-checks-aarch64-linux",
-            "nix-build-checks-x86_64-linux",
-            "nix-build-packages-aarch64-darwin",
-            "nix-build-packages-aarch64-linux",
-            "nix-build-packages-x86_64-linux",
-            "run-testinfra",
-            "run-tests"
-          ],
-          "run-testinfra": [],
-          "run-tests": []
+          "check": [],
+          "version-diff-comment": [],
+          "x86_64-linux": [
+            "check",
+            "version-diff-comment"
+          ]
         },
         "critical_nodes": [
-          "run-testinfra",
-          "run-tests",
-          "nix-build-checks-aarch64-darwin",
-          "nix-build-checks-x86_64-linux",
-          "nix-build-checks-aarch64-linux",
-          "nix-build-packages-aarch64-linux",
-          "docker-image-test",
-          "nix-build-packages-aarch64-darwin",
-          "nix-build-packages-x86_64-linux",
-          "nix-eval"
+          "check",
+          "version-diff-comment",
+          "aarch64-linux",
+          "x86_64-linux",
+          "aarch64-darwin"
         ],
-        "max_blast_radius": 9
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'version-diff-comment' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-build.yml",
+          "start_line": 93,
+          "end_line": 93,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'version-diff-comment' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-build.yml",
+          "start_line": 101,
+          "end_line": 101,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-eval' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 22,
-          "end_line": 26,
+          "start_line": 51,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-build-packages-aarch64-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'version-diff-comment' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 28,
-          "end_line": 55,
+          "start_line": 69,
+          "end_line": 106,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "nix-ci-per-system.yml",
+      "path": ".github/workflows/nix-ci-per-system.yml",
+      "name": "Nix CI for one system",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "eval",
+          "name": "\u2744\ufe0fEval",
+          "runner": "blacksmith-32vcpu-ubuntu-2404",
+          "steps_count": 6,
+          "needs": []
+        },
+        {
+          "id": "leaf-builds",
+          "name": "\u2744\ufe0f\ud83d\udd28${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '\ud83c\udf4earm' || inputs.system == 'aarch64-linux' && '\ud83d\udc27arm' || '\ud83d\udc27x86' }}",
+          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "steps_count": 3,
+          "needs": [
+            "eval"
+          ]
+        },
+        {
+          "id": "builds",
+          "name": "\u2744\ufe0f\ud83d\udd28${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '\ud83c\udf4earm' || inputs.system == 'aarch64-linux' && '\ud83d\udc27arm' || '\ud83d\udc27x86' }}",
+          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "steps_count": 3,
+          "needs": [
+            "eval",
+            "leaf-builds"
+          ]
+        },
+        {
+          "id": "checks",
+          "name": "\u2744\ufe0f\ud83e\uddea${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '\ud83c\udf4earm' || inputs.system == 'aarch64-linux' && '\ud83d\udc27arm' || '\ud83d\udc27x86' }}",
+          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "steps_count": 3,
+          "needs": [
+            "eval",
+            "builds"
+          ]
+        },
+        {
+          "id": "amis",
+          "name": "amis",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "builds"
+          ]
+        },
+        {
+          "id": "containers",
+          "name": "containers",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "builds"
+          ]
+        },
+        {
+          "id": "qemu",
+          "name": "qemu",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "builds"
+          ]
+        },
+        {
+          "id": "version-diff",
+          "name": "\ud83d\udce6Version diff",
+          "runner": "${{ inputs.system == 'aarch64-linux' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'blacksmith-32vcpu-ubuntu-2404' }}",
+          "steps_count": 6,
+          "needs": [
+            "eval",
+            "builds"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 8,
+        "edge_count": 10,
+        "is_valid_dag": true,
+        "max_depth": 3
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/nix-ci-per-system.yml",
+          "source_job": "amis",
+          "target_workflow": "$/.github/workflows/testinfra-ami-build.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/nix-ci-per-system.yml",
+          "source_job": "containers",
+          "target_workflow": "$/.github/workflows/docker-image-test.yml",
+          "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/nix-ci-per-system.yml",
+          "source_job": "qemu",
+          "target_workflow": "$/.github/workflows/qemu-image-build.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "amis": 0.0,
+          "builds": 0.190476,
+          "checks": 0.0,
+          "containers": 0.0,
+          "eval": 0.0,
+          "leaf-builds": 0.0,
+          "qemu": 0.0,
+          "version-diff": 0.0
+        },
+        "pagerank": {
+          "amis": 0.117188,
+          "builds": 0.1903,
+          "checks": 0.135216,
+          "containers": 0.117188,
+          "eval": 0.084837,
+          "leaf-builds": 0.102865,
+          "qemu": 0.117188,
+          "version-diff": 0.135216
+        },
+        "downstream_impact": {
+          "amis": [],
+          "builds": [
+            "amis",
+            "checks",
+            "containers",
+            "qemu",
+            "version-diff"
+          ],
+          "checks": [],
+          "containers": [],
+          "eval": [
+            "amis",
+            "builds",
+            "checks",
+            "containers",
+            "leaf-builds",
+            "qemu",
+            "version-diff"
+          ],
+          "leaf-builds": [
+            "amis",
+            "builds",
+            "checks",
+            "containers",
+            "qemu",
+            "version-diff"
+          ],
+          "qemu": [],
+          "version-diff": []
+        },
+        "critical_nodes": [
+          "builds",
+          "checks",
+          "version-diff",
+          "amis",
+          "containers",
+          "qemu",
+          "leaf-builds",
+          "eval"
+        ],
+        "max_blast_radius": 7
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'eval' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 35,
+          "end_line": 35,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'leaf-builds' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 116,
+          "end_line": 116,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'leaf-builds' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 123,
+          "end_line": 123,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'builds' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 145,
+          "end_line": 145,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'builds' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 152,
+          "end_line": 152,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'checks' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 172,
+          "end_line": 172,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'checks' step 3 uses unpinned action '$/.github/actions/nix-build-retry'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 179,
+          "end_line": 179,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'version-diff' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 231,
+          "end_line": 231,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 7,
+          "end_line": 20,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'eval' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 23,
+          "end_line": 100,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-build-checks-aarch64-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'leaf-builds' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 57,
-          "end_line": 86,
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 102,
+          "end_line": 125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-build-packages-aarch64-darwin' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'builds' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 88,
-          "end_line": 118,
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 127,
+          "end_line": 154,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-build-checks-aarch64-darwin' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'checks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 120,
-          "end_line": 149,
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 156,
+          "end_line": 181,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'nix-build-packages-x86_64-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'version-diff' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 151,
-          "end_line": 178,
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 209,
+          "end_line": 269,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'nix-build-checks-x86_64-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'eval' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 180,
-          "end_line": 209,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'run-testinfra' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'version-diff' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 211,
+          "file_source": ".github/workflows/nix-ci-per-system.yml",
+          "start_line": 220,
           "end_line": 220,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'run-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 222,
-          "end_line": 228,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'docker-image-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-build.yml",
-          "start_line": 230,
-          "end_line": 235,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -1787,18 +2380,18 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'dependency-analysis' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'dependency-analysis' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
-          "start_line": 33,
-          "end_line": 33,
+          "start_line": 36,
+          "end_line": 36,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'dependency-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v3'. Pin to a 40-character commit SHA.",
+          "message": "Job 'dependency-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
           "start_line": 63,
@@ -1809,7 +2402,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'dependency-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'dependency-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
           "start_line": 72,
@@ -1820,18 +2413,18 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'extension-analysis' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'extension-analysis' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
-          "start_line": 85,
-          "end_line": 85,
+          "start_line": 88,
+          "end_line": 88,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'extension-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v3'. Pin to a 40-character commit SHA.",
+          "message": "Job 'extension-analysis' step 4 uses unpinned action 'peter-evans/find-comment@v4.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
           "start_line": 115,
@@ -1842,7 +2435,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'extension-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'extension-analysis' step 5 uses unpinned action 'peter-evans/create-or-update-comment@v5.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nix-dependency-analysis.yml",
           "start_line": 124,
@@ -1874,18 +2467,18 @@
       ]
     },
     {
-      "id": "nix-eval.yml",
-      "path": ".github/workflows/nix-eval.yml",
-      "name": "Nix Eval",
+      "id": "public-integration-doorbell.yml",
+      "path": ".github/workflows/public-integration-doorbell.yml",
+      "name": "public-integration-doorbell",
       "triggers": [
-        "workflow_call"
+        "issue_comment"
       ],
       "jobs": [
         {
-          "id": "eval",
-          "name": "eval",
-          "runner": "blacksmith-32vcpu-ubuntu-2404",
-          "steps_count": 5,
+          "id": "ring",
+          "name": "ring",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -1898,40 +2491,29 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "eval": 0.0
+          "ring": 0.0
         },
         "pagerank": {
-          "eval": 1.0
+          "ring": 1.0
         },
         "downstream_impact": {
-          "eval": []
+          "ring": []
         },
         "critical_nodes": [
-          "eval"
+          "ring"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-eval.yml",
-          "start_line": 3,
-          "end_line": 16,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'eval' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'ring' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nix-eval.yml",
-          "start_line": 19,
-          "end_line": 52,
+          "file_source": ".github/workflows/public-integration-doorbell.yml",
+          "start_line": 24,
+          "end_line": 71,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1990,11 +2572,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-migrations-prod.yml",
-          "start_line": 25,
-          "end_line": 25,
+          "start_line": 32,
+          "end_line": 32,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
@@ -2054,11 +2636,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'release-migrations-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-migrations-staging.yml",
-          "start_line": 19,
-          "end_line": 19,
+          "start_line": 25,
+          "end_line": 25,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         }
       ]
@@ -2066,7 +2648,7 @@
     {
       "id": "publish-nix-pgupgrade-bin-flake-version.yml",
       "path": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-      "name": "Publish nix pg_upgrade_bin flake version",
+      "name": "Publish pg_upgrade_bin flake version",
       "triggers": [
         "workflow_dispatch"
       ],
@@ -2081,7 +2663,7 @@
         {
           "id": "publish-staging",
           "name": "publish-staging",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 7,
           "needs": [
             "prepare"
@@ -2090,8 +2672,8 @@
         {
           "id": "publish-prod",
           "name": "publish-prod",
-          "runner": "large-linux-x86",
-          "steps_count": 6,
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 7,
           "needs": [
             "prepare"
           ]
@@ -2138,8 +2720,8 @@
           "message": "HIGH: Job 'publish-staging' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 41,
-          "end_line": 97,
+          "start_line": 40,
+          "end_line": 114,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2149,8 +2731,8 @@
           "message": "HIGH: Job 'publish-prod' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 99,
-          "end_line": 154,
+          "start_line": 115,
+          "end_line": 189,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2160,41 +2742,85 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 41,
-          "end_line": 97,
+          "start_line": 40,
+          "end_line": 114,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 20,
-          "end_line": 20,
+          "start_line": 25,
+          "end_line": 25,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 50,
-          "end_line": 50,
+          "start_line": 54,
+          "end_line": 54,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-prod' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 109,
-          "end_line": 109,
+          "start_line": 85,
+          "end_line": 85,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+          "start_line": 100,
+          "end_line": 100,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+          "start_line": 130,
+          "end_line": 130,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+          "start_line": 161,
+          "end_line": 161,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
+          "start_line": 176,
+          "end_line": 176,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2205,7 +2831,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
           "start_line": 14,
-          "end_line": 40,
+          "end_line": 39,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2215,8 +2841,8 @@
           "message": "Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 41,
-          "end_line": 97,
+          "start_line": 40,
+          "end_line": 114,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2226,8 +2852,8 @@
           "message": "Job 'publish-prod' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
-          "start_line": 99,
-          "end_line": 154,
+          "start_line": 115,
+          "end_line": 189,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2235,7 +2861,7 @@
     {
       "id": "publish-nix-pgupgrade-scripts.yml",
       "path": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-      "name": "Publish nix pg_upgrade_scripts",
+      "name": "Publish pg_upgrade_scripts",
       "triggers": [
         "push",
         "workflow_dispatch"
@@ -2251,7 +2877,7 @@
         {
           "id": "publish-staging",
           "name": "publish-staging",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 7,
           "needs": [
             "prepare"
@@ -2260,7 +2886,7 @@
         {
           "id": "publish-prod",
           "name": "publish-prod",
-          "runner": "large-linux-x86",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 7,
           "needs": [
             "prepare"
@@ -2308,8 +2934,8 @@
           "message": "HIGH: Job 'publish-staging' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 46,
-          "end_line": 97,
+          "start_line": 47,
+          "end_line": 115,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2319,8 +2945,8 @@
           "message": "HIGH: Job 'publish-prod' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 98,
-          "end_line": 152,
+          "start_line": 116,
+          "end_line": 186,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2330,41 +2956,85 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 46,
-          "end_line": 97,
+          "start_line": 47,
+          "end_line": 115,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 27,
-          "end_line": 27,
+          "start_line": 33,
+          "end_line": 33,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-staging' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 55,
-          "end_line": 55,
+          "start_line": 61,
+          "end_line": 61,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-prod' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 110,
-          "end_line": 110,
+          "start_line": 90,
+          "end_line": 90,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+          "start_line": 102,
+          "end_line": 102,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+          "start_line": 132,
+          "end_line": 132,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+          "start_line": 161,
+          "end_line": 161,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
+          "start_line": 173,
+          "end_line": 173,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2374,8 +3044,8 @@
           "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 21,
-          "end_line": 45,
+          "start_line": 23,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2385,8 +3055,8 @@
           "message": "Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 46,
-          "end_line": 97,
+          "start_line": 47,
+          "end_line": 115,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2396,8 +3066,8 @@
           "message": "Job 'publish-prod' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
-          "start_line": 98,
-          "end_line": 152,
+          "start_line": 116,
+          "end_line": 186,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2407,65 +3077,197 @@
       "path": ".github/workflows/qemu-image-build.yml",
       "name": "Build QEMU image",
       "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "\ud83e\udda417 ${{ inputs.arch == 'amd64' && '\ud83d\udc27x86' || '\ud83d\udc27arm' }}",
+          "runner": "${{ inputs.arch == 'amd64' && 'blacksmith-16vcpu-ubuntu-2404' || 'arm-native-runner' }}",
+          "steps_count": 14,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 43,
+          "end_line": 191,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 63,
+          "end_line": 63,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 69,
+          "end_line": 69,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 4 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 77,
+          "end_line": 77,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 134,
+          "end_line": 138,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-build.yml",
+          "start_line": 60,
+          "end_line": 60,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "qemu-image-release.yml",
+      "path": ".github/workflows/qemu-image-release.yml",
+      "name": "Release QEMU image",
+      "triggers": [
         "push",
         "workflow_dispatch"
       ],
       "jobs": [
         {
-          "id": "prepare",
-          "name": "prepare",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "id": "build",
+          "name": "build",
+          "runner": "unspecified",
+          "steps_count": 0,
           "needs": []
         },
         {
-          "id": "build",
-          "name": "build",
-          "runner": "arm-native-runner",
-          "steps_count": 18,
+          "id": "publish",
+          "name": "publish",
+          "runner": "${{ inputs.arch == 'amd64' && 'blacksmith-16vcpu-ubuntu-2404' || 'arm-native-runner' }}",
+          "steps_count": 10,
           "needs": [
-            "prepare"
+            "build"
+          ]
+        },
+        {
+          "id": "notify",
+          "name": "notify",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 1,
+          "needs": [
+            "build",
+            "publish"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 3,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/qemu-image-release.yml",
+          "source_job": "build",
+          "target_workflow": "$/.github/workflows/qemu-image-build.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "build": 0.0,
-          "prepare": 0.0
+          "notify": 0.0,
+          "publish": 0.0
         },
         "pagerank": {
-          "build": 0.649123,
-          "prepare": 0.350877
+          "build": 0.19758,
+          "notify": 0.520869,
+          "publish": 0.281551
         },
         "downstream_impact": {
-          "build": [],
-          "prepare": [
-            "build"
+          "build": [
+            "notify",
+            "publish"
+          ],
+          "notify": [],
+          "publish": [
+            "notify"
           ]
         },
         "critical_nodes": [
-          "build",
-          "prepare"
+          "notify",
+          "publish",
+          "build"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-001",
           "type": "NO_TEST_GATE",
           "severity": "HIGH",
-          "message": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
+          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 32,
-          "end_line": 166,
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 35,
+          "end_line": 105,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2474,187 +3276,149 @@
           "severity": "MEDIUM",
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 32,
-          "end_line": 166,
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 35,
+          "end_line": 105,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
-          "rule_id": "ATRUSS-PIPE-006",
-          "type": "UNFILTERED_MAIN_PUSH",
-          "severity": "HIGH",
-          "message": "Deployment workflow triggers on 'push' without branch or tag filters.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 4,
-          "end_line": 10,
-          "remediation": "Restrict push triggers using explicit 'branches:' or 'tags:' allowlists (for example, branches: [main])."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 24,
-          "end_line": 24,
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 52,
+          "end_line": 52,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 46,
-          "end_line": 46,
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 67,
+          "end_line": 67,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 6 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 63,
-          "end_line": 66,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 74,
+          "end_line": 74,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 87,
+          "end_line": 87,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 9 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 95,
+          "end_line": 95,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'notify' step 1 uses unpinned action 'slackapi/slack-github-action@v4.0.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 112,
+          "end_line": 112,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/qemu-image-build.yml",
-          "start_line": 18,
-          "end_line": 31,
+          "file_source": ".github/workflows/qemu-image-release.yml",
+          "start_line": 106,
+          "end_line": 125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
     {
-      "id": "test.yml",
-      "path": ".github/workflows/test.yml",
-      "name": "Test Database",
+      "id": "renovate-rehash.yml",
+      "path": ".github/workflows/renovate-rehash.yml",
+      "name": "Renovate Rehash",
       "triggers": [
-        "workflow_dispatch",
-        "workflow_call"
+        "pull_request"
       ],
       "jobs": [
         {
-          "id": "prepare",
-          "name": "prepare",
-          "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 3,
+          "id": "rehash",
+          "name": "rehash",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 5,
           "needs": []
-        },
-        {
-          "id": "build",
-          "name": "build",
-          "runner": "${{ matrix.runner }}",
-          "steps_count": 8,
-          "needs": [
-            "prepare"
-          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 0
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0,
-          "prepare": 0.0
+          "rehash": 0.0
         },
         "pagerank": {
-          "build": 0.649123,
-          "prepare": 0.350877
+          "rehash": 1.0
         },
         "downstream_impact": {
-          "build": [],
-          "prepare": [
-            "build"
-          ]
+          "rehash": []
         },
         "critical_nodes": [
-          "build",
-          "prepare"
+          "rehash"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-004",
-          "type": "HARDCODED_SECRET",
-          "severity": "CRITICAL",
-          "message": "Potential hardcoded credential in job 'build' env 'POSTGRES_PASSWORD'. Use GitHub Secrets instead.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 38,
-          "end_line": 38,
-          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'rehash' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 17,
-          "end_line": 17,
+          "file_source": ".github/workflows/renovate-rehash.yml",
+          "start_line": 56,
+          "end_line": 56,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 41,
-          "end_line": 41,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 44,
-          "end_line": 44,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 46,
-          "end_line": 48,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'rehash' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test.yml",
-          "start_line": 11,
-          "end_line": 23,
+          "file_source": ".github/workflows/renovate-rehash.yml",
+          "start_line": 39,
+          "end_line": 99,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2662,101 +3426,193 @@
     {
       "id": "testinfra-ami-build.yml",
       "path": ".github/workflows/testinfra-ami-build.yml",
-      "name": "Testinfra Integration Tests Nix",
+      "name": "Testinfra Integration Tests",
       "triggers": [
-        "workflow_dispatch",
         "workflow_call"
       ],
       "jobs": [
         {
-          "id": "prepare",
-          "name": "prepare",
+          "id": "gen-matrix",
+          "name": "\u2601\ufe0fMatrix",
           "runner": "blacksmith-2vcpu-ubuntu-2404",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         },
         {
-          "id": "test-ami-nix",
-          "name": "test-ami-nix",
-          "runner": "${{ matrix.target.runner }}",
-          "steps_count": 11,
+          "id": "ami",
+          "name": "\u2601\ufe0f${{ matrix.postgres_version }} ${{ matrix.system == 'aarch64-linux' && '\ud83d\udc27arm' || '\ud83d\udc27x86' }}",
+          "runner": "${{ matrix.runner }}",
+          "steps_count": 13,
           "needs": [
-            "prepare"
+            "gen-matrix"
+          ]
+        },
+        {
+          "id": "report-disk-usage",
+          "name": "\u2601\ufe0fDisk Usage",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 2,
+          "needs": [
+            "ami"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "prepare": 0.0,
-          "test-ami-nix": 0.0
+          "ami": 0.5,
+          "gen-matrix": 0.0,
+          "report-disk-usage": 0.0
         },
         "pagerank": {
-          "prepare": 0.350877,
-          "test-ami-nix": 0.649123
+          "ami": 0.341172,
+          "gen-matrix": 0.184417,
+          "report-disk-usage": 0.474412
         },
         "downstream_impact": {
-          "prepare": [
-            "test-ami-nix"
+          "ami": [
+            "report-disk-usage"
           ],
-          "test-ami-nix": []
+          "gen-matrix": [
+            "ami",
+            "report-disk-usage"
+          ],
+          "report-disk-usage": []
         },
         "critical_nodes": [
-          "test-ami-nix",
-          "prepare"
+          "ami",
+          "report-disk-usage",
+          "gen-matrix"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-003",
-          "type": "NO_ARTIFACT_HANDOFF",
-          "severity": "MEDIUM",
-          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "rule_id": "ATRUSS-PIPE-005",
+          "type": "SEQUENTIAL_ONLY",
+          "severity": "LOW",
+          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 39,
-          "end_line": 169,
-          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          "start_line": 26,
+          "end_line": 239,
+          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'prepare' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'gen-matrix' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 28,
-          "end_line": 28,
+          "start_line": 41,
+          "end_line": 41,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'test-ami-nix' step 1 uses unpinned action 'supabase/postgres/.github/actions/shared-checkout@HEAD'. Pin to a 40-character commit SHA.",
+          "message": "Job 'gen-matrix' step 3 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 57,
-          "end_line": 57,
+          "start_line": 45,
+          "end_line": 45,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 115,
+          "end_line": 115,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'ami' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 122,
+          "end_line": 122,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'ami' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 130,
+          "end_line": 130,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 207,
+          "end_line": 207,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'ami' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 137,
+          "end_line": 141,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'gen-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 22,
-          "end_line": 38,
+          "start_line": 30,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'report-disk-usage' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 217,
+          "end_line": 239,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'ami' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/testinfra-ami-build.yml",
+          "start_line": 103,
+          "end_line": 103,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -2772,7 +3628,7 @@
         {
           "id": "update-flake-lock-non-critical",
           "name": "update-flake-lock-non-critical",
-          "runner": "ubuntu-latest",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 4,
           "needs": []
         }
@@ -2801,6 +3657,28 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-flake-lock-non-critical' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-flake-lock-non-critical.yml",
+          "start_line": 19,
+          "end_line": 19,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-flake-lock-non-critical' step 4 uses unpinned action 'peter-evans/create-pull-request@v8.1.3'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-flake-lock-non-critical.yml",
+          "start_line": 34,
+          "end_line": 34,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2818,14 +3696,13 @@
       "path": ".github/workflows/update-flake-lock.yml",
       "name": "Update Flake Lock",
       "triggers": [
-        "workflow_dispatch",
-        "schedule"
+        "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "update-flake-lock",
           "name": "update-flake-lock",
-          "runner": "ubuntu-latest",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
           "steps_count": 4,
           "needs": []
         }
@@ -2854,14 +3731,36 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-flake-lock' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-flake-lock.yml",
+          "start_line": 29,
+          "end_line": 29,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'update-flake-lock' step 4 uses unpinned action 'DeterminateSystems/update-flake-lock@v29'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-flake-lock.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
           "message": "Job 'update-flake-lock' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-flake-lock.yml",
-          "start_line": 9,
-          "end_line": 45,
+          "start_line": 10,
+          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

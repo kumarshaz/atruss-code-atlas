@@ -1,6 +1,6 @@
 {
   "repository": "discourse/wp-discourse",
-  "sha": "d89c4839c3aae0680df4fb191460fb2754120566",
+  "sha": "937057fcb6be0c1e785de57466ab615aea6f01dc",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 97,
@@ -1296,7 +1296,7 @@
     "overall_score": 66.62,
     "overall_grade": "D",
     "technical_debt_score": 33.38,
-    "remediation_hours": 33.8,
+    "remediation_hours": 36.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1310,7 +1310,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=3, secrets=0, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1328,10 +1328,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.98,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2660, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=2660, outdated=0, vulnerable=1, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -35778,7 +35778,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3988-h75v-hwf6",
+        "GHSA-hmqg-cxww-wqhq",
+        "GHSA-mhfv-8rc9-w38c"
+      ]
     },
     {
       "name": "dealerdirect/phpcodesniffer-composer-installer",
@@ -35924,7 +35928,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3988-h75v-hwf6",
+      "package": "squizlabs/php_codesniffer",
+      "purl": "pkg:composer/squizlabs/php_codesniffer",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-hmqg-cxww-wqhq",
+      "package": "squizlabs/php_codesniffer",
+      "purl": "pkg:composer/squizlabs/php_codesniffer",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 29
+    },
+    {
+      "id": "GHSA-mhfv-8rc9-w38c",
+      "package": "squizlabs/php_codesniffer",
+      "purl": "pkg:composer/squizlabs/php_codesniffer",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 29
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [],

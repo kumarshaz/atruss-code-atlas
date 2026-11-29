@@ -1,8 +1,8 @@
 {
   "org": "TryGhost",
   "repository": "Ghost",
-  "sha": "c2617d08d01ccc96ce88f3f8bd99c9383b518a7b",
-  "analyzed_at": "2026-11-15T05:22:49Z",
+  "sha": "a6a9ba9806af97a3e4b0e46e6b425d7560b19411",
+  "analyzed_at": "2026-11-29T16:13:05Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -17,7 +17,7 @@
           "id": "job_setup",
           "name": "Setup",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": []
         },
         {
@@ -139,6 +139,15 @@
           ]
         },
         {
+          "id": "job_better-auth-tests",
+          "name": "E2E API tests (better-auth, mysql8${{ matrix.coverage && ', coverage' || '' }})",
+          "runner": "${{ (github.repository_owner == 'TryGhost' && github.repository != 'TryGhost/Ghost') && 'ubuntu-latest-4-cores' || 'ubuntu-latest' }}",
+          "steps_count": 7,
+          "needs": [
+            "job_setup"
+          ]
+        },
+        {
           "id": "job_legacy-tests",
           "name": "Legacy tests (Node ${{ matrix.node }}, mysql8)",
           "runner": "ubuntu-latest",
@@ -255,10 +264,11 @@
           "id": "job_coverage",
           "name": "Coverage",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [
             "job_setup",
             "job_acceptance-tests",
+            "job_better-auth-tests",
             "job_unit-tests"
           ]
         },
@@ -285,6 +295,7 @@
             "job_typecheck",
             "job_unit-tests",
             "job_acceptance-tests",
+            "job_better-auth-tests",
             "job_legacy-tests",
             "job_apps_acceptance-tests",
             "job_build_e2e_public_apps",
@@ -296,13 +307,23 @@
           "id": "publish_continuous",
           "name": "Publish ${{ matrix.package_name }}",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": [
             "job_setup",
             "job_lint",
             "job_typecheck",
             "job_unit-tests",
             "job_build_e2e_public_apps"
+          ]
+        },
+        {
+          "id": "purge_cdn",
+          "name": "Purge CDN",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "job_setup",
+            "publish_continuous"
           ]
         },
         {
@@ -360,8 +381,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 34,
-        "edge_count": 74,
+        "node_count": 36,
+        "edge_count": 79,
         "is_valid_dag": true,
         "max_depth": 6
       },
@@ -372,13 +393,14 @@
           "job_acceptance-tests": 0.0,
           "job_app_version_bump_check": 0.0,
           "job_apps_acceptance-tests": 0.0,
-          "job_build_admin": 0.000947,
+          "job_better-auth-tests": 0.0,
+          "job_build_admin": 0.00084,
           "job_build_e2e_public_apps": 0.0,
           "job_coverage": 0.0,
-          "job_docker": 0.003788,
-          "job_e2e_tests": 0.004735,
+          "job_docker": 0.003361,
+          "job_e2e_tests": 0.004202,
           "job_e2e_timings": 0.0,
-          "job_ghost-cli": 0.008523,
+          "job_ghost-cli": 0.007563,
           "job_i18n": 0.0,
           "job_legacy-tests": 0.0,
           "job_legacy_services": 0.0,
@@ -387,7 +409,7 @@
           "job_lint_packages": 0.0,
           "job_merge_e2e_reports": 0.0,
           "job_migration_integrity_check": 0.0,
-          "job_pack": 0.003788,
+          "job_pack": 0.003361,
           "job_perf-tests": 0.0,
           "job_perf-tests-image": 0.0,
           "job_required_tests": 0.0,
@@ -398,46 +420,49 @@
           "job_unit-tests": 0.0,
           "job_upload_sourcemaps": 0.0,
           "notify_release_failure": 0.0,
-          "publish_continuous": 0.0,
-          "publish_ghost": 0.007576,
+          "publish_continuous": 0.003361,
+          "publish_ghost": 0.006723,
+          "purge_cdn": 0.0,
           "trigger_cd": 0.0,
           "trigger_docker_library_update": 0.0
         },
         "pagerank": {
-          "create_github_release": 0.024151,
-          "job_acceptance-tests": 0.017866,
-          "job_app_version_bump_check": 0.017866,
-          "job_apps_acceptance-tests": 0.017866,
-          "job_build_admin": 0.017866,
-          "job_build_e2e_public_apps": 0.017866,
-          "job_coverage": 0.030522,
-          "job_docker": 0.020397,
-          "job_e2e_tests": 0.021334,
-          "job_e2e_timings": 0.023384,
-          "job_ghost-cli": 0.023645,
-          "job_i18n": 0.017866,
-          "job_legacy-tests": 0.017866,
-          "job_legacy_services": 0.017866,
-          "job_lint": 0.017866,
-          "job_lint_docs": 0.017866,
-          "job_lint_packages": 0.017866,
-          "job_merge_e2e_reports": 0.023911,
-          "job_migration_integrity_check": 0.017866,
-          "job_pack": 0.020397,
-          "job_perf-tests": 0.017866,
-          "job_perf-tests-image": 0.021334,
-          "job_required_tests": 0.268543,
-          "job_service_inventory": 0.017866,
-          "job_setup": 0.01734,
-          "job_stripe_fixtures": 0.017866,
-          "job_typecheck": 0.017866,
-          "job_unit-tests": 0.017866,
-          "job_upload_sourcemaps": 0.019871,
-          "notify_release_failure": 0.063684,
-          "publish_continuous": 0.045708,
-          "publish_ghost": 0.024039,
-          "trigger_cd": 0.023865,
-          "trigger_docker_library_update": 0.024151
+          "create_github_release": 0.023017,
+          "job_acceptance-tests": 0.016996,
+          "job_app_version_bump_check": 0.016996,
+          "job_apps_acceptance-tests": 0.016996,
+          "job_better-auth-tests": 0.016996,
+          "job_build_admin": 0.016996,
+          "job_build_e2e_public_apps": 0.016996,
+          "job_coverage": 0.036259,
+          "job_docker": 0.019404,
+          "job_e2e_tests": 0.020295,
+          "job_e2e_timings": 0.022278,
+          "job_ghost-cli": 0.022494,
+          "job_i18n": 0.016996,
+          "job_legacy-tests": 0.016996,
+          "job_legacy_services": 0.016996,
+          "job_lint": 0.016996,
+          "job_lint_docs": 0.016996,
+          "job_lint_packages": 0.016996,
+          "job_merge_e2e_reports": 0.022747,
+          "job_migration_integrity_check": 0.016996,
+          "job_pack": 0.019404,
+          "job_perf-tests": 0.016996,
+          "job_perf-tests-image": 0.020295,
+          "job_required_tests": 0.244203,
+          "job_service_inventory": 0.016996,
+          "job_setup": 0.016528,
+          "job_stripe_fixtures": 0.016996,
+          "job_typecheck": 0.016996,
+          "job_unit-tests": 0.016996,
+          "job_upload_sourcemaps": 0.018936,
+          "notify_release_failure": 0.060627,
+          "publish_continuous": 0.043482,
+          "publish_ghost": 0.022901,
+          "purge_cdn": 0.035476,
+          "trigger_cd": 0.022703,
+          "trigger_docker_library_update": 0.023017
         },
         "downstream_impact": {
           "create_github_release": [
@@ -451,6 +476,10 @@
             "job_required_tests"
           ],
           "job_apps_acceptance-tests": [
+            "job_required_tests"
+          ],
+          "job_better-auth-tests": [
+            "job_coverage",
             "job_required_tests"
           ],
           "job_build_admin": [
@@ -471,7 +500,8 @@
           ],
           "job_build_e2e_public_apps": [
             "job_required_tests",
-            "publish_continuous"
+            "publish_continuous",
+            "purge_cdn"
           ],
           "job_coverage": [],
           "job_docker": [
@@ -507,7 +537,8 @@
           ],
           "job_lint": [
             "job_required_tests",
-            "publish_continuous"
+            "publish_continuous",
+            "purge_cdn"
           ],
           "job_lint_docs": [
             "job_required_tests"
@@ -538,6 +569,7 @@
             "job_acceptance-tests",
             "job_app_version_bump_check",
             "job_apps_acceptance-tests",
+            "job_better-auth-tests",
             "job_build_admin",
             "job_build_e2e_public_apps",
             "job_coverage",
@@ -565,6 +597,7 @@
             "notify_release_failure",
             "publish_continuous",
             "publish_ghost",
+            "purge_cdn",
             "trigger_cd",
             "trigger_docker_library_update"
           ],
@@ -573,23 +606,27 @@
           ],
           "job_typecheck": [
             "job_required_tests",
-            "publish_continuous"
+            "publish_continuous",
+            "purge_cdn"
           ],
           "job_unit-tests": [
             "job_coverage",
             "job_required_tests",
-            "publish_continuous"
+            "publish_continuous",
+            "purge_cdn"
           ],
           "job_upload_sourcemaps": [],
           "notify_release_failure": [],
           "publish_continuous": [
-            "job_required_tests"
+            "job_required_tests",
+            "purge_cdn"
           ],
           "publish_ghost": [
             "create_github_release",
             "notify_release_failure",
             "trigger_docker_library_update"
           ],
+          "purge_cdn": [],
           "trigger_cd": [],
           "trigger_docker_library_update": []
         },
@@ -597,14 +634,15 @@
           "job_required_tests",
           "notify_release_failure",
           "publish_continuous",
+          "job_coverage",
+          "purge_cdn",
           "job_ghost-cli",
           "publish_ghost",
-          "job_coverage",
           "job_e2e_tests",
-          "job_docker",
-          "job_pack",
           "create_github_release",
           "trigger_docker_library_update",
+          "job_docker",
+          "job_pack",
           "job_merge_e2e_reports",
           "trigger_cd",
           "job_e2e_timings",
@@ -612,10 +650,11 @@
           "job_upload_sourcemaps",
           "job_build_admin",
           "job_unit-tests",
-          "job_acceptance-tests",
           "job_build_e2e_public_apps",
           "job_lint",
           "job_typecheck",
+          "job_acceptance-tests",
+          "job_better-auth-tests",
           "job_app_version_bump_check",
           "job_apps_acceptance-tests",
           "job_i18n",
@@ -629,7 +668,7 @@
           "job_perf-tests",
           "job_setup"
         ],
-        "max_blast_radius": 33
+        "max_blast_radius": 35
       },
       "anti_patterns": [
         {
@@ -639,8 +678,8 @@
           "message": "HIGH: Job 'job_docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1632,
-          "end_line": 2203,
+          "start_line": 1731,
+          "end_line": 2304,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -650,8 +689,8 @@
           "message": "HIGH: Job 'trigger_cd' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2810,
-          "end_line": 2876,
+          "start_line": 3070,
+          "end_line": 3136,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -661,8 +700,8 @@
           "message": "Job 'job_legacy-tests' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1123,
-          "end_line": 1127,
+          "start_line": 1222,
+          "end_line": 1226,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -672,8 +711,8 @@
           "message": "Job 'job_docker' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1658,
-          "end_line": 1663,
+          "start_line": 1760,
+          "end_line": 1765,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -683,8 +722,8 @@
           "message": "Job 'job_docker' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1666,
-          "end_line": 1704,
+          "start_line": 1768,
+          "end_line": 1806,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -694,8 +733,8 @@
           "message": "Job 'job_docker' step 18 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1942,
-          "end_line": 1946,
+          "start_line": 2043,
+          "end_line": 2047,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -705,8 +744,8 @@
           "message": "Job 'job_merge_e2e_reports' step 10 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2549,
-          "end_line": 2557,
+          "start_line": 2668,
+          "end_line": 2676,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -716,8 +755,8 @@
           "message": "Job 'trigger_cd' step 1 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2830,
-          "end_line": 2856,
+          "start_line": 3090,
+          "end_line": 3116,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -727,8 +766,8 @@
           "message": "Job 'job_app_version_bump_check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 401,
-          "end_line": 452,
+          "start_line": 417,
+          "end_line": 468,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -738,8 +777,8 @@
           "message": "Job 'job_migration_integrity_check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 454,
-          "end_line": 479,
+          "start_line": 470,
+          "end_line": 495,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -749,8 +788,8 @@
           "message": "Job 'job_lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 481,
-          "end_line": 525,
+          "start_line": 497,
+          "end_line": 541,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -760,8 +799,8 @@
           "message": "Job 'job_lint_docs' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 527,
-          "end_line": 548,
+          "start_line": 543,
+          "end_line": 564,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -771,8 +810,8 @@
           "message": "Job 'job_lint_packages' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 607,
-          "end_line": 626,
+          "start_line": 623,
+          "end_line": 642,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -782,8 +821,8 @@
           "message": "Job 'job_i18n' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 628,
-          "end_line": 645,
+          "start_line": 644,
+          "end_line": 661,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -793,8 +832,8 @@
           "message": "Job 'job_perf-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 653,
-          "end_line": 703,
+          "start_line": 669,
+          "end_line": 719,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -804,8 +843,8 @@
           "message": "Job 'job_perf-tests-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 709,
-          "end_line": 797,
+          "start_line": 725,
+          "end_line": 813,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -815,8 +854,8 @@
           "message": "Job 'job_unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 799,
-          "end_line": 921,
+          "start_line": 815,
+          "end_line": 937,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -826,8 +865,8 @@
           "message": "Job 'job_typecheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 923,
-          "end_line": 950,
+          "start_line": 939,
+          "end_line": 966,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -837,8 +876,19 @@
           "message": "Job 'job_acceptance-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 952,
-          "end_line": 1080,
+          "start_line": 968,
+          "end_line": 1096,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'job_better-auth-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 1103,
+          "end_line": 1179,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -848,8 +898,8 @@
           "message": "Job 'job_legacy-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1082,
-          "end_line": 1149,
+          "start_line": 1181,
+          "end_line": 1248,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -859,8 +909,8 @@
           "message": "Job 'job_apps_acceptance-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1151,
-          "end_line": 1296,
+          "start_line": 1250,
+          "end_line": 1395,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -870,8 +920,8 @@
           "message": "Job 'job_ghost-cli' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1298,
-          "end_line": 1388,
+          "start_line": 1397,
+          "end_line": 1487,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -881,8 +931,8 @@
           "message": "Job 'job_stripe_fixtures' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1390,
-          "end_line": 1415,
+          "start_line": 1489,
+          "end_line": 1514,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -892,8 +942,8 @@
           "message": "Job 'job_build_admin' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1417,
-          "end_line": 1493,
+          "start_line": 1516,
+          "end_line": 1592,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -903,8 +953,8 @@
           "message": "Job 'job_pack' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1542,
-          "end_line": 1630,
+          "start_line": 1641,
+          "end_line": 1729,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -914,8 +964,8 @@
           "message": "Job 'job_docker' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1632,
-          "end_line": 2203,
+          "start_line": 1731,
+          "end_line": 2304,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -925,8 +975,8 @@
           "message": "Job 'job_build_e2e_public_apps' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2205,
-          "end_line": 2252,
+          "start_line": 2306,
+          "end_line": 2353,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -936,8 +986,8 @@
           "message": "Job 'job_e2e_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2254,
-          "end_line": 2472,
+          "start_line": 2355,
+          "end_line": 2591,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -947,8 +997,8 @@
           "message": "Job 'job_merge_e2e_reports' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2474,
-          "end_line": 2557,
+          "start_line": 2593,
+          "end_line": 2676,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -958,8 +1008,8 @@
           "message": "Job 'job_e2e_timings' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2558,
-          "end_line": 2599,
+          "start_line": 2677,
+          "end_line": 2718,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -969,8 +1019,8 @@
           "message": "Job 'job_coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2601,
-          "end_line": 2640,
+          "start_line": 2720,
+          "end_line": 2776,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -980,8 +1030,8 @@
           "message": "Job 'job_required_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2642,
-          "end_line": 2681,
+          "start_line": 2778,
+          "end_line": 2818,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -991,8 +1041,8 @@
           "message": "Job 'publish_continuous' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2688,
-          "end_line": 2805,
+          "start_line": 2825,
+          "end_line": 2940,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1002,8 +1052,8 @@
           "message": "Job 'trigger_cd' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2810,
-          "end_line": 2876,
+          "start_line": 3070,
+          "end_line": 3136,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1013,8 +1063,8 @@
           "message": "Job 'publish_ghost' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2880,
-          "end_line": 2914,
+          "start_line": 3140,
+          "end_line": 3174,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1024,8 +1074,8 @@
           "message": "Job 'trigger_docker_library_update' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2926,
-          "end_line": 2939,
+          "start_line": 3186,
+          "end_line": 3199,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1035,8 +1085,8 @@
           "message": "Job 'create_github_release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2944,
-          "end_line": 3016,
+          "start_line": 3204,
+          "end_line": 3276,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1046,8 +1096,8 @@
           "message": "Job 'notify_release_failure' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 3023,
-          "end_line": 3049,
+          "start_line": 3283,
+          "end_line": 3309,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1057,8 +1107,8 @@
           "message": "Job 'job_unit-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 815,
-          "end_line": 815,
+          "start_line": 831,
+          "end_line": 831,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1068,8 +1118,19 @@
           "message": "Job 'job_acceptance-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 995,
-          "end_line": 995,
+          "start_line": 1011,
+          "end_line": 1011,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'job_better-auth-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 1139,
+          "end_line": 1139,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1079,8 +1140,8 @@
           "message": "Job 'job_apps_acceptance-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 1166,
-          "end_line": 1166,
+          "start_line": 1265,
+          "end_line": 1265,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1090,8 +1151,8 @@
           "message": "Job 'job_build_e2e_public_apps' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2222,
-          "end_line": 2222,
+          "start_line": 2323,
+          "end_line": 2323,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1101,8 +1162,8 @@
           "message": "Job 'job_e2e_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2332,
-          "end_line": 2332,
+          "start_line": 2449,
+          "end_line": 2449,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1112,8 +1173,8 @@
           "message": "Job 'job_merge_e2e_reports' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 2487,
-          "end_line": 2487,
+          "start_line": 2606,
+          "end_line": 2606,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

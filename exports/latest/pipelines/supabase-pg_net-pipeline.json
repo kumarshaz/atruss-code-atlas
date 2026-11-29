@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "pg_net",
-  "sha": "ce4470b41bd53312b05e34bbd047cde24bee6760",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "3c1a963dce18b2962e336a6d4a72a08918561a4b",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "main.yml",
@@ -14,17 +14,10 @@
       ],
       "jobs": [
         {
-          "id": "test",
-          "name": "test",
-          "runner": "ubuntu-latest",
-          "steps_count": 6,
-          "needs": []
-        },
-        {
-          "id": "test-on-macos",
-          "name": "test-on-macos",
-          "runner": "macos-26",
-          "steps_count": 6,
+          "id": "common-extension-workflows",
+          "name": "common-extension-workflows",
+          "runner": "unspecified",
+          "steps_count": 0,
           "needs": []
         },
         {
@@ -42,6 +35,13 @@
           "needs": []
         },
         {
+          "id": "validate-sql-snapshot",
+          "name": "validate-sql-snapshot",
+          "runner": "macos-26",
+          "steps_count": 5,
+          "needs": []
+        },
+        {
           "id": "style",
           "name": "style",
           "runner": "ubuntu-latest",
@@ -55,72 +55,46 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/main.yml",
+          "source_job": "common-extension-workflows",
+          "target_workflow": "supabase/xpg/.github/workflows/reusable_extension_ci.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
+          "common-extension-workflows": 0.0,
           "coverage": 0.0,
           "loadtest": 0.0,
           "style": 0.0,
-          "test": 0.0,
-          "test-on-macos": 0.0
+          "validate-sql-snapshot": 0.0
         },
         "pagerank": {
+          "common-extension-workflows": 0.2,
           "coverage": 0.2,
           "loadtest": 0.2,
           "style": 0.2,
-          "test": 0.2,
-          "test-on-macos": 0.2
+          "validate-sql-snapshot": 0.2
         },
         "downstream_impact": {
+          "common-extension-workflows": [],
           "coverage": [],
           "loadtest": [],
           "style": [],
-          "test": [],
-          "test-on-macos": []
+          "validate-sql-snapshot": []
         },
         "critical_nodes": [
+          "common-extension-workflows",
           "coverage",
           "loadtest",
           "style",
-          "test",
-          "test-on-macos"
+          "validate-sql-snapshot"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 3,
-          "end_line": 6,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 9,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test-on-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 37,
-          "end_line": 68,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -128,8 +102,8 @@
           "message": "Job 'loadtest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 69,
-          "end_line": 97,
+          "start_line": 18,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -139,8 +113,19 @@
           "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 98,
-          "end_line": 124,
+          "start_line": 46,
+          "end_line": 72,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'validate-sql-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/main.yml",
+          "start_line": 74,
+          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -150,8 +135,8 @@
           "message": "Job 'style' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 126,
-          "end_line": 147,
+          "start_line": 96,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

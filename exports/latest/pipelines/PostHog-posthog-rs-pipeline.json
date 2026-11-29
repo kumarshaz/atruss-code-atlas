@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-rs",
-  "sha": "6c5220af26de8a69a5b3d7681576d9080f3f6211",
-  "analyzed_at": "2026-11-15T05:22:58Z",
+  "sha": "b945978966a40a315a1c0e92f2694cb0b580e5d6",
+  "analyzed_at": "2026-11-29T16:13:13Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -24,7 +24,7 @@
           "id": "clippy",
           "name": "Clippy",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -42,6 +42,36 @@
           "needs": []
         },
         {
+          "id": "ffi",
+          "name": "C bindings",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": []
+        },
+        {
+          "id": "ffi-release-version",
+          "name": "C bindings release version",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "ffi-release-dry-run",
+          "name": "C bindings release build",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "ffi-release-version"
+          ]
+        },
+        {
+          "id": "ffi-msrv",
+          "name": "C bindings (MSRV)",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        },
+        {
           "id": "package",
           "name": "Cargo publish dry run",
           "runner": "ubuntu-latest",
@@ -51,54 +81,101 @@
         {
           "id": "test",
           "name": "${{ matrix.name }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ matrix.os || 'ubuntu-latest' }}",
           "steps_count": 5,
           "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 6,
-        "edge_count": 0,
+        "node_count": 10,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/ci.yaml",
+          "source_job": "ffi-release-dry-run",
+          "target_workflow": ".github/workflows/ffi-build.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "build": 0.0,
           "clippy": 0.0,
+          "ffi": 0.0,
+          "ffi-msrv": 0.0,
+          "ffi-release-dry-run": 0.0,
+          "ffi-release-version": 0.0,
           "fmt": 0.0,
           "package": 0.0,
           "public-api": 0.0,
           "test": 0.0
         },
         "pagerank": {
-          "build": 0.166667,
-          "clippy": 0.166667,
-          "fmt": 0.166667,
-          "package": 0.166667,
-          "public-api": 0.166667,
-          "test": 0.166667
+          "build": 0.092166,
+          "clippy": 0.092166,
+          "ffi": 0.092166,
+          "ffi-msrv": 0.092166,
+          "ffi-release-dry-run": 0.170507,
+          "ffi-release-version": 0.092166,
+          "fmt": 0.092166,
+          "package": 0.092166,
+          "public-api": 0.092166,
+          "test": 0.092166
         },
         "downstream_impact": {
           "build": [],
           "clippy": [],
+          "ffi": [],
+          "ffi-msrv": [],
+          "ffi-release-dry-run": [],
+          "ffi-release-version": [
+            "ffi-release-dry-run"
+          ],
           "fmt": [],
           "package": [],
           "public-api": [],
           "test": []
         },
         "critical_nodes": [
+          "ffi-release-dry-run",
+          "ffi-release-version",
           "build",
           "clippy",
+          "ffi",
+          "ffi-msrv",
           "fmt",
           "package",
           "public-api",
           "test"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'ffi-release-version' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yaml",
+          "start_line": 196,
+          "end_line": 210,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'ffi-release-dry-run' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yaml",
+          "start_line": 212,
+          "end_line": 218,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
         {
           "rule_id": "ATRUSS-PIPE-001",
           "type": "NO_TEST_GATE",
@@ -106,8 +183,8 @@
           "message": "CRITICAL: Job 'package' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 136,
-          "end_line": 160,
+          "start_line": 235,
+          "end_line": 259,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -117,8 +194,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 136,
-          "end_line": 160,
+          "start_line": 196,
+          "end_line": 210,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -140,7 +217,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
           "start_line": 32,
-          "end_line": 60,
+          "end_line": 63,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -150,8 +227,8 @@
           "message": "Job 'public-api' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 62,
-          "end_line": 76,
+          "start_line": 65,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -161,8 +238,41 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 78,
-          "end_line": 134,
+          "start_line": 81,
+          "end_line": 151,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'ffi' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yaml",
+          "start_line": 153,
+          "end_line": 195,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'ffi-release-version' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yaml",
+          "start_line": 196,
+          "end_line": 210,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'ffi-msrv' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yaml",
+          "start_line": 220,
+          "end_line": 233,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -172,8 +282,8 @@
           "message": "Job 'package' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 136,
-          "end_line": 160,
+          "start_line": 235,
+          "end_line": 259,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -183,8 +293,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 162,
-          "end_line": 222,
+          "start_line": 261,
+          "end_line": 342,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -238,6 +348,58 @@
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 12,
           "end_line": 46,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "ffi-build.yml",
+      "path": ".github/workflows/ffi-build.yml",
+      "name": "Build C bindings",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Build (${{ matrix.target }})",
+          "runner": "${{ matrix.os }}",
+          "steps_count": 12,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ffi-build.yml",
+          "start_line": 29,
+          "end_line": 214,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -431,10 +593,29 @@
           "id": "release",
           "name": "Release and publish",
           "runner": "ubuntu-latest",
-          "steps_count": 19,
+          "steps_count": 22,
           "needs": [
             "check-changesets",
             "notify-approval-needed"
+          ]
+        },
+        {
+          "id": "ffi-build",
+          "name": "Build C bindings",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "release"
+          ]
+        },
+        {
+          "id": "ffi-publish",
+          "name": "Publish the C bindings GitHub Release",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "release",
+            "ffi-build"
           ]
         },
         {
@@ -445,17 +626,24 @@
           "needs": [
             "check-changesets",
             "notify-approval-needed",
-            "release"
+            "release",
+            "ffi-publish"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 7,
+        "node_count": 7,
+        "edge_count": 11,
         "is_valid_dag": true,
-        "max_depth": 3
+        "max_depth": 5
       },
       "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/release.yml",
+          "source_job": "ffi-build",
+          "target_workflow": ".github/workflows/ffi-build.yml",
+          "edge_type": "workflow_call"
+        },
         {
           "source_workflow": ".github/workflows/release.yml",
           "source_job": "notify-approval-needed",
@@ -466,26 +654,41 @@
       "blast_radius": {
         "betweenness_centrality": {
           "check-changesets": 0.0,
-          "notify-approval-needed": 0.083333,
+          "ffi-build": 0.0,
+          "ffi-publish": 0.033333,
+          "notify-approval-needed": 0.033333,
           "notify-released": 0.0,
           "preserve-slack-thread": 0.0,
-          "release": 0.0
+          "release": 0.133333
         },
         "pagerank": {
-          "check-changesets": 0.119894,
-          "notify-approval-needed": 0.153863,
-          "notify-released": 0.365297,
-          "preserve-slack-thread": 0.163488,
-          "release": 0.197458
+          "check-changesets": 0.071975,
+          "ffi-build": 0.105562,
+          "ffi-publish": 0.195288,
+          "notify-approval-needed": 0.092368,
+          "notify-released": 0.318121,
+          "preserve-slack-thread": 0.098146,
+          "release": 0.118539
         },
         "downstream_impact": {
           "check-changesets": [
+            "ffi-build",
+            "ffi-publish",
             "notify-approval-needed",
             "notify-released",
             "preserve-slack-thread",
             "release"
           ],
+          "ffi-build": [
+            "ffi-publish",
+            "notify-released"
+          ],
+          "ffi-publish": [
+            "notify-released"
+          ],
           "notify-approval-needed": [
+            "ffi-build",
+            "ffi-publish",
             "notify-released",
             "preserve-slack-thread",
             "release"
@@ -493,17 +696,21 @@
           "notify-released": [],
           "preserve-slack-thread": [],
           "release": [
+            "ffi-build",
+            "ffi-publish",
             "notify-released"
           ]
         },
         "critical_nodes": [
           "notify-released",
-          "notify-approval-needed",
           "release",
+          "ffi-publish",
+          "notify-approval-needed",
+          "ffi-build",
           "preserve-slack-thread",
           "check-changesets"
         ],
-        "max_blast_radius": 4
+        "max_blast_radius": 6
       },
       "anti_patterns": [
         {
@@ -513,19 +720,8 @@
           "message": "Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 20,
-          "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'notify-approval-needed' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 44,
-          "end_line": 54,
+          "start_line": 28,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -535,8 +731,19 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 76,
-          "end_line": 250,
+          "start_line": 84,
+          "end_line": 457,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'ffi-publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 469,
+          "end_line": 570,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -546,16 +753,16 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 251,
-          "end_line": 267,
+          "start_line": 571,
+          "end_line": 590,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
     {
-      "id": "sdk-compliance-tests-v0.yml",
-      "path": ".github/workflows/sdk-compliance-tests-v0.yml",
-      "name": "SDK Compliance Tests (V0 Capture)",
+      "id": "sdk-compliance-tests.yml",
+      "path": ".github/workflows/sdk-compliance-tests.yml",
+      "name": "SDK Compliance Tests",
       "triggers": [
         "push",
         "pull_request",
@@ -563,10 +770,10 @@
       ],
       "jobs": [
         {
-          "id": "test-rust-sdk-v0",
-          "name": "test-rust-sdk-v0",
-          "runner": "unspecified",
-          "steps_count": 0,
+          "id": "test-rust-sdk",
+          "name": "${{ matrix.client }} / ${{ matrix.compression }}",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -576,101 +783,55 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/sdk-compliance-tests-v0.yml",
-          "source_job": "test-rust-sdk-v0",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
+      "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "test-rust-sdk-v0": 0.0
+          "test-rust-sdk": 0.0
         },
         "pagerank": {
-          "test-rust-sdk-v0": 1.0
+          "test-rust-sdk": 1.0
         },
         "downstream_impact": {
-          "test-rust-sdk-v0": []
+          "test-rust-sdk": []
         },
         "critical_nodes": [
-          "test-rust-sdk-v0"
+          "test-rust-sdk"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'test-rust-sdk-v0' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'test-rust-sdk' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdk-compliance-tests-v0.yml",
-          "start_line": 28,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "sdk-compliance-tests-v1.yml",
-      "path": ".github/workflows/sdk-compliance-tests-v1.yml",
-      "name": "SDK Compliance Tests (V1 Capture)",
-      "triggers": [
-        "push",
-        "pull_request",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "test-rust-sdk-v1",
-          "name": "test-rust-sdk-v1",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/sdk-compliance-tests-v1.yml",
-          "source_job": "test-rust-sdk-v1",
-          "target_workflow": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "test-rust-sdk-v1": 0.0
+          "file_source": ".github/workflows/sdk-compliance-tests.yml",
+          "start_line": 27,
+          "end_line": 105,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
-        "pagerank": {
-          "test-rust-sdk-v1": 1.0
-        },
-        "downstream_impact": {
-          "test-rust-sdk-v1": []
-        },
-        "critical_nodes": [
-          "test-rust-sdk-v1"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'test-rust-sdk-v1' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'test-rust-sdk' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sdk-compliance-tests-v1.yml",
-          "start_line": 28,
-          "end_line": 35,
+          "file_source": ".github/workflows/sdk-compliance-tests.yml",
+          "start_line": 27,
+          "end_line": 105,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'test-rust-sdk' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sdk-compliance-tests.yml",
+          "start_line": 40,
+          "end_line": 40,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },

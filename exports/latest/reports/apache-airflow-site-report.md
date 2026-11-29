@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for apache/airflow-site
 # Repository Architecture Analysis: apache/airflow-site
 
 ## Metadata
-- **SHA**: `6da43e3d9ad9ccdd3c7505e457e1d9c6f9e31594`
+- **SHA**: `898161948a1e76b3995f1540f24561af1b60ed55`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.4
-- **avg_cyclomatic_complexity**: 3.5
+- **avg_cognitive_complexity**: 3.42
+- **avg_cyclomatic_complexity**: 3.52
 - **component_count**: 1
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 77.21
+- **duplication_pct**: 77.49
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 38
+- **files_analyzed**: 39
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 2384
+- **loc**: 2554
 - **max_cognitive_complexity**: 133
 - **max_cyclomatic_complexity**: 64
-- **sloc**: 1443
+- **sloc**: 1564
 
 # Architecture: apache/airflow-site
 
 ## Context
 - **Repository**: `apache/airflow-site`
-- **SHA**: `6da43e3d9ad9ccdd3c7505e457e1d9c6f9e31594`
+- **SHA**: `898161948a1e76b3995f1540f24561af1b60ed55`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for apache/airflow-site
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — apache/airflow-site
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -55,46 +56,63 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.80/100)
-- **Technical Debt Score**: 34.20
-- **Estimated Remediation Effort**: 39.49h
+- **Overall Grade**: `F` (49.29/100)
+- **Technical Debt Score**: 50.71
+- **Estimated Remediation Effort**: 58.68h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.00 | 0.20 | avg_cc=3.50, max_cc=64, duplication=77.21%, dead_code=16 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1058, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.40, max_cognitive=133, fitness_violations=3, oversized_files=0 |
+| Code Quality | `F` | 27.92 | 0.20 | avg_cc=3.52, max_cc=64, duplication=77.49%, dead_code=16 |
+| Dependency Health | `A` | 99.39 | 0.15 | dependencies=1060, outdated=0, vulnerable=13, has_lockfile=True |
+| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.42, max_cognitive=133, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `D` | 65.00 | 0.15 | workflows=3, operational_antipatterns=5, parallel_branches=False |
-| Security | `B` | 82.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.21) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.49) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (133.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (64.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1058 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 1060 | **Vulnerabilities**: 15 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gh4c-6fx4-qh6g`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mf9v-mfxr-j63j`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qccp-gfcp-xxvc`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vxq7-64xx-v4gw`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-141`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-142`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2275`** `requests` `2.32.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4175`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4176`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-4177`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `sphinx` `7` (PyPI, `sphinx_airflow_theme/pyproject.toml`)
 - `sphinx` `7.4.7` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.1.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.2.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
-- `@babel/core` `8.1.0` (npm, `landing-pages/package-lock.json`)
-- `@babel/core` `8.1.0` (npm, `landing-pages/package.json`)
+- `@babel/core` `8.1.2` (npm, `landing-pages/package-lock.json`)
+- `@babel/core` `8.1.2` (npm, `landing-pages/package.json`)
 - `@babel/preset-env` `8.0.7` (npm, `landing-pages/package-lock.json`)
 - `@babel/preset-env` `8.0.7` (npm, `landing-pages/package.json`)
-- `@babel/register` `8.0.6` (npm, `landing-pages/package-lock.json`)
-- `@babel/register` `8.0.6` (npm, `landing-pages/package.json`)
+- `@babel/register` `8.1.2` (npm, `landing-pages/package-lock.json`)
+- `@babel/register` `8.1.2` (npm, `landing-pages/package.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package-lock.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package.json`)
 - `assets-webpack-plugin` `7.1.1` (npm, `landing-pages/package-lock.json`)
 - `assets-webpack-plugin` `7.1.1` (npm, `landing-pages/package.json`)
-- `autoprefixer` `10.6.2` (npm, `landing-pages/package-lock.json`)
-- `autoprefixer` `10.6.2` (npm, `landing-pages/package.json`)
+- `autoprefixer` `10.7.0` (npm, `landing-pages/package-lock.json`)
+- `autoprefixer` `10.7.0` (npm, `landing-pages/package.json`)
 - `babel-loader` `10.1.1` (npm, `landing-pages/package-lock.json`)
 - `babel-loader` `10.1.1` (npm, `landing-pages/package.json`)
 - `clean-webpack-plugin` `4.0.0` (npm, `landing-pages/package-lock.json`)
@@ -105,22 +123,23 @@ graph TD;
 - `css-loader` `7.1.5` (npm, `landing-pages/package.json`)
 - `css-minimizer-webpack-plugin` `8.0.0` (npm, `landing-pages/package-lock.json`)
 - `css-minimizer-webpack-plugin` `8.0.0` (npm, `landing-pages/package.json`)
-- `eslint` `10.14.0` (npm, `landing-pages/package-lock.json`)
-- `eslint` `10.14.0` (npm, `landing-pages/package.json`)
+- `eslint` `10.15.0` (npm, `landing-pages/package-lock.json`)
+- `eslint` `10.15.0` (npm, `landing-pages/package.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package-lock.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package.json`)
-- ... (+1028 more dependencies)
+- ... (+1030 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2272c971_6705_4aed_8fdf_91d2361ae4f4["2272c971-6705-4aed-8fdf-91d2361ae4f4"]:::atlasCategory
+        mod_542c90d8_2a8b_4d49_b089_d403c3e6d1ec["542c90d8-2a8b-4d49-b089-d403c3e6d1ec"]:::atlasCategory
         mod_sphinx_airflow_theme["sphinx_airflow_theme"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -129,11 +148,11 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
     end
-    mod_2272c971_6705_4aed_8fdf_91d2361ae4f4 -->|PACKAGED_BY| art_Dockerfile
+    mod_542c90d8_2a8b_4d49_b089_d403c3e6d1ec -->|PACKAGED_BY| art_Dockerfile
     mod_sphinx_airflow_theme -->|DEPLOYED_BY| job_build_yml_build
 ```
 
-- `2272c971-6705-4aed-8fdf-91d2361ae4f4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `542c90d8-2a8b-4d49-b089-d403c3e6d1ec` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `sphinx_airflow_theme` (code_module) --[DEPLOYED_BY]--> `build.yml#build` (ci_job)
 
 
@@ -141,6 +160,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — apache/airflow-site
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

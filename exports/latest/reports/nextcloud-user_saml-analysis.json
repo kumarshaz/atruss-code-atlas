@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/user_saml",
-  "sha": "b4f465eeaddcd4efc39015273cec97937a11dadb",
+  "sha": "32c92ac79a60f51671376c5e32eb5b11cbeb6c29",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 93,
@@ -3828,10 +3828,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.5,
+    "overall_score": 60.41,
     "overall_grade": "D",
-    "technical_debt_score": 39.5,
-    "remediation_hours": 67.38,
+    "technical_debt_score": 39.59,
+    "remediation_hours": 78.4,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3845,7 +3845,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=9, pipeline_security_findings=7"
+        "details": "vulnerabilities=11, secrets=9, pipeline_security_findings=7"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3863,10 +3863,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.39,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=906, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=906, outdated=0, vulnerable=11, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3902,7 +3902,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5j8p-438x-rgg5"
+      ]
     },
     {
       "name": "firebase/php-jwt",
@@ -3915,7 +3917,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2x45-7fc3-mxwq"
+      ]
     },
     {
       "name": "@babel/code-frame",
@@ -5033,7 +5037,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "semver",
@@ -6905,7 +6911,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "@vue/reactivity",
@@ -8699,7 +8707,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-848j-6mx2-7j84"
+      ]
     },
     {
       "name": "bn.js",
@@ -9687,7 +9697,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-474x-hrwr-fgx4"
+      ]
     },
     {
       "name": "fastest-levenshtein",
@@ -9856,7 +9868,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrwp-f3q8-3g9p"
+      ]
     },
     {
       "name": "for-each",
@@ -11897,7 +11911,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "mlly",
@@ -12495,7 +12511,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-477h-4r7f-fvrx"
+      ]
     },
     {
       "name": "picocolors",
@@ -12807,7 +12825,9 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6pq8-jhm2-2vcw"
+      ]
     },
     {
       "name": "quansync",
@@ -15121,7 +15141,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "webpack-virtual-modules",
@@ -15657,7 +15679,151 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5j8p-438x-rgg5",
+      "package": "onelogin/php-saml",
+      "purl": "pkg:composer/onelogin/php-saml@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 41
+    },
+    {
+      "id": "GHSA-2x45-7fc3-mxwq",
+      "package": "firebase/php-jwt",
+      "purl": "pkg:composer/firebase/php-jwt@7.0",
+      "installed_version": "7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.3",
+      "installed_version": "10.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1290
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3433
+    },
+    {
+      "id": "GHSA-848j-6mx2-7j84",
+      "package": "elliptic",
+      "purl": "pkg:npm/elliptic@6.6.1",
+      "installed_version": "6.6.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5094
+    },
+    {
+      "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.7.1",
+      "installed_version": "5.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6249
+    },
+    {
+      "id": "GHSA-mrwp-f3q8-3g9p",
+      "package": "follow-redirects",
+      "purl": "pkg:npm/follow-redirects@1.16.1",
+      "installed_version": "1.16.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6437
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.4",
+      "installed_version": "10.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 8569
+    },
+    {
+      "id": "GHSA-477h-4r7f-fvrx",
+      "package": "pbkdf2",
+      "purl": "pkg:npm/pbkdf2@3.1.5",
+      "installed_version": "3.1.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9133
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.16.0",
+      "installed_version": "6.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9433
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 12066
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",

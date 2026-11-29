@@ -1,12 +1,12 @@
 {
   "repository": "argoproj/argo-helm",
-  "sha": "c947077fd0de0259fc932f996a4e4acb6763b926",
+  "sha": "4cc80e4b7ca264085e942f12e1aa7af9916d8498",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 302,
-    "loc": 92035,
-    "sloc": 86288,
-    "component_count": 297,
+    "files_analyzed": 308,
+    "loc": 92126,
+    "sloc": 86356,
+    "component_count": 303,
     "avg_cyclomatic_complexity": 3.78,
     "max_cyclomatic_complexity": 11,
     "ast_engine": "tree-sitter",
@@ -171,7 +171,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -200,7 +200,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -226,7 +226,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -240,7 +240,7 @@
             },
             {
               "name": "Run zizmor",
-              "uses": "zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b",
+              "uses": "zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd",
               "with": {
                 "inputs": ".github/workflows/",
                 "advanced-security": false,
@@ -363,7 +363,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -400,7 +400,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -415,7 +415,7 @@
             },
             {
               "name": "Set up Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "v4.2.3"
               }
@@ -459,7 +459,7 @@
             },
             {
               "name": "Create kind cluster",
-              "uses": "helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa",
+              "uses": "helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376",
               "if": "steps.list-changed.outputs.changed == 'true'",
               "with": {
                 "config": ".github/configs/kind-config.yaml"
@@ -622,7 +622,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -722,7 +722,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -746,7 +746,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -851,13 +851,13 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
             },
             {
-              "uses": "amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50",
+              "uses": "amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
@@ -961,22 +961,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'results' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'results' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-results.yml",
-          "start_line": 25,
-          "end_line": 58,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/publish-results.yml",
@@ -1022,7 +1008,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1075,7 +1061,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1097,7 +1083,7 @@
             {
               "name": "Install Helm",
               "if": "steps.list-changed.outputs.changed == 'true'",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "v4.2.3"
               }
@@ -1166,7 +1152,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1182,7 +1168,7 @@
             },
             {
               "name": "Install Helm",
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "v4.2.3"
               }
@@ -1219,7 +1205,7 @@
             },
             {
               "name": "Login to GHCR",
-              "uses": "docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6",
+              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.actor }}",
@@ -1386,7 +1372,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1409,7 +1395,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@266fef21329c44765ad42f9dea1f01f5d2d91084",
+              "uses": "renovatebot/github-action@7b402fe76b7bc4273576663a09be2f0f85266e2f",
               "with": {
                 "configurationFile": ".github/configs/renovate-config.js",
                 "renovate-version": "44.202.0",
@@ -1494,7 +1480,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1526,7 +1512,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370",
+              "uses": "github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -1601,7 +1587,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43",
+              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1684,6 +1670,12 @@
       "name": "values",
       "type": "module",
       "file": "charts/argo-cd/values.yaml",
+      "line": 1
+    },
+    {
+      "name": "controller-service-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/controller-service-values.yaml",
       "line": 1
     },
     {
@@ -1777,9 +1769,39 @@
       "line": 1
     },
     {
+      "name": "notifications-cluster-role-application-namespaces-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/notifications-cluster-role-application-namespaces-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "notifications-cluster-role-custom-rules-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/notifications-cluster-role-custom-rules-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "notifications-cluster-role-self-service-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/notifications-cluster-role-self-service-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "notifications-cluster-role-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/notifications-cluster-role-values.yaml",
+      "line": 1
+    },
+    {
       "name": "redis-tls-values",
       "type": "module",
       "file": "charts/argo-cd/ci/redis-tls-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "repo-server-rbac-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/repo-server-rbac-values.yaml",
       "line": 1
     },
     {
@@ -3458,10 +3480,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.01,
-    "overall_grade": "D",
-    "technical_debt_score": 34.99,
-    "remediation_hours": 28.79,
+    "overall_score": 55.31,
+    "overall_grade": "F",
+    "technical_debt_score": 44.69,
+    "remediation_hours": 46.71,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3472,10 +3494,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 32.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=3, pipeline_security_findings=0"
+        "details": "vulnerabilities=16, secrets=3, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3493,17 +3515,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 60.0,
+        "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=2, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=2, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 7.0,
+        "score": 10.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=20, parallel_branches=True"
+        "details": "workflows=10, operational_antipatterns=19, parallel_branches=True"
       }
     }
   },
@@ -3519,7 +3541,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "matplotlib",
@@ -3535,7 +3574,216 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "scripts/release-analysis/requirements.txt",
+      "line": 1
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",

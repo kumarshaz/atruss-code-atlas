@@ -70,10 +70,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 70.1,
-    "overall_grade": "C",
-    "technical_debt_score": 29.9,
-    "remediation_hours": 23.66,
+    "overall_score": 63.0,
+    "overall_grade": "D",
+    "technical_debt_score": 37.0,
+    "remediation_hours": 29.43,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -84,10 +84,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 100.0,
-        "grade": "A",
+        "score": 72.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -105,10 +105,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 75.0,
+        "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=5, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=5, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -157,7 +157,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6673-4983-2vx5",
+        "GHSA-768j-98cg-p3fv",
+        "PYSEC-2026-1388",
+        "PYSEC-2026-1389"
+      ]
     },
     {
       "name": "ufo2ft",
@@ -186,7 +191,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-6673-4983-2vx5",
+      "package": "fonttools",
+      "purl": "pkg:pypi/fonttools",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "archive/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-768j-98cg-p3fv",
+      "package": "fonttools",
+      "purl": "pkg:pypi/fonttools",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "archive/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "PYSEC-2026-1388",
+      "package": "fonttools",
+      "purl": "pkg:pypi/fonttools",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "archive/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "PYSEC-2026-1389",
+      "package": "fonttools",
+      "purl": "pkg:pypi/fonttools",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "archive/requirements.txt",
+      "line": 3
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

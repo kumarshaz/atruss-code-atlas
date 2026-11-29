@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 # Repository Architecture Analysis: TryGhost/Ghost-CLI
 
 ## Metadata
-- **SHA**: `f5213960b37f3d82d15fe059d9bc94818eb2acec`
+- **SHA**: `00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 - **component_count**: 4
 - **dead_code_count**: 3
 - **dead_code_symbols**: 3 entry(ies)
-- **duplication_pct**: 89.11
+- **duplication_pct**: 89.17
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 217
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 37541
+- **loc**: 37707
 - **max_cognitive_complexity**: 60
 - **max_cyclomatic_complexity**: 25
-- **sloc**: 30072
+- **sloc**: 30198
 - **test_file_count**: 133
 
 # Architecture: TryGhost/Ghost-CLI
 
 ## Context
 - **Repository**: `TryGhost/Ghost-CLI`
-- **SHA**: `f5213960b37f3d82d15fe059d9bc94818eb2acec`
+- **SHA**: `00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/Ghost-CLI
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -64,11 +65,11 @@ graph TD;
 
 - **Overall Grade**: `F` (48.23/100)
 - **Technical Debt Score**: 51.77
-- **Estimated Remediation Effort**: 78.51h
+- **Estimated Remediation Effort**: 78.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 53.64 | 0.20 | avg_cc=3.09, max_cc=25, duplication=89.11%, dead_code=3 |
+| Code Quality | `F` | 53.64 | 0.20 | avg_cc=3.09, max_cc=25, duplication=89.17%, dead_code=3 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.84, max_cognitive=60, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
@@ -77,7 +78,7 @@ graph TD;
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.11) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.17) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (60.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (25.0) exceeds policy threshold (20.0).
 
@@ -96,8 +97,8 @@ graph TD;
 - **[CRITICAL] `ATRUSS-SEC-004`** at `test/unit/tasks/import/fixtures/5.x.json:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `@tryghost/zip` `4.0.3` (npm, `package.json`)
-- `@vitest/coverage-v8` `5.1.0` (npm, `package.json`)
+- `@tryghost/zip` `4.1.0` (npm, `package.json`)
+- `@vitest/coverage-v8` `5.1.1` (npm, `package.json`)
 - `abbrev` `5.0.0` (npm, `package.json`)
 - `boxen` `9.0.0` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `package.json`)
@@ -109,7 +110,7 @@ graph TD;
 - `global-modules` `2.0.0` (npm, `package.json`)
 - `has-ansi` `6.0.2` (npm, `package.json`)
 - `ini` `7.0.0` (npm, `package.json`)
-- `inquirer` `14.3.0` (npm, `package.json`)
+- `inquirer` `14.3.1` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `ky` `1.14.3` (npm, `package.json`)
 - `listr2` `11.4.1` (npm, `package.json`)
@@ -119,8 +120,8 @@ graph TD;
 - `nock` `15.0.6` (npm, `package.json`)
 - `node-stream-zip` `1.16.0` (npm, `package.json`)
 - `ora` `10.0.0` (npm, `package.json`)
-- `oxfmt` `0.77.0` (npm, `package.json`)
-- `oxlint` `1.92.0` (npm, `package.json`)
+- `oxfmt` `0.79.0` (npm, `package.json`)
+- `oxlint` `1.94.0` (npm, `package.json`)
 - `package-json` `10.0.1` (npm, `package.json`)
 - `portfinder` `1.0.38` (npm, `package.json`)
 - `prettyjson` `1.2.5` (npm, `package.json`)
@@ -133,6 +134,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/Ghost-CLI
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for mattermost/docker
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -86,12 +87,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_97faa1dc_dbc9_4ad1_8cfd_1ad359fe309e["97faa1dc-dbc9-4ad1-8cfd-1ad359fe309e"]:::atlasCategory
+        mod_29a8fcf8_1c40_4952_a7c7_250825294461["29a8fcf8-1c40-4952-a7c7-250825294461"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_nginx_yml["docker-compose.nginx.yml"]:::atlasWorkflow
@@ -103,10 +105,10 @@ flowchart LR
         job_docker_test_yml_validate_compose_files["docker-test.yml#validate-compose-files"]:::atlasJob
         job_shellcheck_yml_shellcheck["shellcheck.yml#shellcheck"]:::atlasJob
     end
-    mod_97faa1dc_dbc9_4ad1_8cfd_1ad359fe309e -->|BUILT_BY| job_shellcheck_yml_shellcheck
-    mod_97faa1dc_dbc9_4ad1_8cfd_1ad359fe309e -->|PACKAGED_BY| art_docker_compose_nginx_yml
-    mod_97faa1dc_dbc9_4ad1_8cfd_1ad359fe309e -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
-    mod_97faa1dc_dbc9_4ad1_8cfd_1ad359fe309e -->|PACKAGED_BY| art_docker_compose_yml
+    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|BUILT_BY| job_shellcheck_yml_shellcheck
+    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_nginx_yml
+    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
+    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
@@ -114,10 +116,10 @@ flowchart LR
     art_docker_compose_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
 ```
 
-- `97faa1dc-dbc9-4ad1-8cfd-1ad359fe309e` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
-- `97faa1dc-dbc9-4ad1-8cfd-1ad359fe309e` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
-- `97faa1dc-dbc9-4ad1-8cfd-1ad359fe309e` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
-- `97faa1dc-dbc9-4ad1-8cfd-1ad359fe309e` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
+- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
+- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
+- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `docker-compose.nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[DEPLOYED_BY]--> `docker-test.yml#test-docker-deployment` (ci_job)
@@ -129,6 +131,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/docker
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

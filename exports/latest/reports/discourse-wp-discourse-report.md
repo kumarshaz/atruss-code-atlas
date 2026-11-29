@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 # Repository Architecture Analysis: discourse/wp-discourse
 
 ## Metadata
-- **SHA**: `d89c4839c3aae0680df4fb191460fb2754120566`
+- **SHA**: `937057fcb6be0c1e785de57466ab615aea6f01dc`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 
 ## Context
 - **Repository**: `discourse/wp-discourse`
-- **SHA**: `d89c4839c3aae0680df4fb191460fb2754120566`
+- **SHA**: `937057fcb6be0c1e785de57466ab615aea6f01dc`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — discourse/wp-discourse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -176,20 +177,25 @@ Showing top 60 representative components out of 95 across 7 module group(s):
 
 - **Overall Grade**: `D` (66.62/100)
 - **Technical Debt Score**: 33.38
-- **Estimated Remediation Effort**: 33.80h
+- **Estimated Remediation Effort**: 36.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 72.86 | 0.20 | avg_cc=1.80, max_cc=9, duplication=4.76%, dead_code=10 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=2660, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.98 | 0.15 | dependencies=2660, outdated=0, vulnerable=1, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=1.16, max_cognitive=10, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=4, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 3 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-3988-h75v-hwf6`** `squizlabs/php_codesniffer` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hmqg-cxww-wqhq`** `squizlabs/php_codesniffer` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mhfv-8rc9-w38c`** `squizlabs/php_codesniffer` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `composer/installers` `1.0` (composer, `composer.json`)
@@ -229,6 +235,7 @@ Showing top 60 representative components out of 95 across 7 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — discourse/wp-discourse
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

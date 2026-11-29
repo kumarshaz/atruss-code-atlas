@@ -583,10 +583,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 85.15,
-    "overall_grade": "B",
-    "technical_debt_score": 14.85,
-    "remediation_hours": 7.71,
+    "overall_score": 73.1,
+    "overall_grade": "C",
+    "technical_debt_score": 26.9,
+    "remediation_hours": 17.73,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -597,10 +597,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 88.0,
-        "grade": "B",
+        "score": 39.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=7, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -618,10 +618,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
-        "grade": "A",
+        "score": 85.0,
+        "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=10, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=10, outdated=0, vulnerable=3, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -644,7 +644,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-jppv-gw3r-w3q8"
+      ]
     },
     {
       "name": "yard",
@@ -657,7 +659,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jfp-46x4-xgfj",
+        "GHSA-8mq4-9jjh-9xrc",
+        "GHSA-gj4p-3wh3-2rmf",
+        "GHSA-pxcc-8665-phx8",
+        "GHSA-xfhh-rx56-rxcr"
+      ]
     },
     {
       "name": "pry",
@@ -709,7 +717,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wmjf-jpjj-9f3j"
+      ]
     },
     {
       "name": "simplecov",
@@ -764,12 +774,104 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-jppv-gw3r-w3q8",
+      "package": "rake",
+      "purl": "pkg:gem/rake",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 4
+    },
+    {
+      "id": "GHSA-3jfp-46x4-xgfj",
+      "package": "yard",
+      "purl": "pkg:gem/yard",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-8mq4-9jjh-9xrc",
+      "package": "yard",
+      "purl": "pkg:gem/yard",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-gj4p-3wh3-2rmf",
+      "package": "yard",
+      "purl": "pkg:gem/yard",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-pxcc-8665-phx8",
+      "package": "yard",
+      "purl": "pkg:gem/yard",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-xfhh-rx56-rxcr",
+      "package": "yard",
+      "purl": "pkg:gem/yard",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 5
+    },
+    {
+      "id": "GHSA-wmjf-jpjj-9f3j",
+      "package": "rubocop",
+      "purl": "pkg:gem/rubocop",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Gemfile",
+      "line": 14
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "c502c201-747f-4532-ad03-5e1675050549",
+      "source": "cbd757fd-867c-42fc-a2c3-0b8bdd14c1b3",
       "source_type": "code_module",
       "target": "gempush.yml#build",
       "target_type": "ci_job",

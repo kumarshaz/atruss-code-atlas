@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 # Repository Architecture Analysis: TryGhost/docker-library-ghost
 
 ## Metadata
-- **SHA**: `a235302a801ceac861ca6944ebce03995f27d0dd`
+- **SHA**: `f53a7baff9e667f6f77fa7b5af31dd56b87f0185`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 
 ## Context
 - **Repository**: `TryGhost/docker-library-ghost`
-- **SHA**: `a235302a801ceac861ca6944ebce03995f27d0dd`
+- **SHA**: `f53a7baff9e667f6f77fa7b5af31dd56b87f0185`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/docker-library-ghost
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -78,6 +79,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -87,7 +89,7 @@ flowchart LR
         mod_6_next_bookworm["6-next/bookworm"]:::atlasCategory
         mod_6_alpine3_23["6/alpine3.23"]:::atlasCategory
         mod_6_bookworm["6/bookworm"]:::atlasCategory
-        mod_bd90a236_f18b_43f4_ae87_dab3bad56000["bd90a236-f18b-43f4-ae87-dab3bad56000"]:::atlasCategory
+        mod_809e813b_e423_4e3b_be97_fde34b99a38b["809e813b-e423-4e3b-be97-fde34b99a38b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_6_next_alpine3_23_Dockerfile["6-next/alpine3.23/Dockerfile"]:::atlasWorkflow
@@ -106,7 +108,7 @@ flowchart LR
     mod_6_bookworm -->|PACKAGED_BY| art_6_next_bookworm_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_6_bookworm_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_Dockerfile_template
-    mod_bd90a236_f18b_43f4_ae87_dab3bad56000 -->|PACKAGED_BY| art_Dockerfile_template
+    mod_809e813b_e423_4e3b_be97_fde34b99a38b -->|PACKAGED_BY| art_Dockerfile_template
 ```
 
 - `6-next/alpine3.23` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.23/Dockerfile` (container)
@@ -119,13 +121,14 @@ flowchart LR
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `6-next/bookworm/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `6/bookworm/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
-- `bd90a236-f18b-43f4-ae87-dab3bad56000` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
+- `809e813b-e423-4e3b-be97-fde34b99a38b` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/docker-library-ghost
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

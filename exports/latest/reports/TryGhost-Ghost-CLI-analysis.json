@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/Ghost-CLI",
-  "sha": "f5213960b37f3d82d15fe059d9bc94818eb2acec",
+  "sha": "00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 217,
-    "loc": 37541,
-    "sloc": 30072,
+    "loc": 37707,
+    "sloc": 30198,
     "component_count": 4,
     "avg_cyclomatic_complexity": 3.09,
     "max_cyclomatic_complexity": 25,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.84,
     "max_cognitive_complexity": 60,
-    "duplication_pct": 89.11,
+    "duplication_pct": 89.17,
     "dead_code_count": 3,
     "dead_code_symbols": [
       {
@@ -70,7 +70,7 @@
       },
       {
         "file": "extensions/nginx/index.js",
-        "loc": 353,
+        "loc": 359,
         "cyclomatic": 31,
         "cognitive": 47
       },
@@ -177,9 +177,9 @@
         "cognitive": 19
       },
       {
-        "file": "lib/commands/doctor/index.js",
-        "loc": 73,
-        "cyclomatic": 16,
+        "file": "test/e2e/migration/verify-mysql-data.js",
+        "loc": 140,
+        "cyclomatic": 22,
         "cognitive": 17
       }
     ],
@@ -621,6 +621,11 @@
       },
       {
         "source_file": "extensions/nginx/index.js",
+        "target_symbol": "migrateAtprotoDidRoute",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "extensions/nginx/index.js",
         "target_symbol": "migrateSSL",
         "confidence": 0.8
       },
@@ -678,11 +683,6 @@
         "source_file": "extensions/nginx/index.js",
         "target_symbol": "process",
         "confidence": 0.8
-      },
-      {
-        "source_file": "extensions/nginx/index.js",
-        "target_symbol": "promises",
-        "confidence": 0.5
       }
     ],
     "test_file_count": 133,
@@ -2076,14 +2076,14 @@
     "overall_score": 48.23,
     "overall_grade": "F",
     "technical_debt_score": 51.77,
-    "remediation_hours": 78.51,
+    "remediation_hours": 78.53,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 53.64,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.09, max_cc=25, duplication=89.11%, dead_code=3"
+        "details": "avg_cc=3.09, max_cc=25, duplication=89.17%, dead_code=3"
       },
       "security": {
         "name": "Security",
@@ -2125,9 +2125,9 @@
   "dependencies": [
     {
       "name": "@tryghost/zip",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/zip@4.0.3",
+      "purl": "pkg:npm/%40tryghost/zip@4.1.0",
       "manifest_file": "package.json",
       "line": 43,
       "is_direct": true,
@@ -2268,9 +2268,9 @@
     },
     {
       "name": "inquirer",
-      "version": "14.3.0",
+      "version": "14.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/inquirer@14.3.0",
+      "purl": "pkg:npm/inquirer@14.3.1",
       "manifest_file": "package.json",
       "line": 54,
       "is_direct": true,
@@ -2463,9 +2463,9 @@
     },
     {
       "name": "systeminformation",
-      "version": "5.33.19",
+      "version": "5.33.26",
       "ecosystem": "npm",
-      "purl": "pkg:npm/systeminformation@5.33.19",
+      "purl": "pkg:npm/systeminformation@5.33.26",
       "manifest_file": "package.json",
       "line": 69,
       "is_direct": true,
@@ -2554,9 +2554,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.1",
       "manifest_file": "package.json",
       "line": 78,
       "is_direct": true,
@@ -2593,9 +2593,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.77.0",
+      "version": "0.79.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.77.0",
+      "purl": "pkg:npm/oxfmt@0.79.0",
       "manifest_file": "package.json",
       "line": 81,
       "is_direct": true,
@@ -2606,9 +2606,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.92.0",
+      "version": "1.94.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.92.0",
+      "purl": "pkg:npm/oxlint@1.94.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -2658,9 +2658,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.1",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,
@@ -2766,7 +2766,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.11) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.17) exceeds policy threshold (15.0).",
       "source_component": "lib/tasks/migration-export/sqlite.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

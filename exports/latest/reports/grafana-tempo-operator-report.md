@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 # Repository Architecture Analysis: grafana/tempo-operator
 
 ## Metadata
-- **SHA**: `91735ba8e45764590161f68ab7c32a3b55233472`
+- **SHA**: `bad950f12d123ddfb25f650e78b864adf2301527`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 309
+- **files_analyzed**: 311
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 68079
+- **loc**: 69327
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 59507
-- **test_file_count**: 927
+- **sloc**: 60574
+- **test_file_count**: 928
 
 # Architecture: grafana/tempo-operator
 
 ## Context
 - **Repository**: `grafana/tempo-operator`
-- **SHA**: `91735ba8e45764590161f68ab7c32a3b55233472`
+- **SHA**: `bad950f12d123ddfb25f650e78b864adf2301527`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/tempo-operator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -52,13 +53,13 @@ graph TD;
     subgraph sg_dir_0_internal["internal (217)"]
       direction TB
       dir_0_internal["internal (217)"]:::atlasCategory
-      sub_0_0_manifests["manifests (120)"]:::atlasWorkflow
+      sub_0_0_manifests["manifests (122)"]:::atlasWorkflow
       dir_0_internal --> sub_0_0_manifests
       sub_0_1_handlers["handlers (19)"]:::atlasWorkflow
       dir_0_internal --> sub_0_1_handlers
       sub_0_2_certrotation["certrotation (17)"]:::atlasWorkflow
       dir_0_internal --> sub_0_2_certrotation
-      sub_0_more["+8 more submodules (61)"]:::atlasMore
+      sub_0_more["+8 more submodules (59)"]:::atlasMore
       dir_0_internal --> sub_0_more
     end
     repo_root --> dir_0_internal
@@ -114,6 +115,8 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 - **annotations** (`internal/manifests/monolithic/annotations.go`): module
 - **annotations_test** (`internal/manifests/manifestutils/annotations_test.go`): module
 - **auth** (`api/tempo/v1alpha1/auth.go`): module
+- **aws_partition** (`internal/manifests/manifestutils/aws_partition.go`): module
+- **aws_partition_test** (`internal/manifests/manifestutils/aws_partition_test.go`): module
 - **azure_secret** (`internal/handlers/storage/azure_secret.go`): module
 - **azure_secret_test** (`internal/handlers/storage/azure_secret_test.go`): module
 - **basedomain** (`internal/handlers/gateway/basedomain.go`): module
@@ -166,27 +169,25 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 - **configmap_test** (`internal/manifests/config/configmap_test.go`): module
 - **configmap_test** (`internal/manifests/monolithic/configmap_test.go`): module
 - **configs** (`internal/manifests/gateway/configs.go`): module
-- **configs_test** (`internal/manifests/gateway/configs_test.go`): module
-- **const** (`internal/envconfig/const.go`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (58.25/100)
 - **Technical Debt Score**: 41.75
-- **Estimated Remediation Effort**: 84.44h
+- **Estimated Remediation Effort**: 70.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=135, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=137, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=35, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=21, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=18, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 135 | **Vulnerabilities**: 0 | **Secrets**: 18
+- **Dependencies Parsed**: 137 | **Vulnerabilities**: 0 | **Secrets**: 18
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e-openshift-tls-profile/01-tls-profile-override-mono/01-install-storage.yaml:17` (`private.key: LS0t***REDACTED***`)
@@ -217,40 +218,41 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 - `github.com/grafana/grafana-operator/v5` `5.24.0` (golang, `go.mod`)
 - `github.com/imdario/mergo` `0.3.16` (golang, `go.mod`)
 - `github.com/novln/docker-parser` `1.0.0` (golang, `go.mod`)
-- `github.com/onsi/ginkgo/v2` `2.32.1` (golang, `go.mod`)
+- `github.com/onsi/ginkgo/v2` `2.34.0` (golang, `go.mod`)
 - `github.com/onsi/gomega` `1.44.0` (golang, `go.mod`)
 - `github.com/openshift/api` `0.0.0-20261002115817-f8795cdde518` (golang, `go.mod`)
-- `github.com/openshift/cloud-credential-operator` `0.0.0-20250417173756-8ff60a024ed9` (golang, `go.mod`)
-- `github.com/openshift/controller-runtime-common` `0.0.0-20261008111711-8ec0dc844066` (golang, `go.mod`)
+- `github.com/openshift/cloud-credential-operator` `0.0.0-20261106184921-fba3af8b887d` (golang, `go.mod`)
+- `github.com/openshift/controller-runtime-common` `0.0.0-20261026124434-bdfc411d93cd` (golang, `go.mod`)
 - `github.com/openshift/library-go` `0.0.0-20261001144932-192662696fc7` (golang, `go.mod`)
-- `github.com/operator-framework/api` `0.45.0` (golang, `go.mod`)
+- `github.com/operator-framework/api` `0.46.0` (golang, `go.mod`)
 - `github.com/operator-framework/operator-lib` `0.19.0` (golang, `go.mod`)
-- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.74.0` (golang, `go.mod`)
+- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.86.1` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
-- `github.com/prometheus/common` `0.72.0` (golang, `go.mod`)
+- `github.com/prometheus/common` `0.74.0` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
-- `github.com/spf13/pflag` `1.0.10` (golang, `go.mod`)
+- `github.com/spf13/pflag` `1.1.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
-- `go.opentelemetry.io/otel` `1.45.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/exporters/prometheus` `0.66.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/metric` `1.45.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/sdk/metric` `1.45.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel` `1.47.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/exporters/prometheus` `0.69.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/metric` `1.47.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/sdk/metric` `1.47.0` (golang, `go.mod`)
 - `go.uber.org/zap` `1.28.0` (golang, `go.mod`)
 - `gopkg.in/yaml.v2` `2.4.0` (golang, `go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
-- `k8s.io/api` `0.37.1` (golang, `go.mod`)
-- ... (+105 more dependencies)
+- `k8s.io/api` `0.37.2` (golang, `go.mod`)
+- ... (+107 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_17a4a6db_ffe2_4eef_8118_0cc01a7684a6["17a4a6db-ffe2-4eef-8118-0cc01a7684a6"]:::atlasCategory
+        mod_5e6dfdfd_2e93_4910_8b48_daa5c875cbb2["5e6dfdfd-2e93-4910-8b48-daa5c875cbb2"]:::atlasCategory
         mod_cmd_gather["cmd/gather"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_manifests_openshift["config/manifests/openshift"]:::atlasCategory
@@ -277,8 +279,8 @@ flowchart LR
     end
     job_e2e_yaml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
     job_e2e_yaml_upgrade_tests -->|DEPLOYS_TO| env_kubernetes
-    mod_17a4a6db_ffe2_4eef_8118_0cc01a7684a6 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
-    mod_17a4a6db_ffe2_4eef_8118_0cc01a7684a6 -->|PACKAGED_BY| art_Dockerfile
+    mod_5e6dfdfd_2e93_4910_8b48_daa5c875cbb2 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
+    mod_5e6dfdfd_2e93_4910_8b48_daa5c875cbb2 -->|PACKAGED_BY| art_Dockerfile
     mod_cmd_gather -->|PACKAGED_BY| art_cmd_gather_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_cmd_gather_Dockerfile
@@ -303,8 +305,8 @@ flowchart LR
 
 - `e2e.yaml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `e2e.yaml#upgrade-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `17a4a6db-ffe2-4eef-8118-0cc01a7684a6` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
-- `17a4a6db-ffe2-4eef-8118-0cc01a7684a6` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5e6dfdfd-2e93-4910-8b48-daa5c875cbb2` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
+- `5e6dfdfd-2e93-4910-8b48-daa5c875cbb2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmd/gather` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
@@ -331,6 +333,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/tempo-operator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -338,7 +341,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/tempo-operator (13 workflows)"]):::atlasRoot
+  pipeline_root(["grafana/tempo-operator (10 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (6 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_0_Actionlint["Actionlint (1 jobs)"]
@@ -348,6 +351,13 @@ graph TD;
       wf_0_Actionlint --> job_0_run_actionlint
     end
     pipeline_root --> wf_0_Actionlint
+    subgraph sg_wf_1_changelog["changelog (1 jobs)"]
+      direction TB
+      wf_1_changelog(["Trigger: changelog"]):::atlasWorkflow
+      job_1_changelog["changelog"]:::atlasJob
+      wf_1_changelog --> job_1_changelog
+    end
+    pipeline_root --> wf_1_changelog
     subgraph sg_wf_2_Continuous_Integration["Continuous Integration (4 jobs)"]
       direction TB
       wf_2_Continuous_Integration(["Trigger: Continuous Integration"]):::atlasWorkflow
@@ -368,68 +378,52 @@ graph TD;
       wf_3_End_to_end_tests --> job_3_upgrade_tests
     end
     pipeline_root --> wf_3_End_to_end_tests
-    subgraph sg_wf_11_Scorecard_tests["Scorecard tests (1 jobs)"]
+    subgraph sg_wf_8_Scorecard_tests["Scorecard tests (1 jobs)"]
       direction TB
-      wf_11_Scorecard_tests(["Trigger: Scorecard tests"]):::atlasWorkflow
-      job_11_scorecard_tests["scorecard-tests"]:::atlasJob
-      wf_11_Scorecard_tests --> job_11_scorecard_tests
+      wf_8_Scorecard_tests(["Trigger: Scorecard tests"]):::atlasWorkflow
+      job_8_scorecard_tests["scorecard-tests"]:::atlasJob
+      wf_8_Scorecard_tests --> job_8_scorecard_tests
     end
-    pipeline_root --> wf_11_Scorecard_tests
-    subgraph sg_wf_12_Validate_test_utils_image["Validate test utils image (1 jobs)"]
+    pipeline_root --> wf_8_Scorecard_tests
+    subgraph sg_wf_9_Validate_test_utils_image["Validate test utils image (1 jobs)"]
       direction TB
-      wf_12_Validate_test_utils_image(["Trigger: Validate test utils image"]):::atlasWorkflow
-      job_12_validate["validate"]:::atlasJob
-      wf_12_Validate_test_utils_image --> job_12_validate
+      wf_9_Validate_test_utils_image(["Trigger: Validate test utils image"]):::atlasWorkflow
+      job_9_validate["validate"]:::atlasJob
+      wf_9_Validate_test_utils_image --> job_9_validate
     end
-    pipeline_root --> wf_12_Validate_test_utils_image
+    pipeline_root --> wf_9_Validate_test_utils_image
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (6 workflows · 10 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 5 jobs)"]
     direction TB
-    subgraph sg_wf_4_Publish_to_operatorHUB["Publish to operatorHUB (2 jobs)"]
+    subgraph sg_wf_4_Publish_operator["Publish operator (1 jobs)"]
       direction TB
-      wf_4_Publish_to_operatorHUB(["Trigger: Publish to operatorHUB"]):::atlasWorkflow
-      job_4_operator_hub_prod_release["operator-hub-prod-release"]:::atlasJob
-      job_4_operator_hub_community_release["operator-hub-community-release"]:::atlasJob
-      wf_4_Publish_to_operatorHUB --> job_4_operator_hub_prod_release
-      wf_4_Publish_to_operatorHUB --> job_4_operator_hub_community_release
+      wf_4_Publish_operator(["Trigger: Publish operator"]):::atlasWorkflow
+      job_4_publish_images["publish-images"]:::atlasJob
+      wf_4_Publish_operator --> job_4_publish_images
     end
-    pipeline_root --> wf_4_Publish_to_operatorHUB
-    subgraph sg_wf_5_Prepare_the_release["Prepare the release (1 jobs)"]
+    pipeline_root --> wf_4_Publish_operator
+    subgraph sg_wf_5_Publish_test_utils_image["Publish test utils image (1 jobs)"]
       direction TB
-      wf_5_Prepare_the_release(["Trigger: Prepare the release"]):::atlasWorkflow
-      job_5_prepare_release["prepare-release"]:::atlasJob
-      wf_5_Prepare_the_release --> job_5_prepare_release
+      wf_5_Publish_test_utils_image(["Trigger: Publish test utils image"]):::atlasWorkflow
+      job_5_test_utils["test-utils"]:::atlasJob
+      wf_5_Publish_test_utils_image --> job_5_test_utils
     end
-    pipeline_root --> wf_5_Prepare_the_release
-    subgraph sg_wf_6_Publish_operator["Publish operator (1 jobs)"]
+    pipeline_root --> wf_5_Publish_test_utils_image
+    subgraph sg_wf_6_Release["Release (2 jobs)"]
       direction TB
-      wf_6_Publish_operator(["Trigger: Publish operator"]):::atlasWorkflow
+      wf_6_Release(["Trigger: Release"]):::atlasWorkflow
+      job_6_release["release"]:::atlasJob
       job_6_publish_images["publish-images"]:::atlasJob
-      wf_6_Publish_operator --> job_6_publish_images
+      wf_6_Release --> job_6_release
+      job_6_release --> job_6_publish_images
     end
-    pipeline_root --> wf_6_Publish_operator
-    subgraph sg_wf_8_Release["Release (4 jobs)"]
+    pipeline_root --> wf_6_Release
+    subgraph sg_wf_7_Reusable___Publish_Operator_Images["Reusable - Publish Operator Images (1 jobs)"]
       direction TB
-      wf_8_Release(["Trigger: Release"]):::atlasWorkflow
-      job_8_release["release"]:::atlasJob
-      job_8_publish_images["publish-images"]:::atlasJob
-      job_8_operator_hub_prod_release["operator-hub-prod-release"]:::atlasJob
-      wf_8_Release --> job_8_release
-      job_8_release --> job_8_publish_images
-      job_8_publish_images --> job_8_operator_hub_prod_release
+      wf_7_Reusable___Publish_Operator_Images(["Trigger: Reusable - Publish Operator Images"]):::atlasWorkflow
+      job_7_publish["publish"]:::atlasJob
+      wf_7_Reusable___Publish_Operator_Images --> job_7_publish
     end
-    pipeline_root --> wf_8_Release
+    pipeline_root --> wf_7_Reusable___Publish_Operator_Images
   end
-  subgraph sg_grp_2_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
-    direction TB
-    subgraph sg_wf_9_Reusable___Create_operator_hub_pull_request["Reusable - Create operator hub pull request (1 jobs)"]
-      direction TB
-      wf_9_Reusable___Create_operator_hub_pull_request(["Trigger: Reusable - Create operator hub pull request"]):::atlasWorkflow
-      job_9_create_operator_pull_request["create-operator-pull-request"]:::atlasJob
-      wf_9_Reusable___Create_operator_hub_pull_request --> job_9_create_operator_pull_request
-    end
-    pipeline_root --> wf_9_Reusable___Create_operator_hub_pull_request
-  end
-  wf_more["+3 more workflows"]:::atlasMore
-  pipeline_root --> wf_more
 ```

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/zulip-terminal
 # Repository Architecture Analysis: zulip/zulip-terminal
 
 ## Metadata
-- **SHA**: `dedc62d6b96a0302b3b084b0c60abc029e6066ae`
+- **SHA**: `da94be6c2ac3390391a1350516be9793961dbc80`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -54,6 +54,7 @@ description: Arc42 and Pipeline report for zulip/zulip-terminal
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -77,6 +78,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/zulip-terminal
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-helm
 # Repository Architecture Analysis: mattermost/mattermost-helm
 
 ## Metadata
-- **SHA**: `07025cf61b2fd7f656d08723acdba53de238454e`
+- **SHA**: `3936e8accf5036f43166f3e34541863b2774286b`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-helm
 
 ## Context
 - **Repository**: `mattermost/mattermost-helm`
-- **SHA**: `07025cf61b2fd7f656d08723acdba53de238454e`
+- **SHA**: `3936e8accf5036f43166f3e34541863b2774286b`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-helm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — mattermost/mattermost-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -204,6 +205,7 @@ Showing top 60 representative components out of 125 across 9 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -227,6 +229,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — mattermost/mattermost-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,6 +1,6 @@
 {
   "repository": "twentyhq/favicon",
-  "sha": "fb84fc14394ee60a675fa88a892b912cb4329557",
+  "sha": "e625aede7f33a0bcf894742a50c3c98617508cbc",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 43,
@@ -868,10 +868,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 83.6,
+    "overall_score": 80.62,
     "overall_grade": "B",
-    "technical_debt_score": 16.4,
-    "remediation_hours": 16.72,
+    "technical_debt_score": 19.38,
+    "remediation_hours": 19.46,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -882,10 +882,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 88.0,
-        "grade": "B",
+        "score": 74.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -903,10 +903,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 83.81,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=42, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=42, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -946,9 +946,9 @@
     },
     {
       "name": "@nestjs/common",
-      "version": "11.2.7",
+      "version": "11.2.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nestjs/common@11.2.7",
+      "purl": "pkg:npm/%40nestjs/common@11.2.10",
       "manifest_file": "package.json",
       "line": 26,
       "is_direct": true,
@@ -972,9 +972,9 @@
     },
     {
       "name": "@nestjs/core",
-      "version": "11.2.7",
+      "version": "11.2.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nestjs/core@11.2.7",
+      "purl": "pkg:npm/%40nestjs/core@11.2.10",
       "manifest_file": "package.json",
       "line": 28,
       "is_direct": true,
@@ -985,9 +985,9 @@
     },
     {
       "name": "@nestjs/platform-express",
-      "version": "11.2.7",
+      "version": "11.2.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nestjs/platform-express@11.2.7",
+      "purl": "pkg:npm/%40nestjs/platform-express@11.2.10",
       "manifest_file": "package.json",
       "line": 29,
       "is_direct": true,
@@ -1085,7 +1085,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5v7r-6r5c-r473",
+        "GHSA-j47w-4g3g-c36v"
+      ]
     },
     {
       "name": "ico-to-png",
@@ -1206,9 +1209,9 @@
     },
     {
       "name": "@nestjs/testing",
-      "version": "11.2.7",
+      "version": "11.2.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nestjs/testing@11.2.7",
+      "purl": "pkg:npm/%40nestjs/testing@11.2.10",
       "manifest_file": "package.json",
       "line": 48,
       "is_direct": true,
@@ -1465,7 +1468,34 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-5v7r-6r5c-r473",
+      "package": "file-type",
+      "purl": "pkg:npm/file-type@21",
+      "installed_version": "21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-j47w-4g3g-c36v",
+      "package": "file-type",
+      "purl": "pkg:npm/file-type@21",
+      "installed_version": "21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 36
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {

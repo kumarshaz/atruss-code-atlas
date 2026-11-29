@@ -10,6 +10,63 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
+              "id": "ATRUSS-PIPE-004",
+              "name": "HARDCODED_SECRET",
+              "shortDescription": {
+                "text": "Potential hardcoded credential detected in workflow definition."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+              }
+            },
+            {
+              "id": "ATRUSS-PIPE-009",
+              "name": "TEMPLATE_INJECTION",
+              "shortDescription": {
+                "text": "Workflow run block interpolates untrusted event context or writes to GITHUB_ENV/PATH."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+              }
+            },
+            {
+              "id": "ATRUSS-PIPE-012",
+              "name": "NO_TIMEOUT",
+              "shortDescription": {
+                "text": "Job omits timeout-minutes configuration."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-005",
               "name": "HIGH_ENTROPY_SECRET",
               "shortDescription": {
@@ -27,11 +84,618 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-2x45-7fc3-mxwq",
+              "name": "VULNERABILITY_GHSA-2x45-7fc3-mxwq",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2x45-7fc3-mxwq affecting firebase/php-jwt."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-72xp-p242-47p9",
+              "name": "VULNERABILITY_GHSA-72xp-p242-47p9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-72xp-p242-47p9 affecting symfony/routing."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-94pj-82f3-465w",
+              "name": "VULNERABILITY_GHSA-94pj-82f3-465w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-94pj-82f3-465w affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-9f46-5r25-5wfm",
+              "name": "VULNERABILITY_GHSA-9f46-5r25-5wfm",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-9f46-5r25-5wfm affecting league/flysystem."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-cxf4-7mrp-vvpr",
+              "name": "VULNERABILITY_GHSA-cxf4-7mrp-vvpr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-cxf4-7mrp-vvpr affecting league/flysystem."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-f283-ghqc-fg79",
+              "name": "VULNERABILITY_GHSA-f283-ghqc-fg79",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-f283-ghqc-fg79 affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-f7vp-7xgx-4w4r",
+              "name": "VULNERABILITY_GHSA-f7vp-7xgx-4w4r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-f7vp-7xgx-4w4r affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-h5x3-xfc9-m39h",
+              "name": "VULNERABILITY_GHSA-h5x3-xfc9-m39h",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-h5x3-xfc9-m39h affecting symfony/routing."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-h95v-h523-3mw8",
+              "name": "VULNERABILITY_GHSA-h95v-h523-3mw8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-h95v-h523-3mw8 affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-hmqg-cxww-wqhq",
+              "name": "VULNERABILITY_GHSA-hmqg-cxww-wqhq",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-hmqg-cxww-wqhq affecting squizlabs/php_codesniffer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-q97c-8qh3-fpc6",
+              "name": "VULNERABILITY_GHSA-q97c-8qh3-fpc6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-q97c-8qh3-fpc6 affecting phpseclib/phpseclib."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-r39x-jcww-82v6",
+              "name": "VULNERABILITY_GHSA-r39x-jcww-82v6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-r39x-jcww-82v6 affecting symfony/process."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-v5mv-p594-2x33",
+              "name": "VULNERABILITY_GHSA-v5mv-p594-2x33",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-v5mv-p594-2x33 affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vvj3-c3rp-c85p",
+              "name": "VULNERABILITY_GHSA-vvj3-c3rp-c85p",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vvj3-c3rp-c85p affecting phpunit/phpunit."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-wm3w-8rrp-j577",
+              "name": "VULNERABILITY_GHSA-wm3w-8rrp-j577",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wm3w-8rrp-j577 affecting guzzlehttp/guzzle."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xx3c-qf5g-hc39",
+              "name": "VULNERABILITY_GHSA-xx3c-qf5g-hc39",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xx3c-qf5g-hc39 affecting symfony/mailer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
       },
       "results": [
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'acceptance' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "endLine": 578
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'acceptance' step env 'DB_PASSWORD'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 285,
+                  "endLine": 285
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'acceptance' step env 'DB_PASSWORD'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 348,
+                  "endLine": 348
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'acceptance' step 41 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 485,
+                  "endLine": 485
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'calens' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'acceptance-api-pass' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 193,
+                  "endLine": 238
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'acceptance-cli-pass' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 239,
+                  "endLine": 268
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'js-unit' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/js-unit.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'lint-php-codestyle' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint-and-codestyle.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/lint-pr-title.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'php-unit' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/php-unit.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 159
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'php-unit' step env 'DB_PASSWORD'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/php-unit.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 108,
+                  "endLine": 108
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/stale.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "owncloud/core",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
         {
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
@@ -46,8 +710,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9,
-                  "endLine": 9
+                  "startLine": 13,
+                  "endLine": 13
                 }
               }
             }
@@ -73,8 +737,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7,
-                  "endLine": 7
+                  "startLine": 11,
+                  "endLine": 11
                 }
               }
             }
@@ -84,6 +748,578 @@
             "category": "secret",
             "repository": "owncloud/core",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-vvj3-c3rp-c85p",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vvj3-c3rp-c85p] phpunit/phpunit 9.6: Vulnerable package phpunit/phpunit"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-2x45-7fc3-mxwq",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2x45-7fc3-mxwq] firebase/php-jwt 7.0: Vulnerable package firebase/php-jwt"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "endLine": 80
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-94pj-82f3-465w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-94pj-82f3-465w] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-f283-ghqc-fg79",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f283-ghqc-fg79] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-f7vp-7xgx-4w4r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f7vp-7xgx-4w4r] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-h95v-h523-3mw8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-h95v-h523-3mw8] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-v5mv-p594-2x33",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-v5mv-p594-2x33] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-wm3w-8rrp-j577",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wm3w-8rrp-j577] guzzlehttp/guzzle 7.14: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-9f46-5r25-5wfm",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9f46-5r25-5wfm] league/flysystem 1.1: Vulnerable package league/flysystem"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "endLine": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-cxf4-7mrp-vvpr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cxf4-7mrp-vvpr] league/flysystem 1.1: Vulnerable package league/flysystem"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "endLine": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-q97c-8qh3-fpc6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q97c-8qh3-fpc6] phpseclib/phpseclib 3.0: Vulnerable package phpseclib/phpseclib"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "endLine": 95
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-xx3c-qf5g-hc39",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xx3c-qf5g-hc39] symfony/mailer 7.4: Vulnerable package symfony/mailer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 104,
+                  "endLine": 104
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-r39x-jcww-82v6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r39x-jcww-82v6] symfony/process 7.4: Vulnerable package symfony/process"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-72xp-p242-47p9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-72xp-p242-47p9] symfony/routing 7.4: Vulnerable package symfony/routing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "endLine": 106
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-h5x3-xfc9-m39h",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-h5x3-xfc9-m39h] symfony/routing 7.4: Vulnerable package symfony/routing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "endLine": 106
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-f283-ghqc-fg79",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f283-ghqc-fg79] guzzlehttp/guzzle 7.15: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-f7vp-7xgx-4w4r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f7vp-7xgx-4w4r] guzzlehttp/guzzle 7.15: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-h95v-h523-3mw8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-h95v-h523-3mw8] guzzlehttp/guzzle 7.15: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-v5mv-p594-2x33",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-v5mv-p594-2x33] guzzlehttp/guzzle 7.15: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-wm3w-8rrp-j577",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wm3w-8rrp-j577] guzzlehttp/guzzle 7.15: Vulnerable package guzzlehttp/guzzle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-vvj3-c3rp-c85p",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vvj3-c3rp-c85p] phpunit/phpunit 9.6: Vulnerable package phpunit/phpunit"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/behat/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
+          }
+        },
+        {
+          "ruleId": "GHSA-hmqg-cxww-wqhq",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-hmqg-cxww-wqhq] squizlabs/php_codesniffer 3.13: Vulnerable package squizlabs/php_codesniffer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/php_codesniffer/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/core"
           }
         }
       ]

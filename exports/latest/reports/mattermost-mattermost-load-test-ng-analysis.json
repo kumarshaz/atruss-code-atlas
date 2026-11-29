@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/mattermost-load-test-ng",
-  "sha": "8a03489640f4bf4c752ca37bd992f0e38c06411d",
+  "sha": "2fb43e59cb9edddbeda00854167026c7932e1c88",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 256,
-    "loc": 47549,
-    "sloc": 37153,
-    "component_count": 218,
+    "files_analyzed": 258,
+    "loc": 47717,
+    "sloc": 37271,
+    "component_count": 220,
     "avg_cyclomatic_complexity": 3.35,
     "max_cyclomatic_complexity": 19,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.54,
     "max_cognitive_complexity": 18,
-    "duplication_pct": 5.47,
+    "duplication_pct": 5.45,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 76,
+    "test_file_count": 78,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1781,6 +1781,12 @@
       "line": 1
     },
     {
+      "name": "drafts_delete_test",
+      "type": "module",
+      "file": "loadtest/control/simulcontroller/drafts_delete_test.go",
+      "line": 1
+    },
+    {
       "name": "periodic",
       "type": "module",
       "file": "loadtest/control/simulcontroller/periodic.go",
@@ -1898,6 +1904,12 @@
       "name": "cqueue_test",
       "type": "module",
       "file": "loadtest/store/memstore/cqueue_test.go",
+      "line": 1
+    },
+    {
+      "name": "drafts_test",
+      "type": "module",
+      "file": "loadtest/store/memstore/drafts_test.go",
       "line": 1
     },
     {
@@ -2097,24 +2109,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 79.98,
+    "overall_score": 70.62,
     "overall_grade": "C",
-    "technical_debt_score": 20.02,
-    "remediation_hours": 14.1,
+    "technical_debt_score": 29.38,
+    "remediation_hours": 335.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 84.39,
+        "score": 84.42,
         "grade": "B",
         "weight": 0.2,
-        "details": "avg_cc=3.35, max_cc=19, duplication=5.47%, dead_code=0"
+        "details": "avg_cc=3.35, max_cc=19, duplication=5.45%, dead_code=0"
       },
       "security": {
         "name": "Security",
-        "score": 44.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=2, pipeline_security_findings=1"
+        "details": "vulnerabilities=319, secrets=2, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2132,10 +2144,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 96.22,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=991, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=991, outdated=0, vulnerable=75, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2808,7 +2820,9 @@
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p498-v437-472g"
+      ]
     },
     {
       "name": "@humanwhocodes/module-importer",
@@ -3900,7 +3914,16 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-jxxr-4gwj-5jf2",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "minimatch",
@@ -3913,7 +3936,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -3978,7 +4003,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-82fw-gwwq-j7x9",
+        "GHSA-qxg6-89mg-rqv8"
+      ]
     },
     {
       "name": "@vitest/pretty-format",
@@ -4290,7 +4318,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5pm8-86m8-9m6r",
+        "GHSA-6v7q-wjvx-w8wg",
+        "GHSA-c475-qrg2-pj4r",
+        "GHSA-chqc-8p9q-pq6q",
+        "GHSA-r4jh-29pc-gfqr",
+        "GHSA-rp42-5vxx-qpwr",
+        "GHSA-rpmf-866q-6p89"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -4303,7 +4339,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "braces",
@@ -4849,7 +4893,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g7r4-m6w7-qqqr"
+      ]
     },
     {
       "name": "escape-string-regexp",
@@ -5057,7 +5103,10 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7pqw-9j4j-h8q3",
+        "GHSA-jmr9-qjv8-65gv"
+      ]
     },
     {
       "name": "fast-copy",
@@ -5070,7 +5119,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-jggr-w7fw-pc2j"
+      ]
     },
     {
       "name": "fast-decode-uri-component",
@@ -5200,7 +5251,20 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-4c8g-83qw-93j6",
+        "GHSA-7p8r-x3mc-p8w7",
+        "GHSA-f65p-4m7j-42xc",
+        "GHSA-hrr3-gc8f-f4qj",
+        "GHSA-jqff-g426-hqxp",
+        "GHSA-q3j6-qgpj-74h6",
+        "GHSA-qw65-cvwx-89v3",
+        "GHSA-v2hh-gcrm-f6hx",
+        "GHSA-v39h-62p7-jpjc",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-xhq7-xmqj-769h"
+      ]
     },
     {
       "name": "fastify",
@@ -5213,7 +5277,16 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-247c-9743-5963",
+        "GHSA-444r-cwp2-x5xf",
+        "GHSA-4mh8-r7rc-xpvc",
+        "GHSA-667r-xxjv-c9mm",
+        "GHSA-9q9j-q6p8-xq58",
+        "GHSA-hwr6-493r-vm6h",
+        "GHSA-p68q-wchp-6fh7",
+        "GHSA-w2qp-rph6-63g4"
+      ]
     },
     {
       "name": "fastify-cli",
@@ -5291,7 +5364,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-px8p-9vwx-vf98"
+      ]
     },
     {
       "name": "file-entry-cache",
@@ -5330,7 +5405,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c96f-x56v-gq3h"
+      ]
     },
     {
       "name": "find-up",
@@ -5369,7 +5446,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rf6f-7fwh-wjgh"
+      ]
     },
     {
       "name": "form-data",
@@ -5382,7 +5461,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hmw2-7cc7-3qxx"
+      ]
     },
     {
       "name": "mime-db",
@@ -5707,7 +5788,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5p2g-fcmc-qvqq",
+        "GHSA-w3rx-r6r6-pgpr"
+      ]
     },
     {
       "name": "import-fresh",
@@ -5785,7 +5869,14 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-h3mg-xc3c-68pw",
+        "GHSA-j6r3-76f7-8jcv",
+        "GHSA-mwp4-54f8-5fhr",
+        "GHSA-rpw4-54j3-4h4q",
+        "GHSA-rxp7-6hxx-x8q5",
+        "GHSA-v2v4-37r5-5v8g"
+      ]
     },
     {
       "name": "ipaddr.js",
@@ -5928,7 +6019,12 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ]
     },
     {
       "name": "json-buffer",
@@ -6292,7 +6388,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-28wg-ghj8-5hjv",
+        "GHSA-2v37-7h3g-55p8",
+        "GHSA-xwg4-73v4-xw9w"
+      ]
     },
     {
       "name": "natural-compare",
@@ -6617,7 +6717,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "pino",
@@ -6825,7 +6928,12 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6g55-p6wh-862q",
+        "GHSA-fxqj-rqcc-2cmp",
+        "GHSA-qx2v-qp2m-jg93",
+        "GHSA-r28c-9q8g-f849"
+      ]
     },
     {
       "name": "prelude-ls",
@@ -6903,7 +7011,12 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4mjr-xmp4-gh2g",
+        "GHSA-6pq8-jhm2-2vcw",
+        "GHSA-q8mj-m7cp-5q26",
+        "GHSA-x5fp-wj9c-mxmx"
+      ]
     },
     {
       "name": "queue",
@@ -7358,7 +7471,9 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68fv-2mgg-jv7q"
+      ]
     },
     {
       "name": "source-map-support",
@@ -7488,7 +7603,13 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3f7j-7jwc-fxfj",
+        "GHSA-4vjg-vx72-qq4g",
+        "GHSA-5xpp-75jx-m839",
+        "GHSA-7648-jmwf-vw7j",
+        "GHSA-hvx9-hwr7-wjj9"
+      ]
     },
     {
       "name": "thread-stream",
@@ -7566,7 +7687,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "tinyrainbow",
@@ -7774,7 +7898,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-w5hq-g745-h8pq"
+      ]
     },
     {
       "name": "vite",
@@ -7787,7 +7913,18 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4w7w-66w2-5vf9",
+        "GHSA-587h-7wmj-h5pm",
+        "GHSA-698v-4r3x-3vcv",
+        "GHSA-9jrq-w75r-8gcw",
+        "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p9ff-h696-f583",
+        "GHSA-r825-w8mm-5pxw",
+        "GHSA-rq7h-c2jc-7f22",
+        "GHSA-v2wj-q39q-566r",
+        "GHSA-v6wh-96g9-6wx3"
+      ]
     },
     {
       "name": "fdir",
@@ -7826,7 +7963,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "vitest",
@@ -7839,7 +7979,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5xrq-8626-4rwp",
+        "GHSA-82fw-gwwq-j7x9"
+      ]
     },
     {
       "name": "picomatch",
@@ -7852,7 +7995,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "walker",
@@ -7930,7 +8076,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "yaml",
@@ -7943,7 +8092,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-48c2-rrv3-qjmp"
+      ]
     },
     {
       "name": "yargs-parser",
@@ -7995,7 +8146,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@fastify/swagger",
@@ -8060,7 +8213,18 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-247c-9743-5963",
+        "GHSA-444r-cwp2-x5xf",
+        "GHSA-4mh8-r7rc-xpvc",
+        "GHSA-667r-xxjv-c9mm",
+        "GHSA-9q9j-q6p8-xq58",
+        "GHSA-hwr6-493r-vm6h",
+        "GHSA-jx2c-rxcm-jvmq",
+        "GHSA-mrq3-vjjr-p77c",
+        "GHSA-p68q-wchp-6fh7",
+        "GHSA-w2qp-rph6-63g4"
+      ]
     },
     {
       "name": "ms",
@@ -8125,7 +8289,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "@eslint/js",
@@ -8203,7 +8369,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g4f-4pwh-qvx6"
+      ]
     },
     {
       "name": "eslint",
@@ -8320,7 +8488,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5xrq-8626-4rwp",
+        "GHSA-82fw-gwwq-j7x9"
+      ]
     },
     {
       "name": "@axe-core/playwright",
@@ -8801,7 +8972,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g4f-4pwh-qvx6"
+      ]
     },
     {
       "name": "json-schema-traverse",
@@ -8879,7 +9052,9 @@
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p498-v437-472g"
+      ]
     },
     {
       "name": "@humanwhocodes/module-importer",
@@ -9451,7 +9626,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "minimatch",
@@ -9464,7 +9647,12 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-23c5-xmqv-rm74",
+        "GHSA-3ppc-4f35-3m26",
+        "GHSA-7r86-cg39-jmmj",
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -9542,7 +9730,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g4f-4pwh-qvx6"
+      ]
     },
     {
       "name": "ansi-styles",
@@ -9633,7 +9823,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5pm8-86m8-9m6r",
+        "GHSA-5rq4-664w-9x2c",
+        "GHSA-6v7q-wjvx-w8wg",
+        "GHSA-c475-qrg2-pj4r",
+        "GHSA-r4jh-29pc-gfqr",
+        "GHSA-rp42-5vxx-qpwr",
+        "GHSA-rpmf-866q-6p89"
+      ]
     },
     {
       "name": "brace-expansion",
@@ -9646,7 +9844,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3jxr-9vmj-r5cp",
+        "GHSA-6j4f-fj2g-mc7p",
+        "GHSA-f886-m6hf-6m8v",
+        "GHSA-mh99-v99m-4gvg",
+        "GHSA-q2hr-2g5m-vwhr",
+        "GHSA-qhr7-859c-m2p7",
+        "GHSA-rgw5-rvv9-x895"
+      ]
     },
     {
       "name": "braces",
@@ -9893,7 +10099,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g7r4-m6w7-qqqr"
+      ]
     },
     {
       "name": "escape-string-regexp",
@@ -9971,7 +10179,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2g4f-4pwh-qvx6"
+      ]
     },
     {
       "name": "json-schema-traverse",
@@ -10075,7 +10285,10 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7pqw-9j4j-h8q3",
+        "GHSA-jmr9-qjv8-65gv"
+      ]
     },
     {
       "name": "fast-deep-equal",
@@ -10153,7 +10366,20 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-333x-w4r6-6crp",
+        "GHSA-4c8g-83qw-93j6",
+        "GHSA-7p8r-x3mc-p8w7",
+        "GHSA-f65p-4m7j-42xc",
+        "GHSA-hrr3-gc8f-f4qj",
+        "GHSA-jqff-g426-hqxp",
+        "GHSA-q3j6-qgpj-74h6",
+        "GHSA-qw65-cvwx-89v3",
+        "GHSA-v2hh-gcrm-f6hx",
+        "GHSA-v39h-62p7-jpjc",
+        "GHSA-w74x-v6f9-j3xg",
+        "GHSA-xhq7-xmqj-769h"
+      ]
     },
     {
       "name": "fastq",
@@ -10244,7 +10470,10 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-25h7-pfq9-p65f",
+        "GHSA-rf6f-7fwh-wjgh"
+      ]
     },
     {
       "name": "fs.realpath",
@@ -10400,7 +10629,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5p2g-fcmc-qvqq",
+        "GHSA-w3rx-r6r6-pgpr"
+      ]
     },
     {
       "name": "import-fresh",
@@ -10465,7 +10697,14 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-h3mg-xc3c-68pw",
+        "GHSA-j6r3-76f7-8jcv",
+        "GHSA-mwp4-54f8-5fhr",
+        "GHSA-rpw4-54j3-4h4q",
+        "GHSA-rxp7-6hxx-x8q5",
+        "GHSA-v2v4-37r5-5v8g"
+      ]
     },
     {
       "name": "is-arrayish",
@@ -10556,7 +10795,12 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2883-xcg3-v3hh",
+        "GHSA-52cp-r559-cp3m",
+        "GHSA-5p4m-2wfm-xmqj",
+        "GHSA-h67p-54hq-rp68"
+      ]
     },
     {
       "name": "json-buffer",
@@ -10751,7 +10995,11 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-23c5-xmqv-rm74",
+        "GHSA-3ppc-4f35-3m26",
+        "GHSA-7r86-cg39-jmmj"
+      ]
     },
     {
       "name": "ms",
@@ -11011,7 +11259,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "playwright",
@@ -11323,7 +11574,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3f7j-7jwc-fxfj",
+        "GHSA-4vjg-vx72-qq4g",
+        "GHSA-5vv4-hvf7-2h46",
+        "GHSA-5xpp-75jx-m839",
+        "GHSA-7648-jmwf-vw7j",
+        "GHSA-9c88-49p5-5ggf",
+        "GHSA-hvx9-hwr7-wjj9"
+      ]
     },
     {
       "name": "tinyglobby",
@@ -11362,7 +11621,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3v7f-55p6-f55p",
+        "GHSA-c2c7-rcm5-vvqj"
+      ]
     },
     {
       "name": "to-regex-range",
@@ -11479,7 +11741,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-w5hq-g745-h8pq"
+      ]
     },
     {
       "name": "which",
@@ -11531,7 +11795,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "yaml",
@@ -11544,7 +11811,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-48c2-rrv3-qjmp"
+      ]
     },
     {
       "name": "yauzl",
@@ -11739,7 +12008,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6278"
+      ]
     },
     {
       "name": "github.com/mattermost/ldap",
@@ -11830,7 +12101,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fx95-883v-4q4h",
+        "GO-2022-0355",
+        "GO-2026-4950"
+      ]
     },
     {
       "name": "golang.org/x/crypto",
@@ -11843,7 +12118,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-5932"
+      ]
     },
     {
       "name": "gopkg.in/asn1-ber.v1",
@@ -12051,7 +12328,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2025-3642",
+        "GO-2025-3643",
+        "GO-2025-3644"
+      ]
     },
     {
       "name": "github.com/mattermost/mattermost/server/public",
@@ -12077,7 +12358,101 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-32h7-7j94-8fc2",
+        "GHSA-3487-3j7c-7gwj",
+        "GHSA-3g35-v53r-gpxc",
+        "GHSA-4ghx-8jw8-p76q",
+        "GHSA-63cv-4pc2-4fcf",
+        "GHSA-7664-hcp7-f497",
+        "GHSA-85jj-c9jr-9jhx",
+        "GHSA-9w97-9rqx-8v4j",
+        "GHSA-c37r-v8jx-7cv2",
+        "GHSA-fx48-xv6q-6gp3",
+        "GHSA-h3gq-j7p9-x3p4",
+        "GHSA-hwjf-4667-gqwx",
+        "GHSA-j4c3-3h73-74m9",
+        "GHSA-jcgv-3pfq-j4hr",
+        "GHSA-jj46-9cgh-qmfx",
+        "GHSA-jjr7-372r-cx7x",
+        "GHSA-p5pr-vm3j-jxxf",
+        "GHSA-pfw6-5rx3-xh3c",
+        "GHSA-q7rx-w656-fwmv",
+        "GHSA-r833-w756-h5p2",
+        "GHSA-rmhw-c3xr-m3xx",
+        "GHSA-vm9m-57jr-4pxh",
+        "GHSA-w88v-pjr8-cmv2",
+        "GHSA-xgxj-j98c-59rv",
+        "GHSA-xp9j-8p68-9q93",
+        "GO-2024-2444",
+        "GO-2024-2446",
+        "GO-2024-2448",
+        "GO-2024-2450",
+        "GO-2024-2541",
+        "GO-2024-2566",
+        "GO-2024-2588",
+        "GO-2024-2589",
+        "GO-2024-2590",
+        "GO-2024-2591",
+        "GO-2024-2592",
+        "GO-2024-2593",
+        "GO-2024-2594",
+        "GO-2024-2595",
+        "GO-2024-2635",
+        "GO-2024-2695",
+        "GO-2024-2696",
+        "GO-2024-2706",
+        "GO-2024-2707",
+        "GO-2024-3020",
+        "GO-2024-3022",
+        "GO-2024-3023",
+        "GO-2024-3024",
+        "GO-2024-3025",
+        "GO-2024-3028",
+        "GO-2024-3030",
+        "GO-2024-3031",
+        "GO-2024-3032",
+        "GO-2024-3089",
+        "GO-2024-3090",
+        "GO-2024-3091",
+        "GO-2024-3092",
+        "GO-2024-3093",
+        "GO-2024-3094",
+        "GO-2024-3096",
+        "GO-2024-3097",
+        "GO-2024-3334",
+        "GO-2024-3337",
+        "GO-2024-3338",
+        "GO-2024-3340",
+        "GO-2025-3534",
+        "GO-2025-3549",
+        "GO-2025-3550",
+        "GO-2025-3551",
+        "GO-2025-3552",
+        "GO-2025-3555",
+        "GO-2025-3604",
+        "GO-2025-3642",
+        "GO-2025-3643",
+        "GO-2025-3644",
+        "GO-2025-3901",
+        "GO-2025-3904",
+        "GO-2025-3910",
+        "GO-2025-3911",
+        "GO-2025-3950",
+        "GO-2025-3960",
+        "GO-2025-4029",
+        "GO-2025-4035",
+        "GO-2025-4133",
+        "GO-2025-4172",
+        "GO-2025-4247",
+        "GO-2025-4259",
+        "GO-2025-4260",
+        "GO-2026-4727",
+        "GO-2026-5404",
+        "GO-2026-5484",
+        "GO-2026-5494",
+        "GO-2026-5629"
+      ]
     },
     {
       "name": "github.com/opensearch-project/opensearch-go/v4",
@@ -13806,7 +14181,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8cj5-5rvv-wf4v",
+        "GHSA-vj76-c3g6-qr5v"
+      ]
     },
     {
       "name": "tar-stream",
@@ -13988,7 +14366,15 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5pm8-86m8-9m6r",
+        "GHSA-5rq4-664w-9x2c",
+        "GHSA-6v7q-wjvx-w8wg",
+        "GHSA-c475-qrg2-pj4r",
+        "GHSA-r4jh-29pc-gfqr",
+        "GHSA-rp42-5vxx-qpwr",
+        "GHSA-rpmf-866q-6p89"
+      ]
     },
     {
       "name": "buffer-crc32",
@@ -14209,7 +14595,10 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7pqw-9j4j-h8q3",
+        "GHSA-jmr9-qjv8-65gv"
+      ]
     },
     {
       "name": "fast-fifo",
@@ -14365,7 +14754,14 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-h3mg-xc3c-68pw",
+        "GHSA-j6r3-76f7-8jcv",
+        "GHSA-mwp4-54f8-5fhr",
+        "GHSA-rpw4-54j3-4h4q",
+        "GHSA-rxp7-6hxx-x8q5",
+        "GHSA-v2v4-37r5-5v8g"
+      ]
     },
     {
       "name": "is-fullwidth-code-point",
@@ -14703,7 +15099,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-58qx-3vcg-4xpx",
+        "GHSA-96hv-2xvq-fx4p"
+      ]
     },
     {
       "name": "require-directory",
@@ -15015,7 +15414,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
     },
     {
       "name": "puppeteer-core",
@@ -15031,7 +15432,4155 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-p498-v437-472g",
+      "package": "@humanfs/node",
+      "purl": "pkg:npm/%40humanfs/node@0.16.7",
+      "installed_version": "0.16.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 848
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-jxxr-4gwj-5jf2",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@5.0.4",
+      "installed_version": "5.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 1990
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.4",
+      "installed_version": "10.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2003
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.0.18",
+      "installed_version": "4.0.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2092
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "package": "@vitest/mocker",
+      "purl": "pkg:npm/%40vitest/mocker@4.0.18",
+      "installed_version": "4.0.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2092
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-6v7q-wjvx-w8wg",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-chqc-8p9q-pq6q",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-rp42-5vxx-qpwr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-rpmf-866q-6p89",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.2.0",
+      "installed_version": "5.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2395
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2404
+    },
+    {
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.27.3",
+      "installed_version": "0.27.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 2868
+    },
+    {
+      "id": "GHSA-7pqw-9j4j-h8q3",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3154
+    },
+    {
+      "id": "GHSA-jmr9-qjv8-65gv",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3154
+    },
+    {
+      "id": "GHSA-jggr-w7fw-pc2j",
+      "package": "fast-copy",
+      "purl": "pkg:npm/fast-copy@4.0.2",
+      "installed_version": "4.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3174
+    },
+    {
+      "id": "GHSA-333x-w4r6-6crp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-4c8g-83qw-93j6",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-7p8r-x3mc-p8w7",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-f65p-4m7j-42xc",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-hrr3-gc8f-f4qj",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-jqff-g426-hqxp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-q3j6-qgpj-74h6",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-qw65-cvwx-89v3",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-v2hh-gcrm-f6hx",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-v39h-62p7-jpjc",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-w74x-v6f9-j3xg",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-xhq7-xmqj-769h",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3273
+    },
+    {
+      "id": "GHSA-247c-9743-5963",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-444r-cwp2-x5xf",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-4mh8-r7rc-xpvc",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-667r-xxjv-c9mm",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-9q9j-q6p8-xq58",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-hwr6-493r-vm6h",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-p68q-wchp-6fh7",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-w2qp-rph6-63g4",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.8.2",
+      "installed_version": "5.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3289
+    },
+    {
+      "id": "GHSA-px8p-9vwx-vf98",
+      "package": "fflate",
+      "purl": "pkg:npm/fflate@0.8.2",
+      "installed_version": "0.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3397
+    },
+    {
+      "id": "GHSA-c96f-x56v-gq3h",
+      "package": "find-my-way",
+      "purl": "pkg:npm/find-my-way@9.5.0",
+      "installed_version": "9.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3429
+    },
+    {
+      "id": "GHSA-rf6f-7fwh-wjgh",
+      "package": "flatted",
+      "purl": "pkg:npm/flatted@3.4.1",
+      "installed_version": "3.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3474
+    },
+    {
+      "id": "GHSA-hmw2-7cc7-3qxx",
+      "package": "form-data",
+      "purl": "pkg:npm/form-data@4.0.5",
+      "installed_version": "4.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3481
+    },
+    {
+      "id": "GHSA-5p2g-fcmc-qvqq",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3819
+    },
+    {
+      "id": "GHSA-w3rx-r6r6-pgpr",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3819
+    },
+    {
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-mwp4-54f8-5fhr",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-rpw4-54j3-4h4q",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-v2v4-37r5-5v8g",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3886
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3990
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3990
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3990
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 3990
+    },
+    {
+      "id": "GHSA-28wg-ghj8-5hjv",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.11",
+      "installed_version": "3.3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4300
+    },
+    {
+      "id": "GHSA-2v37-7h3g-55p8",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.11",
+      "installed_version": "3.3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4300
+    },
+    {
+      "id": "GHSA-xwg4-73v4-xw9w",
+      "package": "nanoid",
+      "purl": "pkg:npm/nanoid@3.3.11",
+      "installed_version": "3.3.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4300
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.3.1",
+      "installed_version": "2.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4573
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.3.1",
+      "installed_version": "2.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4573
+    },
+    {
+      "id": "GHSA-6g55-p6wh-862q",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.8",
+      "installed_version": "8.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4789
+    },
+    {
+      "id": "GHSA-fxqj-rqcc-2cmp",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.8",
+      "installed_version": "8.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4789
+    },
+    {
+      "id": "GHSA-qx2v-qp2m-jg93",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.8",
+      "installed_version": "8.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4789
+    },
+    {
+      "id": "GHSA-r28c-9q8g-f849",
+      "package": "postcss",
+      "purl": "pkg:npm/postcss@8.5.8",
+      "installed_version": "8.5.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4789
+    },
+    {
+      "id": "GHSA-4mjr-xmp4-gh2g",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.0",
+      "installed_version": "6.15.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4880
+    },
+    {
+      "id": "GHSA-6pq8-jhm2-2vcw",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.0",
+      "installed_version": "6.15.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4880
+    },
+    {
+      "id": "GHSA-q8mj-m7cp-5q26",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.0",
+      "installed_version": "6.15.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4880
+    },
+    {
+      "id": "GHSA-x5fp-wj9c-mxmx",
+      "package": "qs",
+      "purl": "pkg:npm/qs@6.15.0",
+      "installed_version": "6.15.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 4880
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "package": "source-map-js",
+      "purl": "pkg:npm/source-map-js@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5364
+    },
+    {
+      "id": "GHSA-3f7j-7jwc-fxfj",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.31.4",
+      "installed_version": "5.31.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5479
+    },
+    {
+      "id": "GHSA-4vjg-vx72-qq4g",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.31.4",
+      "installed_version": "5.31.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5479
+    },
+    {
+      "id": "GHSA-5xpp-75jx-m839",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.31.4",
+      "installed_version": "5.31.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5479
+    },
+    {
+      "id": "GHSA-7648-jmwf-vw7j",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.31.4",
+      "installed_version": "5.31.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5479
+    },
+    {
+      "id": "GHSA-hvx9-hwr7-wjj9",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.31.4",
+      "installed_version": "5.31.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5479
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5569
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5569
+    },
+    {
+      "id": "GHSA-w5hq-g745-h8pq",
+      "package": "uuid",
+      "purl": "pkg:npm/uuid@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5761
+    },
+    {
+      "id": "GHSA-4w7w-66w2-5vf9",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-p9ff-h696-f583",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-v2wj-q39q-566r",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-v6wh-96g9-6wx3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5774
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5883
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5883
+    },
+    {
+      "id": "GHSA-5xrq-8626-4rwp",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@4.0.18",
+      "installed_version": "4.0.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5897
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@4.0.18",
+      "installed_version": "4.0.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5897
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5976
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 5976
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 6047
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 6047
+    },
+    {
+      "id": "GHSA-48c2-rrv3-qjmp",
+      "package": "yaml",
+      "purl": "pkg:npm/yaml@2.8.2",
+      "installed_version": "2.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browser/package-lock.json",
+      "line": 6068
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@4.3.6",
+      "installed_version": "4.3.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package-lock.json",
+      "line": 6116
+    },
+    {
+      "id": "GHSA-247c-9743-5963",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-444r-cwp2-x5xf",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-4mh8-r7rc-xpvc",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-667r-xxjv-c9mm",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-9q9j-q6p8-xq58",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-hwr6-493r-vm6h",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-jx2c-rxcm-jvmq",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-mrq3-vjjr-p77c",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-p68q-wchp-6fh7",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-w2qp-rph6-63g4",
+      "package": "fastify",
+      "purl": "pkg:npm/fastify@5.6.2",
+      "installed_version": "5.6.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 14
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@4.3.5",
+      "installed_version": "4.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 19
+    },
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "package": "ajv",
+      "purl": "pkg:npm/ajv@8.17.1",
+      "installed_version": "8.17.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-5xrq-8626-4rwp",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@4.0.17",
+      "installed_version": "4.0.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-82fw-gwwq-j7x9",
+      "package": "vitest",
+      "purl": "pkg:npm/vitest@4.0.17",
+      "installed_version": "4.0.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browser/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "package": "ajv",
+      "purl": "pkg:npm/ajv@6.12.6",
+      "installed_version": "6.12.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 612
+    },
+    {
+      "id": "GHSA-p498-v437-472g",
+      "package": "@humanfs/node",
+      "purl": "pkg:npm/%40humanfs/node@0.16.7",
+      "installed_version": "0.16.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 683
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@2.0.2",
+      "installed_version": "2.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1339
+    },
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1349
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1349
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1349
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1349
+    },
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "package": "ajv",
+      "purl": "pkg:npm/ajv@8.17.1",
+      "installed_version": "8.17.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1440
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-5rq4-664w-9x2c",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-6v7q-wjvx-w8wg",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-rp42-5vxx-qpwr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-rpmf-866q-6p89",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.1.0",
+      "installed_version": "5.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1518
+    },
+    {
+      "id": "GHSA-3jxr-9vmj-r5cp",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-f886-m6hf-6m8v",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-mh99-v99m-4gvg",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-qhr7-859c-m2p7",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-rgw5-rvv9-x895",
+      "package": "brace-expansion",
+      "purl": "pkg:npm/brace-expansion@1.1.12",
+      "installed_version": "1.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1527
+    },
+    {
+      "id": "GHSA-g7r4-m6w7-qqqr",
+      "package": "esbuild",
+      "purl": "pkg:npm/esbuild@0.27.3",
+      "installed_version": "0.27.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1745
+    },
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "package": "ajv",
+      "purl": "pkg:npm/ajv@6.12.6",
+      "installed_version": "6.12.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 1912
+    },
+    {
+      "id": "GHSA-7pqw-9j4j-h8q3",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2011
+    },
+    {
+      "id": "GHSA-jmr9-qjv8-65gv",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2011
+    },
+    {
+      "id": "GHSA-333x-w4r6-6crp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-4c8g-83qw-93j6",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-7p8r-x3mc-p8w7",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-f65p-4m7j-42xc",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-hrr3-gc8f-f4qj",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-jqff-g426-hqxp",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-q3j6-qgpj-74h6",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-qw65-cvwx-89v3",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-v2hh-gcrm-f6hx",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-v39h-62p7-jpjc",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-w74x-v6f9-j3xg",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-xhq7-xmqj-769h",
+      "package": "fast-uri",
+      "purl": "pkg:npm/fast-uri@3.1.0",
+      "installed_version": "3.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2079
+    },
+    {
+      "id": "GHSA-25h7-pfq9-p65f",
+      "package": "flatted",
+      "purl": "pkg:npm/flatted@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2169
+    },
+    {
+      "id": "GHSA-rf6f-7fwh-wjgh",
+      "package": "flatted",
+      "purl": "pkg:npm/flatted@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2169
+    },
+    {
+      "id": "GHSA-5p2g-fcmc-qvqq",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2317
+    },
+    {
+      "id": "GHSA-w3rx-r6r6-pgpr",
+      "package": "image-size",
+      "purl": "pkg:npm/image-size@1.2.1",
+      "installed_version": "1.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2317
+    },
+    {
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-mwp4-54f8-5fhr",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-rpw4-54j3-4h4q",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-v2v4-37r5-5v8g",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@10.1.0",
+      "installed_version": "10.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2375
+    },
+    {
+      "id": "GHSA-2883-xcg3-v3hh",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2432
+    },
+    {
+      "id": "GHSA-52cp-r559-cp3m",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2432
+    },
+    {
+      "id": "GHSA-5p4m-2wfm-xmqj",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2432
+    },
+    {
+      "id": "GHSA-h67p-54hq-rp68",
+      "package": "js-yaml",
+      "purl": "pkg:npm/js-yaml@4.1.1",
+      "installed_version": "4.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2432
+    },
+    {
+      "id": "GHSA-23c5-xmqv-rm74",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2579
+    },
+    {
+      "id": "GHSA-3ppc-4f35-3m26",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2579
+    },
+    {
+      "id": "GHSA-7r86-cg39-jmmj",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@3.1.2",
+      "installed_version": "3.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2579
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.3.1",
+      "installed_version": "2.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2795
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@2.3.1",
+      "installed_version": "2.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 2795
+    },
+    {
+      "id": "GHSA-3f7j-7jwc-fxfj",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-4vjg-vx72-qq4g",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-5vv4-hvf7-2h46",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-5xpp-75jx-m839",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-7648-jmwf-vw7j",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-9c88-49p5-5ggf",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-hvx9-hwr7-wjj9",
+      "package": "systeminformation",
+      "purl": "pkg:npm/systeminformation@5.30.7",
+      "installed_version": "5.30.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3107
+    },
+    {
+      "id": "GHSA-3v7f-55p6-f55p",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3168
+    },
+    {
+      "id": "GHSA-c2c7-rcm5-vvqj",
+      "package": "picomatch",
+      "purl": "pkg:npm/picomatch@4.0.3",
+      "installed_version": "4.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3168
+    },
+    {
+      "id": "GHSA-w5hq-g745-h8pq",
+      "package": "uuid",
+      "purl": "pkg:npm/uuid@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3282
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3326
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3326
+    },
+    {
+      "id": "GHSA-48c2-rrv3-qjmp",
+      "package": "yaml",
+      "purl": "pkg:npm/yaml@2.8.2",
+      "installed_version": "2.8.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "browserlib/package-lock.json",
+      "line": 3347
+    },
+    {
+      "id": "GO-2026-6278",
+      "package": "github.com/gorilla/websocket",
+      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
+      "installed_version": "1.5.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 11
+    },
+    {
+      "id": "GHSA-fx95-883v-4q4h",
+      "package": "github.com/valyala/fasthttp",
+      "purl": "pkg:golang/github.com/valyala/fasthttp@1.7.1",
+      "installed_version": "1.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2022-0355",
+      "package": "github.com/valyala/fasthttp",
+      "purl": "pkg:golang/github.com/valyala/fasthttp@1.7.1",
+      "installed_version": "1.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-4950",
+      "package": "github.com/valyala/fasthttp",
+      "purl": "pkg:golang/github.com/valyala/fasthttp@1.7.1",
+      "installed_version": "1.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-5932",
+      "package": "golang.org/x/crypto",
+      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 19
+    },
+    {
+      "id": "GO-2025-3642",
+      "package": "github.com/mattermost/mattermost-plugin-playbooks",
+      "purl": "pkg:golang/github.com/mattermost/mattermost-plugin-playbooks@1.41.1-0.20261005142514-61d434666dca",
+      "installed_version": "1.41.1-0.20261005142514-61d434666dca",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 38
+    },
+    {
+      "id": "GO-2025-3643",
+      "package": "github.com/mattermost/mattermost-plugin-playbooks",
+      "purl": "pkg:golang/github.com/mattermost/mattermost-plugin-playbooks@1.41.1-0.20261005142514-61d434666dca",
+      "installed_version": "1.41.1-0.20261005142514-61d434666dca",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 38
+    },
+    {
+      "id": "GO-2025-3644",
+      "package": "github.com/mattermost/mattermost-plugin-playbooks",
+      "purl": "pkg:golang/github.com/mattermost/mattermost-plugin-playbooks@1.41.1-0.20261005142514-61d434666dca",
+      "installed_version": "1.41.1-0.20261005142514-61d434666dca",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 38
+    },
+    {
+      "id": "GHSA-32h7-7j94-8fc2",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-3487-3j7c-7gwj",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-3g35-v53r-gpxc",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-4ghx-8jw8-p76q",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-63cv-4pc2-4fcf",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-7664-hcp7-f497",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-85jj-c9jr-9jhx",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-9w97-9rqx-8v4j",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-c37r-v8jx-7cv2",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-fx48-xv6q-6gp3",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-h3gq-j7p9-x3p4",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-hwjf-4667-gqwx",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-j4c3-3h73-74m9",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-jcgv-3pfq-j4hr",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-jj46-9cgh-qmfx",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-jjr7-372r-cx7x",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-p5pr-vm3j-jxxf",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-pfw6-5rx3-xh3c",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-q7rx-w656-fwmv",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-r833-w756-h5p2",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-rmhw-c3xr-m3xx",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-vm9m-57jr-4pxh",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-w88v-pjr8-cmv2",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-xgxj-j98c-59rv",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-xp9j-8p68-9q93",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2444",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2446",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2448",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2450",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2541",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2566",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2588",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2589",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2590",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2591",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2592",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2593",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2594",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2595",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2635",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2695",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2696",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2706",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-2707",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3020",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3022",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3023",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3024",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3025",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3028",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3030",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3031",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3032",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3089",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3090",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3091",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3092",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3093",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3094",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3096",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3097",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3334",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3337",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3338",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2024-3340",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3534",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3549",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3550",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3551",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3552",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3555",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3604",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3642",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3643",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3644",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3901",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3904",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3910",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3911",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3950",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-3960",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4029",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4035",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4133",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4172",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4247",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4259",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2025-4260",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2026-4727",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2026-5404",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2026-5484",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2026-5494",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GO-2026-5629",
+      "package": "github.com/mattermost/mattermost/server/v8",
+      "purl": "pkg:golang/github.com/mattermost/mattermost/server/v8@8.0.0-20261101083748-2b3fb21fe39e",
+      "installed_version": "8.0.0-20261101083748-2b3fb21fe39e",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 40
+    },
+    {
+      "id": "GHSA-8cj5-5rvv-wf4v",
+      "package": "tar-fs",
+      "purl": "pkg:npm/tar-fs@3.0.8",
+      "installed_version": "3.0.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 71
+    },
+    {
+      "id": "GHSA-vj76-c3g6-qr5v",
+      "package": "tar-fs",
+      "purl": "pkg:npm/tar-fs@3.0.8",
+      "installed_version": "3.0.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 71
+    },
+    {
+      "id": "GHSA-5pm8-86m8-9m6r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-5rq4-664w-9x2c",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-6v7q-wjvx-w8wg",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-c475-qrg2-pj4r",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-r4jh-29pc-gfqr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-rp42-5vxx-qpwr",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-rpmf-866q-6p89",
+      "package": "basic-ftp",
+      "purl": "pkg:npm/basic-ftp@5.0.5",
+      "installed_version": "5.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 236
+    },
+    {
+      "id": "GHSA-7pqw-9j4j-h8q3",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 422
+    },
+    {
+      "id": "GHSA-jmr9-qjv8-65gv",
+      "package": "extract-zip",
+      "purl": "pkg:npm/extract-zip@2.0.1",
+      "installed_version": "2.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 422
+    },
+    {
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-mwp4-54f8-5fhr",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-rpw4-54j3-4h4q",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-v2v4-37r5-5v8g",
+      "package": "ip-address",
+      "purl": "pkg:npm/ip-address@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 563
+    },
+    {
+      "id": "GHSA-58qx-3vcg-4xpx",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.1",
+      "installed_version": "8.18.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 839
+    },
+    {
+      "id": "GHSA-96hv-2xvq-fx4p",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.1",
+      "installed_version": "8.18.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 839
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "package": "zod",
+      "purl": "pkg:npm/zod@3.24.3",
+      "installed_version": "3.24.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "lambda/package-lock.json",
+      "line": 1103
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -15059,7 +19608,7 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "adea8e19-16be-4c29-8f7e-6935882dd429",
+      "source": "49ed5508-6a64-47ee-ad01-1c0592cbbf32",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

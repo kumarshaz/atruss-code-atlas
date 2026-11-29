@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/wrappers
 # Repository Architecture Analysis: supabase/wrappers
 
 ## Metadata
-- **SHA**: `e4397456efd345663f1386852a24275851113d9d`
+- **SHA**: `162212815d4c2e5d2043f2713d11cdd078d5e3ef`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for supabase/wrappers
 
 ## Context
 - **Repository**: `supabase/wrappers`
-- **SHA**: `e4397456efd345663f1386852a24275851113d9d`
+- **SHA**: `162212815d4c2e5d2043f2713d11cdd078d5e3ef`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/wrappers
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/wrappers
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -153,17 +154,17 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (54.43/100)
-- **Technical Debt Score**: 45.57
-- **Estimated Remediation Effort**: 50.90h
+- **Overall Grade**: `F` (53.73/100)
+- **Technical Debt Score**: 46.27
+- **Estimated Remediation Effort**: 303.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 85.95 | 0.20 | avg_cc=6.50, max_cc=13, duplication=0.03%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1126, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 95.38 | 0.15 | dependencies=1126, outdated=0, vulnerable=104, has_lockfile=True |
 | Maintainability | `C` | 78.25 | 0.15 | avg_cognitive=11.25, max_cognitive=22, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=6, pipeline_security_findings=5 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=253, secrets=6, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -190,7 +191,49 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1126 | **Vulnerabilities**: 0 | **Secrets**: 6
+- **Dependencies Parsed**: 1126 | **Vulnerabilities**: 253 | **Secrets**: 6
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2326-pfpj-vx3h`** `lexical-core` `0.7.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2f9f-gq7v-9h6m`** `thrift` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-33c7-2mpw-hg34`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-33c7-2mpw-hg34`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3p6w-gv5g-xjw9`** `mongodb` `3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3pv8-6f4r-ffg2`** `tar` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w2j-m93h-cj5j`** `quinn-proto` `0.11.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5j98-2g5x-46v6`** `hickory-resolver` `0.26.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6f2x-v7q7-m7m5`** `hickory-resolver` `0.26.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6w6g-hm98-mhgm`** `hickory-resolver` `0.26.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7gcf-g7xr-8hxj`** `serde_with` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82j2-j2ch-gfr8`** `rustls-webpki` `0.101.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-82j2-j2ch-gfr8`** `rustls-webpki` `0.103.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-897f-g5gm-fmxm`** `wasmtime` `36.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-897f-g5gm-fmxm`** `wasmtime` `36.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8c75-8mhr-p7r9`** `openssl` `0.10.74` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8ffr-xgwf-xj56`** `aws-smithy-json` `0.61.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8h2j-cgx8-6xv7`** `fastapi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8h2j-cgx8-6xv7`** `fastapi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8hxf-qr8p-62x4`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.101.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.103.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9hj8-73fh-9963`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.21.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f97h-2pfx-f59f`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f97h-2pfx-f59f`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-dynamodb` `1.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.109.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.86.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-sts` `1.89.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/catalog/bigquery.md:50` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -237,6 +280,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -389,6 +433,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/wrappers
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

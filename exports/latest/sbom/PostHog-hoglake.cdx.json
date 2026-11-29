@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f529a0a7-ed5b-4117-b876-f2d999c0607c",
+  "serialNumber": "urn:uuid:af480f46-0626-4aed-bca3-eedf44b55657",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/hoglake@91bd3373eaf9271227506f7436ff4bc3ed2f4811",
+      "bom-ref": "pkg:github/PostHog/hoglake@b51cf162c79b4db7e651a1797140f5ecd42eb940",
       "name": "PostHog/hoglake",
-      "version": "91bd3373eaf9271227506f7436ff4bc3ed2f4811"
+      "version": "b51cf162c79b4db7e651a1797140f5ecd42eb940"
     }
   },
   "components": [
@@ -28,28 +28,6 @@
       "name": "ahash",
       "version": "0.8.12",
       "purl": "pkg:cargo/ahash@0.8.12",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/aho-corasick@1.1.5",
-      "name": "aho-corasick",
-      "version": "1.1.5",
-      "purl": "pkg:cargo/aho-corasick@1.1.5",
       "scope": "optional",
       "properties": [
         {
@@ -112,32 +90,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-arith@59.3.2",
-      "name": "arrow-arith",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-arith@59.3.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/arrow-array@59.3",
+      "bom-ref": "pkg:cargo/arrow-array@60.1",
       "name": "arrow-array",
-      "version": "59.3",
-      "purl": "pkg:cargo/arrow-array@59.3",
+      "version": "60.1",
+      "purl": "pkg:cargo/arrow-array@60.1",
       "scope": "required",
       "properties": [
         {
@@ -156,10 +112,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-array@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-array@60.1.0",
       "name": "arrow-array",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-array@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-array@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -178,10 +134,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-buffer@59.3",
+      "bom-ref": "pkg:cargo/arrow-buffer@60.1",
       "name": "arrow-buffer",
-      "version": "59.3",
-      "purl": "pkg:cargo/arrow-buffer@59.3",
+      "version": "60.1",
+      "purl": "pkg:cargo/arrow-buffer@60.1",
       "scope": "required",
       "properties": [
         {
@@ -200,10 +156,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-buffer@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-buffer@60.1.0",
       "name": "arrow-buffer",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-buffer@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-buffer@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -222,10 +178,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-cast@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-cast@60.1.0",
       "name": "arrow-cast",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-cast@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-cast@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -238,16 +194,38 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-data@59.3",
+      "bom-ref": "pkg:cargo/arrow-cmp@60.1.0",
+      "name": "arrow-cmp",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-cmp@60.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "pyhoglake-variant-codec/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/arrow-data@60.1",
       "name": "arrow-data",
-      "version": "59.3",
-      "purl": "pkg:cargo/arrow-data@59.3",
+      "version": "60.1",
+      "purl": "pkg:cargo/arrow-data@60.1",
       "scope": "required",
       "properties": [
         {
@@ -266,10 +244,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-data@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-data@60.1.0",
       "name": "arrow-data",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-data@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-data@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -288,10 +266,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-ord@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-ord@60.1.0",
       "name": "arrow-ord",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-ord@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-ord@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -304,38 +282,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-row@59.3.2",
-      "name": "arrow-row",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-row@59.3.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/arrow-schema@59.3",
+      "bom-ref": "pkg:cargo/arrow-schema@60.1",
       "name": "arrow-schema",
-      "version": "59.3",
-      "purl": "pkg:cargo/arrow-schema@59.3",
+      "version": "60.1",
+      "purl": "pkg:cargo/arrow-schema@60.1",
       "scope": "required",
       "properties": [
         {
@@ -354,10 +310,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-schema@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-schema@60.1.0",
       "name": "arrow-schema",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-schema@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-schema@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -376,10 +332,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-select@59.3.2",
+      "bom-ref": "pkg:cargo/arrow-select@60.1.0",
       "name": "arrow-select",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-select@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/arrow-select@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -392,60 +348,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/arrow-string@59.3.2",
-      "name": "arrow-string",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow-string@59.3.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/arrow@59.3.2",
-      "name": "arrow",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/arrow@59.3.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/atoi@2.0.0",
+      "bom-ref": "pkg:cargo/atoi@3.1.1",
       "name": "atoi",
-      "version": "2.0.0",
-      "purl": "pkg:cargo/atoi@2.0.0",
+      "version": "3.1.1",
+      "purl": "pkg:cargo/atoi@3.1.1",
       "scope": "optional",
       "properties": [
         {
@@ -458,7 +370,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -502,7 +414,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -662,10 +574,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/comfy-table@7.2.2",
+      "bom-ref": "pkg:cargo/comfy-table@8.0.1",
       "name": "comfy-table",
-      "version": "7.2.2",
-      "purl": "pkg:cargo/comfy-table@7.2.2",
+      "version": "8.0.1",
+      "purl": "pkg:cargo/comfy-table@8.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -1162,7 +1074,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1184,7 +1096,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1206,7 +1118,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1228,7 +1140,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1250,7 +1162,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1272,7 +1184,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -1564,10 +1476,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/parquet-variant@59.3",
+      "bom-ref": "pkg:cargo/parquet-variant@60.1",
       "name": "parquet-variant",
-      "version": "59.3",
-      "purl": "pkg:cargo/parquet-variant@59.3",
+      "version": "60.1",
+      "purl": "pkg:cargo/parquet-variant@60.1",
       "scope": "required",
       "properties": [
         {
@@ -1586,10 +1498,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/parquet-variant@59.3.2",
+      "bom-ref": "pkg:cargo/parquet-variant@60.1.0",
       "name": "parquet-variant",
-      "version": "59.3.2",
-      "purl": "pkg:cargo/parquet-variant@59.3.2",
+      "version": "60.1.0",
+      "purl": "pkg:cargo/parquet-variant@60.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1805,10 +1717,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3-arrow@0.20.0",
+      "bom-ref": "pkg:cargo/pyo3-arrow@0.21.0",
       "name": "pyo3-arrow",
-      "version": "0.20.0",
-      "purl": "pkg:cargo/pyo3-arrow@0.20.0",
+      "version": "0.21.0",
+      "purl": "pkg:cargo/pyo3-arrow@0.21.0",
       "scope": "required",
       "properties": [
         {
@@ -2025,72 +1937,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/regex-automata@0.4.18",
-      "name": "regex-automata",
-      "version": "0.4.18",
-      "purl": "pkg:cargo/regex-automata@0.4.18",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/regex-syntax@0.8.11",
-      "name": "regex-syntax",
-      "version": "0.8.11",
-      "purl": "pkg:cargo/regex-syntax@0.8.11",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/regex@1.13.1",
-      "name": "regex",
-      "version": "1.13.1",
-      "purl": "pkg:cargo/regex@1.13.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/rustc-hash@2.1.3",
       "name": "rustc-hash",
       "version": "2.1.3",
@@ -2151,7 +1997,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "pyhoglake-variant-codec/Cargo.lock,pyhoglake-variant-codec/fuzz/Cargo.lock"
+          "value": "pyhoglake-variant-codec/Cargo.lock"
         }
       ]
     },
@@ -2993,10 +2839,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0",
       "name": "com.fasterxml.jackson.core:jackson-databind",
-      "version": "2.22.4",
-      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
+      "version": "2.23.0",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0",
       "scope": "required",
       "properties": [
         {
@@ -3015,10 +2861,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.4",
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0",
       "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
-      "version": "2.22.4",
-      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.4",
+      "version": "2.23.0",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0",
       "scope": "required",
       "properties": [
         {
@@ -3037,10 +2883,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.22.4",
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.23.0",
       "name": "com.fasterxml.jackson.module:jackson-module-kotlin",
-      "version": "2.22.4",
-      "purl": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.22.4",
+      "version": "2.23.0",
+      "purl": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.23.0",
       "scope": "required",
       "properties": [
         {
@@ -3103,10 +2949,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.4",
+      "bom-ref": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.7",
       "name": "io.github.oshai:kotlin-logging-jvm",
-      "version": "8.0.4",
-      "purl": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.4",
+      "version": "8.0.7",
+      "purl": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.7",
       "scope": "required",
       "properties": [
         {
@@ -3125,10 +2971,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/io.kotest/kotest-property@6.2.6",
+      "bom-ref": "pkg:maven/io.kotest/kotest-property@6.2.7",
       "name": "io.kotest:kotest-property",
-      "version": "6.2.6",
-      "purl": "pkg:maven/io.kotest/kotest-property@6.2.6",
+      "version": "6.2.7",
+      "purl": "pkg:maven/io.kotest/kotest-property@6.2.7",
       "scope": "required",
       "properties": [
         {
@@ -3455,10 +3301,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.1",
+      "bom-ref": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.2",
       "name": "org.apache.parquet:parquet-hadoop",
-      "version": "1.18.1",
-      "purl": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.1",
+      "version": "1.18.2",
+      "purl": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.2",
       "scope": "required",
       "properties": [
         {
@@ -3521,10 +3367,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.flywaydb/flyway-core@13.12.1",
+      "bom-ref": "pkg:maven/org.flywaydb/flyway-core@13.12.2",
       "name": "org.flywaydb:flyway-core",
-      "version": "13.12.1",
-      "purl": "pkg:maven/org.flywaydb/flyway-core@13.12.1",
+      "version": "13.12.2",
+      "purl": "pkg:maven/org.flywaydb/flyway-core@13.12.2",
       "scope": "required",
       "properties": [
         {
@@ -3543,10 +3389,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.1",
+      "bom-ref": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.2",
       "name": "org.flywaydb:flyway-database-postgresql",
-      "version": "13.12.1",
-      "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.1",
+      "version": "13.12.2",
+      "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.2",
       "scope": "required",
       "properties": [
         {
@@ -3850,10 +3696,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/software.amazon.awssdk/s3@2.57.10",
+      "bom-ref": "pkg:maven/software.amazon.awssdk/s3@2.59.1",
       "name": "software.amazon.awssdk:s3",
-      "version": "2.57.10",
-      "purl": "pkg:maven/software.amazon.awssdk/s3@2.57.10",
+      "version": "2.59.1",
+      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.1",
       "scope": "required",
       "properties": [
         {
@@ -3872,10 +3718,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/software.amazon.awssdk/sts@2.57.10",
+      "bom-ref": "pkg:maven/software.amazon.awssdk/sts@2.59.1",
       "name": "software.amazon.awssdk:sts",
-      "version": "2.57.10",
-      "purl": "pkg:maven/software.amazon.awssdk/sts@2.57.10",
+      "version": "2.59.1",
+      "purl": "pkg:maven/software.amazon.awssdk/sts@2.59.1",
       "scope": "required",
       "properties": [
         {
@@ -3898,64 +3744,6 @@
       "name": "@adobe/css-tools",
       "version": "4.5.0",
       "purl": "pkg:npm/%40adobe/css-tools@4.5.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40asamuzakjp/css-color@7.1.4",
-      "name": "@asamuzakjp/css-color",
-      "version": "7.1.4",
-      "purl": "pkg:npm/%40asamuzakjp/css-color@7.1.4",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40asamuzakjp/dom-selector@10.0.3",
-      "name": "@asamuzakjp/dom-selector",
-      "version": "10.0.3",
-      "purl": "pkg:npm/%40asamuzakjp/dom-selector@10.0.3",
       "scope": "optional",
       "licenses": [
         {
@@ -4043,209 +3831,6 @@
       "name": "@babel/runtime",
       "version": "7.29.7",
       "purl": "pkg:npm/%40babel/runtime@7.29.7",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40bramus/specificity@2.4.2",
-      "name": "@bramus/specificity",
-      "version": "2.4.2",
-      "purl": "pkg:npm/%40bramus/specificity@2.4.2",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/color-helpers@6.1.2",
-      "name": "@csstools/color-helpers",
-      "version": "6.1.2",
-      "purl": "pkg:npm/%40csstools/color-helpers@6.1.2",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT-0"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/css-calc@3.4.3",
-      "name": "@csstools/css-calc",
-      "version": "3.4.3",
-      "purl": "pkg:npm/%40csstools/css-calc@3.4.3",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/css-color-parser@4.2.6",
-      "name": "@csstools/css-color-parser",
-      "version": "4.2.6",
-      "purl": "pkg:npm/%40csstools/css-color-parser@4.2.6",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/css-parser-algorithms@4.0.2",
-      "name": "@csstools/css-parser-algorithms",
-      "version": "4.0.2",
-      "purl": "pkg:npm/%40csstools/css-parser-algorithms@4.0.2",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/css-syntax-patches-for-csstree@1.1.15",
-      "name": "@csstools/css-syntax-patches-for-csstree",
-      "version": "1.1.15",
-      "purl": "pkg:npm/%40csstools/css-syntax-patches-for-csstree@1.1.15",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT-0"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40csstools/css-tokenizer@4.0.2",
-      "name": "@csstools/css-tokenizer",
-      "version": "4.0.2",
-      "purl": "pkg:npm/%40csstools/css-tokenizer@4.0.2",
       "scope": "optional",
       "licenses": [
         {
@@ -4387,10 +3972,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40oxc-project/types@0.155.0",
+      "bom-ref": "pkg:npm/%40oxc-project/types@0.156.0",
       "name": "@oxc-project/types",
-      "version": "0.155.0",
-      "purl": "pkg:npm/%40oxc-project/types@0.155.0",
+      "version": "0.156.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.156.0",
       "scope": "optional",
       "licenses": [
         {
@@ -4416,10 +4001,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.18",
       "name": "@rolldown/binding-android-arm-eabi",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4445,10 +4030,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.18",
       "name": "@rolldown/binding-android-arm64",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4474,10 +4059,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.18",
       "name": "@rolldown/binding-darwin-arm64",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4503,10 +4088,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.18",
       "name": "@rolldown/binding-darwin-x64",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4532,10 +4117,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.18",
       "name": "@rolldown/binding-freebsd-x64",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4561,10 +4146,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.18",
       "name": "@rolldown/binding-linux-arm-gnueabihf",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4590,10 +4175,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.18",
       "name": "@rolldown/binding-linux-arm64-gnu",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4619,10 +4204,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.18",
       "name": "@rolldown/binding-linux-arm64-musl",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4648,10 +4233,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.18",
       "name": "@rolldown/binding-linux-ppc64-gnu",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4677,10 +4262,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.18",
       "name": "@rolldown/binding-linux-s390x-gnu",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4706,10 +4291,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.18",
       "name": "@rolldown/binding-linux-x64-gnu",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4735,10 +4320,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.18",
       "name": "@rolldown/binding-linux-x64-musl",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4764,10 +4349,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.18",
       "name": "@rolldown/binding-openharmony-arm64",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4793,10 +4378,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.18",
       "name": "@rolldown/binding-win32-arm64-msvc",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4822,10 +4407,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.15",
+      "bom-ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.18",
       "name": "@rolldown/binding-win32-x64-msvc",
-      "version": "1.2.15",
-      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -4880,10 +4465,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40tanstack/query-core@5.105.3",
+      "bom-ref": "pkg:npm/%40tanstack/query-core@5.107.1",
       "name": "@tanstack/query-core",
-      "version": "5.105.3",
-      "purl": "pkg:npm/%40tanstack/query-core@5.105.3",
+      "version": "5.107.1",
+      "purl": "pkg:npm/%40tanstack/query-core@5.107.1",
       "scope": "optional",
       "licenses": [
         {
@@ -4909,10 +4494,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40tanstack/react-query@5.105.3",
+      "bom-ref": "pkg:npm/%40tanstack/react-query@5.107.1",
       "name": "@tanstack/react-query",
-      "version": "5.105.3",
-      "purl": "pkg:npm/%40tanstack/react-query@5.105.3",
+      "version": "5.107.1",
+      "purl": "pkg:npm/%40tanstack/react-query@5.107.1",
       "scope": "required",
       "licenses": [
         {
@@ -5025,10 +4610,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40testing-library/user-event@14.6.8",
+      "bom-ref": "pkg:npm/%40testing-library/user-event@14.6.10",
       "name": "@testing-library/user-event",
-      "version": "14.6.8",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.8",
+      "version": "14.6.10",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.10",
       "scope": "required",
       "licenses": [
         {
@@ -5837,10 +5422,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitejs/plugin-react@6.2.1",
+      "bom-ref": "pkg:npm/%40vitejs/plugin-react@6.3.0",
       "name": "@vitejs/plugin-react",
-      "version": "6.2.1",
-      "purl": "pkg:npm/%40vitejs/plugin-react@6.2.1",
+      "version": "6.3.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.0",
       "scope": "required",
       "licenses": [
         {
@@ -6040,10 +5625,39 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/bidi-js@1.1.0",
-      "name": "bidi-js",
-      "version": "1.1.0",
-      "purl": "pkg:npm/bidi-js@1.1.0",
+      "bom-ref": "pkg:npm/bcp-47-match@2.0.3",
+      "name": "bcp-47-match",
+      "version": "2.0.3",
+      "purl": "pkg:npm/bcp-47-match@2.0.3",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "webui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/bcp-47@2.1.2",
+      "name": "bcp-47",
+      "version": "2.1.2",
+      "purl": "pkg:npm/bcp-47@2.1.2",
       "scope": "optional",
       "licenses": [
         {
@@ -6102,35 +5716,6 @@
       "name": "cookie",
       "version": "1.1.1",
       "purl": "pkg:npm/cookie@1.1.1",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/css-tree@3.2.1",
-      "name": "css-tree",
-      "version": "3.2.1",
-      "purl": "pkg:npm/css-tree@3.2.1",
       "scope": "optional",
       "licenses": [
         {
@@ -6388,10 +5973,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/entities@8.1.0",
+      "bom-ref": "pkg:npm/entities@9.0.0",
       "name": "entities",
-      "version": "8.1.0",
-      "purl": "pkg:npm/entities@8.1.0",
+      "version": "9.0.0",
+      "purl": "pkg:npm/entities@9.0.0",
       "scope": "optional",
       "licenses": [
         {
@@ -6620,6 +6205,93 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/is-alphabetical@2.0.1",
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-alphabetical@2.0.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "webui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/is-alphanumerical@2.0.1",
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-alphanumerical@2.0.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "webui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/is-decimal@2.0.1",
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-decimal@2.0.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "webui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/is-potential-custom-element-name@1.0.1",
       "name": "is-potential-custom-element-name",
       "version": "1.0.1",
@@ -6678,10 +6350,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/jsdom@30.1.3",
+      "bom-ref": "pkg:npm/jsdom@31.0.1",
       "name": "jsdom",
-      "version": "30.1.3",
-      "purl": "pkg:npm/jsdom@30.1.3",
+      "version": "31.0.1",
+      "purl": "pkg:npm/jsdom@31.0.1",
       "scope": "required",
       "licenses": [
         {
@@ -7142,35 +6814,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/mdn-data@2.27.1",
-      "name": "mdn-data",
-      "version": "2.27.1",
-      "purl": "pkg:npm/mdn-data@2.27.1",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "CC0-1.0"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/min-indent@1.0.1",
       "name": "min-indent",
       "version": "1.0.1",
@@ -7258,10 +6901,39 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/parse5@8.0.1",
+      "bom-ref": "pkg:npm/parse5-parser-stream@8.1.1",
+      "name": "parse5-parser-stream",
+      "version": "8.1.1",
+      "purl": "pkg:npm/parse5-parser-stream@8.1.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "webui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/parse5@8.1.1",
       "name": "parse5",
-      "version": "8.0.1",
-      "purl": "pkg:npm/parse5@8.0.1",
+      "version": "8.1.1",
+      "purl": "pkg:npm/parse5@8.1.1",
       "scope": "optional",
       "licenses": [
         {
@@ -7345,10 +7017,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/postcss@8.5.31",
+      "bom-ref": "pkg:npm/postcss@8.5.32",
       "name": "postcss",
-      "version": "8.5.31",
-      "purl": "pkg:npm/postcss@8.5.31",
+      "version": "8.5.32",
+      "purl": "pkg:npm/postcss@8.5.32",
       "scope": "optional",
       "licenses": [
         {
@@ -7606,39 +7278,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/require-from-string@2.0.2",
-      "name": "require-from-string",
-      "version": "2.0.2",
-      "purl": "pkg:npm/require-from-string@2.0.2",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/rolldown@1.2.15",
+      "bom-ref": "pkg:npm/rolldown@1.2.18",
       "name": "rolldown",
-      "version": "1.2.15",
-      "purl": "pkg:npm/rolldown@1.2.15",
+      "version": "1.2.18",
+      "purl": "pkg:npm/rolldown@1.2.18",
       "scope": "optional",
       "licenses": [
         {
@@ -8157,10 +7800,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vite@8.3.5",
+      "bom-ref": "pkg:npm/vite@8.3.8",
       "name": "vite",
-      "version": "8.3.5",
-      "purl": "pkg:npm/vite@8.3.5",
+      "version": "8.3.8",
+      "purl": "pkg:npm/vite@8.3.8",
       "scope": "required",
       "licenses": [
         {
@@ -8302,10 +7945,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/whatwg-url@17.2.0",
+      "bom-ref": "pkg:npm/whatwg-url@17.3.0",
       "name": "whatwg-url",
-      "version": "17.2.0",
-      "purl": "pkg:npm/whatwg-url@17.2.0",
+      "version": "17.3.0",
+      "purl": "pkg:npm/whatwg-url@17.3.0",
       "scope": "optional",
       "licenses": [
         {
@@ -8462,10 +8105,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/boto3@1.43.119",
+      "bom-ref": "pkg:pypi/boto3@1.44.3",
       "name": "boto3",
-      "version": "1.43.119",
-      "purl": "pkg:pypi/boto3@1.43.119",
+      "version": "1.44.3",
+      "purl": "pkg:pypi/boto3@1.44.3",
       "scope": "required",
       "properties": [
         {
@@ -8484,10 +8127,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/botocore@1.43.123",
+      "bom-ref": "pkg:pypi/botocore@1.44.8",
       "name": "botocore",
-      "version": "1.43.123",
-      "purl": "pkg:pypi/botocore@1.43.123",
+      "version": "1.44.8",
+      "purl": "pkg:pypi/botocore@1.44.8",
       "scope": "optional",
       "properties": [
         {
@@ -8588,7 +8231,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "millrace/pyproject.toml,uv.lock"
+          "value": "millrace/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/confluent-kafka@2.16.1",
+      "name": "confluent-kafka",
+      "version": "2.16.1",
+      "purl": "pkg:pypi/confluent-kafka@2.16.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
         }
       ]
     },
@@ -8660,10 +8325,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/faker@40.43.0",
+      "bom-ref": "pkg:pypi/faker@40.54.0",
       "name": "faker",
-      "version": "40.43.0",
-      "purl": "pkg:pypi/faker@40.43.0",
+      "version": "40.54.0",
+      "purl": "pkg:pypi/faker@40.54.0",
       "scope": "optional",
       "properties": [
         {
@@ -8704,10 +8369,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/hedgerow@1.4.11.dev0",
+      "bom-ref": "pkg:pypi/hedgerow@1.4.12",
       "name": "hedgerow",
-      "version": "1.4.11.dev0",
-      "purl": "pkg:pypi/hedgerow@1.4.11.dev0",
+      "version": "1.4.12",
+      "purl": "pkg:pypi/hedgerow@1.4.12",
       "scope": "optional",
       "properties": [
         {
@@ -8852,7 +8517,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "millrace/pyproject.toml,uv.lock"
+          "value": "millrace/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/hypothesis@6.170.15",
+      "name": "hypothesis",
+      "version": "6.170.15",
+      "purl": "pkg:pypi/hypothesis@6.170.15",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
         }
       ]
     },
@@ -9078,10 +8765,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/mutmut@3.8.0",
+      "bom-ref": "pkg:pypi/mutmut@3.8.1",
       "name": "mutmut",
-      "version": "3.8.0",
-      "purl": "pkg:pypi/mutmut@3.8.0",
+      "version": "3.8.1",
+      "purl": "pkg:pypi/mutmut@3.8.1",
       "scope": "required",
       "properties": [
         {
@@ -9138,7 +8825,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "millrace/pyproject.toml,pyhoglake/pyproject.toml,uv.lock"
+          "value": "millrace/pyproject.toml,pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mypy@2.4.1",
+      "name": "mypy",
+      "version": "2.4.1",
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
         }
       ]
     },
@@ -9320,10 +9029,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/psycopg-binary@3.3.6",
+      "bom-ref": "pkg:pypi/psycopg-binary@3.3.9",
       "name": "psycopg-binary",
-      "version": "3.3.6",
-      "purl": "pkg:pypi/psycopg-binary@3.3.6",
+      "version": "3.3.9",
+      "purl": "pkg:pypi/psycopg-binary@3.3.9",
       "scope": "optional",
       "properties": [
         {
@@ -9342,10 +9051,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/psycopg@3.3.6",
+      "bom-ref": "pkg:pypi/psycopg@3.3.9",
       "name": "psycopg",
-      "version": "3.3.6",
-      "purl": "pkg:pypi/psycopg@3.3.6",
+      "version": "3.3.9",
+      "purl": "pkg:pypi/psycopg@3.3.9",
       "scope": "required",
       "properties": [
         {
@@ -9364,10 +9073,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pyarrow@26.0.0",
+      "bom-ref": "pkg:pypi/pyarrow@26.0.1",
       "name": "pyarrow",
-      "version": "26.0.0",
-      "purl": "pkg:pypi/pyarrow@26.0.0",
+      "version": "26.0.1",
+      "purl": "pkg:pypi/pyarrow@26.0.1",
       "scope": "required",
       "properties": [
         {
@@ -9429,10 +9138,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pyhoglake-variant-codec@0.1.0",
+      "bom-ref": "pkg:pypi/pyhoglake-variant-codec@0.1.1",
       "name": "pyhoglake-variant-codec",
-      "version": "0.1.0",
-      "purl": "pkg:pypi/pyhoglake-variant-codec@0.1.0",
+      "version": "0.1.1",
+      "purl": "pkg:pypi/pyhoglake-variant-codec@0.1.1",
       "scope": "required",
       "properties": [
         {
@@ -9451,10 +9160,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pyhoglake@1.4.11.dev0",
+      "bom-ref": "pkg:pypi/pyhoglake@1.4.12",
       "name": "pyhoglake",
-      "version": "1.4.11.dev0",
-      "purl": "pkg:pypi/pyhoglake@1.4.11.dev0",
+      "version": "1.4.12",
+      "purl": "pkg:pypi/pyhoglake@1.4.12",
       "scope": "optional",
       "properties": [
         {
@@ -9539,10 +9248,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
       "name": "pytest",
-      "version": "9.1.1",
-      "purl": "pkg:pypi/pytest@9.1.1",
+      "version": "9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -9687,16 +9396,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "millrace/pyproject.toml,pyhoglake/pyproject.toml"
+          "value": "pyhoglake/pyproject.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/ruff@0.17.3",
+      "bom-ref": "pkg:pypi/ruff@0.17.5",
       "name": "ruff",
-      "version": "0.17.3",
-      "purl": "pkg:pypi/ruff@0.17.3",
+      "version": "0.17.5",
+      "purl": "pkg:pypi/ruff@0.17.5",
       "scope": "required",
       "properties": [
         {
@@ -9709,7 +9418,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "bench/pyproject.toml,hedgerow/pyproject.toml,uv.lock"
+          "value": "bench/pyproject.toml,hedgerow/pyproject.toml,millrace/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -9802,10 +9511,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/slatedb@0.17.0",
+      "bom-ref": "pkg:pypi/slatedb@0.18.1",
       "name": "slatedb",
-      "version": "0.17.0",
-      "purl": "pkg:pypi/slatedb@0.17.0",
+      "version": "0.18.1",
+      "purl": "pkg:pypi/slatedb@0.18.1",
       "scope": "optional",
       "properties": [
         {
@@ -9979,28 +9688,28 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/hoglake@91bd3373eaf9271227506f7436ff4bc3ed2f4811",
+      "ref": "pkg:github/PostHog/hoglake@b51cf162c79b4db7e651a1797140f5ecd42eb940",
       "dependsOn": [
-        "pkg:cargo/arrow-array@59.3",
-        "pkg:cargo/arrow-buffer@59.3",
-        "pkg:cargo/arrow-data@59.3",
-        "pkg:cargo/arrow-schema@59.3",
+        "pkg:cargo/arrow-array@60.1",
+        "pkg:cargo/arrow-buffer@60.1",
+        "pkg:cargo/arrow-data@60.1",
+        "pkg:cargo/arrow-schema@60.1",
         "pkg:cargo/chrono@0.4.45",
         "pkg:cargo/libfuzzer-sys@0.4.13",
-        "pkg:cargo/parquet-variant@59.3",
+        "pkg:cargo/parquet-variant@60.1",
         "pkg:cargo/pyhoglake-variant-codec",
-        "pkg:cargo/pyo3-arrow@0.20.0",
+        "pkg:cargo/pyo3-arrow@0.21.0",
         "pkg:cargo/pyo3@0.30.1",
         "pkg:cargo/serde_json@1",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.6",
         "pkg:maven/com.code-intelligence/jazzer-junit@0.30.0",
-        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
-        "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.4",
-        "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.22.4",
+        "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0",
+        "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0",
+        "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.23.0",
         "pkg:maven/com.zaxxer/HikariCP@7.1.0",
         "pkg:maven/dev.hardwood/hardwood-core@1.1.0.Beta3",
-        "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.4",
-        "pkg:maven/io.kotest/kotest-property@6.2.6",
+        "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.7",
+        "pkg:maven/io.kotest/kotest-property@6.2.7",
         "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.1",
         "pkg:maven/io.ktor/ktor-serialization-jackson@3.6.1",
         "pkg:maven/io.ktor/ktor-server-call-logging@3.6.1",
@@ -10015,11 +9724,11 @@
         "pkg:maven/net.logstash.logback/logstash-logback-encoder@8.1",
         "pkg:maven/org.apache.hadoop/hadoop-client-api@3.5.0",
         "pkg:maven/org.apache.hadoop/hadoop-client-runtime@3.5.0",
-        "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.1",
+        "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.2",
         "pkg:maven/org.assertj/assertj-core@3.27.7",
         "pkg:maven/org.awaitility/awaitility@4.3.0",
-        "pkg:maven/org.flywaydb/flyway-core@13.12.1",
-        "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.1",
+        "pkg:maven/org.flywaydb/flyway-core@13.12.2",
+        "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.2",
         "pkg:maven/org.jdbi/jdbi3-core@3.55.0",
         "pkg:maven/org.jdbi/jdbi3-kotlin@3.55.0",
         "pkg:maven/org.jdbi/jdbi3-postgres@3.55.0",
@@ -10033,54 +9742,50 @@
         "pkg:maven/org.testcontainers/postgresql@1.21.4",
         "pkg:maven/org.testcontainers/testcontainers@1.21.4",
         "pkg:maven/org.testcontainers/trino@1.21.4",
-        "pkg:maven/software.amazon.awssdk/s3@2.57.10",
-        "pkg:maven/software.amazon.awssdk/sts@2.57.10",
-        "pkg:npm/%40tanstack/react-query@5.105.3",
+        "pkg:maven/software.amazon.awssdk/s3@2.59.1",
+        "pkg:maven/software.amazon.awssdk/sts@2.59.1",
+        "pkg:npm/%40tanstack/react-query@5.107.1",
         "pkg:npm/%40testing-library/jest-dom@7.0.1",
         "pkg:npm/%40testing-library/react@16.3.3",
-        "pkg:npm/%40testing-library/user-event@14.6.8",
+        "pkg:npm/%40testing-library/user-event@14.6.10",
         "pkg:npm/%40types/node@26.6.6",
         "pkg:npm/%40types/react-dom@19.3.0",
         "pkg:npm/%40types/react@19.3.0",
-        "pkg:npm/%40vitejs/plugin-react@6.2.1",
-        "pkg:npm/jsdom@30.1.3",
+        "pkg:npm/%40vitejs/plugin-react@6.3.0",
+        "pkg:npm/jsdom@31.0.1",
         "pkg:npm/react-dom@19.3.1",
         "pkg:npm/react-router-dom@7.18.5",
         "pkg:npm/react@19.3.1",
         "pkg:npm/typescript@7.0.2",
         "pkg:npm/uplot@1.6.32",
-        "pkg:npm/vite@8.3.5",
+        "pkg:npm/vite@8.3.8",
         "pkg:npm/vitest@5.1.0",
-        "pkg:pypi/boto3@1.43.119",
+        "pkg:pypi/boto3@1.44.3",
         "pkg:pypi/confluent-kafka@2.16.0",
         "pkg:pypi/duckdb@1.5.6",
         "pkg:pypi/faker@30.0",
         "pkg:pypi/httpx@0.27",
         "pkg:pypi/hypothesis@6.170.1",
         "pkg:pypi/hypothesis@6.170.12",
-        "pkg:pypi/mutmut@3.8.0",
+        "pkg:pypi/mutmut@3.8.1",
         "pkg:pypi/mypy@2.4.0",
         "pkg:pypi/numpy@1.26",
         "pkg:pypi/prometheus-client@0.20",
-        "pkg:pypi/psycopg@3.3.6",
-        "pkg:pypi/pyarrow@26.0.0",
+        "pkg:pypi/psycopg@3.3.9",
+        "pkg:pypi/pyarrow@26.0.1",
         "pkg:pypi/pyhoglake",
-        "pkg:pypi/pyhoglake-variant-codec@0.1.0",
+        "pkg:pypi/pyhoglake-variant-codec@0.1.1",
         "pkg:pypi/pytest-httpx@0.30",
         "pkg:pypi/pytest@8.0",
         "pkg:pypi/pyyaml@6.0",
         "pkg:pypi/ruff@0.16.10",
-        "pkg:pypi/ruff@0.17.3",
+        "pkg:pypi/ruff@0.17.5",
         "pkg:pypi/slatedb",
         "pkg:pypi/thrift@0.22.0"
       ]
     },
     {
       "ref": "pkg:cargo/ahash@0.8.12",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/aho-corasick@1.1.5",
       "dependsOn": []
     },
     {
@@ -10092,67 +9797,55 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-arith@59.3.2",
+      "ref": "pkg:cargo/arrow-array@60.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-array@59.3",
+      "ref": "pkg:cargo/arrow-array@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-array@59.3.2",
+      "ref": "pkg:cargo/arrow-buffer@60.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-buffer@59.3",
+      "ref": "pkg:cargo/arrow-buffer@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-buffer@59.3.2",
+      "ref": "pkg:cargo/arrow-cast@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-cast@59.3.2",
+      "ref": "pkg:cargo/arrow-cmp@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-data@59.3",
+      "ref": "pkg:cargo/arrow-data@60.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-data@59.3.2",
+      "ref": "pkg:cargo/arrow-data@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-ord@59.3.2",
+      "ref": "pkg:cargo/arrow-ord@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-row@59.3.2",
+      "ref": "pkg:cargo/arrow-schema@60.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-schema@59.3",
+      "ref": "pkg:cargo/arrow-schema@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-schema@59.3.2",
+      "ref": "pkg:cargo/arrow-select@60.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/arrow-select@59.3.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/arrow-string@59.3.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/arrow@59.3.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/atoi@2.0.0",
+      "ref": "pkg:cargo/atoi@3.1.1",
       "dependsOn": []
     },
     {
@@ -10192,7 +9885,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/comfy-table@7.2.2",
+      "ref": "pkg:cargo/comfy-table@8.0.1",
       "dependsOn": []
     },
     {
@@ -10356,11 +10049,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/parquet-variant@59.3",
+      "ref": "pkg:cargo/parquet-variant@60.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/parquet-variant@59.3.2",
+      "ref": "pkg:cargo/parquet-variant@60.1.0",
       "dependsOn": []
     },
     {
@@ -10400,7 +10093,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3-arrow@0.20.0",
+      "ref": "pkg:cargo/pyo3-arrow@0.21.0",
       "dependsOn": []
     },
     {
@@ -10437,18 +10130,6 @@
     },
     {
       "ref": "pkg:cargo/rawpointer@0.2.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/regex-automata@0.4.18",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/regex-syntax@0.8.11",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/regex@1.13.1",
       "dependsOn": []
     },
     {
@@ -10616,15 +10297,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4",
+      "ref": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.4",
+      "ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.22.4",
+      "ref": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.23.0",
       "dependsOn": []
     },
     {
@@ -10636,11 +10317,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.4",
+      "ref": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.kotest/kotest-property@6.2.6",
+      "ref": "pkg:maven/io.kotest/kotest-property@6.2.7",
       "dependsOn": []
     },
     {
@@ -10700,7 +10381,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.1",
+      "ref": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.2",
       "dependsOn": []
     },
     {
@@ -10712,11 +10393,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.flywaydb/flyway-core@13.12.1",
+      "ref": "pkg:maven/org.flywaydb/flyway-core@13.12.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.1",
+      "ref": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.2",
       "dependsOn": []
     },
     {
@@ -10772,23 +10453,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/software.amazon.awssdk/s3@2.57.10",
+      "ref": "pkg:maven/software.amazon.awssdk/s3@2.59.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/software.amazon.awssdk/sts@2.57.10",
+      "ref": "pkg:maven/software.amazon.awssdk/sts@2.59.1",
       "dependsOn": []
     },
     {
       "ref": "pkg:npm/%40adobe/css-tools@4.5.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40asamuzakjp/css-color@7.1.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40asamuzakjp/dom-selector@10.0.3",
       "dependsOn": []
     },
     {
@@ -10801,34 +10474,6 @@
     },
     {
       "ref": "pkg:npm/%40babel/runtime@7.29.7",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40bramus/specificity@2.4.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/color-helpers@6.1.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/css-calc@3.4.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/css-color-parser@4.2.6",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/css-parser-algorithms@4.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/css-syntax-patches-for-csstree@1.1.15",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40csstools/css-tokenizer@4.0.2",
       "dependsOn": []
     },
     {
@@ -10848,67 +10493,67 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40oxc-project/types@0.155.0",
+      "ref": "pkg:npm/%40oxc-project/types@0.156.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-android-arm64@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.18",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.15",
+      "ref": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.18",
       "dependsOn": []
     },
     {
@@ -10916,11 +10561,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40tanstack/query-core@5.105.3",
+      "ref": "pkg:npm/%40tanstack/query-core@5.107.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40tanstack/react-query@5.105.3",
+      "ref": "pkg:npm/%40tanstack/react-query@5.107.1",
       "dependsOn": []
     },
     {
@@ -10936,7 +10581,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40testing-library/user-event@14.6.8",
+      "ref": "pkg:npm/%40testing-library/user-event@14.6.10",
       "dependsOn": []
     },
     {
@@ -11048,7 +10693,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitejs/plugin-react@6.2.1",
+      "ref": "pkg:npm/%40vitejs/plugin-react@6.3.0",
       "dependsOn": []
     },
     {
@@ -11076,7 +10721,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/bidi-js@1.1.0",
+      "ref": "pkg:npm/bcp-47-match@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/bcp-47@2.1.2",
       "dependsOn": []
     },
     {
@@ -11085,10 +10734,6 @@
     },
     {
       "ref": "pkg:npm/cookie@1.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/css-tree@3.2.1",
       "dependsOn": []
     },
     {
@@ -11124,7 +10769,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/entities@8.1.0",
+      "ref": "pkg:npm/entities@9.0.0",
       "dependsOn": []
     },
     {
@@ -11156,6 +10801,18 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/is-alphabetical@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/is-alphanumerical@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/is-decimal@2.0.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/is-potential-custom-element-name@1.0.1",
       "dependsOn": []
     },
@@ -11164,7 +10821,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/jsdom@30.1.3",
+      "ref": "pkg:npm/jsdom@31.0.1",
       "dependsOn": []
     },
     {
@@ -11228,10 +10885,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/mdn-data@2.27.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/min-indent@1.0.1",
       "dependsOn": []
     },
@@ -11244,7 +10897,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/parse5@8.0.1",
+      "ref": "pkg:npm/parse5-parser-stream@8.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/parse5@8.1.1",
       "dependsOn": []
     },
     {
@@ -11256,7 +10913,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/postcss@8.5.31",
+      "ref": "pkg:npm/postcss@8.5.32",
       "dependsOn": []
     },
     {
@@ -11292,11 +10949,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/require-from-string@2.0.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/rolldown@1.2.15",
+      "ref": "pkg:npm/rolldown@1.2.18",
       "dependsOn": []
     },
     {
@@ -11368,7 +11021,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vite@8.3.5",
+      "ref": "pkg:npm/vite@8.3.8",
       "dependsOn": []
     },
     {
@@ -11388,7 +11041,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/whatwg-url@17.2.0",
+      "ref": "pkg:npm/whatwg-url@17.3.0",
       "dependsOn": []
     },
     {
@@ -11412,11 +11065,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/boto3@1.43.119",
+      "ref": "pkg:pypi/boto3@1.44.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/botocore@1.43.123",
+      "ref": "pkg:pypi/botocore@1.44.8",
       "dependsOn": []
     },
     {
@@ -11436,6 +11089,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/confluent-kafka@2.16.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/coverage@7.16.2",
       "dependsOn": []
     },
@@ -11448,7 +11105,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/faker@40.43.0",
+      "ref": "pkg:pypi/faker@40.54.0",
       "dependsOn": []
     },
     {
@@ -11456,7 +11113,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/hedgerow@1.4.11.dev0",
+      "ref": "pkg:pypi/hedgerow@1.4.12",
       "dependsOn": []
     },
     {
@@ -11481,6 +11138,10 @@
     },
     {
       "ref": "pkg:pypi/hypothesis@6.170.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/hypothesis@6.170.15",
       "dependsOn": []
     },
     {
@@ -11524,7 +11185,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/mutmut@3.8.0",
+      "ref": "pkg:pypi/mutmut@3.8.1",
       "dependsOn": []
     },
     {
@@ -11533,6 +11194,10 @@
     },
     {
       "ref": "pkg:pypi/mypy@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy@2.4.1",
       "dependsOn": []
     },
     {
@@ -11568,15 +11233,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/psycopg-binary@3.3.6",
+      "ref": "pkg:pypi/psycopg-binary@3.3.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/psycopg@3.3.6",
+      "ref": "pkg:pypi/psycopg@3.3.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pyarrow@26.0.0",
+      "ref": "pkg:pypi/pyarrow@26.0.1",
       "dependsOn": []
     },
     {
@@ -11588,11 +11253,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pyhoglake-variant-codec@0.1.0",
+      "ref": "pkg:pypi/pyhoglake-variant-codec@0.1.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pyhoglake@1.4.11.dev0",
+      "ref": "pkg:pypi/pyhoglake@1.4.12",
       "dependsOn": []
     },
     {
@@ -11608,7 +11273,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pytest@9.1.1",
+      "ref": "pkg:pypi/pytest@9.2.0",
       "dependsOn": []
     },
     {
@@ -11636,7 +11301,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/ruff@0.17.3",
+      "ref": "pkg:pypi/ruff@0.17.5",
       "dependsOn": []
     },
     {
@@ -11656,7 +11321,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/slatedb@0.17.0",
+      "ref": "pkg:pypi/slatedb@0.18.1",
       "dependsOn": []
     },
     {
@@ -11688,5 +11353,336 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-6pjx-3pjc-mrj8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6pjx-3pjc-mrj8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6w46-j5rx-g56g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pytest@8.0",
+          "versions": [
+            {
+              "version": "8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bench/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8wv5-x4w7-5gww",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8wv5-x4w7-5gww"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hwrj-9rr4-24xh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hwrj-9rr4-24xh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-1845",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-1845"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pytest@8.0",
+          "versions": [
+            {
+              "version": "8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "bench/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-3925",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-3925"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-3926",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-3926"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-3927",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-3927"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/thrift@0.22.0",
+          "versions": [
+            {
+              "version": "0.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono@0.4.45",
+          "versions": [
+            {
+              "version": "0.4.45",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake-variant-codec/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0555",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0555"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono-tz@0.10.4",
+          "versions": [
+            {
+              "version": "0.10.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyhoglake-variant-codec/Cargo.lock"
+        }
+      ]
+    }
+  ]
 }

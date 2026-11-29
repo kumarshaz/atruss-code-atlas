@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for pocketbase/pocketbase
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — pocketbase/pocketbase
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -148,17 +149,17 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.11/100)
-- **Technical Debt Score**: 53.89
-- **Estimated Remediation Effort**: 828.96h
+- **Overall Grade**: `F` (45.66/100)
+- **Technical Debt Score**: 54.34
+- **Estimated Remediation Effort**: 850.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.08 | 0.20 | avg_cc=3.73, max_cc=220, duplication=17.46%, dead_code=128 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=99, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 96.97 | 0.15 | dependencies=99, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `F` | 36.31 | 0.15 | avg_cognitive=5.23, max_cognitive=1760, fitness_violations=3, oversized_files=7 |
 | Pipeline Health | `D` | 65.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=379, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=379, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -169,7 +170,30 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 99 | **Vulnerabilities**: 0 | **Secrets**: 379
+- **Dependencies Parsed**: 99 | **Vulnerabilities**: 21 | **Secrets**: 379
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-q7pp-wcgr-pffx`** `github.com/disintegration/imaging` `1.6.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-v2wj-q39q-566r`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-v6wh-96g9-6wx3`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-vfpm-58rq-9qcg`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `apis/backup_test.go:41` (`"Authorization": "eyJh***REDACTED***",`)
@@ -250,6 +274,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -270,6 +295,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — pocketbase/pocketbase
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,18 +1,18 @@
 {
   "repository": "grafana/traces-drilldown",
-  "sha": "54a8a1e0011d30d6cecc40b1a9c6017b105b5efe",
+  "sha": "e0506565b8fe10b4e27dff8887bbd8bb7e51bd1f",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 219,
-    "loc": 29437,
-    "sloc": 24522,
+    "loc": 29469,
+    "sloc": 24548,
     "component_count": 54,
-    "avg_cyclomatic_complexity": 2.92,
+    "avg_cyclomatic_complexity": 2.93,
     "max_cyclomatic_complexity": 63,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.6,
     "max_cognitive_complexity": 102,
-    "duplication_pct": 76.24,
+    "duplication_pct": 76.25,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -858,8 +858,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'cd' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[LOW] NO_TIMEOUT: Job 'cd' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'cd' performs deployment without upstream test gates ('needs:' block is empty)."
       ],
       "anti_patterns": [
         {
@@ -872,17 +871,6 @@
           "start_line": 25,
           "end_line": 46,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'cd' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/cd.yml",
-          "start_line": 25,
-          "end_line": 46,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -962,8 +950,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'ci' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[LOW] NO_TIMEOUT: Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'ci' performs deployment without upstream test gates ('needs:' block is empty)."
       ],
       "anti_patterns": [
         {
@@ -976,17 +963,6 @@
           "start_line": 12,
           "end_line": 43,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 12,
-          "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [
@@ -1412,22 +1388,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'verify-i18n' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'verify-i18n' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/i18n-verify.yml",
-          "start_line": 13,
-          "end_line": 14,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/i18n-verify.yml",
@@ -2220,24 +2182,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 56.45,
+    "overall_score": 51.11,
     "overall_grade": "F",
-    "technical_debt_score": 43.55,
-    "remediation_hours": 54.89,
+    "technical_debt_score": 48.89,
+    "remediation_hours": 58.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 48.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.92, max_cc=63, duplication=76.24%, dead_code=1"
+        "details": "avg_cc=2.93, max_cc=63, duplication=76.25%, dead_code=1"
       },
       "security": {
         "name": "Security",
-        "score": 88.0,
-        "grade": "B",
+        "score": 60.0,
+        "grade": "D",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2255,17 +2217,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.73,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1287, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=1287, outdated=0, vulnerable=7, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 0.0,
+        "score": 2.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=13, operational_antipatterns=13, parallel_branches=False"
+        "details": "workflows=13, operational_antipatterns=10, parallel_branches=False"
       }
     }
   },
@@ -12616,7 +12578,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6jcc-5g8w-32mx"
+      ]
     },
     {
       "name": "i18next",
@@ -14696,7 +14660,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minimatch",
@@ -16243,7 +16209,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-337j-9hxr-rhxg",
+        "GHSA-wrjc-x8rr-h8h6"
+      ]
     },
     {
       "name": "react-select",
@@ -19002,7 +18971,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-6jcc-5g8w-32mx",
+      "package": "i18next",
+      "purl": "pkg:npm/i18next@19.9.2",
+      "installed_version": "19.9.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3523
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4178
+    },
+    {
+      "id": "GHSA-337j-9hxr-rhxg",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@6.30.6",
+      "installed_version": "6.30.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4740
+    },
+    {
+      "id": "GHSA-wrjc-x8rr-h8h6",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@6.30.6",
+      "installed_version": "6.30.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4740
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -19022,7 +19044,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (76.24) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (76.25) exceeds policy threshold (15.0).",
       "source_component": "src/utils/lezer-traceql-parser.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -19081,13 +19103,6 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "c23dc9ab-5e4c-4234-b7ca-5d39a9c02b2d",
-      "source_type": "code_module",
-      "target": ".config/docker-compose-base.yaml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "devenv",
       "source_type": "code_module",
       "target": "devenv/docker-compose.e2e.yaml",
@@ -19098,6 +19113,13 @@
       "source": "devenv",
       "source_type": "code_module",
       "target": "devenv/docker-compose.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "f94a9341-f33b-4a21-8b38-f10fe3d1d1ca",
+      "source_type": "code_module",
+      "target": ".config/docker-compose-base.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     }

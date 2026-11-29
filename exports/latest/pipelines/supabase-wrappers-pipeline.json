@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "wrappers",
-  "sha": "e4397456efd345663f1386852a24275851113d9d",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "162212815d4c2e5d2043f2713d11cdd078d5e3ef",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "coverage.yml",
@@ -300,17 +300,6 @@
           "start_line": 207,
           "end_line": 207,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-to-crates-io' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 20,
-          "end_line": 26,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",

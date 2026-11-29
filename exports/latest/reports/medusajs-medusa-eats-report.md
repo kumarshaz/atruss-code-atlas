@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for medusajs/medusa-eats
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — medusajs/medusa-eats
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -138,17 +139,17 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.05/100)
-- **Technical Debt Score**: 26.95
-- **Estimated Remediation Effort**: 25.48h
+- **Overall Grade**: `F` (52.24/100)
+- **Technical Debt Score**: 47.76
+- **Estimated Remediation Effort**: 102.68h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 71.00 | 0.20 | avg_cc=2.12, max_cc=13, duplication=83.69%, dead_code=2 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=65, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `C` | 79.62 | 0.15 | dependencies=65, outdated=0, vulnerable=7, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.29, max_cognitive=17, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=72, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -157,7 +158,49 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 65 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 65 | **Vulnerabilities**: 72 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g8h-86w9-wvmq`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3h52-269p-cp9r`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3x4c-7xq6-9pq8`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4342-x723-ch2f`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4633-3j49-mh5q`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4c39-4ccg-62r3`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5j59-xgg2-r9c4`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68g3-v927-f742`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7gfc-8cq8-jh5f`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7m27-7ghc-44w9`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-89xv-2m56-2m9x`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8h8q-6873-q5fj`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-93m4-6634-74q7`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-955p-x3mx-jcvp`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9cwx-2883-4wfx`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9g9p-9gw9-jx7f`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c27g-q93r-2cwf`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c4j6-fc7j-m34r`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cfw5-68c4-ffqp`** `@mikro-orm/knex` `5.9.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f82v-jwr5-mffw`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f88m-g3jw-g9cj`** `sharp` `0.33.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ffhc-5mcf-pf4q`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `5.2.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g5qg-72qw-gw5v`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@dotlottie/react-player` `1.6.19` (npm, `frontend/package.json`)
@@ -197,6 +240,7 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — medusajs/medusa-eats
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

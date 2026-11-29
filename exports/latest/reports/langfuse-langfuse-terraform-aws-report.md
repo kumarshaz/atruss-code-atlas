@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-terraform-aws
 # Repository Architecture Analysis: langfuse/langfuse-terraform-aws
 
 ## Metadata
-- **SHA**: `e8fce4ec41a1889739df19cd8fad0c2e7c20d6c4`
+- **SHA**: `482e48aa3358569f275212aac2ae395e13d49ca7`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-terraform-aws
 
 ## Context
 - **Repository**: `langfuse/langfuse-terraform-aws`
-- **SHA**: `e8fce4ec41a1889739df19cd8fad0c2e7c20d6c4`
+- **SHA**: `482e48aa3358569f275212aac2ae395e13d49ca7`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Terraform / IaC
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-terraform-aws
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — langfuse/langfuse-terraform-aws
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -143,6 +144,7 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -168,6 +170,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — langfuse/langfuse-terraform-aws
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

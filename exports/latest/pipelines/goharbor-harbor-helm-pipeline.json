@@ -1,8 +1,8 @@
 {
   "org": "goharbor",
   "repository": "harbor-helm",
-  "sha": "ed46e35fc022100d90c9fd743e72ddc8b5b82de4",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "0076d1a389226e226aa57bd01b3bd9ffc8d6ba8f",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "housekeeping-stale-issues-prs.yaml",
@@ -80,7 +80,7 @@
           "id": "integration-test",
           "name": "integration-test",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -119,6 +119,17 @@
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'integration-test' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/integration.yaml",
+          "start_line": 37,
+          "end_line": 42,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
           "severity": "HIGH",
@@ -137,7 +148,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration.yaml",
           "start_line": 8,
-          "end_line": 78,
+          "end_line": 86,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

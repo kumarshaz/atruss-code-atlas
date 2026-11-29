@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1bc8c3a9-1a36-4278-9656-ba080527a55f",
+  "serialNumber": "urn:uuid:79849d15-f722-410f-b77d-589b658d69b4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/sentry-symfony@8b63bb688c6023cac2bf9ceb3f837ae9bb20cb25",
+      "bom-ref": "pkg:github/getsentry/sentry-symfony@df9ace9c927411fde8f0008a216dd65a113a128d",
       "name": "getsentry/sentry-symfony",
-      "version": "8b63bb688c6023cac2bf9ceb3f837ae9bb20cb25"
+      "version": "df9ace9c927411fde8f0008a216dd65a113a128d"
     }
   },
   "components": [
@@ -265,10 +265,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/sentry/sentry@4.35.0",
+      "bom-ref": "pkg:composer/sentry/sentry@4.38.0",
       "name": "sentry/sentry",
-      "version": "4.35.0",
-      "purl": "pkg:composer/sentry/sentry@4.35.0",
+      "version": "4.38.0",
+      "purl": "pkg:composer/sentry/sentry@4.38.0",
       "scope": "required",
       "properties": [
         {
@@ -772,11 +772,11 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/sentry-symfony@8b63bb688c6023cac2bf9ceb3f837ae9bb20cb25",
+      "ref": "pkg:github/getsentry/sentry-symfony@df9ace9c927411fde8f0008a216dd65a113a128d",
       "dependsOn": [
         "pkg:composer/guzzlehttp/psr7",
         "pkg:composer/jean85/pretty-package-versions@1.5",
-        "pkg:composer/sentry/sentry@4.35.0",
+        "pkg:composer/sentry/sentry@4.38.0",
         "pkg:composer/symfony/cache-contracts@1.1",
         "pkg:composer/symfony/config@4.4.20",
         "pkg:composer/symfony/console@4.4.20",
@@ -833,7 +833,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/sentry/sentry@4.35.0",
+      "ref": "pkg:composer/sentry/sentry@4.38.0",
       "dependsOn": []
     },
     {
@@ -925,5 +925,597 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2v3c-qxhr-7vpv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2v3c-qxhr-7vpv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/yaml@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-34xg-wgjx-8xph",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-34xg-wgjx-8xph"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4qpc-3hr4-r2p4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4qpc-3hr4-r2p4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/yaml@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pv8-ppvj-4h68",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5pv8-ppvj-4h68"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/security-core@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6h46-9jf5-q59x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6h46-9jf5-q59x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/security-http@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6qh9-h6wf-jgqc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6qh9-h6wf-jgqc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/cache@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9c3x-r3wp-mgxm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9c3x-r3wp-mgxm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/http-client@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9frc-8383-795m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9frc-8383-795m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/yaml@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c2p3-7m5p-cv8x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c2p3-7m5p-cv8x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/yaml@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c2w2-prh8-qm98",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c2w2-prh8-qm98"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h7vf-5wrv-9fhv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h7vf-5wrv-9fhv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/http-kernel@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hq7v-mx3g-29hw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hq7v-mx3g-29hw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ph86-p8f6-f9r2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ph86-p8f6-f9r2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/security-http@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q7rv-6hp3-vh96",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q7rv-6hp3-vh96"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qq5c-677p-737q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qq5c-677p-737q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/process@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r39x-jcww-82v6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r39x-jcww-82v6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/process@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vm85-hxw5-5432",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vm85-hxw5-5432"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wxmh-65f7-jcvw",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wxmh-65f7-jcvw"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/guzzlehttp/psr7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x6g4-fwcc-jj8w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x6g4-fwcc-jj8w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/dom-crawler@4.4.20",
+          "versions": [
+            {
+              "version": "4.4.20",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
+        }
+      ]
+    }
+  ]
 }

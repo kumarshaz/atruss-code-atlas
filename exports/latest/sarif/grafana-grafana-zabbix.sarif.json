@@ -29,6 +29,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-003",
+              "name": "NO_ARTIFACT_HANDOFF",
+              "shortDescription": {
+                "text": "Multi-job build and deploy workflow lacks artifact handoff."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -46,38 +65,91 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-337j-9hxr-rhxg",
+              "name": "VULNERABILITY_GHSA-337j-9hxr-rhxg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-337j-9hxr-rhxg affecting react-router."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5pm8-86m8-9m6r",
+              "name": "VULNERABILITY_GHSA-5pm8-86m8-9m6r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5pm8-86m8-9m6r affecting basic-ftp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6jcc-5g8w-32mx",
+              "name": "VULNERABILITY_GHSA-6jcc-5g8w-32mx",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6jcc-5g8w-32mx affecting i18next."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-r4jh-29pc-gfqr",
+              "name": "VULNERABILITY_GHSA-r4jh-29pc-gfqr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-r4jh-29pc-gfqr affecting basic-ftp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-wrjc-x8rr-h8h6",
+              "name": "VULNERABILITY_GHSA-wrjc-x8rr-h8h6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wrjc-x8rr-h8h6 affecting react-router."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
       },
       "results": [
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'add-to-project' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/add-to-project.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 15
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/grafana-zabbix",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
         {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
@@ -93,7 +165,7 @@
                 },
                 "region": {
                   "startLine": 20,
-                  "endLine": 97
+                  "endLine": 101
                 }
               }
             }
@@ -133,21 +205,48 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
           "message": {
-            "text": "CRITICAL: Job 'cd' performs deployment without upstream test gates ('needs:' block is empty)."
+            "text": "Job 'check-title' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/publish.yaml",
+                  "uri": ".github/workflows/pr-title.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 38
+                  "startLine": 19,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/grafana-zabbix",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "endLine": 45
                 }
               }
             }
@@ -160,84 +259,57 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
           "message": {
-            "text": "Job 'cd' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "CRITICAL: Job 'cicd' performs deployment without upstream test gates ('needs:' block is empty)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/publish.yaml",
+                  "uri": ".github/workflows/push.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 38
+                  "startLine": 32,
+                  "endLine": 44
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "CRITICAL",
             "category": "pipeline",
             "repository": "grafana/grafana-zabbix",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-003",
+          "level": "warning",
           "message": {
-            "text": "Job 'ci' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/push.yaml",
+                  "uri": ".github/workflows/push.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10,
-                  "endLine": 21
+                  "startLine": 32,
+                  "endLine": 44
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "grafana/grafana-zabbix",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/stale.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 9,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/grafana-zabbix",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
           }
         },
         {
@@ -292,6 +364,188 @@
             "category": "pipeline",
             "repository": "grafana/grafana-zabbix",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GHSA-6jcc-5g8w-32mx",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6jcc-5g8w-32mx] i18next 23.16.8: Vulnerable package i18next"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4255,
+                  "endLine": 4255
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-5pm8-86m8-9m6r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5pm8-86m8-9m6r] basic-ftp 6.2.1: Vulnerable package basic-ftp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7057,
+                  "endLine": 7057
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-r4jh-29pc-gfqr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r4jh-29pc-gfqr] basic-ftp 6.2.1: Vulnerable package basic-ftp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7057,
+                  "endLine": 7057
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-6jcc-5g8w-32mx",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6jcc-5g8w-32mx] i18next 25.10.10: Vulnerable package i18next"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10228,
+                  "endLine": 10228
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-6jcc-5g8w-32mx",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6jcc-5g8w-32mx] i18next 19.9.2: Vulnerable package i18next"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10277,
+                  "endLine": 10277
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-337j-9hxr-rhxg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-337j-9hxr-rhxg] react-router 6.30.6: Vulnerable package react-router"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14459,
+                  "endLine": 14459
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-wrjc-x8rr-h8h6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wrjc-x8rr-h8h6] react-router 6.30.6: Vulnerable package react-router"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14459,
+                  "endLine": 14459
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
           }
         }
       ]

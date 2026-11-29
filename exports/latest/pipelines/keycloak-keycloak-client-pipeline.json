@@ -1,8 +1,8 @@
 {
   "org": "keycloak",
   "repository": "keycloak-client",
-  "sha": "332a5deae89555d4d8adc1a7108def58fb405e65",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "4e8dc2a47cbf9151830c080c9ee07f2dc13fe8d2",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -88,17 +88,6 @@
           "start_line": 2,
           "end_line": 16,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'client-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 36,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -435,7 +424,7 @@
     {
       "id": "schedule-sync-nightly.yml",
       "path": ".github/workflows/schedule-sync-nightly.yml",
-      "name": "Keycloak client sync nightly",
+      "name": "Keycloak client sync nightly (main)",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -515,17 +504,6 @@
           "start_line": 3,
           "end_line": 6,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'client-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/schedule-sync-nightly.yml",
-          "start_line": 42,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 # Repository Architecture Analysis: bitwarden/helm-charts
 
 ## Metadata
-- **SHA**: `948dd179794ae669bb7ee0460dd50803d617bd62`
+- **SHA**: `9140e03fdde101f42c080ff70ee05731e5247e98`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 9797
+- **loc**: 9802
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8609
+- **sloc**: 8614
 - **test_file_count**: 23
 
 # Architecture: bitwarden/helm-charts
 
 ## Context
 - **Repository**: `bitwarden/helm-charts`
-- **SHA**: `948dd179794ae669bb7ee0460dd50803d617bd62`
+- **SHA**: `9140e03fdde101f42c080ff70ee05731e5247e98`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — bitwarden/helm-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -149,14 +150,14 @@ Showing top 60 representative components out of 65 across 2 module group(s):
 
 - **Overall Grade**: `F` (59.00/100)
 - **Technical Debt Score**: 41.00
-- **Estimated Remediation Effort**: 71.75h
+- **Estimated Remediation Effort**: 65.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=39, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=27, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -164,6 +165,7 @@ Showing top 60 representative components out of 65 across 2 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -235,6 +237,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — bitwarden/helm-charts
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

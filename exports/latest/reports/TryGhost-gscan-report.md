@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 # Repository Architecture Analysis: TryGhost/gscan
 
 ## Metadata
-- **SHA**: `afc49bb4b35fb9a6ce39d74b593a8f0075a5d478`
+- **SHA**: `0effa7cfa902cc5f31345e9379a1a20fc8e026fe`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 
 ## Context
 - **Repository**: `TryGhost/gscan`
-- **SHA**: `afc49bb4b35fb9a6ce39d74b593a8f0075a5d478`
+- **SHA**: `0effa7cfa902cc5f31345e9379a1a20fc8e026fe`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/gscan
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -127,17 +128,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.73/100)
-- **Technical Debt Score**: 31.27
-- **Estimated Remediation Effort**: 37.22h
+- **Overall Grade**: `D` (63.33/100)
+- **Technical Debt Score**: 36.67
+- **Estimated Remediation Effort**: 42.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 46.92 | 0.20 | avg_cc=3.52, max_cc=27, duplication=89.51%, dead_code=4 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=29, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.28 | 0.15 | dependencies=29, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=3.68, max_cognitive=36, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `C` | 76.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=False |
-| Security | `B` | 80.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Pipeline Health | `C` | 79.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=False |
+| Security | `F` | 52.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -152,30 +153,36 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 29 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 29 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-9965-vmph-33xx`** `validator` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qgmg-gppg-76g5`** `validator` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-vghf-hv5q-vc2g`** `validator` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xx4c-jj58-r7x6`** `validator` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@sentry/node` `11.12.0` (npm, `apps/web/package.json`)
-- `@tryghost/config` `2.3.22` (npm, `apps/web/package.json`)
+- `@sentry/node` `11.19.0` (npm, `apps/web/package.json`)
+- `@tryghost/config` `2.4.0` (npm, `apps/web/package.json`)
 - `@tryghost/debug` `2.3.19` (npm, `packages/gscan/package.json`)
-- `@tryghost/debug` `2.3.22` (npm, `apps/web/package.json`)
+- `@tryghost/debug` `2.3.23` (npm, `apps/web/package.json`)
 - `@tryghost/errors` `3.4.5` (npm, `packages/gscan/package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `apps/web/package.json`)
-- `@tryghost/logging` `6.0.5` (npm, `apps/web/package.json`)
-- `@tryghost/nql` `0.13.4` (npm, `packages/gscan/package.json`)
+- `@tryghost/logging` `6.1.0` (npm, `apps/web/package.json`)
+- `@tryghost/nql` `0.14.0` (npm, `packages/gscan/package.json`)
 - `@tryghost/pretty-cli` `3.4.1` (npm, `packages/gscan/package.json`)
 - `@tryghost/pro-ship` `2.0.0` (npm, `packages/gscan/package.json`)
-- `@tryghost/server` `3.1.24` (npm, `apps/web/package.json`)
+- `@tryghost/server` `3.2.2` (npm, `apps/web/package.json`)
 - `@tryghost/zip` `4.0.0` (npm, `packages/gscan/package.json`)
-- `@vitest/coverage-v8` `5.1.0` (npm, `package.json`)
+- `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `packages/gscan/package.json`)
-- `eslint` `10.14.0` (npm, `package.json`)
+- `eslint` `10.15.0` (npm, `package.json`)
 - `eslint-plugin-ghost` `4.0.1` (npm, `package.json`)
 - `express` `5.3.0` (npm, `apps/web/package.json`)
-- `express-handlebars` `9.0.4` (npm, `apps/web/package.json`)
+- `express-handlebars` `9.0.6` (npm, `apps/web/package.json`)
 - `gscan` `*` (npm, `apps/web/package.json`)
 - `handlebars` `4.7.10` (npm, `packages/gscan/package.json`)
 - `lodash` `4.18.1` (npm, `packages/gscan/package.json`)
@@ -183,19 +190,20 @@ graph TD;
 - `nodemon` `3.1.14` (npm, `apps/web/package.json`)
 - `semver` `7.8.6` (npm, `packages/gscan/package.json`)
 - `validator` `13.0.0` (npm, `packages/gscan/package.json`)
-- `vitest` `5.1.0` (npm, `package.json`)
+- `vitest` `5.1.2` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2f76fd23_220f_4d63_b872_3a557d1bac7c["2f76fd23-220f-4d63-b872-3a557d1bac7c"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
+        mod_d549dea9_9b6d_465a_b657_027eb1e08c77["d549dea9-9b6d-465a-b657-027eb1e08c77"]:::atlasCategory
         mod_k8s_base["k8s/base"]:::atlasCategory
         mod_k8s_overlays_development["k8s/overlays/development"]:::atlasCategory
         mod_k8s_overlays_staging["k8s/overlays/staging"]:::atlasCategory
@@ -222,9 +230,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_deploy_yml_build_and_push -->|DEPLOYS_TO| env_kubernetes
-    mod_2f76fd23_220f_4d63_b872_3a557d1bac7c -->|BUILT_BY| job_deploy_yml_build_and_push
-    mod_2f76fd23_220f_4d63_b872_3a557d1bac7c -->|PACKAGED_BY| art_Dockerfile
     mod_apps_web -->|PACKAGED_BY| art_Dockerfile
+    mod_d549dea9_9b6d_465a_b657_027eb1e08c77 -->|BUILT_BY| job_deploy_yml_build_and_push
+    mod_d549dea9_9b6d_465a_b657_027eb1e08c77 -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_k8s_base_deployment_yml
     mod_k8s_base -->|PACKAGED_BY| art_k8s_base_kustomization_yml
@@ -252,9 +260,9 @@ flowchart LR
 ```
 
 - `deploy.yml#build-and-push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `2f76fd23-220f-4d63-b872-3a557d1bac7c` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
-- `2f76fd23-220f-4d63-b872-3a557d1bac7c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `apps/web` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d549dea9-9b6d-465a-b657-027eb1e08c77` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
+- `d549dea9-9b6d-465a-b657-027eb1e08c77` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/deployment.yml` (iac)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/kustomization.yml` (iac)
@@ -285,6 +293,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/gscan
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

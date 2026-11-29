@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for umami-software/umami
 # Repository Architecture Analysis: umami-software/umami
 
 ## Metadata
-- **SHA**: `b18d5144dfe7342edeeca6f61d13ba3baabed9ad`
+- **SHA**: `dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for umami-software/umami
 
 ## Context
 - **Repository**: `umami-software/umami`
-- **SHA**: `b18d5144dfe7342edeeca6f61d13ba3baabed9ad`
+- **SHA**: `dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for umami-software/umami
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — umami-software/umami
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -144,17 +145,17 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.24/100)
-- **Technical Debt Score**: 54.76
-- **Estimated Remediation Effort**: 91.20h
+- **Overall Grade**: `F` (45.22/100)
+- **Technical Debt Score**: 54.78
+- **Estimated Remediation Effort**: 93.20h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 37.20 | 0.20 | avg_cc=3.20, max_cc=104, duplication=90.05%, dead_code=6 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1270, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 99.88 | 0.15 | dependencies=1266, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.73, max_cognitive=100, fitness_violations=3, oversized_files=9 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -169,7 +170,11 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1270 | **Vulnerabilities**: 0 | **Secrets**: 8
+- **Dependencies Parsed**: 1266 | **Vulnerabilities**: 2 | **Secrets**: 8
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-7589-6fvf-x4pw`** `effect` `3.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vp56-6g26-6827`** `node-fetch` `3.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:483` (`"password-change-required": "アカウン***REDACTED***",`)
@@ -212,18 +217,19 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - `@rollup/plugin-node-resolve` `16.0.3` (npm, `pnpm-lock.yaml`)
 - `@rollup/plugin-replace` `6.0.3` (npm, `package.json`)
 - `@rollup/plugin-replace` `6.0.3` (npm, `pnpm-lock.yaml`)
-- ... (+1240 more dependencies)
+- ... (+1236 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dab63c58_8946_4403_99d0_662136976d46["dab63c58-8946-4403-99d0-662136976d46"]:::atlasCategory
+        mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f["da1a77ae-ad2f-4b34-8ea3-a001994bba0f"]:::atlasCategory
         mod_packages_api_client["packages/api-client"]:::atlasCategory
         mod_packages_mcp["packages/mcp"]:::atlasCategory
         mod_tests_api["tests/api"]:::atlasCategory
@@ -236,10 +242,10 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_cd_yml_build["cd.yml#build"]:::atlasJob
     end
-    mod_dab63c58_8946_4403_99d0_662136976d46 -->|DEPLOYED_BY| job_cd_yml_build
-    mod_dab63c58_8946_4403_99d0_662136976d46 -->|PACKAGED_BY| art_Dockerfile
-    mod_dab63c58_8946_4403_99d0_662136976d46 -->|PACKAGED_BY| art_docker_compose_test_yml
-    mod_dab63c58_8946_4403_99d0_662136976d46 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|DEPLOYED_BY| job_cd_yml_build
+    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_Dockerfile
+    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_docker_compose_test_yml
+    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_api_client -->|PACKAGED_BY| art_Dockerfile
     mod_packages_mcp -->|PACKAGED_BY| art_Dockerfile
     mod_tests_api -->|PACKAGED_BY| art_Dockerfile
@@ -248,10 +254,10 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_cd_yml_build
 ```
 
-- `dab63c58-8946-4403-99d0-662136976d46` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
-- `dab63c58-8946-4403-99d0-662136976d46` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `dab63c58-8946-4403-99d0-662136976d46` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
-- `dab63c58-8946-4403-99d0-662136976d46` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
+- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
+- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/api-client` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/mcp` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -264,6 +270,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — umami-software/umami
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

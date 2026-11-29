@@ -43,38 +43,171 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-333x-w4r6-6crp",
+              "name": "VULNERABILITY_GHSA-333x-w4r6-6crp",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-333x-w4r6-6crp affecting fast-uri."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-3g3m-2fjr-6pw4",
+              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-g3hv-75wg-m249",
+              "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-w74x-v6f9-j3xg",
+              "name": "VULNERABILITY_GHSA-w74x-v6f9-j3xg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-w74x-v6f9-j3xg affecting fast-uri."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-wjr9-j795-jxcr",
+              "name": "VULNERABILITY_GHSA-wjr9-j795-jxcr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wjr9-j795-jxcr affecting fast-uri."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xhq7-xmqj-769h",
+              "name": "VULNERABILITY_GHSA-xhq7-xmqj-769h",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xhq7-xmqj-769h affecting fast-uri."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-5932",
+              "name": "VULNERABILITY_GO-2026-5932",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-5932 affecting golang.org/x/crypto."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6278",
+              "name": "VULNERABILITY_GO-2026-6278",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6860",
+              "name": "VULNERABILITY_GO-2026-6860",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6860 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6866",
+              "name": "VULNERABILITY_GO-2026-6866",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6866 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
       },
       "results": [
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'plugin-ci' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 14,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-starter-template",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
         {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
@@ -154,6 +287,370 @@
             "category": "pipeline",
             "repository": "mattermost/mattermost-plugin-starter-template",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GO-2026-6278",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GO-2026-5932",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-5932] golang.org/x/crypto 0.58.0: Vulnerable package golang.org/x/crypto"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "endLine": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.61.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "endLine": 98
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.61.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "endLine": 98
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-333x-w4r6-6crp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-333x-w4r6-6crp] fast-uri 3.1.8: Vulnerable package fast-uri"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6904,
+                  "endLine": 6904
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-w74x-v6f9-j3xg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-w74x-v6f9-j3xg] fast-uri 3.1.8: Vulnerable package fast-uri"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6904,
+                  "endLine": 6904
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-wjr9-j795-jxcr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wjr9-j795-jxcr] fast-uri 3.1.8: Vulnerable package fast-uri"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6904,
+                  "endLine": 6904
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-xhq7-xmqj-769h",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xhq7-xmqj-769h] fast-uri 3.1.8: Vulnerable package fast-uri"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6904,
+                  "endLine": 6904
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7251,
+                  "endLine": 7251
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7305,
+                  "endLine": 7305
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9667,
+                  "endLine": 9667
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3g3m-2fjr-6pw4] glob 10.5.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11899,
+                  "endLine": 11899
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11921,
+                  "endLine": 11921
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
+          }
+        },
+        {
+          "ruleId": "GHSA-g3hv-75wg-m249",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11944,
+                  "endLine": 11944
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-starter-template"
           }
         },
         {

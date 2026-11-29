@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 # Repository Architecture Analysis: keycloak/terraform-provider-keycloak
 
 ## Metadata
-- **SHA**: `517b552af3c776d1a55533751f8310c6348c4b7b`
+- **SHA**: `f7a0a1b6cdbdcf024b13b43a1344c395b6dcaf53`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.08
 - **file_complexities**: 7 entry(ies)
-- **files_analyzed**: 433
+- **files_analyzed**: 445
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 98182
+- **loc**: 102347
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 82969
-- **test_file_count**: 172
+- **sloc**: 86496
+- **test_file_count**: 179
 
 # Architecture: keycloak/terraform-provider-keycloak
 
 ## Context
 - **Repository**: `keycloak/terraform-provider-keycloak`
-- **SHA**: `517b552af3c776d1a55533751f8310c6348c4b7b`
+- **SHA**: `f7a0a1b6cdbdcf024b13b43a1344c395b6dcaf53`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — keycloak/terraform-provider-keycloak
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -49,17 +50,17 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["keycloak/terraform-provider-keycloak (250 components)"]):::atlasRoot
-    dir_0_provider["provider (125)"]:::atlasCategory
-    repo_root --> dir_0_provider
-    subgraph sg_dir_1_keycloak["keycloak (122)"]
+    subgraph sg_dir_0_keycloak["keycloak (127)"]
       direction TB
-      dir_1_keycloak["keycloak (122)"]:::atlasCategory
-      sub_1_0__module_root_["(module root) (118)"]:::atlasWorkflow
-      dir_1_keycloak --> sub_1_0__module_root_
-      sub_1_1_types["types (4)"]:::atlasWorkflow
-      dir_1_keycloak --> sub_1_1_types
+      dir_0_keycloak["keycloak (127)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (123)"]:::atlasWorkflow
+      dir_0_keycloak --> sub_0_0__module_root_
+      sub_0_1_types["types (4)"]:::atlasWorkflow
+      dir_0_keycloak --> sub_0_1_types
     end
-    repo_root --> dir_1_keycloak
+    repo_root --> dir_0_keycloak
+    dir_1_provider["provider (120)"]:::atlasCategory
+    repo_root --> dir_1_provider
     dir_2__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_2__root_
     dir_3_helper["helper (1)"]:::atlasCategory
@@ -72,8 +73,8 @@ graph TD;
 
 Showing top 60 representative components out of 250 across 5 module group(s):
 
-- **Module `provider`** (125 components — module: 125)
-- **Module `keycloak`** (122 components — module: 122)
+- **Module `keycloak`** (127 components — module: 127)
+- **Module `provider`** (120 components — module: 120)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `helper`** (1 components — module: 1)
 - **Module `mutex`** (1 components — module: 1)
@@ -83,7 +84,9 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **authentication_execution_delete_test** (`keycloak/authentication_execution_delete_test.go`): module
 - **authentication_flow** (`keycloak/authentication_flow.go`): module
 - **authentication_subflow** (`keycloak/authentication_subflow.go`): module
+- **client_scope** (`keycloak/client_scope.go`): module
 - **client_scope_consent** (`provider/client_scope_consent.go`): module
+- **client_scope_test** (`keycloak/client_scope_test.go`): module
 - **component** (`keycloak/component.go`): module
 - **custom_identity_provider_mapper** (`keycloak/custom_identity_provider_mapper.go`): module
 - **custom_user_federation** (`keycloak/custom_user_federation.go`): module
@@ -96,6 +99,8 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **data_source_keycloak_authentication_subflow_test** (`provider/data_source_keycloak_authentication_subflow_test.go`): module
 - **data_source_keycloak_client_description_converter** (`provider/data_source_keycloak_client_description_converter.go`): module
 - **data_source_keycloak_client_description_converter_test** (`provider/data_source_keycloak_client_description_converter_test.go`): module
+- **data_source_keycloak_client_scope_assignments** (`provider/data_source_keycloak_client_scope_assignments.go`): module
+- **data_source_keycloak_client_scope_assignments_test** (`provider/data_source_keycloak_client_scope_assignments_test.go`): module
 - **data_source_keycloak_generic_protocol_mapper** (`provider/data_source_keycloak_generic_protocol_mapper.go`): module
 - **data_source_keycloak_generic_protocol_mapper_test** (`provider/data_source_keycloak_generic_protocol_mapper_test.go`): module
 - **data_source_keycloak_group** (`provider/data_source_keycloak_group.go`): module
@@ -134,10 +139,6 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **default_roles** (`keycloak/default_roles.go`): module
 - **diff_suppress_test** (`provider/diff_suppress_test.go`): module
 - **error** (`keycloak/error.go`): module
-- **error_test** (`keycloak/error_test.go`): module
-- **extra_config** (`keycloak/extra_config.go`): module
-- **extra_config** (`provider/extra_config.go`): module
-- **fgap_permissions** (`keycloak/fgap_permissions.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -183,10 +184,10 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - `github.com/hashicorp/go-version` `1.9.0` (golang, `go.mod`)
 - `github.com/hashicorp/terraform-plugin-go` `0.31.0` (golang, `go.mod`)
 - `github.com/hashicorp/terraform-plugin-log` `0.11.0` (golang, `go.mod`)
-- `github.com/hashicorp/terraform-plugin-sdk/v2` `2.40.1` (golang, `go.mod`)
+- `github.com/hashicorp/terraform-plugin-sdk/v2` `2.41.1` (golang, `go.mod`)
 - `github.com/hashicorp/terraform-plugin-testing` `1.16.0` (golang, `go.mod`)
-- `golang.org/x/net` `0.62.0` (golang, `go.mod`)
-- `github.com/ProtonMail/go-crypto` `1.4.1` (golang, `go.mod`)
+- `golang.org/x/net` `0.63.0` (golang, `go.mod`)
+- `github.com/ProtonMail/go-crypto` `1.5.2` (golang, `go.mod`)
 - `github.com/agext/levenshtein` `1.2.3` (golang, `go.mod`)
 - `github.com/apparentlymart/go-textseg/v15` `15.0.0` (golang, `go.mod`)
 - `github.com/apparentlymart/go-textseg/v17` `17.0.1` (golang, `go.mod`)
@@ -199,8 +200,8 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - `github.com/hashicorp/go-hclog` `1.6.3` (golang, `go.mod`)
 - `github.com/hashicorp/go-multierror` `1.1.1` (golang, `go.mod`)
 - `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
-- `github.com/hashicorp/hc-install` `0.9.5` (golang, `go.mod`)
-- `github.com/hashicorp/hcl/v2` `2.24.0` (golang, `go.mod`)
+- `github.com/hashicorp/hc-install` `0.10.0` (golang, `go.mod`)
+- `github.com/hashicorp/hcl/v2` `2.25.0` (golang, `go.mod`)
 - `github.com/hashicorp/logutils` `1.0.0` (golang, `go.mod`)
 - ... (+27 more dependencies)
 
@@ -208,12 +209,13 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_271086a7_6928_4d0c_806f_34bd0fc65cdd["271086a7-6928-4d0c-806f-34bd0fc65cdd"]:::atlasCategory
+        mod_552ee3f3_849c_41ad_90ce_d7cf1e747327["552ee3f3-849c-41ad-90ce-d7cf1e747327"]:::atlasCategory
         mod_custom_user_federation_example["custom-user-federation-example"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -229,8 +231,8 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_acceptance["test.yml#acceptance"]:::atlasJob
     end
-    mod_271086a7_6928_4d0c_806f_34bd0fc65cdd -->|PACKAGED_BY| art_docker_compose_mtls_yml
-    mod_271086a7_6928_4d0c_806f_34bd0fc65cdd -->|PACKAGED_BY| art_docker_compose_yml
+    mod_552ee3f3_849c_41ad_90ce_d7cf1e747327 -->|PACKAGED_BY| art_docker_compose_mtls_yml
+    mod_552ee3f3_849c_41ad_90ce_d7cf1e747327 -->|PACKAGED_BY| art_docker_compose_yml
     mod_custom_user_federation_example -->|BUILT_BY| job_test_yml_acceptance
     mod_custom_user_federation_example -->|PACKAGED_BY| art_docker_compose_yml
     art_example_client_authorization_policys_tf -->|BUILT_BY| job_test_yml_acceptance
@@ -241,8 +243,8 @@ flowchart LR
     art_example_workflows_tf -->|BUILT_BY| job_test_yml_acceptance
 ```
 
-- `271086a7-6928-4d0c-806f-34bd0fc65cdd` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
-- `271086a7-6928-4d0c-806f-34bd0fc65cdd` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `552ee3f3-849c-41ad-90ce-d7cf1e747327` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
+- `552ee3f3-849c-41ad-90ce-d7cf1e747327` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `custom-user-federation-example` (code_module) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)
 - `custom-user-federation-example` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `example/client_authorization_policys.tf` (iac) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)
@@ -257,6 +259,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — keycloak/terraform-provider-keycloak
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

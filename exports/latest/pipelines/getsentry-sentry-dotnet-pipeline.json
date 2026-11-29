@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-dotnet",
-  "sha": "2ea3796b744657726c6cbe369e6f4e8e9d8f7130",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "a00b02587b41a5145f0a7523ce8ab1b6174a2d80",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "alpine.yml",
@@ -89,7 +89,7 @@
           "id": "build-sentry",
           "name": ".NET (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 35,
+          "steps_count": 34,
           "needs": [
             "build-sentry-native"
           ]
@@ -98,7 +98,7 @@
           "id": "integration-test",
           "name": "Integration test (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 11,
+          "steps_count": 9,
           "needs": [
             "build-sentry-native"
           ]
@@ -116,7 +116,7 @@
           "id": "trim-analysis",
           "name": "Trim analysis",
           "runner": "xcode-27",
-          "steps_count": 7,
+          "steps_count": 12,
           "needs": [
             "build-sentry-native"
           ]
@@ -125,7 +125,7 @@
           "id": "build-samples",
           "name": "Samples (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 10,
+          "steps_count": 8,
           "needs": [
             "build-sentry-native"
           ]
@@ -221,7 +221,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 92,
-          "end_line": 393,
+          "end_line": 382,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -231,8 +231,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 401,
-          "end_line": 485,
+          "start_line": 390,
+          "end_line": 459,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -242,8 +242,8 @@
           "message": "Job 'ms-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 487,
-          "end_line": 539,
+          "start_line": 461,
+          "end_line": 513,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -253,8 +253,8 @@
           "message": "Job 'trim-analysis' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 541,
-          "end_line": 576,
+          "start_line": 515,
+          "end_line": 571,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -264,8 +264,8 @@
           "message": "Job 'build-samples' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 586,
-          "end_line": 662,
+          "start_line": 574,
+          "end_line": 634,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -275,8 +275,8 @@
           "message": "Job 'test-solution-filters' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 664,
-          "end_line": 679,
+          "start_line": 636,
+          "end_line": 651,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -297,8 +297,8 @@
           "message": "Job 'ms-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 494,
-          "end_line": 494,
+          "start_line": 468,
+          "end_line": 468,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -308,8 +308,8 @@
           "message": "Job 'build-samples' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 609,
-          "end_line": 609,
+          "start_line": 597,
+          "end_line": 597,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -422,19 +422,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changelog-preview.yml",
-          "start_line": 17,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "codeql-analysis.yml",
@@ -713,14 +701,14 @@
           "id": "ios-tests",
           "name": "ios-tests",
           "runner": "xcode-27",
-          "steps_count": 10,
+          "steps_count": 8,
           "needs": []
         },
         {
           "id": "ios-integration-tests",
           "name": "ios-integration-tests",
           "runner": "xcode-27",
-          "steps_count": 8,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -770,7 +758,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/device-tests-ios.yml",
           "start_line": 60,
-          "end_line": 120,
+          "end_line": 107,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -780,8 +768,8 @@
           "message": "Job 'ios-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/device-tests-ios.yml",
-          "start_line": 123,
-          "end_line": 183,
+          "start_line": 110,
+          "end_line": 158,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -843,8 +831,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 35,
-          "end_line": 35,
+          "start_line": 39,
+          "end_line": 39,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -854,8 +842,8 @@
           "message": "Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 71,
-          "end_line": 81,
+          "start_line": 75,
+          "end_line": 85,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -876,8 +864,8 @@
           "message": "Job 'format-code' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 11,
-          "end_line": 81,
+          "start_line": 15,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -887,8 +875,86 @@
           "message": "Job 'format-code' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 24,
-          "end_line": 24,
+          "start_line": 28,
+          "end_line": 28,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
+      "id": "mutation-testing.yml",
+      "path": ".github/workflows/mutation-testing.yml",
+      "name": "Mutation Testing",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "mutation-testing",
+          "name": "Mutation Testing",
+          "runner": "ubuntu-24.04",
+          "steps_count": 9,
+          "needs": []
+        },
+        {
+          "id": "comment",
+          "name": "Comment the mutants no test caught",
+          "runner": "ubuntu-24.04",
+          "steps_count": 1,
+          "needs": [
+            "mutation-testing"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "comment": 0.0,
+          "mutation-testing": 0.0
+        },
+        "pagerank": {
+          "comment": 0.649123,
+          "mutation-testing": 0.350877
+        },
+        "downstream_impact": {
+          "comment": [],
+          "mutation-testing": [
+            "comment"
+          ]
+        },
+        "critical_nodes": [
+          "comment",
+          "mutation-testing"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'comment' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mutation-testing.yml",
+          "start_line": 91,
+          "end_line": 122,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'mutation-testing' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mutation-testing.yml",
+          "start_line": 32,
+          "end_line": 32,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1033,18 +1099,18 @@
       ]
     },
     {
-      "id": "pr-risk.yml",
-      "path": ".github/workflows/pr-risk.yml",
-      "name": "PR Risk Experiment",
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
       "triggers": [
         "pull_request_target"
       ],
       "jobs": [
         {
-          "id": "risk",
-          "name": "Score PR risk",
-          "runner": "ubuntu-24.04",
-          "steps_count": 2,
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
           "needs": []
         }
       ],
@@ -1057,43 +1123,20 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "risk": 0.0
+          "classify": 0.0
         },
         "pagerank": {
-          "risk": 1.0
+          "classify": 1.0
         },
         "downstream_impact": {
-          "risk": []
+          "classify": []
         },
         "critical_nodes": [
-          "risk"
+          "classify"
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'risk' step 1 uses unpinned action 'getsentry/pr-risk-action@v0'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-risk.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'risk' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-risk.yml",
-          "start_line": 17,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "release.yml",
@@ -1223,58 +1266,6 @@
       ]
     },
     {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "verify-api.yml",
       "path": ".github/workflows/verify-api.yml",
       "name": "verify api",
@@ -1335,8 +1326,8 @@
           "message": "Job 'accept-api-changes' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 202,
-          "end_line": 202,
+          "start_line": 207,
+          "end_line": 207,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1346,8 +1337,8 @@
           "message": "Job 'run-api-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 11,
-          "end_line": 124,
+          "start_line": 16,
+          "end_line": 129,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1357,8 +1348,8 @@
           "message": "Job 'accept-api-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 125,
-          "end_line": 202,
+          "start_line": 130,
+          "end_line": 207,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1368,8 +1359,8 @@
           "message": "Job 'run-api-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 37,
-          "end_line": 37,
+          "start_line": 42,
+          "end_line": 42,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1462,7 +1453,7 @@
           "id": "cocoa",
           "name": "Cocoa SDK",
           "runner": "xcode-27",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -1497,7 +1488,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/warm-cocoa-cache.yml",
           "start_line": 21,
-          "end_line": 56,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

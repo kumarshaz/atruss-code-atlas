@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 # Repository Architecture Analysis: woodpecker-ci/helm
 
 ## Metadata
-- **SHA**: `14fa5d37aac91ed3b06f1beeb70468800a302eb6`
+- **SHA**: `e8feb07d99f212b5cdbf477dc0ec12a665c2e23e`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 
 ## Context
 - **Repository**: `woodpecker-ci/helm`
-- **SHA**: `14fa5d37aac91ed3b06f1beeb70468800a302eb6`
+- **SHA**: `e8feb07d99f212b5cdbf477dc0ec12a665c2e23e`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — woodpecker-ci/helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -130,6 +131,7 @@ graph TD;
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — woodpecker-ci/helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

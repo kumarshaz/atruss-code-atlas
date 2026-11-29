@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/sentry-react-native",
-  "sha": "ff724718ea1f3c05d41ac5db51739be421c46c2f",
+  "sha": "b1f97eefa37b2c5a40bb38956c1bab624c810944",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 603,
-    "loc": 101599,
-    "sloc": 78068,
+    "files_analyzed": 605,
+    "loc": 103354,
+    "sloc": 79396,
     "component_count": 133,
-    "avg_cyclomatic_complexity": 2.73,
+    "avg_cyclomatic_complexity": 2.7,
     "max_cyclomatic_complexity": 96,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.71,
+    "avg_cognitive_complexity": 1.73,
     "max_cognitive_complexity": 206,
-    "duplication_pct": 83.67,
+    "duplication_pct": 83.62,
     "dead_code_count": 22,
     "dead_code_symbols": [
       {
@@ -118,20 +118,20 @@
       {
         "name": "beforeSendTransaction",
         "file": "samples/react-native/src/App.tsx",
-        "line": 65
+        "line": 66
       },
       {
         "name": "beforeSendMetric",
         "file": "samples/react-native/src/App.tsx",
-        "line": 69
+        "line": 70
       }
     ],
     "file_complexities": [
       {
         "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
-        "loc": 1687,
-        "cyclomatic": 199,
-        "cognitive": 270
+        "loc": 1718,
+        "cyclomatic": 203,
+        "cognitive": 274
       },
       {
         "file": "packages/core/src/js/tracing/integrations/appStart.ts",
@@ -141,9 +141,9 @@
       },
       {
         "file": "packages/core/src/js/wrapper.ts",
-        "loc": 1269,
-        "cyclomatic": 185,
-        "cognitive": 193
+        "loc": 1313,
+        "cyclomatic": 189,
+        "cognitive": 196
       },
       {
         "file": "packages/core/src/js/tracing/reactnavigation.ts",
@@ -154,8 +154,8 @@
       {
         "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryStart.java",
         "loc": 621,
-        "cyclomatic": 126,
-        "cognitive": 152
+        "cyclomatic": 127,
+        "cognitive": 153
       },
       {
         "file": "packages/core/src/js/integrations/turboModuleContext.ts",
@@ -165,7 +165,7 @@
       },
       {
         "file": "packages/core/src/js/replay/mobilereplay.ts",
-        "loc": 793,
+        "loc": 797,
         "cyclomatic": 60,
         "cognitive": 105
       },
@@ -218,6 +218,18 @@
         "cognitive": 70
       },
       {
+        "file": "packages/core/src/js/integrations/reactnativeerrorhandlers.ts",
+        "loc": 321,
+        "cyclomatic": 43,
+        "cognitive": 65
+      },
+      {
+        "file": "packages/core/src/js/integrations/longTask.ts",
+        "loc": 226,
+        "cyclomatic": 34,
+        "cognitive": 59
+      },
+      {
         "file": "packages/core/src/js/profiling/utils.ts",
         "loc": 209,
         "cyclomatic": 52,
@@ -243,7 +255,7 @@
       },
       {
         "file": "packages/core/src/js/tools/metroconfig.ts",
-        "loc": 519,
+        "loc": 526,
         "cyclomatic": 56,
         "cognitive": 56
       },
@@ -255,27 +267,15 @@
       },
       {
         "file": "packages/core/src/js/integrations/default.ts",
-        "loc": 206,
+        "loc": 211,
         "cyclomatic": 45,
         "cognitive": 53
       },
       {
-        "file": "packages/core/src/js/tracing/expoRouter.ts",
-        "loc": 243,
-        "cyclomatic": 42,
-        "cognitive": 52
-      },
-      {
-        "file": "packages/core/src/js/integrations/devicecontext.ts",
-        "loc": 216,
-        "cyclomatic": 54,
-        "cognitive": 48
-      },
-      {
-        "file": "packages/core/src/js/sdk.tsx",
-        "loc": 474,
-        "cyclomatic": 47,
-        "cognitive": 47
+        "file": "packages/core/src/js/integrations/debugsymbolicatorutils.ts",
+        "loc": 221,
+        "cyclomatic": 25,
+        "cognitive": 53
       }
     ],
     "import_edges": [
@@ -318,6 +318,11 @@
         "source_file": "dev-packages/e2e-tests/cli.mjs",
         "target_symbol": "path",
         "confidence": 0.5
+      },
+      {
+        "source_file": "dev-packages/e2e-tests/cli.mjs",
+        "target_symbol": "resolve",
+        "confidence": 0.8
       },
       {
         "source_file": "dev-packages/e2e-tests/cli.mjs",
@@ -700,6 +705,11 @@
         "confidence": 0.5
       },
       {
+        "source_file": "dev-packages/utils/metro.js",
+        "target_symbol": "resolve",
+        "confidence": 0.8
+      },
+      {
         "source_file": "packages/core/android/expo-handler/src/main/java/io/sentry/react/expo/SentryExpoPackage.java",
         "target_symbol": "Collections",
         "confidence": 0.5
@@ -768,19 +778,9 @@
         "source_file": "packages/core/android/expo-stubs/src/main/java/expo/modules/core/interfaces/Package.java",
         "target_symbol": "Context",
         "confidence": 0.5
-      },
-      {
-        "source_file": "packages/core/android/expo-stubs/src/main/java/expo/modules/core/interfaces/Package.java",
-        "target_symbol": "List",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/core/android/expo-stubs/src/main/java/expo/modules/core/interfaces/Package.java",
-        "target_symbol": "ReactNativeHostHandler",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 241,
+    "test_file_count": 243,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 12
@@ -1483,7 +1483,6 @@
       "findings": [
         "[CRITICAL] TEMPLATE_INJECTION: Job 'job_lint' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'job_test' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'job_native_link_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'job_lint' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -1517,17 +1516,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/buildandtest.yml",
-          "start_line": 15,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1815,7 +1803,7 @@
       ],
       "jobs": {
         "changelog-preview": {
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@866c07c3c690f0177fa94f340d24f9bc8f166936"
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@b2a6fa4904f37b46f34b82330e0f3bf02a40f681"
         }
       },
       "job_nodes": [
@@ -1834,22 +1822,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changelog-preview.yml",
-          "start_line": 17,
-          "end_line": 18,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/changelog-preview.yml",
@@ -2114,7 +2088,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'codegen' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -2128,17 +2101,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/codegen.yml",
-          "start_line": 15,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2261,7 +2223,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -2275,17 +2236,6 @@
           "start_line": 14,
           "end_line": 21,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/codeql-analysis.yml",
-          "start_line": 24,
-          "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2341,7 +2291,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@36c729264d2edc29ebae61950c50e1e9f043ad7e",
+              "uses": "getsentry/github-workflows/danger@bce11fe6eaa86dbb9d360ab45a96e659828877f0",
               "with": {
                 "extra-dangerfile": "scripts/check-additional-danger.js",
                 "extra-install-packages": "curl unzip openjdk-17-jre-headless"
@@ -2652,6 +2602,11 @@
                 {
                   "rn-architecture": "new",
                   "ios-use-frameworks": "dynamic"
+                },
+                {
+                  "rn-version": "0.88.1",
+                  "rn-architecture": "legacy",
+                  "platform": "android"
                 }
               ]
             }
@@ -2736,7 +2691,7 @@
               "run": "yarn install"
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "if": "${{ steps.platform-check.outputs.skip != 'true' && matrix.platform == 'ios' }}",
               "with": {
                 "ruby-version": "3.3.0"
@@ -2815,6 +2770,12 @@
                 {
                   "platform": "android",
                   "runs-on": "ubuntu-24.04"
+                }
+              ],
+              "exclude": [
+                {
+                  "rn-architecture": "legacy",
+                  "platform": "android"
                 }
               ]
             }
@@ -3030,10 +2991,6 @@
         "[CRITICAL] TEMPLATE_INJECTION: Job 'react-native-build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'react-native-build' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'auth_token_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'react-native-build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'react-native-test' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'react-native-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
@@ -3047,8 +3004,8 @@
           "message": "Job 'react-native-build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 118,
-          "end_line": 121,
+          "start_line": 122,
+          "end_line": 125,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -3058,8 +3015,8 @@
           "message": "Job 'react-native-build' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 124,
-          "end_line": 127,
+          "start_line": 128,
+          "end_line": 131,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -3077,55 +3034,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 22,
-          "end_line": 27,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 29,
-          "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 32,
-          "end_line": 37,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'auth_token_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 38,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'react-native-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
           "start_line": 42,
-          "end_line": 197,
+          "end_line": 201,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3135,8 +3048,8 @@
           "message": "Job 'react-native-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 199,
-          "end_line": 364,
+          "start_line": 203,
+          "end_line": 372,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3146,8 +3059,8 @@
           "message": "Job 'react-native-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 108,
-          "end_line": 108,
+          "start_line": 112,
+          "end_line": 112,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -3157,8 +3070,8 @@
           "message": "Job 'react-native-test' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-v2.yml",
-          "start_line": 236,
-          "end_line": 236,
+          "start_line": 244,
+          "end_line": 244,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -3282,7 +3195,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/expo",
                 "ruby-version": "3.3.0",
@@ -3333,7 +3246,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -3347,17 +3259,6 @@
           "start_line": 11,
           "end_line": 30,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ios-crash-screenshot-no-freeze.yml",
-          "start_line": 37,
-          "end_line": 42,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3625,9 +3526,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'test-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'test-android' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -3642,39 +3540,6 @@
           "start_line": 3,
           "end_line": 9,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/native-tests.yml",
-          "start_line": 16,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/native-tests.yml",
-          "start_line": 23,
-          "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/native-tests.yml",
-          "start_line": 27,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -3972,7 +3837,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -3999,7 +3864,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@866c07c3c690f0177fa94f340d24f9bc8f166936",
+              "uses": "getsentry/craft@b2a6fa4904f37b46f34b82330e0f3bf02a40f681",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -4147,7 +4012,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/expo",
                 "ruby-version": "3.3.0",
@@ -4407,9 +4272,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-android' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-web' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -4427,39 +4289,6 @@
           "start_line": 3,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application-expo.yml",
-          "start_line": 19,
-          "end_line": 24,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application-expo.yml",
-          "start_line": 26,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application-expo.yml",
-          "start_line": 30,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -4664,7 +4493,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -4800,7 +4629,7 @@
             {
               "name": "Archive Android App",
               "if": "${{ matrix.rn-architecture == 'new' && matrix.build-type == 'production' }}",
-              "run": "zip -j \\\n  ${{ env.ANDROID_APP_ARCHIVE_PATH }} \\\n  ${{ env.REACT_NATIVE_SAMPLE_PATH }}/app.apk \\\n  ${{ env.REACT_NATIVE_SAMPLE_PATH }}/app-androidTest.apk\n"
+              "run": "zip -j \\\n  ${{ env.ANDROID_APP_ARCHIVE_PATH }} \\\n  ${{ env.REACT_NATIVE_SAMPLE_PATH }}/app.apk\n"
             },
             {
               "name": "Upload Android APK",
@@ -4860,7 +4689,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/react-native-macos",
                 "ruby-version": "3.3.0",
@@ -4938,7 +4767,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/react-native-visionos",
                 "ruby-version": "3.3.0",
@@ -5019,7 +4848,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/react-native-tvos",
                 "ruby-version": "3.3.0",
@@ -5100,7 +4929,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -5258,7 +5087,7 @@
             {
               "name": "Unzip Android APK",
               "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
-              "run": "unzip ${{ env.ANDROID_APP_ARCHIVE_PATH }}\nrm app-androidTest.apk\n"
+              "run": "unzip ${{ env.ANDROID_APP_ARCHIVE_PATH }}\n"
             },
             {
               "name": "Enable Corepack (NPM)",
@@ -5432,9 +5261,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-android' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -5466,39 +5292,6 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 27,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 34,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 38,
-          "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
@@ -5514,7 +5307,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
           "start_line": 142,
-          "end_line": 240,
+          "end_line": 239,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5524,8 +5317,8 @@
           "message": "Job 'build-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 242,
-          "end_line": 318,
+          "start_line": 241,
+          "end_line": 317,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5535,8 +5328,8 @@
           "message": "Job 'build-visionos' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 320,
-          "end_line": 407,
+          "start_line": 319,
+          "end_line": 406,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5546,8 +5339,8 @@
           "message": "Job 'build-tvos' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 409,
-          "end_line": 490,
+          "start_line": 408,
+          "end_line": 489,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5557,8 +5350,8 @@
           "message": "Job 'build-catalyst' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 492,
-          "end_line": 582,
+          "start_line": 491,
+          "end_line": 581,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5568,8 +5361,8 @@
           "message": "Job 'test-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 584,
-          "end_line": 667,
+          "start_line": 583,
+          "end_line": 666,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5579,8 +5372,8 @@
           "message": "Job 'test-android' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 669,
-          "end_line": 745,
+          "start_line": 668,
+          "end_line": 743,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5612,8 +5405,8 @@
           "message": "Job 'build-macos' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 259,
-          "end_line": 259,
+          "start_line": 258,
+          "end_line": 258,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -5623,8 +5416,8 @@
           "message": "Job 'build-visionos' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 340,
-          "end_line": 340,
+          "start_line": 339,
+          "end_line": 339,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -5634,8 +5427,8 @@
           "message": "Job 'build-tvos' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 426,
-          "end_line": 426,
+          "start_line": 425,
+          "end_line": 425,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -5645,8 +5438,8 @@
           "message": "Job 'build-catalyst' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sample-application.yml",
-          "start_line": 512,
-          "end_line": 512,
+          "start_line": 511,
+          "end_line": 511,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -5865,7 +5658,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -5960,7 +5753,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'ios' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
@@ -5974,17 +5766,6 @@
           "start_line": 3,
           "end_line": 16,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/size-analysis.yml",
-          "start_line": 30,
-          "end_line": 35,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-013",
@@ -6266,16 +6047,25 @@
           }
         },
         "build-ios": {
-          "name": "swiftpm ios ${{ matrix.build-type }}",
+          "name": "swiftpm ios ${{ matrix.rn-version }} ${{ matrix.build-type }}",
           "runs-on": "macos-26-xlarge",
           "needs": [
             "diff_check",
             "detect-changes"
           ],
           "if": "${{ needs.diff_check.outputs.skip_ci != 'true' && needs.detect-changes.outputs.needs_ios == 'true' }}",
+          "continue-on-error": "${{ contains(matrix.rn-version, '-') }}",
+          "env": {
+            "RN_VERSION": "${{ matrix.rn-version }}"
+          },
           "strategy": {
             "fail-fast": false,
             "matrix": {
+              "rn-version": [
+                "0.87.1",
+                "0.88.1",
+                "0.89.0-rc.3"
+              ],
               "build-type": [
                 "dev",
                 "production"
@@ -6319,7 +6109,7 @@
             {
               "name": "Install SDK in App",
               "working-directory": "${{ runner.temp }}/${{ env.APP_PATH }}",
-              "run": "set -e\nCORE_TARBALL=$(find \"$GITHUB_WORKSPACE/packages/core\" -name 'sentry-react-native-*.tgz' -print -quit)\nEXPO_TARBALL=$(find \"$GITHUB_WORKSPACE/packages/expo-upload-sourcemaps\" -name 'sentry-expo-upload-sourcemaps-*.tgz' -print -quit)\n[ -n \"$CORE_TARBALL\" ] || { echo \"::error::core tarball not found\"; exit 1; }\n[ -n \"$EXPO_TARBALL\" ] || { echo \"::error::expo-upload-sourcemaps tarball not found\"; exit 1; }\nnpm install \"$EXPO_TARBALL\" \"$CORE_TARBALL\"\n"
+              "run": "set -e\nCORE_TARBALL=$(find \"$GITHUB_WORKSPACE/packages/core\" -name 'sentry-react-native-*.tgz' -print -quit)\nEXPO_TARBALL=$(find \"$GITHUB_WORKSPACE/packages/expo-upload-sourcemaps\" -name 'sentry-expo-upload-sourcemaps-*.tgz' -print -quit)\n[ -n \"$CORE_TARBALL\" ] || { echo \"::error::core tarball not found\"; exit 1; }\n[ -n \"$EXPO_TARBALL\" ] || { echo \"::error::expo-upload-sourcemaps tarball not found\"; exit 1; }\n# npm does not match a prerelease against the `>=0.65.0` peer range.\nPEER_DEPS_FLAG=\"\"\n[[ \"$RN_VERSION\" == *-* ]] && PEER_DEPS_FLAG=\"--legacy-peer-deps\"\nnpm install $PEER_DEPS_FLAG \"$EXPO_TARBALL\" \"$CORE_TARBALL\"\n"
             },
             {
               "name": "Set Up SwiftPM",
@@ -6387,7 +6177,7 @@
         },
         {
           "id": "build-ios",
-          "name": "swiftpm ios ${{ matrix.build-type }}",
+          "name": "swiftpm ios ${{ matrix.rn-version }} ${{ matrix.build-type }}",
           "runner": "macos-26-xlarge",
           "steps_count": 13,
           "needs": [
@@ -6405,9 +6195,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -6426,44 +6213,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'ready-to-merge-gate' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spm-application.yml",
-          "start_line": 29,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spm-application.yml",
-          "start_line": 36,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'detect-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spm-application.yml",
-          "start_line": 40,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'build-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spm-application.yml",
-          "start_line": 47,
-          "end_line": 225,
+          "start_line": 44,
+          "end_line": 232,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -6537,7 +6291,7 @@
         },
         "upload_to_testflight": {
           "name": "Build and Upload React Native Sample to Testflight",
-          "runs-on": "macos-26-xlarge",
+          "runs-on": "xcode-27-xlarge",
           "needs": [
             "diff_check"
           ],
@@ -6547,7 +6301,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199",
+              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
               "with": {
                 "working-directory": "samples/react-native",
                 "ruby-version": "3.3.0",
@@ -6627,7 +6381,7 @@
         {
           "id": "upload_to_testflight",
           "name": "Build and Upload React Native Sample to Testflight",
-          "runner": "macos-26-xlarge",
+          "runner": "xcode-27-xlarge",
           "steps_count": 10,
           "needs": [
             "diff_check"
@@ -6643,7 +6397,6 @@
       },
       "findings": [
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'upload_to_testflight' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'upload_to_testflight' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
@@ -6658,17 +6411,6 @@
           "start_line": 2,
           "end_line": 9,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'diff_check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/testflight.yml",
-          "start_line": 12,
-          "end_line": 13,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -6743,7 +6485,7 @@
               }
             },
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-android.sh",
                 "name": "Android SDK",
@@ -6756,7 +6498,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-cocoa.sh",
                 "name": "Cocoa SDK",
@@ -6769,7 +6511,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-javascript.sh",
                 "name": "JavaScript SDK",
@@ -6782,7 +6524,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-wizard.sh",
                 "name": "Wizard",
@@ -6796,7 +6538,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-cli.sh",
                 "name": "CLI",
@@ -6809,7 +6551,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-rn.sh",
                 "name": "React Native",
@@ -6824,7 +6566,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-maestro.sh",
                 "name": "Maestro",
@@ -6839,7 +6581,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "scripts/update-sentry-android-gradle-plugin.sh",
                 "name": "Sentry Android Gradle Plugin",
@@ -7081,24 +6823,210 @@
       }
     },
     {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
+      "id": "verify-pr-spike.yml",
+      "path": ".github/workflows/verify-pr-spike.yml",
+      "name": "verify-pr spike",
       "triggers": [
-        "pull_request_target"
+        "workflow_dispatch"
       ],
       "jobs": {
-        "validate-pr": {
-          "runs-on": "ubuntu-24.04",
+        "build": {
+          "name": "Build and run without and with the PR",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 120,
           "permissions": {
-            "pull-requests": "write"
+            "contents": "read"
+          },
+          "env": {
+            "SPIKE": ".github/verify-pr-spike/spike.py",
+            "VERIFY_PR": "${{ inputs.pr }}",
+            "MERGE_SHA": "${{ inputs.merge_sha }}",
+            "RUN_ID_WITHOUT": "gh${{ github.run_id }}-without",
+            "RUN_ID_WITH": "gh${{ github.run_id }}-with"
+          },
+          "outputs": {
+            "without_event_id": "${{ steps.ids.outputs.without_event_id }}",
+            "with_event_id": "${{ steps.ids.outputs.with_event_id }}"
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/validate-pr@01bcb7fe69bb48bacd83e675840e3dc95b33c730",
+              "name": "Validate the inputs",
+              "id": "validate",
+              "shell": "python",
+              "env": {
+                "INPUT_REF": "${{ inputs.ref }}",
+                "INPUT_PR": "${{ inputs.pr }}",
+                "INPUT_MERGE_SHA": "${{ inputs.merge_sha }}"
+              },
+              "run": "import os\nimport re\nimport sys\n\nPATTERNS = {\n    \"ref\": (\"INPUT_REF\", r\"verify/[A-Za-z0-9._-]+\"),\n    \"pr\": (\"INPUT_PR\", r\"[0-9]+\"),\n    \"merge_sha\": (\"INPUT_MERGE_SHA\", r\"[0-9a-fA-F]{40}\"),\n}\n# Names only: an input's value is never printed.\ninvalid = [\n    name\n    for name, (variable, pattern) in PATTERNS.items()\n    if not re.fullmatch(pattern, os.environ[variable])\n]\nif invalid:\n    sys.exit(f\"invalid inputs: {', '.join(invalid)}\")\nprint(\"inputs are valid\")\n"
+            },
+            {
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "app-id": "${{ vars.SDK_MAINTAINER_BOT_APP_ID }}",
-                "private-key": "${{ secrets.SDK_MAINTAINER_BOT_PRIVATE_KEY }}"
+                "ref": "${{ inputs.ref }}",
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Mark job start",
+              "run": "python3 \"$SPIKE\" mark job_start"
+            },
+            {
+              "name": "Disk at start",
+              "run": "python3 \"$SPIKE\" disk start"
+            },
+            {
+              "uses": "./.github/actions/disk-cleanup"
+            },
+            {
+              "name": "Disk after cleanup",
+              "run": "python3 \"$SPIKE\" disk after_cleanup"
+            },
+            {
+              "name": "Enable Corepack (NPM)",
+              "run": "npm i -g corepack"
+            },
+            {
+              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "with": {
+                "package-manager-cache": false,
+                "node-version": 22
+              }
+            },
+            {
+              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "with": {
+                "java-version": "17",
+                "distribution": "temurin"
+              }
+            },
+            {
+              "name": "Gradle cache",
+              "uses": "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c",
+              "with": {
+                "cache-read-only": true
+              }
+            },
+            {
+              "name": "Install Maestro",
+              "uses": "dniHze/maestro-test-action@bda8a93211c86d0a05b7a4597c5ad134566fbde4",
+              "with": {
+                "version": "${{ env.MAESTRO_VERSION }}"
+              }
+            },
+            {
+              "name": "Fail if the Sentry token is in this job",
+              "shell": "python",
+              "run": "import os\nimport sys\n\nif \"SENTRY_AUTH_TOKEN\" in os.environ:\n    sys.exit(\"SENTRY_AUTH_TOKEN is set in the build job\")\nprint(\"SENTRY_AUTH_TOKEN is not set\")\n"
+            },
+            {
+              "name": "Install SDK Dependencies",
+              "run": "yarn install"
+            },
+            {
+              "name": "Build SDK",
+              "run": "yarn build"
+            },
+            {
+              "name": "Reverse-apply the PR",
+              "run": "python3 \"$SPIKE\" revert"
+            },
+            {
+              "name": "Build without the PR (clean)",
+              "run": "python3 \"$SPIKE\" build without"
+            },
+            {
+              "name": "Restore the PR",
+              "run": "python3 \"$SPIKE\" restore"
+            },
+            {
+              "name": "Build with the PR (incremental)",
+              "run": "python3 \"$SPIKE\" build with"
+            },
+            {
+              "name": "Disk after builds",
+              "run": "python3 \"$SPIKE\" disk after_builds"
+            },
+            {
+              "name": "Setup KVM",
+              "run": "python3 \"$SPIKE\" kvm"
+            },
+            {
+              "name": "Mark emulator start",
+              "run": "python3 \"$SPIKE\" mark emulator_start"
+            },
+            {
+              "name": "Run the flow without and with the PR",
+              "uses": "reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d",
+              "with": {
+                "api-level": "${{ env.ANDROID_API_LEVEL }}",
+                "target": "google_apis",
+                "arch": "x86_64",
+                "force-avd-creation": false,
+                "disable-animations": true,
+                "disable-spellchecker": true,
+                "disk-size": "6144M",
+                "emulator-options": "-no-window -no-snapshot-save -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none\n",
+                "script": "python3 \"$SPIKE\" run"
+              }
+            },
+            {
+              "name": "Hand the event ids to the fetch job",
+              "id": "ids",
+              "run": "python3 \"$SPIKE\" outputs"
+            },
+            {
+              "name": "Disk at end",
+              "if": "${{ always() && steps.validate.outcome == 'success' }}",
+              "run": "python3 \"$SPIKE\" disk end"
+            },
+            {
+              "name": "Summary",
+              "if": "${{ always() && steps.validate.outcome == 'success' }}",
+              "run": "python3 \"$SPIKE\" summary"
+            },
+            {
+              "name": "Upload results, device logs and screenshots",
+              "if": "${{ always() && steps.validate.outcome == 'success' }}",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "verify-pr-spike",
+                "path": "${{ runner.temp }}/verify-pr-spike\n!${{ runner.temp }}/verify-pr-spike/*.apk\n!${{ runner.temp }}/verify-pr-spike/*.bundle\n",
+                "retention-days": 14
+              }
+            }
+          ]
+        },
+        "fetch": {
+          "name": "Fetch the crash events from Sentry",
+          "needs": "build",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 20,
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "name": "Fetch the two crash events",
+              "shell": "python",
+              "env": {
+                "SENTRY_AUTH_TOKEN": "${{ secrets.SENTRY_AUTH_TOKEN }}",
+                "WITHOUT_EVENT_ID": "${{ needs.build.outputs.without_event_id }}",
+                "WITH_EVENT_ID": "${{ needs.build.outputs.with_event_id }}",
+                "EXPECTED_RUN_ID_WITHOUT": "gh${{ github.run_id }}-without",
+                "EXPECTED_RUN_ID_WITH": "gh${{ github.run_id }}-with",
+                "FETCH_OUT": "${{ runner.temp }}/verify-pr-spike-events"
+              },
+              "run": "\"\"\"Fetches each side's crash event and keeps only the fields the check needs.\n\nSame auth as dev-packages/e2e-tests/maestro/utils/sentryApi.js. Reads each event\nfrom two endpoints: /json/ (the raw event, which drops null-valued tags) and the\nevent detail endpoint (which keeps them). Prints only URLs, status codes and the\nsmall files it writes: never the token, the request headers or a response body.\n\"\"\"\n\nimport json\nimport os\nimport re\nimport sys\nimport time\nimport urllib.error\nimport urllib.request\nfrom pathlib import Path\n\nBASE_URL = \"https://sentry.io/api/0/projects/sentry-sdks/sentry-react-native\"\nJSON_ENDPOINT = \"/events/<id>/json/\"\nDETAIL_ENDPOINT = \"/events/<id>/\"\nSIDES = (\"without\", \"with\")\n# Per request, including the request itself. Four requests at most take 12 of\n# the job's 20 minutes.\nDEADLINE_SECONDS = 180\nRETRY_SECONDS = 5\nREQUEST_TIMEOUT_SECONDS = 30\n# The detail endpoint may refuse a token that /json/ accepts; fall back then.\nDETAIL_REFUSALS = (401, 403)\nEVENT_ID = re.compile(r\"[0-9a-f]{32}\")\nKEPT_TAG_PREFIXES = (\"verify.\", \"turbo_module.\")\nOUT = Path(os.environ[\"FETCH_OUT\"])\n\n\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    # A followed redirect would carry the token to wherever it points.\n    def redirect_request(self, *args, **kwargs):\n        return None\n\n\nOPENER = urllib.request.build_opener(NoRedirect)\n\n\ndef fetch(endpoint, event_id, token, refusals=()):\n    \"\"\"(status, JSON) for an endpoint, retried until it exists or the deadline passes.\n\n    A status in `refusals` is returned with no JSON instead of failing.\n    \"\"\"\n    url = BASE_URL + endpoint.replace(\"<id>\", event_id)\n    request = urllib.request.Request(url, headers={\"Authorization\": f\"Bearer {token}\"})\n    deadline = time.monotonic() + DEADLINE_SECONDS\n    attempt = 0\n    while True:\n        attempt += 1\n        try:\n            remaining = max(1, deadline - time.monotonic())\n            timeout = min(REQUEST_TIMEOUT_SECONDS, remaining)\n            with OPENER.open(request, timeout=timeout) as response:\n                body = response.read()\n            print(f\"{url}: HTTP 200 on attempt {attempt}\", flush=True)\n            return 200, json.loads(body)\n        except urllib.error.HTTPError as error:\n            status = f\"HTTP {error.code}\"\n            error.close()\n            if error.code in refusals:\n                print(f\"{url}: {status}, falling back to {JSON_ENDPOINT}\", flush=True)\n                return error.code, None\n            # sentryApi.js gives up on 403 only; 401 and redirects cannot\n            # succeed on a retry either.\n            if error.code in (401, 403) or 300 <= error.code < 400:\n                raise RuntimeError(f\"{url}: {status}, not retrying\") from None\n        except OSError as error:\n            status = type(error).__name__\n        if time.monotonic() + RETRY_SECONDS > deadline:\n            raise RuntimeError(\n                f\"{url}: not available after {attempt} attempts in \"\n                f\"{DEADLINE_SECONDS} s, last result {status}\"\n            )\n        print(f\"{url}: {status} on attempt {attempt}, retrying\", flush=True)\n        time.sleep(RETRY_SECONDS)\n\n\ndef kept(tags):\n    keys = sorted(k for k in tags if isinstance(k, str) and k.startswith(KEPT_TAG_PREFIXES))\n    return {key: tags[key] for key in keys}\n\n\ndef raw_tags(event):\n    \"\"\"/json/ tags: [key, value] pairs, without the tags whose value is null.\"\"\"\n    tags = event.get(\"tags\") or []\n    pairs = tags.items() if isinstance(tags, dict) else tags\n    return {key: value for key, value in pairs}\n\n\ndef detail_tags(event):\n    \"\"\"Detail endpoint tags: {key, value} objects, null values kept.\"\"\"\n    return {tag.get(\"key\"): tag.get(\"value\") for tag in event.get(\"tags\") or []}\n\n\ndef error_fields(errors):\n    \"\"\"Each error's type and the field it names. Never its rejected value.\"\"\"\n    fields = []\n    for error in errors or []:\n        # /json/ has the name at the top level, the detail endpoint under \"data\".\n        name = error.get(\"name\") or (error.get(\"data\") or {}).get(\"name\")\n        fields.append({\"type\": error.get(\"type\"), \"name\": name})\n    return fields\n\n\ndef meta_error_codes(meta):\n    \"\"\"The error codes in /json/'s _meta.tags, without the original values.\n\n    Keys are paths into the event's raw tag list, such as \"3.1\" for the value\n    of the fourth tag.\n    \"\"\"\n    codes = {}\n\n    def walk(node, path):\n        for key, child in node.items():\n            if key == \"\":\n                errors = (child or {}).get(\"err\") or []\n                codes[\".\".join(path)] = [e[0] if isinstance(e, list) else e for e in errors]\n            elif isinstance(child, dict):\n                walk(child, [*path, key])\n\n    walk(meta, [])\n    return codes\n\n\ndef check_run_id(tags, event_id, run_id, endpoint):\n    if tags.get(\"verify.run_id\") != run_id:\n        raise RuntimeError(f\"{event_id}: refused, verify.run_id from {endpoint} is not {run_id}\")\n\n\ndef summarize(event_id, run_id, raw, detail_status, detail):\n    \"\"\"The fields under comparison, after checking both responses are this run's.\"\"\"\n    if raw.get(\"event_id\") != event_id:\n        raise RuntimeError(f\"{event_id}: the {JSON_ENDPOINT} response is for another event\")\n    tags = raw_tags(raw)\n    check_run_id(tags, event_id, run_id, JSON_ENDPOINT)\n    exceptions = (raw.get(\"exception\") or {}).get(\"values\") or []\n    summary = {\n        \"event_id\": event_id,\n        \"detail_status\": detail_status,\n        \"platform\": raw.get(\"platform\"),\n        # Sentry lists chained exceptions innermost first; the last is the\n        # one the issue is titled after.\n        \"exception_type\": exceptions[-1].get(\"type\") if exceptions else None,\n    }\n    source = {\n        \"event_id\": JSON_ENDPOINT,\n        \"platform\": JSON_ENDPOINT,\n        \"exception_type\": JSON_ENDPOINT,\n    }\n    if detail is not None:\n        if detail.get(\"eventID\") != event_id:\n            raise RuntimeError(f\"{event_id}: the {DETAIL_ENDPOINT} response is for another event\")\n        tags = detail_tags(detail)\n        check_run_id(tags, event_id, run_id, DETAIL_ENDPOINT)\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(detail.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = DETAIL_ENDPOINT\n    else:\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(raw.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = JSON_ENDPOINT\n        meta = (raw.get(\"_meta\") or {}).get(\"tags\")\n        if meta:\n            summary[\"_meta.tags\"] = meta_error_codes(meta)\n            source[\"_meta.tags\"] = JSON_ENDPOINT\n    summary[\"source\"] = source\n    return summary\n\n\ndef main():\n    token = os.environ.get(\"SENTRY_AUTH_TOKEN\", \"\")\n    if not token:\n        sys.exit(\"SENTRY_AUTH_TOKEN is empty\")\n    OUT.mkdir(parents=True, exist_ok=True)\n    failures = []\n    for side in SIDES:\n        event_id = os.environ[f\"{side.upper()}_EVENT_ID\"]\n        # Built in this job from github.run_id, not taken from the build job.\n        run_id = os.environ[f\"EXPECTED_RUN_ID_{side.upper()}\"]\n        if not EVENT_ID.fullmatch(event_id):\n            failures.append(f\"{side}: malformed event id from the build job\")\n            continue\n        try:\n            _, raw = fetch(JSON_ENDPOINT, event_id, token)\n            detail_status, detail = fetch(DETAIL_ENDPOINT, event_id, token, DETAIL_REFUSALS)\n            summary = summarize(event_id, run_id, raw, detail_status, detail)\n        except (RuntimeError, ValueError, AttributeError, TypeError) as error:\n            # None of these messages carries a response body.\n            failures.append(f\"{side}: {type(error).__name__}: {error}\")\n            continue\n        text = json.dumps(summary, indent=2) + \"\\n\"\n        (OUT / f\"{side}.json\").write_text(text)\n        print(f\"{side}.json:\\n{text}\", flush=True)\n    if failures:\n        sys.exit(\"\\n\".join(failures))\n\n\nmain()\n"
+            },
+            {
+              "name": "Upload the fetched fields",
+              "if": "${{ always() }}",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "verify-pr-spike-events",
+                "path": "${{ runner.temp }}/verify-pr-spike-events",
+                "retention-days": 14
               }
             }
           ]
@@ -7106,51 +7034,67 @@
       },
       "job_nodes": [
         {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
+          "id": "build",
+          "name": "Build and run without and with the PR",
+          "runner": "ubuntu-latest",
+          "steps_count": 26,
           "needs": [],
+          "environment": null
+        },
+        {
+          "id": "fetch",
+          "name": "Fetch the crash events from Sentry",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "build"
+          ],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
       ],
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          "file_source": ".github/workflows/verify-pr-spike.yml",
+          "start_line": 142,
+          "end_line": 142,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "validate-pr": 0.0
+          "build": 0.0,
+          "fetch": 0.0
         },
         "pagerank": {
-          "validate-pr": 1.0
+          "build": 0.350877,
+          "fetch": 0.649123
         },
         "downstream_impact": {
-          "validate-pr": []
+          "build": [
+            "fetch"
+          ],
+          "fetch": []
         },
         "critical_nodes": [
-          "validate-pr"
+          "fetch",
+          "build"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     }
   ],
@@ -7305,10 +7249,15 @@
       "file": "packages/core/src/js/client.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "DEFAULT_NAVIGATION_SPAN_NAME",
         "HERMES_CHUNK_DURATION_MS",
         "MOBILE_REPLAY_INTEGRATION_NAME",
         "NATIVE",
         "ReactNativeLibraries",
+        "SCOPE_SPAN_FIELD",
+        "SPAN_THREAD_NAME",
+        "SPAN_THREAD_NAME_JAVASCRIPT",
+        "SPAN_THREAD_NAME_MAIN",
         "TRACE_STOP_DELAY_MS",
         "UI_PROFILING_INTEGRATION_NAME"
       ]
@@ -8290,12 +8239,17 @@
       "file": "packages/core/test/client.test.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "DEFAULT_NAVIGATION_SPAN_NAME",
         "HERMES_CHUNK_DURATION_MS",
         "NATIVE",
         "ReactNativeClient",
+        "SCOPE_SPAN_FIELD",
         "SDK_NAME",
         "SDK_PACKAGE_NAME",
         "SDK_VERSION",
+        "SPAN_THREAD_NAME",
+        "SPAN_THREAD_NAME_JAVASCRIPT",
+        "SPAN_THREAD_NAME_MAIN",
         "TRACE_STOP_DELAY_MS",
         "TestClient",
         "UI_PROFILING_INTEGRATION_NAME"
@@ -8509,31 +8463,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 29.25,
+    "overall_score": 28.66,
     "overall_grade": "F",
-    "technical_debt_score": 70.75,
-    "remediation_hours": 167.92,
+    "technical_debt_score": 71.34,
+    "remediation_hours": 186.06,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.73, max_cc=96, duplication=83.67%, dead_code=22"
+        "details": "avg_cc=2.70, max_cc=96, duplication=83.62%, dead_code=22"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=35"
+        "details": "vulnerabilities=29, secrets=0, pipeline_security_findings=35"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.71, max_cognitive=206, fitness_violations=12, oversized_files=9"
+        "details": "avg_cognitive=1.73, max_cognitive=206, fitness_violations=12, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -8544,17 +8498,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 81.09,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=295, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=294, outdated=0, vulnerable=23, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=24, operational_antipatterns=74, parallel_branches=True"
+        "details": "workflows=24, operational_antipatterns=51, parallel_branches=True"
       }
     }
   },
@@ -8600,9 +8554,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "dev-packages/e2e-tests/package.json",
       "line": 17,
       "is_direct": true,
@@ -8882,7 +8836,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-68c2-4mpx-qh95"
+      ]
     },
     {
       "name": "react",
@@ -9198,9 +9154,9 @@
     },
     {
       "name": "io.sentry:sentry-android",
-      "version": "8.64.0",
+      "version": "8.66.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.64.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.66.0",
       "manifest_file": "packages/core/android/build.gradle",
       "line": 193,
       "is_direct": true,
@@ -9211,9 +9167,9 @@
     },
     {
       "name": "io.sentry:sentry-spotlight",
-      "version": "8.64.0",
+      "version": "8.66.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.64.0",
+      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.66.0",
       "manifest_file": "packages/core/android/build.gradle",
       "line": 194,
       "is_direct": true,
@@ -9250,9 +9206,9 @@
     },
     {
       "name": "io.sentry:sentry-android",
-      "version": "8.64.0",
+      "version": "8.66.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.64.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.66.0",
       "manifest_file": "packages/core/android/expo-handler/build.gradle",
       "line": 23,
       "is_direct": true,
@@ -9276,9 +9232,9 @@
     },
     {
       "name": "io.sentry:sentry",
-      "version": "8.64.0",
+      "version": "8.66.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry@8.64.0",
+      "purl": "pkg:maven/io.sentry/sentry@8.66.0",
       "manifest_file": "packages/core/android/replay-stubs/build.gradle",
       "line": 21,
       "is_direct": true,
@@ -9376,7 +9332,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@expo/config",
@@ -9952,9 +9910,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "samples/expo/package.json",
       "line": 27,
       "is_direct": true,
@@ -10208,7 +10166,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/preset-env",
@@ -10286,7 +10246,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2j26-frm8-cmj9",
+        "GHSA-8474-xrp6-wh69",
+        "GHSA-89vf-4333-qx8v",
+        "GHSA-cg4j-q9v8-6v38"
+      ]
     },
     {
       "name": "fastlane",
@@ -10368,9 +10333,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "samples/react-native-macos/package.json",
       "line": 21,
       "is_direct": true,
@@ -10546,7 +10511,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/preset-env",
@@ -10572,7 +10539,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-968p-4wvh-cqc8"
+      ]
     },
     {
       "name": "@react-native-community/cli",
@@ -10754,7 +10723,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2j26-frm8-cmj9",
+        "GHSA-8474-xrp6-wh69",
+        "GHSA-89vf-4333-qx8v",
+        "GHSA-cg4j-q9v8-6v38"
+      ]
     },
     {
       "name": "xcodeproj",
@@ -10923,13 +10897,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r937-wjx7-w2jp"
+      ]
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "samples/react-native-tvos/package.json",
       "line": 16,
       "is_direct": true,
@@ -10975,7 +10951,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/preset-env",
@@ -11001,7 +10979,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-968p-4wvh-cqc8"
+      ]
     },
     {
       "name": "@react-native-community/cli",
@@ -11157,7 +11137,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2j26-frm8-cmj9",
+        "GHSA-8474-xrp6-wh69",
+        "GHSA-89vf-4333-qx8v",
+        "GHSA-cg4j-q9v8-6v38"
+      ]
     },
     {
       "name": "xcodeproj",
@@ -11252,9 +11237,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "samples/react-native-visionos/package.json",
       "line": 17,
       "is_direct": true,
@@ -11300,7 +11285,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/preset-env",
@@ -11326,7 +11313,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-968p-4wvh-cqc8"
+      ]
     },
     {
       "name": "@callstack/out-of-tree-platforms",
@@ -11508,7 +11497,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2j26-frm8-cmj9",
+        "GHSA-8474-xrp6-wh69",
+        "GHSA-89vf-4333-qx8v",
+        "GHSA-cg4j-q9v8-6v38"
+      ]
     },
     {
       "name": "fastlane",
@@ -11633,7 +11627,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/androidx.appcompat/appcompat@1.7.0",
       "manifest_file": "samples/react-native/android/app/build.gradle",
-      "line": 201,
+      "line": 195,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11646,7 +11640,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.facebook.react/react-android",
       "manifest_file": "samples/react-native/android/app/build.gradle",
-      "line": 204,
+      "line": 198,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11659,7 +11653,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.facebook.react/hermes-android",
       "manifest_file": "samples/react-native/android/app/build.gradle",
-      "line": 207,
+      "line": 201,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11703,13 +11697,15 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r937-wjx7-w2jp"
+      ]
     },
     {
       "name": "io.sentry:sentry-android-gradle-plugin",
-      "version": "6.27.0",
+      "version": "6.28.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android-gradle-plugin@6.27.0",
+      "purl": "pkg:maven/io.sentry/sentry-android-gradle-plugin@6.28.0",
       "manifest_file": "samples/react-native/android/build.gradle",
       "line": 19,
       "is_direct": true,
@@ -11850,9 +11846,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.35.0",
+      "version": "8.37.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.35.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
       "manifest_file": "samples/react-native/package.json",
       "line": 53,
       "is_direct": true,
@@ -12080,7 +12076,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4x5r-pxfx-6jf8"
+      ]
     },
     {
       "name": "@babel/preset-env",
@@ -12106,7 +12104,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-968p-4wvh-cqc8"
+      ]
     },
     {
       "name": "@react-native-community/cli",
@@ -12304,25 +12304,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "detox",
-      "version": "20.33.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/detox@20.33.0",
-      "manifest_file": "samples/react-native/package.json",
-      "line": 90,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "jest",
       "version": "29.6.3",
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@29.6.3",
       "manifest_file": "samples/react-native/package.json",
-      "line": 91,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12335,7 +12322,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/patch-package@8.0.0",
       "manifest_file": "samples/react-native/package.json",
-      "line": 92,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12348,7 +12335,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-test-renderer@19.3.0",
       "manifest_file": "samples/react-native/package.json",
-      "line": 93,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12361,7 +12348,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sentry-react-native-samples-utils",
       "manifest_file": "samples/react-native/package.json",
-      "line": 94,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12374,7 +12361,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-jest@29.3.1",
       "manifest_file": "samples/react-native/package.json",
-      "line": 95,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12387,7 +12374,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.8.3",
       "manifest_file": "samples/react-native/package.json",
-      "line": 96,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12395,7 +12382,385 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-68c2-4mpx-qh95",
+      "package": "@sentry/react-native",
+      "purl": "pkg:npm/%40sentry/react-native",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dev-packages/type-check/ts3.8-test/package.json",
+      "line": 18
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.26.7",
+      "installed_version": "7.26.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/package.json",
+      "line": 99
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.26.0",
+      "installed_version": "7.26.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "samples/expo/package.json",
+      "line": 48
+    },
+    {
+      "id": "GHSA-2j26-frm8-cmj9",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-macos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-8474-xrp6-wh69",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-macos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-89vf-4333-qx8v",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-macos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-cg4j-q9v8-6v38",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-macos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.22.5",
+      "installed_version": "7.22.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "samples/react-native-macos/package.json",
+      "line": 36
+    },
+    {
+      "id": "GHSA-968p-4wvh-cqc8",
+      "package": "@babel/runtime",
+      "purl": "pkg:npm/%40babel/runtime@7.22.5",
+      "installed_version": "7.22.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-macos/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-2j26-frm8-cmj9",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-8474-xrp6-wh69",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-89vf-4333-qx8v",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-cg4j-q9v8-6v38",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-r937-wjx7-w2jp",
+      "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/android/build.gradle",
+      "line": 17
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.25.2",
+      "installed_version": "7.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "samples/react-native-tvos/package.json",
+      "line": 21
+    },
+    {
+      "id": "GHSA-968p-4wvh-cqc8",
+      "package": "@babel/runtime",
+      "purl": "pkg:npm/%40babel/runtime@7.25.0",
+      "installed_version": "7.25.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-tvos/package.json",
+      "line": 23
+    },
+    {
+      "id": "GHSA-2j26-frm8-cmj9",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-visionos/Gemfile",
+      "line": 8
+    },
+    {
+      "id": "GHSA-8474-xrp6-wh69",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-visionos/Gemfile",
+      "line": 8
+    },
+    {
+      "id": "GHSA-89vf-4333-qx8v",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-visionos/Gemfile",
+      "line": 8
+    },
+    {
+      "id": "GHSA-cg4j-q9v8-6v38",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-visionos/Gemfile",
+      "line": 8
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.25.2",
+      "installed_version": "7.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "samples/react-native-visionos/package.json",
+      "line": 22
+    },
+    {
+      "id": "GHSA-968p-4wvh-cqc8",
+      "package": "@babel/runtime",
+      "purl": "pkg:npm/%40babel/runtime@7.25.0",
+      "installed_version": "7.25.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native-visionos/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-2j26-frm8-cmj9",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-8474-xrp6-wh69",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-89vf-4333-qx8v",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-cg4j-q9v8-6v38",
+      "package": "activesupport",
+      "purl": "pkg:gem/activesupport@6.1.7.5",
+      "installed_version": "6.1.7.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/Gemfile",
+      "line": 7
+    },
+    {
+      "id": "GHSA-r937-wjx7-w2jp",
+      "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/android/build.gradle",
+      "line": 18
+    },
+    {
+      "id": "GHSA-4x5r-pxfx-6jf8",
+      "package": "@babel/core",
+      "purl": "pkg:npm/%40babel/core@7.26.7",
+      "installed_version": "7.26.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "samples/react-native/package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-968p-4wvh-cqc8",
+      "package": "@babel/runtime",
+      "purl": "pkg:npm/%40babel/runtime@7.26.7",
+      "installed_version": "7.26.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "samples/react-native/package.json",
+      "line": 74
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -12519,7 +12884,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (83.67) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (83.62) exceeds policy threshold (15.0).",
       "source_component": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -12567,6 +12932,13 @@
       "source": "dev-packages/e2e-tests",
       "source_type": "code_module",
       "target": "e2e-v2.yml#react-native-test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "dev-packages/e2e-tests",
+      "source_type": "code_module",
+      "target": "verify-pr-spike.yml#fetch",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

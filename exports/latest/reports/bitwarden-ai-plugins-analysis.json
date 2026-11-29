@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/ai-plugins",
-  "sha": "c0fb6f6d22cefcef0311a47d5b5a6856297e94fa",
+  "sha": "80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 72,
-    "loc": 14675,
-    "sloc": 11670,
-    "component_count": 6,
-    "avg_cyclomatic_complexity": 4.3,
+    "files_analyzed": 54,
+    "loc": 12825,
+    "sloc": 10172,
+    "component_count": 5,
+    "avg_cyclomatic_complexity": 4.73,
     "max_cyclomatic_complexity": 98,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.54,
+    "avg_cognitive_complexity": 5.01,
     "max_cognitive_complexity": 137,
-    "duplication_pct": 83.43,
+    "duplication_pct": 86.12,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -35,12 +35,6 @@
         "cognitive": 141
       },
       {
-        "file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/src/github/tar.ts",
-        "loc": 186,
-        "cyclomatic": 34,
-        "cognitive": 52
-      },
-      {
         "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/utils/adf-build.ts",
         "loc": 427,
         "cyclomatic": 38,
@@ -51,12 +45,6 @@
         "loc": 194,
         "cyclomatic": 28,
         "cognitive": 40
-      },
-      {
-        "file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/src/code/scan.ts",
-        "loc": 220,
-        "cyclomatic": 23,
-        "cognitive": 33
       },
       {
         "file": "plugins/bitwarden-abacus-tools/workflows/substantial-review.js",
@@ -99,12 +87,6 @@
         "loc": 166,
         "cyclomatic": 14,
         "cognitive": 20
-      },
-      {
-        "file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/src/github/archive.ts",
-        "loc": 157,
-        "cyclomatic": 17,
-        "cognitive": 19
       },
       {
         "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/tools/get-issue-remote-links.ts",
@@ -171,9 +153,37 @@
         "loc": 104,
         "cyclomatic": 10,
         "cognitive": 9
+      },
+      {
+        "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/index.ts",
+        "loc": 140,
+        "cyclomatic": 6,
+        "cognitive": 9
+      },
+      {
+        "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/tools/get-issue-comments.ts",
+        "loc": 115,
+        "cyclomatic": 9,
+        "cognitive": 8
+      },
+      {
+        "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/tools/get-sprint-issues.ts",
+        "loc": 86,
+        "cyclomatic": 9,
+        "cognitive": 8
       }
     ],
     "import_edges": [
+      {
+        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/launch.mjs",
+        "target_symbol": "execSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/launch.mjs",
+        "target_symbol": "readFileSync",
+        "confidence": 0.5
+      },
       {
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/auth.spec.ts",
         "target_symbol": "afterEach",
@@ -203,11 +213,6 @@
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/auth.spec.ts",
         "target_symbol": "getConfluenceHeaders",
         "confidence": 1.0
-      },
-      {
-        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/auth.spec.ts",
-        "target_symbol": "header",
-        "confidence": 0.8
       },
       {
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/auth.spec.ts",
@@ -486,11 +491,6 @@
       },
       {
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/index.ts",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/index.ts",
         "target_symbol": "searchConfluence",
         "confidence": 0.5
       },
@@ -573,11 +573,6 @@
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/auth.spec.ts",
         "target_symbol": "getJiraHeaders",
         "confidence": 1.0
-      },
-      {
-        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/auth.spec.ts",
-        "target_symbol": "header",
-        "confidence": 0.8
       },
       {
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/auth.spec.ts",
@@ -673,9 +668,14 @@
         "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/client.ts",
         "target_symbol": "JiraAccessMode",
         "confidence": 1.0
+      },
+      {
+        "source_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/jira/client.ts",
+        "target_symbol": "JiraBoardsResponse",
+        "confidence": 1.0
       }
     ],
-    "test_file_count": 37,
+    "test_file_count": 29,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -925,7 +925,7 @@
             {
               "name": "Start the server through .mcp.json and require an MCP handshake",
               "working-directory": "plugins/bitwarden-atlassian-tools",
-              "run": "set -eu\n\n# Read the command from the shipped artifact so this test cannot drift from it.\nCMD=$(jq -er '.mcpServers[\"bitwarden-atlassian\"].args[1]' .mcp.json)\nprintf '%s\\n' \"Launch command under test:\" \"$CMD\"\n\n# Fail loudly if the runner image puts Corepack back on PATH, rather\n# than assuming a given Node line lacks it.\n{\n  printf '%s\\n' 'if command -v corepack >/dev/null; then echo \"corepack leaked into PATH\" >&2; exit 1; fi'\n  printf '%s\\n' \"$CMD\"\n} > \"$RUNNER_TEMP/launch.sh\"\n\nREQ='{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"ci\",\"version\":\"1.0\"}}}'\nOUT=$(printf '%s\\n' \"$REQ\" | env -i \\\n  HOME=\"$HOME\" \\\n  PATH=\"$RUNNER_TEMP/node-only-bin:/usr/bin:/bin\" \\\n  RUNNER_TEMP=\"$RUNNER_TEMP\" \\\n  CLAUDE_PLUGIN_ROOT=\"$PWD\" \\\n  ATLASSIAN_CLOUD_ID=dummy \\\n  ATLASSIAN_EMAIL=dummy@example.com \\\n  ATLASSIAN_JIRA_READ_ONLY_TOKEN=dummy \\\n  ATLASSIAN_JIRA_WRITE_TOKEN=dummy \\\n  ATLASSIAN_CONFLUENCE_READ_ONLY_TOKEN=dummy \\\n  bash \"$RUNNER_TEMP/launch.sh\" | head -1)\n\nprintf '%s\\n' \"$OUT\"\nprintf '%s' \"$OUT\" | jq -e '.result.serverInfo.name == \"bitwarden-atlassian-mcp\"' >/dev/null \\\n  || { echo \"unexpected initialize result\" >&2; exit 1; }\n"
+              "run": "set -eu\n\n# Read the command from the shipped artifact so this test cannot drift from it.\nCMD=$(jq -er '.mcpServers[\"bitwarden-atlassian\"] | [.command] + .args | map(\"\\\"\" + . + \"\\\"\") | join(\" \")' .mcp.json)\nprintf '%s\\n' \"Launch command under test:\" \"$CMD\"\n\n# Fail loudly if the runner image puts Corepack back on PATH, rather\n# than assuming a given Node line lacks it.\n{\n  printf '%s\\n' 'if command -v corepack >/dev/null; then echo \"corepack leaked into PATH\" >&2; exit 1; fi'\n  printf '%s\\n' \"$CMD\"\n} > \"$RUNNER_TEMP/launch.sh\"\n\nREQ='{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"ci\",\"version\":\"1.0\"}}}'\nOUT=$(printf '%s\\n' \"$REQ\" | env -i \\\n  HOME=\"$HOME\" \\\n  PATH=\"$RUNNER_TEMP/node-only-bin:/usr/bin:/bin\" \\\n  RUNNER_TEMP=\"$RUNNER_TEMP\" \\\n  CLAUDE_PLUGIN_ROOT=\"$PWD\" \\\n  ATLASSIAN_CLOUD_ID=dummy \\\n  ATLASSIAN_EMAIL=dummy@example.com \\\n  ATLASSIAN_JIRA_READ_ONLY_TOKEN=dummy \\\n  ATLASSIAN_JIRA_WRITE_TOKEN=dummy \\\n  ATLASSIAN_CONFLUENCE_READ_ONLY_TOKEN=dummy \\\n  bash \"$RUNNER_TEMP/launch.sh\" | head -1)\n\nprintf '%s\\n' \"$OUT\"\nprintf '%s' \"$OUT\" | jq -e '.result.serverInfo.name == \"bitwarden-atlassian-mcp\"' >/dev/null \\\n  || { echo \"unexpected initialize result\" >&2; exit 1; }\n"
             }
           ]
         }
@@ -1055,22 +1055,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'audit' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'audit' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/audit-external-plugin.yml",
-          "start_line": 11,
-          "end_line": 22,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/audit-external-plugin.yml",
@@ -1278,22 +1264,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'respond' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/respond.yml",
-          "start_line": 16,
-          "end_line": 28,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/respond.yml",
@@ -1358,22 +1330,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'review' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/review-code.yml",
-          "start_line": 10,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/review-code.yml",
@@ -1394,199 +1352,6 @@
         },
         "critical_nodes": [
           "review"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "test-automation-mcp-server-test.yml",
-      "path": ".github/workflows/test-automation-mcp-server-test.yml",
-      "name": "Test Automation MCP Server Testing",
-      "triggers": [
-        "pull_request",
-        "push",
-        "workflow_dispatch"
-      ],
-      "jobs": {
-        "testing": {
-          "name": "Run tests",
-          "runs-on": "ubuntu-24.04",
-          "permissions": {
-            "contents": "read"
-          },
-          "steps": [
-            {
-              "name": "Check out repo",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Get Node version",
-              "id": "retrieve-node-version",
-              "working-directory": "${{ github.workspace }}",
-              "run": "NODE_NVMRC=$(cat .nvmrc)\nNODE_VERSION=${NODE_NVMRC/v/''}\necho \"node_version=$NODE_VERSION\" >> \"$GITHUB_OUTPUT\"\n"
-            },
-            {
-              "name": "Set up Node",
-              "uses": "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
-              "with": {
-                "node-version": "${{ steps.retrieve-node-version.outputs.node_version }}"
-              }
-            },
-            {
-              "name": "Set up pnpm via Corepack",
-              "run": "COREPACK_VERSION=$(jq -er '.devDependencies.corepack' package.json)\nmkdir -p \"$RUNNER_TEMP/corepack-bin\"\nnpm exec --yes --package=corepack@\"$COREPACK_VERSION\" -- corepack enable --install-directory \"$RUNNER_TEMP/corepack-bin\"\necho \"$RUNNER_TEMP/corepack-bin\" >> \"$GITHUB_PATH\"\n"
-            },
-            {
-              "name": "Get pnpm store directory",
-              "id": "pnpm-store",
-              "run": "echo \"path=$(pnpm store path --silent)\" >> \"$GITHUB_OUTPUT\""
-            },
-            {
-              "name": "Cache pnpm store",
-              "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "${{ steps.pnpm-store.outputs.path }}",
-                "key": "${{ runner.os }}-pnpm-store-${{ hashFiles('plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/pnpm-lock.yaml') }}",
-                "restore-keys": "${{ runner.os }}-pnpm-store-"
-              }
-            },
-            {
-              "name": "Install dependencies",
-              "run": "pnpm install --frozen-lockfile"
-            },
-            {
-              "name": "Run tests",
-              "run": "pnpm run test"
-            }
-          ]
-        },
-        "launch": {
-          "name": "Launch via .mcp.json",
-          "runs-on": "ubuntu-24.04",
-          "permissions": {
-            "contents": "read"
-          },
-          "strategy": {
-            "fail-fast": false,
-            "matrix": {
-              "node-version": [
-                "24",
-                "26"
-              ]
-            }
-          },
-          "steps": [
-            {
-              "name": "Check out repo",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Set up Node",
-              "uses": "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
-              "with": {
-                "node-version": "${{ matrix.node-version }}"
-              }
-            },
-            {
-              "name": "Build a PATH holding only node and npm",
-              "working-directory": "${{ github.workspace }}",
-              "run": "mkdir -p \"$RUNNER_TEMP/node-only-bin\"\nln -sf \"$(command -v node)\" \"$RUNNER_TEMP/node-only-bin/node\"\nln -sf \"$(command -v npm)\" \"$RUNNER_TEMP/node-only-bin/npm\"\n"
-            },
-            {
-              "name": "Start the server through .mcp.json and require an MCP handshake",
-              "working-directory": "plugins/bitwarden-testing-tools",
-              "run": "set -eu\n\n# Read the command from the shipped artifact so this test cannot drift from it.\nCMD=$(jq -er '.mcpServers[\"bitwarden-test-automation\"].args[1]' .mcp.json)\nprintf '%s\\n' \"Launch command under test:\" \"$CMD\"\n\n# Fail loudly if the runner image puts Corepack back on PATH, rather\n# than assuming a given Node line lacks it.\n{\n  printf '%s\\n' 'if command -v corepack >/dev/null; then echo \"corepack leaked into PATH\" >&2; exit 1; fi'\n  printf '%s\\n' \"$CMD\"\n} > \"$RUNNER_TEMP/launch.sh\"\n\nREQ='{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"ci\",\"version\":\"1.0\"}}}'\nOUT=$(printf '%s\\n' \"$REQ\" | env -i \\\n  HOME=\"$HOME\" \\\n  PATH=\"$RUNNER_TEMP/node-only-bin:/usr/bin:/bin\" \\\n  RUNNER_TEMP=\"$RUNNER_TEMP\" \\\n  CLAUDE_PLUGIN_ROOT=\"$PWD\" \\\n  bash \"$RUNNER_TEMP/launch.sh\" | head -1)\n\nprintf '%s\\n' \"$OUT\"\nprintf '%s' \"$OUT\" | jq -e '.result.serverInfo.name == \"bitwarden-test-automation-mcp\"' >/dev/null \\\n  || { echo \"unexpected initialize result\" >&2; exit 1; }\n"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "testing",
-          "name": "Run tests",
-          "runner": "ubuntu-24.04",
-          "steps_count": 8,
-          "needs": [],
-          "environment": null
-        },
-        {
-          "id": "launch",
-          "name": "Launch via .mcp.json",
-          "runner": "ubuntu-24.04",
-          "steps_count": 4,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'testing' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'launch' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'testing' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 54,
-          "end_line": 59,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 28,
-          "end_line": 75,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'launch' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-automation-mcp-server-test.yml",
-          "start_line": 77,
-          "end_line": 133,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "launch": 0.0,
-          "testing": 0.0
-        },
-        "pagerank": {
-          "launch": 0.5,
-          "testing": 0.5
-        },
-        "downstream_impact": {
-          "launch": [],
-          "testing": []
-        },
-        "critical_nodes": [
-          "launch",
-          "testing"
         ],
         "max_blast_radius": 0
       }
@@ -1615,13 +1380,6 @@
       "dependencies": []
     },
     {
-      "name": "@bitwarden/test-automation-mcp",
-      "type": "MODULE",
-      "file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
-    {
       "name": "ConfluenceClient",
       "type": "SERVICE",
       "file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/confluence/client.ts",
@@ -1637,31 +1395,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.56,
+    "overall_score": 55.01,
     "overall_grade": "F",
-    "technical_debt_score": 46.44,
-    "remediation_hours": 53.05,
+    "technical_debt_score": 44.99,
+    "remediation_hours": 50.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 42.8,
+        "score": 41.08,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.30, max_cc=98, duplication=83.43%, dead_code=1"
+        "details": "avg_cc=4.73, max_cc=98, duplication=86.12%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=3, pipeline_security_findings=4"
+        "details": "vulnerabilities=2, secrets=3, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 52.0,
+        "score": 51.97,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.54, max_cognitive=137, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=5.01, max_cognitive=137, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1672,17 +1430,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 96.97,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=39, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=33, outdated=0, vulnerable=2, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 78.0,
-        "grade": "C",
+        "score": 93.0,
+        "grade": "A",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=9, parallel_branches=True"
+        "details": "workflows=6, operational_antipatterns=4, parallel_branches=True"
       }
     }
   },
@@ -1971,7 +1729,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3g3m-2fjr-6pw4"
+      ]
     },
     {
       "name": "ini",
@@ -2036,7 +1796,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-g3hv-75wg-m249"
+      ]
     },
     {
       "name": "minipass",
@@ -2115,87 +1877,36 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
-    },
-    {
-      "name": "@modelcontextprotocol/sdk",
-      "version": "1.32.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk@1.32.0",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 25,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@types/node",
-      "version": "24.13.3",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@24.13.3",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 26,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "typescript",
-      "version": "7.0.2",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/typescript@7.0.2",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 27,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "zod",
-      "version": "4.6.6",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/zod@4.6.6",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 28,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "corepack",
-      "version": "0.36.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/corepack@0.36.0",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 31,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "vitest",
-      "version": "5.0.2",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.0.2",
-      "manifest_file": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server/package.json",
-      "line": 32,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+      "line": 92
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+      "line": 156
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -2236,7 +1947,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (83.43) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.12) exceeds policy threshold (15.0).",
       "source_component": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/src/utils/adf.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2277,13 +1988,6 @@
       "source": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server",
       "source_type": "code_module",
       "target": "atlassian-mcp-server-test.yml#launch",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "plugins/bitwarden-testing-tools/mcp/bitwarden-test-automation-mcp-server",
-      "source_type": "code_module",
-      "target": "test-automation-mcp-server-test.yml#launch",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     }

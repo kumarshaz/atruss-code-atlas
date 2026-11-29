@@ -1,32 +1,32 @@
 {
   "repository": "grafana/alloy-scenarios",
-  "sha": "10a8373825acff859a35d2acaf1fbcdd884e1e1d",
+  "sha": "a98cbb8c03b2b6909bbeffeac9e19b3a0be1a3f1",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 10,
-    "loc": 823,
-    "sloc": 580,
-    "component_count": 10,
-    "avg_cyclomatic_complexity": 5.75,
-    "max_cyclomatic_complexity": 8,
+    "loc": 941,
+    "sloc": 699,
+    "component_count": 9,
+    "avg_cyclomatic_complexity": 6.58,
+    "max_cyclomatic_complexity": 20,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.83,
-    "max_cognitive_complexity": 11,
-    "duplication_pct": 17.28,
+    "avg_cognitive_complexity": 7.2,
+    "max_cognitive_complexity": 38,
+    "duplication_pct": 16.66,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
+      {
+        "file": ".github/scripts/generate_scenarios_docs.py",
+        "loc": 232,
+        "cyclomatic": 55,
+        "cognitive": 78
+      },
       {
         "file": "app-instrumentation/metrics/opentelemetry-sdk/csharp/Program.cs",
         "loc": 111,
         "cyclomatic": 8,
         "cognitive": 11
-      },
-      {
-        "file": "app-instrumentation/metrics/opentelemetry-sdk/node/app.js",
-        "loc": 114,
-        "cyclomatic": 8,
-        "cognitive": 7
       },
       {
         "file": "app-instrumentation/metrics/opentelemetry-sdk/java/src/main/java/store/App.java",
@@ -42,6 +42,31 @@
       }
     ],
     "import_edges": [
+      {
+        "source_file": ".github/scripts/generate_scenarios_docs.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_scenarios_docs.py",
+        "target_symbol": "argparse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_scenarios_docs.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_scenarios_docs.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_scenarios_docs.py",
+        "target_symbol": "yaml",
+        "confidence": 0.5
+      },
       {
         "source_file": "app-instrumentation/logging/popular-logging-frameworks/csharp/Program.cs",
         "target_symbol": "DependencyInjection",
@@ -131,31 +156,11 @@
         "source_file": "app-instrumentation/metrics/opentelemetry-sdk/java/src/main/java/store/App.java",
         "target_symbol": "Random",
         "confidence": 0.5
-      },
-      {
-        "source_file": "app-instrumentation/metrics/opentelemetry-sdk/node/app.js",
-        "target_symbol": "api",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "app-instrumentation/metrics/opentelemetry-sdk/node/app.js",
-        "target_symbol": "exporter-metrics-otlp-http",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "app-instrumentation/metrics/opentelemetry-sdk/node/app.js",
-        "target_symbol": "resources",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "app-instrumentation/metrics/opentelemetry-sdk/node/app.js",
-        "target_symbol": "sdk-metrics",
-        "confidence": 0.5
       }
     ],
     "framework": "Flask",
     "fitness_passed": false,
-    "fitness_violation_count": 1
+    "fitness_violation_count": 2
   },
   "pipelines": [
     {
@@ -195,6 +200,73 @@
         {
           "id": "check",
           "name": "Compose fallbacks vs image-versions.env",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check": 0.0
+        },
+        "pagerank": {
+          "check": 1.0
+        },
+        "downstream_impact": {
+          "check": []
+        },
+        "critical_nodes": [
+          "check"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "check-scenarios-docs.yml",
+      "path": ".github/workflows/check-scenarios-docs.yml",
+      "name": "check-scenarios-docs",
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": {
+        "check": {
+          "name": "Check scenario tables",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 5,
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Install dependencies",
+              "run": "python3 -m venv \"$RUNNER_TEMP/venv\"\n\"$RUNNER_TEMP/venv/bin/pip\" install --quiet -r .github/scripts/requirements.txt\n"
+            },
+            {
+              "name": "Check scenario tables",
+              "run": "\"$RUNNER_TEMP/venv/bin/python\" .github/scripts/generate_scenarios_docs.py --check"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "check",
+          "name": "Check scenario tables",
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": [],
@@ -285,7 +357,7 @@
             {
               "name": "Upload rendered manifests",
               "if": "always()",
-              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
                 "name": "rendered-${{ matrix.scenario }}",
                 "path": "/tmp/rendered/",
@@ -691,41 +763,34 @@
       "type": "module",
       "file": "app-instrumentation/metrics/opentelemetry-sdk/go/main.go",
       "line": 1
-    },
-    {
-      "name": "catalog-otel-metrics",
-      "type": "MODULE",
-      "file": "app-instrumentation/metrics/opentelemetry-sdk/node/package.json",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
     }
   ],
   "scorecard": {
-    "overall_score": 78.43,
-    "overall_grade": "C",
-    "technical_debt_score": 21.57,
-    "remediation_hours": 14.35,
+    "overall_score": 54.81,
+    "overall_grade": "F",
+    "technical_debt_score": 45.19,
+    "remediation_hours": 260.63,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 64.0,
-        "grade": "D",
+        "score": 53.19,
+        "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.75, max_cc=8, duplication=17.28%, dead_code=0"
+        "details": "avg_cc=6.58, max_cc=20, duplication=16.66%, dead_code=0"
       },
       "security": {
         "name": "Security",
-        "score": 69.0,
-        "grade": "D",
+        "score": 0.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=1"
+        "details": "vulnerabilities=239, secrets=1, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 91.51,
-        "grade": "A",
+        "score": 56.4,
+        "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.83, max_cognitive=11, fitness_violations=1, oversized_files=0"
+        "details": "avg_cognitive=7.20, max_cognitive=38, fitness_violations=2, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -736,26 +801,39 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 69.09,
+        "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=153, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=154, outdated=0, vulnerable=49, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 99.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=1, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=1, parallel_branches=True"
       }
     }
   },
   "dependencies": [
     {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "manifest_file": ".github/scripts/requirements.txt",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "Microsoft.Extensions.Hosting",
-      "version": "10.0.11",
+      "version": "10.0.15",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.11",
+      "purl": "pkg:nuget/Microsoft.Extensions.Hosting@10.0.15",
       "manifest_file": "app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj",
       "line": 10,
       "is_direct": true,
@@ -766,9 +844,9 @@
     },
     {
       "name": "Microsoft.Extensions.Logging",
-      "version": "10.0.11",
+      "version": "10.0.15",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.11",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging@10.0.15",
       "manifest_file": "app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj",
       "line": 11,
       "is_direct": true,
@@ -779,9 +857,9 @@
     },
     {
       "name": "Microsoft.Extensions.Logging.Console",
-      "version": "10.0.11",
+      "version": "10.0.15",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.11",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Console@10.0.15",
       "manifest_file": "app-instrumentation/logging/popular-logging-frameworks/csharp/LoggingExample.csproj",
       "line": 12,
       "is_direct": true,
@@ -853,7 +931,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ccrj-gw8r-854m",
+        "GHSA-rcgg-9c38-7xpx"
+      ]
     },
     {
       "name": "io.opentelemetry:opentelemetry-sdk",
@@ -970,7 +1051,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1100,7 +1183,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ccrj-gw8r-854m",
+        "GHSA-rcgg-9c38-7xpx"
+      ]
     },
     {
       "name": "io.opentelemetry:opentelemetry-sdk",
@@ -1217,7 +1303,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1269,7 +1357,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3633-r77q-h3v3",
+        "GHSA-mw54-j2v2-42hr",
+        "GHSA-p3m5-h5v9-vqj6",
+        "PYSEC-2026-3461"
+      ]
     },
     {
       "name": "flask",
@@ -1308,7 +1401,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1399,7 +1495,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1503,7 +1602,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1568,7 +1670,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "requests",
@@ -1581,7 +1694,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -1594,7 +1724,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1659,7 +1792,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-grpc",
@@ -1698,7 +1834,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -1711,7 +1858,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1763,7 +1913,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -1776,7 +1937,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1828,7 +1992,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -1841,7 +2016,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1906,7 +2084,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -1919,7 +2108,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -1984,7 +2176,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2023,7 +2218,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2036,7 +2242,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2101,7 +2310,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "requests",
@@ -2114,7 +2334,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2127,7 +2364,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2192,7 +2432,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2231,7 +2474,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2270,7 +2515,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2335,7 +2583,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2348,7 +2607,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2387,7 +2649,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "requests",
@@ -2400,7 +2673,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2413,7 +2703,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2478,7 +2771,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "requests",
@@ -2491,7 +2795,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2504,7 +2825,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2569,7 +2893,18 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4grg-w6v8-c28g",
+        "GHSA-562c-5r94-xh97",
+        "GHSA-5wv5-4vpf-pj6m",
+        "GHSA-68rp-wp8r-4726",
+        "GHSA-m2qf-hxjv-5gpq",
+        "PYSEC-2018-66",
+        "PYSEC-2019-179",
+        "PYSEC-2023-62",
+        "PYSEC-2026-1377",
+        "PYSEC-2026-2151"
+      ]
     },
     {
       "name": "requests",
@@ -2582,7 +2917,24 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-652x-xj99-gmcc",
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-cfj3-7x9c-4p3h",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-pg2w-x9wp-vw92",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2014-13",
+        "PYSEC-2014-14",
+        "PYSEC-2015-17",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ]
     },
     {
       "name": "opentelemetry-api",
@@ -2595,7 +2947,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2699,7 +3054,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mf5v-w3w3-f6cg",
+        "GHSA-xcq7-p3pf-p88h"
+      ]
     },
     {
       "name": "opentelemetry-sdk",
@@ -2741,7 +3099,3115 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-ccrj-gw8r-854m",
+      "package": "io.opentelemetry:opentelemetry-api",
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app-instrumentation/metrics/opentelemetry-sdk/java/pom.xml",
+      "line": 33
+    },
+    {
+      "id": "GHSA-rcgg-9c38-7xpx",
+      "package": "io.opentelemetry:opentelemetry-api",
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app-instrumentation/metrics/opentelemetry-sdk/java/pom.xml",
+      "line": 33
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "installed_version": "1.45.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app-instrumentation/metrics/opentelemetry-sdk/python/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-ccrj-gw8r-854m",
+      "package": "io.opentelemetry:opentelemetry-api",
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app-instrumentation/traces/opentelemetry-sdk/java/pom.xml",
+      "line": 33
+    },
+    {
+      "id": "GHSA-rcgg-9c38-7xpx",
+      "package": "io.opentelemetry:opentelemetry-api",
+      "purl": "pkg:maven/io.opentelemetry/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app-instrumentation/traces/opentelemetry-sdk/java/pom.xml",
+      "line": 33
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "installed_version": "1.45.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app-instrumentation/traces/opentelemetry-sdk/python/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-3633-r77q-h3v3",
+      "package": "ddtrace",
+      "purl": "pkg:pypi/ddtrace",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "datadog-receiver-migration/generator/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mw54-j2v2-42hr",
+      "package": "ddtrace",
+      "purl": "pkg:pypi/ddtrace",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "datadog-receiver-migration/generator/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-p3m5-h5v9-vqj6",
+      "package": "ddtrace",
+      "purl": "pkg:pypi/ddtrace",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "datadog-receiver-migration/generator/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-3461",
+      "package": "ddtrace",
+      "purl": "pkg:pypi/ddtrace",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "datadog-receiver-migration/generator/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/ai_opponent/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/ai_opponent/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/war_map/requirements.txt",
+      "line": 4
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "game-of-tracing/war_map/requirements.txt",
+      "line": 4
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-basic-tracing/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.40.0",
+      "installed_version": "1.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-collector-to-alloy-migration/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.40.0",
+      "installed_version": "1.40.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-collector-to-alloy-migration/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/cost-control/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/count-connector/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/kafka-buffer/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/multi-pipeline-fanout/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/ottl-transform/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/ottl-transform/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/pii-redaction/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/resource-enrichment/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/routing-multi-tenant/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-examples/routing-multi-tenant/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "installed_version": "1.45.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-jaeger-zipkin-receiver/app/jaeger-client/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-jaeger-zipkin-receiver/app/zipkin-client/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-jaeger-zipkin-receiver/app/zipkin-client/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-span-metrics/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-tail-sampling/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel-tracing-service-graphs/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-4grg-w6v8-c28g",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-562c-5r94-xh97",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-5wv5-4vpf-pj6m",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2018-66",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2019-179",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2023-62",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-1377",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2026-2151",
+      "package": "flask",
+      "purl": "pkg:pypi/flask",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-652x-xj99-gmcc",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-cfj3-7x9c-4p3h",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-pg2w-x9wp-vw92",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-13",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2014-14",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2015-17",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2018-28",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2023-74",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1872",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-1873",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "PYSEC-2026-2275",
+      "package": "requests",
+      "purl": "pkg:pypi/requests",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 2
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "trace-delivery/app/requirements.txt",
+      "line": 3
+    },
+    {
+      "id": "GHSA-mf5v-w3w3-f6cg",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "trace-log-correlation-exemplars/app/requirements.txt",
+      "line": 4
+    },
+    {
+      "id": "GHSA-xcq7-p3pf-p88h",
+      "package": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.44.0",
+      "installed_version": "1.44.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "trace-log-correlation-exemplars/app/requirements.txt",
+      "line": 4
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-002",
@@ -2760,12 +6226,25 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (17.28) exceeds policy threshold (15.0).",
-      "source_component": "app-instrumentation/metrics/opentelemetry-sdk/csharp/Program.cs",
+      "message": "Repository duplication_pct (16.66) exceeds policy threshold (15.0).",
+      "source_component": ".github/scripts/generate_scenarios_docs.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "app-instrumentation/metrics/opentelemetry-sdk/csharp/Program.cs",
+      "file_source": ".github/scripts/generate_scenarios_docs.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-005",
+      "type": "COMPLEXITY_THRESHOLD",
+      "severity": "MEDIUM",
+      "message": "Repository max_cognitive_complexity (38.0) exceeds policy threshold (25.0).",
+      "source_component": ".github/scripts/generate_scenarios_docs.py",
+      "target_component": "max_cognitive_complexity",
+      "source_layer": "REPOSITORY",
+      "target_layer": "THRESHOLD",
+      "file_source": ".github/scripts/generate_scenarios_docs.py",
       "start_line": 1,
       "end_line": 1
     }
@@ -2784,6 +6263,13 @@
       "target": "kubernetes",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": ".github/scripts",
+      "source_type": "code_module",
+      "target": "check-scenarios-docs.yml#check",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "alloy-clustering",

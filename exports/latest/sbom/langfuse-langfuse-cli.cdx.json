@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:813ca3fa-294e-4723-a5e3-bbb1f5abdd54",
+  "serialNumber": "urn:uuid:2389f514-1430-4b1b-aeb6-09f6bf2901b0",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/langfuse/langfuse-cli@46d3bce82e695cdf1dc05c89f9f9822e4260d065",
+      "bom-ref": "pkg:github/langfuse/langfuse-cli@dcff1fa3bf32d4de9813a3632b82e8330f33c71a",
       "name": "langfuse/langfuse-cli",
-      "version": "46d3bce82e695cdf1dc05c89f9f9822e4260d065"
+      "version": "dcff1fa3bf32d4de9813a3632b82e8330f33c71a"
     }
   },
   "components": [
@@ -223,7 +223,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/langfuse/langfuse-cli@46d3bce82e695cdf1dc05c89f9f9822e4260d065",
+      "ref": "pkg:github/langfuse/langfuse-cli@dcff1fa3bf32d4de9813a3632b82e8330f33c71a",
       "dependsOn": [
         "pkg:npm/%40apidevtools/swagger-parser@12.1.0",
         "pkg:npm/%40types/bun@1.4.4",
@@ -273,5 +273,39 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-2g4f-4pwh-qvx6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2g4f-4pwh-qvx6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ajv@8.17.1",
+          "versions": [
+            {
+              "version": "8.17.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    }
+  ]
 }

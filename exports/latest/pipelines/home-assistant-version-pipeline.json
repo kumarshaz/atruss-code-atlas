@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "version",
-  "sha": "f97f53bd337715be657e264a1364d12dc696e12c",
-  "analyzed_at": "2026-11-15T05:22:57Z",
+  "sha": "22c53d37e09531a51e67686f7fa6674a4c56345e",
+  "analyzed_at": "2026-11-29T16:13:12Z",
   "workflows": [
     {
       "id": "version.yml",
@@ -113,17 +113,6 @@
         "max_blast_radius": 4
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lint' step 2 uses unpinned action 'home-assistant/actions/helpers/jq@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/version.yml",
-          "start_line": 32,
-          "end_line": 32,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",

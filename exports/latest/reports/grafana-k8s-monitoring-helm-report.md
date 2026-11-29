@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 # Repository Architecture Analysis: grafana/k8s-monitoring-helm
 
 ## Metadata
-- **SHA**: `765b7ef12fa6af30e65893c76878f2374a11225e`
+- **SHA**: `57cd9cb2e0f68f6bdc274bc06adbcf3f338e9f30`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 888
+- **files_analyzed**: 890
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 329290
+- **loc**: 335569
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 287218
-- **test_file_count**: 853
+- **sloc**: 287671
+- **test_file_count**: 855
 
 # Architecture: grafana/k8s-monitoring-helm
 
 ## Context
 - **Repository**: `grafana/k8s-monitoring-helm`
-- **SHA**: `765b7ef12fa6af30e65893c76878f2374a11225e`
+- **SHA**: `57cd9cb2e0f68f6bdc274bc06adbcf3f338e9f30`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — grafana/k8s-monitoring-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -159,14 +160,14 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 - **Overall Grade**: `D` (60.20/100)
 - **Technical Debt Score**: 39.80
-- **Estimated Remediation Effort**: 46.45h
+- **Estimated Remediation Effort**: 45.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=35, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=34, parallel_branches=True |
 | Security | `F` | 6.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -181,6 +182,7 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -294,6 +296,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/k8s-monitoring-helm
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "ai-sdk",
-  "sha": "edcebe5e9acf9a7a50d89268b534a708c5e201cb",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "876ec81fc7ed77e5536c03b4f988afeb75cd847f",
+  "analyzed_at": "2026-11-29T16:13:10Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -34,7 +34,7 @@
           "id": "build-test",
           "name": "build-test",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": [
             "changes"
           ]
@@ -43,7 +43,7 @@
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "changes"
           ]
@@ -52,7 +52,7 @@
           "id": "race",
           "name": "race",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": [
             "changes"
           ]
@@ -68,7 +68,7 @@
           "id": "module-resolution",
           "name": "module-resolution",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "changes"
           ]
@@ -77,7 +77,7 @@
           "id": "parity-baseline",
           "name": "parity-baseline",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "changes"
           ]
@@ -104,7 +104,7 @@
           "id": "plugin-build",
           "name": "Build and test AI Gateway plugin",
           "runner": "ubuntu-latest",
-          "steps_count": 18,
+          "steps_count": 19,
           "needs": [
             "changes"
           ]
@@ -250,7 +250,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 45,
-          "end_line": 94,
+          "end_line": 111,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -260,8 +260,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 96,
-          "end_line": 134,
+          "start_line": 113,
+          "end_line": 159,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -271,8 +271,8 @@
           "message": "Job 'race' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 136,
-          "end_line": 163,
+          "start_line": 161,
+          "end_line": 207,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -282,8 +282,8 @@
           "message": "Job 'docs-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 165,
-          "end_line": 181,
+          "start_line": 209,
+          "end_line": 225,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -293,8 +293,8 @@
           "message": "Job 'module-resolution' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 183,
-          "end_line": 226,
+          "start_line": 227,
+          "end_line": 273,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -304,8 +304,8 @@
           "message": "Job 'parity-baseline' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 228,
-          "end_line": 277,
+          "start_line": 275,
+          "end_line": 331,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -315,8 +315,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 279,
-          "end_line": 320,
+          "start_line": 333,
+          "end_line": 374,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -326,8 +326,8 @@
           "message": "Job 'gateway-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 322,
-          "end_line": 350,
+          "start_line": 376,
+          "end_line": 406,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -337,8 +337,8 @@
           "message": "Job 'plugin-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 352,
-          "end_line": 474,
+          "start_line": 408,
+          "end_line": 536,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -348,8 +348,8 @@
           "message": "Job 'plugin-validation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 476,
-          "end_line": 516,
+          "start_line": 538,
+          "end_line": 578,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -359,8 +359,8 @@
           "message": "Job 'conformance-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 518,
-          "end_line": 581,
+          "start_line": 580,
+          "end_line": 643,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -600,17 +600,6 @@
           "start_line": 13,
           "end_line": 118,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-ai-gateway-dev.yml",
-          "start_line": 42,
-          "end_line": 61,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -734,17 +723,6 @@
           "start_line": 17,
           "end_line": 114,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/publish-ai-gateway-ops.yml",
-          "start_line": 47,
-          "end_line": 66,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },

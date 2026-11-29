@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/home-assistant-js-webs
 # Repository Architecture Analysis: home-assistant/home-assistant-js-websocket
 
 ## Metadata
-- **SHA**: `ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2`
+- **SHA**: `4ecead1ad66aac0b5cd1e755f96d928fc0ad192d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.87
-- **avg_cyclomatic_complexity**: 2.51
+- **avg_cognitive_complexity**: 2.78
+- **avg_cyclomatic_complexity**: 2.46
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 50.45
+- **duplication_pct**: 55.68
 - **file_complexities**: 24 entry(ies)
 - **files_analyzed**: 24
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 3705
+- **loc**: 4390
 - **max_cognitive_complexity**: 59
 - **max_cyclomatic_complexity**: 23
-- **sloc**: 2971
+- **sloc**: 3519
 - **test_file_count**: 8
 
 # Architecture: home-assistant/home-assistant-js-websocket
 
 ## Context
 - **Repository**: `home-assistant/home-assistant-js-websocket`
-- **SHA**: `ddc91ec9b8ba02e802b4a7fb0d2cb46ee8933db2`
+- **SHA**: `4ecead1ad66aac0b5cd1e755f96d928fc0ad192d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for home-assistant/home-assistant-js-webs
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/home-assistant-js-websocket
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,28 +57,32 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.80/100)
-- **Technical Debt Score**: 42.20
-- **Estimated Remediation Effort**: 44.64h
+- **Overall Grade**: `F` (54.17/100)
+- **Technical Debt Score**: 45.83
+- **Estimated Remediation Effort**: 48.59h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 63.00 | 0.20 | avg_cc=2.51, max_cc=23, duplication=50.45%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=9, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=2.87, max_cognitive=59, fitness_violations=3, oversized_files=2 |
+| Code Quality | `D` | 63.00 | 0.20 | avg_cc=2.46, max_cc=23, duplication=55.68%, dead_code=0 |
+| Dependency Health | `C` | 79.44 | 0.15 | dependencies=9, outdated=0, vulnerable=1, has_lockfile=False |
+| Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=2.78, max_cognitive=59, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `F` | 14.00 | 0.15 | workflows=4, operational_antipatterns=13, parallel_branches=False |
-| Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 50.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (50.45) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (55.68) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (59.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (23.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 9 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 9 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-gcx4-mw62-g8wm`** `rollup` `4.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mw96-cpmx-2vgc`** `rollup` `4.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@types/assert` `1.4.7` (npm, `package.json`)
@@ -94,12 +99,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_22efe112_66e2_429d_b701_92ab3e89a715["22efe112-66e2-429d-b701-92ab3e89a715"]:::atlasCategory
+        mod_5e7fe801_9797_4503_bd6a_1959f8db982c["5e7fe801-9797-4503-bd6a-1959f8db982c"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_build["ci.yml#build"]:::atlasJob
@@ -114,28 +120,29 @@ flowchart LR
     end
     job_publish_pages_yml_build -->|DEPLOYS_TO| env_github_pages
     job_publish_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|BUILT_BY| job_ci_yml_build
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|BUILT_BY| job_npmpublish_yml_build
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|BUILT_BY| job_publish_pages_yml_build
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|DEPLOYED_BY| job_publish_pages_yml_deploy
-    mod_22efe112_66e2_429d_b701_92ab3e89a715 -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|BUILT_BY| job_ci_yml_build
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|BUILT_BY| job_npmpublish_yml_build
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|BUILT_BY| job_publish_pages_yml_build
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|DEPLOYED_BY| job_publish_pages_yml_deploy
+    mod_5e7fe801_9797_4503_bd6a_1959f8db982c -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
 ```
 
 - `publish-pages.yml#build` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `publish-pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
-- `22efe112-66e2-429d-b701-92ab3e89a715` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
+- `5e7fe801-9797-4503-bd6a-1959f8db982c` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/home-assistant-js-websocket
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

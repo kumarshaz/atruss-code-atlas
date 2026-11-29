@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "desktop",
-  "sha": "da9e5ada4051cef83e0f6ed1bd05c1c9e23d849e",
-  "analyzed_at": "2026-11-15T05:22:51Z",
+  "sha": "55f90bf85a7ea92ca579083503b0bbee9896a5df",
+  "analyzed_at": "2026-11-29T16:13:08Z",
   "workflows": [
     {
       "id": "build-for-pr.yml",
@@ -643,7 +643,7 @@
           "id": "cmt-verdict",
           "name": "CMT verdict",
           "runner": "ubuntu-24.04",
-          "steps_count": 3,
+          "steps_count": 5,
           "needs": [
             "calculate-commit-hash",
             "update-final-status",
@@ -848,61 +848,6 @@
           "start_line": 121,
           "end_line": 140,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-linux-install' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compatibility-matrix-testing.yml",
-          "start_line": 169,
-          "end_line": 180,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-windows-install' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compatibility-matrix-testing.yml",
-          "start_line": 182,
-          "end_line": 193,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compatibility-matrix-testing.yml",
-          "start_line": 195,
-          "end_line": 219,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compatibility-matrix-testing.yml",
-          "start_line": 221,
-          "end_line": 244,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compatibility-matrix-testing.yml",
-          "start_line": 246,
-          "end_line": 270,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -954,59 +899,6 @@
           "file_source": ".github/workflows/docs-impact-review.yml",
           "start_line": 16,
           "end_line": 275,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "e2e-fork-policy.yml",
-      "path": ".github/workflows/e2e-fork-policy.yml",
-      "name": "E2E fork policy",
-      "triggers": [
-        "pull_request_target",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "fork-e2e-policy",
-          "name": "fork-e2e-policy",
-          "runner": "ubuntu-24.04",
-          "steps_count": 3,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "fork-e2e-policy": 0.0
-        },
-        "pagerank": {
-          "fork-e2e-policy": 1.0
-        },
-        "downstream_impact": {
-          "fork-e2e-policy": []
-        },
-        "critical_nodes": [
-          "fork-e2e-policy"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'fork-e2e-policy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-fork-policy.yml",
-          "start_line": 35,
-          "end_line": 242,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1221,7 +1113,7 @@
           "id": "tsio-triage",
           "name": "Triage E2E failures (${{ matrix.platform }})",
           "runner": "ubuntu-24.04",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": [
             "prepare-matrix",
             "tsio-summary",
@@ -1232,10 +1124,25 @@
           ]
         },
         {
+          "id": "consolidate-triage",
+          "name": "Consolidate E2E triage",
+          "runner": "ubuntu-24.04",
+          "steps_count": 3,
+          "needs": [
+            "prepare-matrix",
+            "tsio-summary",
+            "e2e-policy-status",
+            "e2e-linux-status",
+            "e2e-macos-status",
+            "e2e-windows-status",
+            "tsio-triage"
+          ]
+        },
+        {
           "id": "master-e2e-verdict",
           "name": "Master E2E verdict",
           "runner": "ubuntu-24.04",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [
             "prepare-matrix",
             "e2e-linux",
@@ -1288,8 +1195,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 17,
-        "edge_count": 57,
+        "node_count": 18,
+        "edge_count": 64,
         "is_valid_dag": true,
         "max_depth": 6
       },
@@ -1357,45 +1264,49 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "e2e-linux": 0.029028,
+          "consolidate-triage": 0.0,
+          "e2e-linux": 0.030025,
           "e2e-linux-install": 0.0,
-          "e2e-linux-status": 0.004583,
-          "e2e-macos": 0.008194,
-          "e2e-macos-status": 0.0025,
-          "e2e-policy-macos": 0.006111,
-          "e2e-policy-status": 0.006042,
-          "e2e-policy-windows": 0.018611,
-          "e2e-windows": 0.020694,
+          "e2e-linux-status": 0.008088,
+          "e2e-macos": 0.007966,
+          "e2e-macos-status": 0.004412,
+          "e2e-policy-macos": 0.006127,
+          "e2e-policy-status": 0.010662,
+          "e2e-policy-windows": 0.018995,
+          "e2e-windows": 0.020833,
           "e2e-windows-install": 0.0,
-          "e2e-windows-status": 0.003542,
+          "e2e-windows-status": 0.00625,
           "master-e2e-verdict": 0.0,
           "prepare-matrix": 0.0,
           "remove-e2e-label": 0.0,
-          "tsio-summary": 0.017361,
+          "tsio-summary": 0.030025,
           "tsio-triage": 0.0,
           "update-initial-status": 0.0
         },
         "pagerank": {
-          "e2e-linux": 0.056844,
-          "e2e-linux-install": 0.030727,
-          "e2e-linux-status": 0.039479,
-          "e2e-macos": 0.030727,
-          "e2e-macos-status": 0.033929,
-          "e2e-policy-macos": 0.030727,
-          "e2e-policy-status": 0.043233,
-          "e2e-policy-windows": 0.043785,
-          "e2e-windows": 0.043785,
-          "e2e-windows-install": 0.030727,
-          "e2e-windows-status": 0.036704,
-          "master-e2e-verdict": 0.252294,
-          "prepare-matrix": 0.02593,
-          "remove-e2e-label": 0.089834,
-          "tsio-summary": 0.071146,
-          "tsio-triage": 0.11273,
-          "update-initial-status": 0.0274
+          "consolidate-triage": 0.121913,
+          "e2e-linux": 0.05657,
+          "e2e-linux-install": 0.030579,
+          "e2e-linux-status": 0.039289,
+          "e2e-macos": 0.030579,
+          "e2e-macos-status": 0.033766,
+          "e2e-policy-macos": 0.030579,
+          "e2e-policy-status": 0.043025,
+          "e2e-policy-windows": 0.043575,
+          "e2e-windows": 0.043575,
+          "e2e-windows-install": 0.030579,
+          "e2e-windows-status": 0.036528,
+          "master-e2e-verdict": 0.165449,
+          "prepare-matrix": 0.025893,
+          "remove-e2e-label": 0.084475,
+          "tsio-summary": 0.070804,
+          "tsio-triage": 0.085553,
+          "update-initial-status": 0.027268
         },
         "downstream_impact": {
+          "consolidate-triage": [],
           "e2e-linux": [
+            "consolidate-triage",
             "e2e-linux-status",
             "master-e2e-verdict",
             "remove-e2e-label",
@@ -1403,6 +1314,7 @@
             "tsio-triage"
           ],
           "e2e-linux-install": [
+            "consolidate-triage",
             "e2e-linux",
             "e2e-linux-status",
             "master-e2e-verdict",
@@ -1411,10 +1323,12 @@
             "tsio-triage"
           ],
           "e2e-linux-status": [
+            "consolidate-triage",
             "master-e2e-verdict",
             "tsio-triage"
           ],
           "e2e-macos": [
+            "consolidate-triage",
             "e2e-macos-status",
             "master-e2e-verdict",
             "remove-e2e-label",
@@ -1422,10 +1336,12 @@
             "tsio-triage"
           ],
           "e2e-macos-status": [
+            "consolidate-triage",
             "master-e2e-verdict",
             "tsio-triage"
           ],
           "e2e-policy-macos": [
+            "consolidate-triage",
             "e2e-policy-status",
             "master-e2e-verdict",
             "remove-e2e-label",
@@ -1433,10 +1349,12 @@
             "tsio-triage"
           ],
           "e2e-policy-status": [
+            "consolidate-triage",
             "master-e2e-verdict",
             "tsio-triage"
           ],
           "e2e-policy-windows": [
+            "consolidate-triage",
             "e2e-policy-status",
             "master-e2e-verdict",
             "remove-e2e-label",
@@ -1444,6 +1362,7 @@
             "tsio-triage"
           ],
           "e2e-windows": [
+            "consolidate-triage",
             "e2e-windows-status",
             "master-e2e-verdict",
             "remove-e2e-label",
@@ -1451,6 +1370,7 @@
             "tsio-triage"
           ],
           "e2e-windows-install": [
+            "consolidate-triage",
             "e2e-policy-status",
             "e2e-policy-windows",
             "e2e-windows",
@@ -1461,11 +1381,13 @@
             "tsio-triage"
           ],
           "e2e-windows-status": [
+            "consolidate-triage",
             "master-e2e-verdict",
             "tsio-triage"
           ],
           "master-e2e-verdict": [],
           "prepare-matrix": [
+            "consolidate-triage",
             "e2e-linux",
             "e2e-linux-install",
             "e2e-linux-status",
@@ -1485,14 +1407,17 @@
           ],
           "remove-e2e-label": [],
           "tsio-summary": [
+            "consolidate-triage",
             "master-e2e-verdict",
             "remove-e2e-label",
             "tsio-triage"
           ],
           "tsio-triage": [
+            "consolidate-triage",
             "master-e2e-verdict"
           ],
           "update-initial-status": [
+            "consolidate-triage",
             "e2e-linux",
             "e2e-linux-install",
             "e2e-linux-status",
@@ -1512,26 +1437,38 @@
         },
         "critical_nodes": [
           "master-e2e-verdict",
-          "tsio-triage",
-          "remove-e2e-label",
+          "consolidate-triage",
           "tsio-summary",
           "e2e-linux",
+          "tsio-triage",
+          "remove-e2e-label",
           "e2e-windows",
           "e2e-policy-windows",
           "e2e-policy-status",
           "e2e-linux-status",
           "e2e-windows-status",
           "e2e-macos",
-          "e2e-policy-macos",
           "e2e-macos-status",
+          "e2e-policy-macos",
           "e2e-windows-install",
           "e2e-linux-install",
           "update-initial-status",
           "prepare-matrix"
         ],
-        "max_blast_radius": 16
+        "max_blast_radius": 17
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'consolidate-triage' step 2 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage/consolidate@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-functional.yml",
+          "start_line": 722,
+          "end_line": 722,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1558,99 +1495,11 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'e2e-linux-install' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 190,
-          "end_line": 201,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-windows-install' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 203,
-          "end_line": 214,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 216,
-          "end_line": 242,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 244,
-          "end_line": 269,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 271,
-          "end_line": 297,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-linux-status' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 302,
-          "end_line": 319,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-macos-status' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 321,
-          "end_line": 338,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-windows-status' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 340,
-          "end_line": 357,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
           "message": "Job 'tsio-triage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-functional.yml",
           "start_line": 541,
-          "end_line": 659,
+          "end_line": 688,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1660,30 +1509,8 @@
           "message": "Job 'remove-e2e-label' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 778,
-          "end_line": 843,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-policy-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 845,
-          "end_line": 865,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'e2e-policy-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 867,
-          "end_line": 890,
+          "start_line": 873,
+          "end_line": 938,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2116,28 +1943,6 @@
           "start_line": 9,
           "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'nightly-main' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nightly-builds.yaml",
-          "start_line": 30,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'nightly-rainforest' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nightly-builds.yaml",
-          "start_line": 38,
-          "end_line": 44,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -2168,7 +1973,7 @@
           "id": "mac-app-store-preflight",
           "name": "mac-app-store-preflight",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -2266,8 +2071,8 @@
           "message": "HIGH: Job 'upload-to-s3' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 197,
-          "end_line": 261,
+          "start_line": 203,
+          "end_line": 267,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2277,8 +2082,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 177,
-          "end_line": 177,
+          "start_line": 183,
+          "end_line": 183,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -2311,7 +2116,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 107,
-          "end_line": 141,
+          "end_line": 147,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2321,8 +2126,8 @@
           "message": "Job 'build-mac-installer' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 143,
-          "end_line": 195,
+          "start_line": 149,
+          "end_line": 201,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2332,8 +2137,8 @@
           "message": "Job 'share-links-to-channel' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 262,
-          "end_line": 274,
+          "start_line": 268,
+          "end_line": 280,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2366,7 +2171,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 107,
-          "end_line": 141,
+          "end_line": 147,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2376,8 +2181,8 @@
           "message": "Job 'build-mac-installer' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 143,
-          "end_line": 195,
+          "start_line": 149,
+          "end_line": 201,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2387,8 +2192,8 @@
           "message": "Job 'upload-to-s3' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 197,
-          "end_line": 261,
+          "start_line": 203,
+          "end_line": 267,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2398,8 +2203,8 @@
           "message": "Job 'share-links-to-channel' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 262,
-          "end_line": 274,
+          "start_line": 268,
+          "end_line": 280,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2431,8 +2236,8 @@
           "message": "Job 'build-mac-installer' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 151,
-          "end_line": 151,
+          "start_line": 157,
+          "end_line": 157,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -2652,19 +2457,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'override' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis-override.yml",
-          "start_line": 13,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "pr-test-analysis.yml",
@@ -2712,19 +2505,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-test-analysis.yml",
-          "start_line": 26,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "release-mas.yaml",
@@ -2738,7 +2519,7 @@
           "id": "mac-app-store-preflight",
           "name": "mac-app-store-preflight",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -2784,7 +2565,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-mas.yaml",
           "start_line": 17,
-          "end_line": 49,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3306,19 +3087,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/snyk-sbom.yml",
-          "start_line": 13,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "update-latest-version.yml",

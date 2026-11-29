@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/zulip-desktop
 # Repository Architecture Analysis: zulip/zulip-desktop
 
 ## Metadata
-- **SHA**: `308ea3b248badd4664d533afe08427022563536e`
+- **SHA**: `4a5471e967047fd30325a1f4c865710af7287629`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for zulip/zulip-desktop
 - **component_count**: 1
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 61.75
+- **duplication_pct**: 61.4
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 64
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 7813
+- **loc**: 7863
 - **max_cognitive_complexity**: 69
 - **max_cyclomatic_complexity**: 28
-- **sloc**: 6719
+- **sloc**: 6761
 - **test_file_count**: 4
 
 # Architecture: zulip/zulip-desktop
 
 ## Context
 - **Repository**: `zulip/zulip-desktop`
-- **SHA**: `308ea3b248badd4664d533afe08427022563536e`
+- **SHA**: `4a5471e967047fd30325a1f4c865710af7287629`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for zulip/zulip-desktop
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — zulip/zulip-desktop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -56,28 +57,38 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.60/100)
-- **Technical Debt Score**: 32.40
-- **Estimated Remediation Effort**: 37.45h
+- **Overall Grade**: `F` (47.75/100)
+- **Technical Debt Score**: 52.25
+- **Estimated Remediation Effort**: 62.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 47.50 | 0.20 | avg_cc=2.25, max_cc=28, duplication=61.75%, dead_code=4 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=40, outdated=0, vulnerable=0, has_lockfile=False |
+| Code Quality | `F` | 47.50 | 0.20 | avg_cc=2.25, max_cc=28, duplication=61.40%, dead_code=4 |
+| Dependency Health | `B` | 80.00 | 0.15 | dependencies=40, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=3.00, max_cognitive=69, fitness_violations=3, oversized_files=3 |
-| Pipeline Health | `F` | 57.00 | 0.15 | workflows=4, operational_antipatterns=8, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `D` | 63.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=8, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.4) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (69.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (28.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 40 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 40 | **Vulnerabilities**: 8 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pxpf-v376-7xx5`** `@yaireo/tagify` `4.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@electron/remote` `2.0.8` (npm, `package.json`)
@@ -116,12 +127,13 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_22d00534_2786_4782_b2dd_5c2a3693dc83["22d00534-2786-4782-b2dd-5c2a3693dc83"]:::atlasCategory
+        mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a["b1a8c125-fc46-440a-bd74-d13525c6fb4a"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -140,31 +152,32 @@ flowchart LR
     job_release_yml_macos -->|DEPLOYS_TO| env_release_macos
     job_release_yml_windows -->|DEPLOYS_TO| env_azure
     job_release_yml_windows -->|DEPLOYS_TO| env_release_windows
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|BUILT_BY| job_codeql_yml_analyze
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|BUILT_BY| job_node_js_yml_build
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|BUILT_BY| job_release_yml_linux
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|BUILT_BY| job_release_yml_prepare
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|DEPLOYED_BY| job_release_yml_macos
-    mod_22d00534_2786_4782_b2dd_5c2a3693dc83 -->|DEPLOYED_BY| job_release_yml_windows
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_codeql_yml_analyze
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_node_js_yml_build
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_release_yml_linux
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_release_yml_prepare
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|DEPLOYED_BY| job_release_yml_macos
+    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|DEPLOYED_BY| job_release_yml_windows
 ```
 
 - `release.yml#macos` (ci_job) --[DEPLOYS_TO]--> `release-macos` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `release-windows` (environment)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
-- `22d00534-2786-4782-b2dd-5c2a3693dc83` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
+- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — zulip/zulip-desktop
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/cli
 # Repository Architecture Analysis: home-assistant/cli
 
 ## Metadata
-- **SHA**: `a9bea5764909a7592500a1483efaf2f5a1cc7440`
+- **SHA**: `66d704d34424eb14e9e99381d3672456e164b08a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 192
+- **component_count**: 193
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 192
+- **files_analyzed**: 193
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 11847
+- **loc**: 11934
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9833
-- **test_file_count**: 6
+- **sloc**: 9914
+- **test_file_count**: 7
 
 # Architecture: home-assistant/cli
 
 ## Context
 - **Repository**: `home-assistant/cli`
-- **SHA**: `a9bea5764909a7592500a1483efaf2f5a1cc7440`
+- **SHA**: `66d704d34424eb14e9e99381d3672456e164b08a`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for home-assistant/cli
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — home-assistant/cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -48,8 +49,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["home-assistant/cli (192 components)"]):::atlasRoot
-    dir_0_cmd["cmd (177)"]:::atlasCategory
+    repo_root(["home-assistant/cli (193 components)"]):::atlasRoot
+    dir_0_cmd["cmd (178)"]:::atlasCategory
     repo_root --> dir_0_cmd
     dir_1_client["client (10)"]:::atlasCategory
     repo_root --> dir_1_client
@@ -63,9 +64,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 192 across 5 module group(s):
+Showing top 60 representative components out of 193 across 5 module group(s):
 
-- **Module `cmd`** (177 components — module: 177)
+- **Module `cmd`** (178 components — module: 178)
 - **Module `client`** (10 components — module: 10)
 - **Module `config`** (2 components — module: 2)
 - **Module `spinner`** (2 components — module: 2)
@@ -118,6 +119,7 @@ Showing top 60 representative components out of 192 across 5 module group(s):
 - **cli_stats** (`cmd/cli_stats.go`): module
 - **cli_update** (`cmd/cli_update.go`): module
 - **client** (`client/client.go`): module
+- **completion_test** (`cmd/completion_test.go`): module
 - **config** (`config/config.go`): module
 - **config_test** (`config/config_test.go`): module
 - **core** (`cmd/core.go`): module
@@ -130,7 +132,6 @@ Showing top 60 representative components out of 192 across 5 module group(s):
 - **core_start** (`cmd/core_start.go`): module
 - **core_stats** (`cmd/core_stats.go`): module
 - **core_stop** (`cmd/core_stop.go`): module
-- **core_update** (`cmd/core_update.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -163,12 +164,13 @@ Showing top 60 representative components out of 192 across 5 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0170eb6f_501f_4103_8685_9a5490326cca["0170eb6f-501f-4103-8685-9a5490326cca"]:::atlasCategory
+        mod_c7cc54f8_95f2_4b14_b762_0613381ad043["c7cc54f8-95f2-4b14-b762-0613381ad043"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
@@ -177,24 +179,25 @@ flowchart LR
         job_release_drafter_yml_update_release_draft["release-drafter.yml#update_release_draft"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_0170eb6f_501f_4103_8685_9a5490326cca -->|BUILT_BY| job_build_yml_build
-    mod_0170eb6f_501f_4103_8685_9a5490326cca -->|BUILT_BY| job_codespell_yml_codespell
-    mod_0170eb6f_501f_4103_8685_9a5490326cca -->|BUILT_BY| job_golangci_lint_yml_golangci
-    mod_0170eb6f_501f_4103_8685_9a5490326cca -->|BUILT_BY| job_test_yml_test
-    mod_0170eb6f_501f_4103_8685_9a5490326cca -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_build_yml_build
+    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_codespell_yml_codespell
+    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_golangci_lint_yml_golangci
+    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_test_yml_test
+    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `0170eb6f-501f-4103-8685-9a5490326cca` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `0170eb6f-501f-4103-8685-9a5490326cca` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
-- `0170eb6f-501f-4103-8685-9a5490326cca` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
-- `0170eb6f-501f-4103-8685-9a5490326cca` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `0170eb6f-501f-4103-8685-9a5490326cca` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
+- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
+- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — home-assistant/cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

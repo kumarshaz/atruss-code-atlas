@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse-mcp
 # Repository Architecture Analysis: discourse/discourse-mcp
 
 ## Metadata
-- **SHA**: `48d59e596acf908e57f3ad833e3c912f83a8c64c`
+- **SHA**: `df2d0e89c38dcc0fd27fabc3efa43f5e526b8c07`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for discourse/discourse-mcp
 - **component_count**: 2
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 82.6
+- **duplication_pct**: 82.57
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 193
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 19572
+- **loc**: 19590
 - **max_cognitive_complexity**: 126
 - **max_cyclomatic_complexity**: 53
-- **sloc**: 17433
+- **sloc**: 17450
 - **test_file_count**: 26
 
 # Architecture: discourse/discourse-mcp
 
 ## Context
 - **Repository**: `discourse/discourse-mcp`
-- **SHA**: `48d59e596acf908e57f3ad833e3c912f83a8c64c`
+- **SHA**: `df2d0e89c38dcc0fd27fabc3efa43f5e526b8c07`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for discourse/discourse-mcp
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — discourse/discourse-mcp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -58,28 +59,59 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.35/100)
-- **Technical Debt Score**: 40.65
-- **Estimated Remediation Effort**: 44.68h
+- **Overall Grade**: `F` (53.60/100)
+- **Technical Debt Score**: 46.40
+- **Estimated Remediation Effort**: 75.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 39.52 | 0.20 | avg_cc=5.62, max_cc=53, duplication=82.60%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=397, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 39.52 | 0.20 | avg_cc=5.62, max_cc=53, duplication=82.57%, dead_code=0 |
+| Dependency Health | `A` | 97.61 | 0.15 | dependencies=397, outdated=0, vulnerable=19, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=4.93, max_cognitive=126, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 27.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=1, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.6) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.57) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (126.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 397 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 397 | **Vulnerabilities**: 29 | **Secrets**: 1
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5r4p-p66f-jhc7`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-crvj-82cr-hjcx`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g6gw-c38x-mqfc`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gqvv-2mrq-wpjv`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h3mg-xc3c-68pw`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h7mg-cq63-vhpq`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hxh3-vqpv-xpqv`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j6r3-76f7-8jcv`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jpvv-r467-5p4w`** `@hono/node-server` `1.19.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rmxm-3fg6-px4f`** `@hono/node-server` `1.19.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rpw4-54j3-4h4q`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rxp7-6hxx-x8q5`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x5fp-wj9c-mxmx`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/test/webhooks.test.ts:45` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -121,32 +153,34 @@ graph TD;
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9e22f13d_bb8e_4037_a4c9_0fe996571642["9e22f13d-bb8e-4037-a4c9-0fe996571642"]:::atlasCategory
+        mod_83c3c308_32cc_465c_bd4f_b3c469673ac2["83c3c308-32cc-465c-bd4f-b3c469673ac2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_npm_compatibility["ci.yml#npm-compatibility"]:::atlasJob
         job_ci_yml_pnpm["ci.yml#pnpm"]:::atlasJob
         job_ci_yml_publish["ci.yml#publish"]:::atlasJob
     end
-    mod_9e22f13d_bb8e_4037_a4c9_0fe996571642 -->|BUILT_BY| job_ci_yml_npm_compatibility
-    mod_9e22f13d_bb8e_4037_a4c9_0fe996571642 -->|BUILT_BY| job_ci_yml_pnpm
-    mod_9e22f13d_bb8e_4037_a4c9_0fe996571642 -->|DEPLOYED_BY| job_ci_yml_publish
+    mod_83c3c308_32cc_465c_bd4f_b3c469673ac2 -->|BUILT_BY| job_ci_yml_npm_compatibility
+    mod_83c3c308_32cc_465c_bd4f_b3c469673ac2 -->|BUILT_BY| job_ci_yml_pnpm
+    mod_83c3c308_32cc_465c_bd4f_b3c469673ac2 -->|DEPLOYED_BY| job_ci_yml_publish
 ```
 
-- `9e22f13d-bb8e-4037-a4c9-0fe996571642` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
-- `9e22f13d-bb8e-4037-a4c9-0fe996571642` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
-- `9e22f13d-bb8e-4037-a4c9-0fe996571642` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
+- `83c3c308-32cc-465c-bd4f-b3c469673ac2` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
+- `83c3c308-32cc-465c-bd4f-b3c469673ac2` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
+- `83c3c308-32cc-465c-bd4f-b3c469673ac2` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — discourse/discourse-mcp
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

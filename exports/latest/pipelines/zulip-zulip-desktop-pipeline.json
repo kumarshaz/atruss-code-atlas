@@ -1,8 +1,8 @@
 {
   "org": "zulip",
   "repository": "zulip-desktop",
-  "sha": "308ea3b248badd4664d533afe08427022563536e",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "4a5471e967047fd30325a1f4c865710af7287629",
+  "analyzed_at": "2026-11-29T16:13:06Z",
   "workflows": [
     {
       "id": "codeql.yml",
@@ -46,6 +46,28 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'analyze' step 2 uses unpinned action 'github/codeql-action/init@v4.39.5'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/codeql.yml",
+          "start_line": 37,
+          "end_line": 37,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/analyze@v4.39.5'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/codeql.yml",
+          "start_line": 43,
+          "end_line": 43,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -71,7 +93,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ matrix.os }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -99,6 +121,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 2 uses unpinned action 'pnpm/action-setup@v6.1.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node.js.yml",
+          "start_line": 22,
+          "end_line": 22,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -106,7 +139,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/node.js.yml",
           "start_line": 13,
-          "end_line": 30,
+          "end_line": 32,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -131,7 +164,7 @@
           "id": "linux",
           "name": "linux",
           "runner": "ubuntu-24.04",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "prepare"
           ]
@@ -140,7 +173,7 @@
           "id": "macos",
           "name": "macos",
           "runner": "macos-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "prepare"
           ]
@@ -149,7 +182,7 @@
           "id": "windows",
           "name": "windows",
           "runner": "windows-latest",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
             "prepare"
           ]
@@ -201,8 +234,8 @@
           "message": "HIGH: Job 'macos' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 118,
-          "end_line": 166,
+          "start_line": 135,
+          "end_line": 197,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -212,8 +245,8 @@
           "message": "HIGH: Job 'windows' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 167,
-          "end_line": 216,
+          "start_line": 199,
+          "end_line": 263,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -223,20 +256,64 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 92,
+          "end_line": 92,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
-          "rule_id": "ATRUSS-PIPE-003",
-          "type": "NO_ARTIFACT_HANDOFF",
-          "severity": "MEDIUM",
-          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'linux' step 2 uses unpinned action 'pnpm/action-setup@v6.1.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 118,
-          "end_line": 166,
-          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          "start_line": 83,
+          "end_line": 83,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'linux' step 5 uses unpinned action 'canonical/setup-lxd@v1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 100,
+          "end_line": 100,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'macos' step 2 uses unpinned action 'pnpm/action-setup@v6.1.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 152,
+          "end_line": 152,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'windows' step 2 uses unpinned action 'pnpm/action-setup@v6.1.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 216,
+          "end_line": 216,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'windows' step 6 uses unpinned action 'Azure/login@v3.1.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 232,
+          "end_line": 232,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -245,8 +322,8 @@
           "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 26,
-          "end_line": 69,
+          "start_line": 27,
+          "end_line": 70,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -291,6 +368,17 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'zizmor' step 2 uses unpinned action 'zizmorcore/zizmor-action@v0.9.2'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/zizmor.yml",
+          "start_line": 23,
+          "end_line": 23,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",

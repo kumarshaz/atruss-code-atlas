@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for metabase/dataset-generator
 # Repository Architecture Analysis: metabase/dataset-generator
 
 ## Metadata
-- **SHA**: `182a8f4e6c2800300ea17d41cdea5efecdd52f7e`
+- **SHA**: `bcd0f707c80c7c5b8b8116a937cf3c4a42489017`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for metabase/dataset-generator
 
 ## Context
 - **Repository**: `metabase/dataset-generator`
-- **SHA**: `182a8f4e6c2800300ea17d41cdea5efecdd52f7e`
+- **SHA**: `bcd0f707c80c7c5b8b8116a937cf3c4a42489017`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -40,6 +40,7 @@ description: Arc42 and Pipeline report for metabase/dataset-generator
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — metabase/dataset-generator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -90,17 +91,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.25/100)
-- **Technical Debt Score**: 43.75
-- **Estimated Remediation Effort**: 38.15h
+- **Overall Grade**: `F` (35.88/100)
+- **Technical Debt Score**: 64.12
+- **Estimated Remediation Effort**: 180.24h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 28.40 | 0.20 | avg_cc=7.40, max_cc=50, duplication=73.57%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=568, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 97.53 | 0.15 | dependencies=566, outdated=0, vulnerable=28, has_lockfile=True |
 | Maintainability | `F` | 23.77 | 0.15 | avg_cognitive=9.41, max_cognitive=84, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=137, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -111,7 +112,49 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 568 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 566 | **Vulnerabilities**: 137 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3w6x-2g7m-8v23`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3w6x-2g7m-8v23`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-43fc-jf86-j433`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-43fc-jf86-j433`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-445q-vr5w-6q77`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-445q-vr5w-6q77`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4hjh-wcwx-xvwj`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4hjh-wcwx-xvwj`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5j98-mcp5-4vw2`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@faker-js/faker` `9.8.0` (npm, `package.json`)
@@ -144,35 +187,37 @@ graph TD;
 - `eslint-config-next` `15.3.4` (npm, `package.json`)
 - `jszip` `3.10.1` (npm, `package-lock.json`)
 - `jszip` `3.10.1` (npm, `package.json`)
-- ... (+538 more dependencies)
+- ... (+536 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0d3c241a_a0f5_4c7b_832b_7d9acb80d274["0d3c241a-a0f5-4c7b-832b-7d9acb80d274"]:::atlasCategory
+        mod_f35dbbd4_6980_4793_b62d_180e3109bd39["f35dbbd4-6980-4793-b62d-180e3109bd39"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_0d3c241a_a0f5_4c7b_832b_7d9acb80d274 -->|PACKAGED_BY| art_Dockerfile
-    mod_0d3c241a_a0f5_4c7b_832b_7d9acb80d274 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_f35dbbd4_6980_4793_b62d_180e3109bd39 -->|PACKAGED_BY| art_Dockerfile
+    mod_f35dbbd4_6980_4793_b62d_180e3109bd39 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `0d3c241a-a0f5-4c7b-832b-7d9acb80d274` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `0d3c241a-a0f5-4c7b-832b-7d9acb80d274` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `f35dbbd4-6980-4793-b62d-180e3109bd39` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `f35dbbd4-6980-4793-b62d-180e3109bd39` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — metabase/dataset-generator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

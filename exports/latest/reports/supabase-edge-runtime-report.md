@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 # Repository Architecture Analysis: supabase/edge-runtime
 
 ## Metadata
-- **SHA**: `ccb19667180acc15f4aab69980822cf077ab4422`
+- **SHA**: `279f91658eef8f7fbe96065a8b2bdec9959ff6cc`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 - **avg_cognitive_complexity**: 3.87
 - **avg_cyclomatic_complexity**: 3.32
 - **component_count**: 131
-- **dead_code_count**: 200
+- **dead_code_count**: 203
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 54.7
+- **duplication_pct**: 54.69
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 649
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 121891
+- **loc**: 121961
 - **max_cognitive_complexity**: 462
 - **max_cyclomatic_complexity**: 117
-- **sloc**: 93897
+- **sloc**: 93951
 - **test_file_count**: 810
 
 # Architecture: supabase/edge-runtime
 
 ## Context
 - **Repository**: `supabase/edge-runtime`
-- **SHA**: `ccb19667180acc15f4aab69980822cf077ab4422`
+- **SHA**: `279f91658eef8f7fbe96065a8b2bdec9959ff6cc`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — supabase/edge-runtime
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -159,22 +160,22 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.79/100)
-- **Technical Debt Score**: 63.21
-- **Estimated Remediation Effort**: 144.74h
+- **Overall Grade**: `F` (35.61/100)
+- **Technical Debt Score**: 64.39
+- **Estimated Remediation Effort**: 1427.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.72 | 0.20 | avg_cc=3.32, max_cc=117, duplication=54.70%, dead_code=200 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=1643, outdated=0, vulnerable=0, has_lockfile=True |
+| Code Quality | `F` | 28.72 | 0.20 | avg_cc=3.32, max_cc=117, duplication=54.69%, dead_code=203 |
+| Dependency Health | `A` | 92.12 | 0.15 | dependencies=1643, outdated=0, vulnerable=259, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.87, max_cognitive=462, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=5, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1287, secrets=5, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.69) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (462.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (117.0) exceeds policy threshold (20.0).
 
@@ -200,7 +201,49 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1643 | **Vulnerabilities**: 0 | **Secrets**: 5
+- **Dependencies Parsed**: 1643 | **Vulnerabilities**: 1287 | **Secrets**: 5
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2367-c296-3mp2`** `tar` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-23rx-c3g5-hv9w`** `deno` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2gcr-mfcq-wcc3`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gcr-mfcq-wcc3`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gcr-mfcq-wcc3`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2gcr-mfcq-wcc3`** `hono` `4.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2jfv-g3fh-xq3v`** `tokio-rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.31` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/base/test_cases/tls-invalid-client-cert/index.ts:12` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -246,13 +289,14 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_106e1153_bc45_42e2_b80d_c29bf4bc5127["106e1153-bc45-42e2-b80d-c29bf4bc5127"]:::atlasCategory
+        mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a["aaabf10c-2ec6-44f8-b47f-55c52a60b23a"]:::atlasCategory
         mod_cli["cli"]:::atlasCategory
         mod_crates_base["crates/base"]:::atlasCategory
         mod_crates_base_test_cases_commonjs_workspace_cat["crates/base/test_cases/commonjs-workspace/cat"]:::atlasCategory
@@ -270,8 +314,8 @@ flowchart LR
         job_release_yml_publish_arm["release.yml#publish_arm"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_106e1153_bc45_42e2_b80d_c29bf4bc5127 -->|DEPLOYED_BY| job_release_yml_publish_arm
-    mod_106e1153_bc45_42e2_b80d_c29bf4bc5127 -->|PACKAGED_BY| art_Dockerfile
+    mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a -->|DEPLOYED_BY| job_release_yml_publish_arm
+    mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a -->|PACKAGED_BY| art_Dockerfile
     mod_cli -->|BUILT_BY| job_ci_yml_cargo_clippy
     mod_crates_base -->|BUILT_BY| job_ci_yml_cargo_test
     mod_crates_base -->|PACKAGED_BY| art_Dockerfile
@@ -282,8 +326,8 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `106e1153-bc45-42e2-b80d-c29bf4bc5127` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
-- `106e1153-bc45-42e2-b80d-c29bf4bc5127` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `aaabf10c-2ec6-44f8-b47f-55c52a60b23a` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
+- `aaabf10c-2ec6-44f8-b47f-55c52a60b23a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cli` (code_module) --[BUILT_BY]--> `ci.yml#cargo-clippy` (ci_job)
 - `crates/base` (code_module) --[BUILT_BY]--> `ci.yml#cargo-test` (ci_job)
 - `crates/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -297,6 +341,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — supabase/edge-runtime
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -333,15 +378,18 @@ graph TD;
     end
     pipeline_root --> wf_2_Mirror_Image
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 7 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 8 jobs)"]
     direction TB
-    subgraph sg_wf_3_Release_Native["Release Native (2 jobs)"]
+    subgraph sg_wf_3_Release_Native["Release Native (3 jobs)"]
       direction TB
       wf_3_Release_Native(["Trigger: Release Native"]):::atlasWorkflow
       job_3_build["build"]:::atlasJob
+      job_3_attest["attest"]:::atlasJob
       job_3_release["release"]:::atlasJob
       wf_3_Release_Native --> job_3_build
+      job_3_build --> job_3_attest
       job_3_build --> job_3_release
+      job_3_attest --> job_3_release
     end
     pipeline_root --> wf_3_Release_Native
     subgraph sg_wf_4_Release["Release (5 jobs)"]

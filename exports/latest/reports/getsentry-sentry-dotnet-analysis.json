@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-dotnet",
-  "sha": "2ea3796b744657726c6cbe369e6f4e8e9d8f7130",
+  "sha": "a00b02587b41a5145f0a7523ce8ab1b6174a2d80",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1398,
-    "loc": 159785,
-    "sloc": 116262,
-    "component_count": 156,
+    "files_analyzed": 1406,
+    "loc": 164497,
+    "sloc": 120201,
+    "component_count": 157,
     "avg_cyclomatic_complexity": 1.62,
     "max_cyclomatic_complexity": 52,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.66,
     "max_cognitive_complexity": 41,
-    "duplication_pct": 88.68,
-    "dead_code_count": 525,
+    "duplication_pct": 88.77,
+    "dead_code_count": 511,
     "dead_code_symbols": [
       {
         "name": "Constants",
@@ -128,62 +128,62 @@
       {
         "name": "FilterExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 140
+        "line": 145
       },
       {
         "name": "MergeInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 152
+        "line": 157
       },
       {
         "name": "RemoveEnum",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 205
+        "line": 210
       },
       {
         "name": "RemoveDelegate",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 212
+        "line": 217
       },
       {
         "name": "VerifyModel",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 355
+        "line": 360
       },
       {
         "name": "RenameBaseType",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 376
+        "line": 381
       },
       {
         "name": "RenameInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 387
+        "line": 392
       },
       {
         "name": "RenameProtocol",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 398
+        "line": 403
       },
       {
         "name": "RenameProperty",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 451
+        "line": 456
       },
       {
         "name": "SyntaxNodeExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 493
+        "line": 498
       },
       {
         "name": "AttributeListExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 568
+        "line": 573
       },
       {
         "name": "WildcardExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 581
+        "line": 586
       },
       {
         "name": "AndroidAssemblyReader",
@@ -268,34 +268,46 @@
     ],
     "file_complexities": [
       {
-        "file": "src/Sentry/Internal/Hub.cs",
-        "loc": 1009,
-        "cyclomatic": 126,
-        "cognitive": 118
-      },
-      {
         "file": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
         "loc": 946,
-        "cyclomatic": 98,
-        "cognitive": 118
+        "cyclomatic": 102,
+        "cognitive": 123
       },
       {
         "file": "src/Sentry/Internal/DebugStackTrace.cs",
-        "loc": 619,
-        "cyclomatic": 84,
+        "loc": 644,
+        "cyclomatic": 87,
         "cognitive": 116
       },
       {
+        "file": "src/Sentry/Internal/Hub.cs",
+        "loc": 969,
+        "cyclomatic": 121,
+        "cognitive": 114
+      },
+      {
         "file": "src/Sentry/Http/HttpTransportBase.cs",
-        "loc": 605,
-        "cyclomatic": 62,
-        "cognitive": 92
+        "loc": 597,
+        "cyclomatic": 61,
+        "cognitive": 91
+      },
+      {
+        "file": "src/Sentry/SentryClient.cs",
+        "loc": 613,
+        "cyclomatic": 79,
+        "cognitive": 86
       },
       {
         "file": "src/Sentry.OpenTelemetry/SentrySpanProcessor.cs",
-        "loc": 585,
+        "loc": 589,
         "cyclomatic": 64,
         "cognitive": 83
+      },
+      {
+        "file": "src/Sentry/Internal/DataCollection/SqlSanitizer.cs",
+        "loc": 297,
+        "cyclomatic": 73,
+        "cognitive": 80
       },
       {
         "file": "src/Sentry.NLog/SentryTarget.cs",
@@ -305,7 +317,7 @@
       },
       {
         "file": "test/Sentry.Tests/HubTests.cs",
-        "loc": 3142,
+        "loc": 3180,
         "cyclomatic": 56,
         "cognitive": 77
       },
@@ -314,12 +326,6 @@
         "loc": 610,
         "cyclomatic": 49,
         "cognitive": 76
-      },
-      {
-        "file": "src/Sentry/SentryClient.cs",
-        "loc": 542,
-        "cyclomatic": 66,
-        "cognitive": 71
       },
       {
         "file": "src/Sentry/Scope.cs",
@@ -335,9 +341,9 @@
       },
       {
         "file": "src/Sentry/Protocol/Envelopes/Envelope.cs",
-        "loc": 574,
-        "cyclomatic": 42,
-        "cognitive": 59
+        "loc": 544,
+        "cyclomatic": 41,
+        "cognitive": 58
       },
       {
         "file": "src/Sentry.Quartz/Core/JobMonitor.cs",
@@ -352,28 +358,22 @@
         "cognitive": 52
       },
       {
-        "file": "src/Sentry/Platforms/Native/CFunctions.cs",
-        "loc": 600,
-        "cyclomatic": 38,
-        "cognitive": 48
-      },
-      {
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/ELF.cs",
         "loc": 411,
         "cyclomatic": 47,
         "cognitive": 46
       },
       {
+        "file": "src/Sentry/Platforms/Native/CFunctions.cs",
+        "loc": 534,
+        "cyclomatic": 35,
+        "cognitive": 45
+      },
+      {
         "file": "src/Sentry/Internal/MainSentryEventProcessor.cs",
         "loc": 224,
         "cyclomatic": 32,
         "cognitive": 45
-      },
-      {
-        "file": "src/Sentry/Platforms/Cocoa/Extensions/CocoaExtensions.cs",
-        "loc": 399,
-        "cyclomatic": 38,
-        "cognitive": 43
       },
       {
         "file": "src/Sentry.Android.AssemblyReader/V2/AndroidAssemblyDirectoryReader.cs",
@@ -395,8 +395,14 @@
       },
       {
         "file": "scripts/patch-cocoa-bindings.cs",
-        "loc": 615,
+        "loc": 620,
         "cyclomatic": 41,
+        "cognitive": 41
+      },
+      {
+        "file": "src/Sentry/Platforms/Cocoa/Extensions/CocoaExtensions.cs",
+        "loc": 386,
+        "cyclomatic": 36,
         "cognitive": 41
       },
       {
@@ -407,15 +413,9 @@
       },
       {
         "file": "src/Sentry/DynamicSamplingContext.cs",
-        "loc": 295,
+        "loc": 299,
         "cyclomatic": 37,
         "cognitive": 40
-      },
-      {
-        "file": "src/Sentry.Extensions.Logging/SentryLogger.cs",
-        "loc": 256,
-        "cyclomatic": 37,
-        "cognitive": 39
       }
     ],
     "import_edges": [
@@ -816,11 +816,6 @@
       },
       {
         "source_file": "benchmarks/Sentry.Benchmarks/CaptureExceptionDuplicateDetectionBenchmarks.cs",
-        "target_symbol": "DisableDuplicateEventDetection",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "benchmarks/Sentry.Benchmarks/CaptureExceptionDuplicateDetectionBenchmarks.cs",
         "target_symbol": "Dispose",
         "confidence": 0.8
       },
@@ -918,9 +913,14 @@
         "source_file": "benchmarks/Sentry.Benchmarks/ConcurrentQueueBenchmarks.cs",
         "target_symbol": "TryDequeue",
         "confidence": 0.8
+      },
+      {
+        "source_file": "benchmarks/Sentry.Benchmarks/ConcurrentQueueBenchmarks.cs",
+        "target_symbol": "TryPeek",
+        "confidence": 0.8
       }
     ],
-    "test_file_count": 841,
+    "test_file_count": 849,
     "framework": "ASP.NET Core",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -955,7 +955,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6",
+              "uses": "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
               "with": {
                 "registry": "ghcr.io",
                 "username": "${{ github.actor }}",
@@ -1122,7 +1122,7 @@
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "enableCrossOsArchive": true
               }
             },
@@ -1236,7 +1236,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-linux-x64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-linux-x64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1246,7 +1246,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-linux-arm64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-linux-arm64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1256,7 +1256,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-linux-musl-x64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-linux-musl-x64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1266,7 +1266,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-linux-musl-arm64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-linux-musl-arm64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1276,7 +1276,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-macos-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-macos-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1286,7 +1286,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-win-x64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-win-x64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true,
                 "enableCrossOsArchive": true
               }
@@ -1297,26 +1297,16 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-win-arm64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-win-arm64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true,
                 "enableCrossOsArchive": true
               }
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "if": "runner.os == 'macOS'",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Restore Cocoa SDK",
-              "id": "cache-cocoa",
-              "if": "runner.os == 'macOS' && !startsWith(github.ref_name, 'release/')",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}"
-              }
+              "id": "cocoa",
+              "if": "runner.os == 'macOS'",
+              "uses": "./.github/actions/restore-cocoa-sdk"
             },
             {
               "name": "Build Native Dependencies",
@@ -1334,11 +1324,11 @@
             },
             {
               "name": "Save Cocoa SDK",
-              "if": "${{ !cancelled() && steps.cache-cocoa.outputs.cache-primary-key != '' && steps.cache-cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
+              "if": "${{ !cancelled() && steps.cocoa.outputs.key != '' && steps.cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
               "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
+                "key": "${{ steps.cocoa.outputs.key }}"
               }
             },
             {
@@ -1415,7 +1405,7 @@
             {
               "name": "Integration test",
               "if": "matrix.rid == 'linux-arm64' || matrix.rid == 'macos'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "env": {
                 "SKIP_MAUI_TESTS": "${{ runner.os == 'macOS' && !startsWith(github.ref_name, 'release/') }}",
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
@@ -1427,7 +1417,7 @@
             {
               "name": "Integration test (musl)",
               "if": "matrix.rid == 'linux-musl-x64' || matrix.rid == 'linux-musl-arm64'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "env": {
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_MUSL }}"
               },
@@ -1457,7 +1447,7 @@
             {
               "name": "Test AOT on an unsupported runtime",
               "if": "matrix.rid == 'linux-arm64' || matrix.rid == 'win-x64'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "env": {
                 "RuntimeIdentifier": "${{ matrix.rid == 'linux-arm64' && 'linux-arm' || 'win-x86' }}",
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
@@ -1527,26 +1517,16 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true,
                 "enableCrossOsArchive": true
               }
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "if": "runner.os == 'macOS'",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Restore Cocoa SDK",
-              "id": "cache-cocoa",
-              "if": "runner.os == 'macOS' && !startsWith(github.ref_name, 'release/')",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}"
-              }
+              "id": "cocoa",
+              "if": "runner.os == 'macOS'",
+              "uses": "./.github/actions/restore-cocoa-sdk"
             },
             {
               "name": "Build Native Dependencies",
@@ -1557,21 +1537,12 @@
               "run": "dotnet build ${{ matrix.slnf }} -c Release --nologo -v:minimal"
             },
             {
-              "name": "Save Cocoa SDK",
-              "if": "${{ !cancelled() && steps.cache-cocoa.outputs.cache-primary-key != '' && steps.cache-cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
-              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
-              }
-            },
-            {
               "name": "Create NuGet Packages",
               "run": "dotnet pack ${{ matrix.slnf }} -c Release --no-build --nologo"
             },
             {
               "name": "Integration test",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "env": {
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
               },
@@ -1598,7 +1569,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-win-x64-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-win-x64-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true,
                 "enableCrossOsArchive": true
               }
@@ -1629,7 +1600,7 @@
             },
             {
               "name": "Test MSBuild",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "integration-test/msbuild.Tests.ps1"
               }
@@ -1668,7 +1639,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-macos-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-macos-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true
               }
             },
@@ -1680,6 +1651,11 @@
               }
             },
             {
+              "name": "Restore Cocoa SDK",
+              "id": "cocoa",
+              "uses": "./.github/actions/restore-cocoa-sdk"
+            },
+            {
               "name": "Build Native Dependencies",
               "uses": "./.github/actions/buildnative"
             },
@@ -1688,8 +1664,24 @@
               "run": "dotnet publish test/Sentry.TrimTest/Sentry.TrimTest.csproj -c Release -r osx-arm64 -p:NO_MOBILE=true"
             },
             {
-              "name": "Publish Test app (Android)",
-              "run": "dotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f net10.0-android36.0 -r android-arm64"
+              "name": "Publish Test app (Android, previous TFM)",
+              "run": "dotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f \"$(dotnet msbuild Directory.Build.props -getProperty:PreviousAndroidTfm)\" -r android-arm64"
+            },
+            {
+              "name": "Publish Test app (Android, latest TFM)",
+              "run": "dotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f \"$(dotnet msbuild Directory.Build.props -getProperty:LatestAndroidTfm)\" -r android-arm64"
+            },
+            {
+              "name": "Publish Test app (iOS, previous TFM)",
+              "run": "dotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f \"$(dotnet msbuild Directory.Build.props -getProperty:PreviousIosTfm)\" -r ios-arm64"
+            },
+            {
+              "name": "Publish Test app (iOS, latest TFM)",
+              "run": "dotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f \"$(dotnet msbuild Directory.Build.props -getProperty:LatestIosTfm)\" -r ios-arm64"
+            },
+            {
+              "name": "Publish Test app (iOS, latest TFM, full trimming)",
+              "run": "tfm=$(dotnet msbuild Directory.Build.props -getProperty:LatestIosTfm)\nrm -rf \"test/Sentry.MauiTrimTest/obj/Release/$tfm\" \"test/Sentry.MauiTrimTest/bin/Release/$tfm\"\ndotnet publish test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj -c Release -f \"$tfm\" -r ios-arm64 -p:MtouchLink=Full\n"
             }
           ]
         },
@@ -1739,26 +1731,16 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "fail-on-cache-miss": true,
                 "enableCrossOsArchive": true
               }
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "if": "runner.os == 'macOS'",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Restore Cocoa SDK",
-              "id": "cache-cocoa",
-              "if": "runner.os == 'macOS' && !startsWith(github.ref_name, 'release/')",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}"
-              }
+              "id": "cocoa",
+              "if": "runner.os == 'macOS'",
+              "uses": "./.github/actions/restore-cocoa-sdk"
             },
             {
               "name": "Build Native Dependencies",
@@ -1771,15 +1753,6 @@
             {
               "name": "Build",
               "run": "dotnet build ${{ matrix.samples }} -c Release --no-restore --nologo -v:minimal -bl:build.binlog"
-            },
-            {
-              "name": "Save Cocoa SDK",
-              "if": "${{ !cancelled() && steps.cache-cocoa.outputs.cache-primary-key != '' && steps.cache-cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
-              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
-              }
             },
             {
               "name": "Upload build logs",
@@ -1829,7 +1802,7 @@
           "id": "build-sentry",
           "name": ".NET (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 35,
+          "steps_count": 34,
           "needs": [
             "build-sentry-native"
           ],
@@ -1839,7 +1812,7 @@
           "id": "integration-test",
           "name": "Integration test (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 11,
+          "steps_count": 9,
           "needs": [
             "build-sentry-native"
           ],
@@ -1859,7 +1832,7 @@
           "id": "trim-analysis",
           "name": "Trim analysis",
           "runner": "xcode-27",
-          "steps_count": 7,
+          "steps_count": 12,
           "needs": [
             "build-sentry-native"
           ],
@@ -1869,7 +1842,7 @@
           "id": "build-samples",
           "name": "Samples (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 10,
+          "steps_count": 8,
           "needs": [
             "build-sentry-native"
           ],
@@ -1934,7 +1907,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 92,
-          "end_line": 393,
+          "end_line": 382,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1944,8 +1917,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 401,
-          "end_line": 485,
+          "start_line": 390,
+          "end_line": 459,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1955,8 +1928,8 @@
           "message": "Job 'ms-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 487,
-          "end_line": 539,
+          "start_line": 461,
+          "end_line": 513,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1966,8 +1939,8 @@
           "message": "Job 'trim-analysis' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 541,
-          "end_line": 576,
+          "start_line": 515,
+          "end_line": 571,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1977,8 +1950,8 @@
           "message": "Job 'build-samples' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 586,
-          "end_line": 662,
+          "start_line": 574,
+          "end_line": 634,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1988,8 +1961,8 @@
           "message": "Job 'test-solution-filters' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 664,
-          "end_line": 679,
+          "start_line": 636,
+          "end_line": 651,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2010,8 +1983,8 @@
           "message": "Job 'ms-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 494,
-          "end_line": 494,
+          "start_line": 468,
+          "end_line": 468,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -2021,8 +1994,8 @@
           "message": "Job 'build-samples' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 609,
-          "end_line": 609,
+          "start_line": 597,
+          "end_line": 597,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -2166,7 +2139,7 @@
       "jobs": {
         "changelog-preview": {
           "if": false,
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@2e29b0819113d334c15da3d8cac2138cb9dc111a",
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@0da9309228741a4c300d3c87ed7dcafa8f703525",
           "secrets": "inherit"
         }
       },
@@ -2186,22 +2159,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changelog-preview' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changelog-preview.yml",
-          "start_line": 17,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/changelog-preview.yml",
@@ -2269,7 +2228,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@1fc58d04a4d4374f921bdac573c3811c240f9c26",
+              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
               "with": {
                 "languages": "csharp"
               }
@@ -2284,7 +2243,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@1fc58d04a4d4374f921bdac573c3811c240f9c26",
+              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
               "with": {
                 "category": "/language:csharp"
               }
@@ -2366,7 +2325,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@959162c159b866489d3fabe93327f48f9b8cb7ee"
+              "uses": "getsentry/github-workflows/danger@36529d71129a14967bea1fb81bcaf2a5943cf877"
             }
           ]
         }
@@ -2875,31 +2834,16 @@
               }
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Restore Cocoa SDK",
-              "id": "cache-cocoa",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "id": "cocoa",
+              "uses": "./.github/actions/restore-cocoa-sdk",
               "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}"
+                "restore-on-release": true
               }
             },
             {
               "name": "Build iOS Test App",
               "run": "pwsh ./scripts/device-test.ps1 ios -Build"
-            },
-            {
-              "name": "Save Cocoa SDK",
-              "if": "${{ !cancelled() && steps.cache-cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
-              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
-              }
             },
             {
               "name": "Run Tests",
@@ -2949,17 +2893,11 @@
               }
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Restore Cocoa SDK",
-              "id": "cache-cocoa",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "id": "cocoa",
+              "uses": "./.github/actions/restore-cocoa-sdk",
               "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}"
+                "restore-on-release": true
               }
             },
             {
@@ -2973,7 +2911,7 @@
               "id": "first-integration-test-run",
               "continue-on-error": true,
               "timeout-minutes": 40,
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "integration-test/ios.Tests.ps1"
               }
@@ -2982,18 +2920,9 @@
               "name": "Retry Integration Tests (if previous failed to run)",
               "if": "steps.first-integration-test-run.outcome == 'failure'",
               "timeout-minutes": 40,
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "path": "integration-test/ios.Tests.ps1"
-              }
-            },
-            {
-              "name": "Save Cocoa SDK",
-              "if": "${{ !cancelled() && steps.cache-cocoa.outputs.cache-hit != 'true' && hashFiles('modules/sentry-cocoa/Carthage/.built-from-sha') != '' }}",
-              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-              "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
               }
             }
           ]
@@ -3004,7 +2933,7 @@
           "id": "ios-tests",
           "name": "ios-tests",
           "runner": "xcode-27",
-          "steps_count": 10,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         },
@@ -3012,7 +2941,7 @@
           "id": "ios-integration-tests",
           "name": "ios-integration-tests",
           "runner": "xcode-27",
-          "steps_count": 8,
+          "steps_count": 6,
           "needs": [],
           "environment": null
         }
@@ -3049,7 +2978,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/device-tests-ios.yml",
           "start_line": 60,
-          "end_line": 120,
+          "end_line": 107,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3059,8 +2988,8 @@
           "message": "Job 'ios-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/device-tests-ios.yml",
-          "start_line": 123,
-          "end_line": 183,
+          "start_line": 110,
+          "end_line": 158,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3187,8 +3116,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 35,
-          "end_line": 35,
+          "start_line": 39,
+          "end_line": 39,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -3198,8 +3127,8 @@
           "message": "Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 71,
-          "end_line": 81,
+          "start_line": 75,
+          "end_line": 85,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -3220,8 +3149,8 @@
           "message": "Job 'format-code' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 11,
-          "end_line": 81,
+          "start_line": 15,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3231,8 +3160,8 @@
           "message": "Job 'format-code' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 24,
-          "end_line": 24,
+          "start_line": 28,
+          "end_line": 28,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -3251,6 +3180,188 @@
           "format-code"
         ],
         "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "mutation-testing.yml",
+      "path": ".github/workflows/mutation-testing.yml",
+      "name": "Mutation Testing",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "mutation-testing": {
+          "name": "Mutation Testing",
+          "runs-on": "ubuntu-24.04",
+          "timeout-minutes": 30,
+          "permissions": {
+            "contents": "read"
+          },
+          "outputs": {
+            "summary": "${{ steps.summary.outputs.summary }}"
+          },
+          "env": {
+            "NO_MOBILE": true,
+            "DOTNET_CLI_TELEMETRY_OPTOUT": 1,
+            "DOTNET_NOLOGO": 1
+          },
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "fetch-depth": 2
+              }
+            },
+            {
+              "name": "Check out the submodules the tests build",
+              "run": "git submodule update --init --depth 1 modules/Ben.Demystifier modules/perfview"
+            },
+            {
+              "name": "Install .NET SDK",
+              "uses": "actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73",
+              "with": {
+                "global-json-file": "global.json"
+              }
+            },
+            {
+              "name": "Install the workloads the tests need",
+              "run": "dotnet workload restore test/Sentry.Maui.Tests/Sentry.Maui.Tests.csproj --temp-dir \"$RUNNER_TEMP\" --skip-sign-check"
+            },
+            {
+              "name": "Install Stryker.NET",
+              "run": "dotnet tool install --global dotnet-stryker --version 5.0.0"
+            },
+            {
+              "name": "Mutate the changed lines",
+              "id": "mutate",
+              "continue-on-error": true,
+              "timeout-minutes": 25,
+              "shell": "pwsh",
+              "run": "scripts/run-mutation-tests.ps1 -Base HEAD^1"
+            },
+            {
+              "name": "Write the job summary",
+              "id": "summary",
+              "if": "always()",
+              "env": {
+                "MUTATE_OUTCOME": "${{ steps.mutate.outcome }}"
+              },
+              "run": "if [[ \"$MUTATE_OUTCOME\" != success ]]; then\n  mkdir -p StrykerOutput\n  echo \"### Stryker didn't finish, so not every changed line was checked. The job log has the details.\" >> StrykerOutput/summary.md\nfi\ntee -a \"$GITHUB_STEP_SUMMARY\" < StrykerOutput/summary.md\n{ echo 'summary<<EOF'; cat StrykerOutput/summary.md; echo 'EOF'; } >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
+              "name": "Fail when no test runs a changed line",
+              "run": "if grep -q '| NoCoverage |' StrykerOutput/summary.md 2>/dev/null; then\n  echo \"::error::No test runs some of the lines this PR changes. The job summary lists them.\"\n  exit 1\nfi\n"
+            },
+            {
+              "name": "Upload the reports",
+              "if": "always()",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "mutation-reports",
+                "path": "StrykerOutput/*/reports/mutation-report.html",
+                "if-no-files-found": "ignore"
+              }
+            }
+          ]
+        },
+        "comment": {
+          "name": "Comment the mutants no test caught",
+          "needs": "mutation-testing",
+          "if": "${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}",
+          "runs-on": "ubuntu-24.04",
+          "permissions": {
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "name": "Comment on the pull request",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "PR": "${{ github.event.pull_request.number }}",
+                "RUN_URL": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+                "SUMMARY": "${{ needs.mutation-testing.outputs.summary }}"
+              },
+              "run": "[[ -n \"$SUMMARY\" ]] || exit 0\nmarker='<!-- mutation-testing -->'\nbody=\"$marker\nMutation testing breaks the lines a PR changes on purpose, one mutation at a time, and checks that a test fails each time. A changed line no test runs fails the check, and a mutant that survives the tests only warns. [Full report]($RUN_URL)\n\n$SUMMARY\"\nid=$(gh api \"repos/$GITHUB_REPOSITORY/issues/$PR/comments\" --paginate --jq \".[] | select(.body | startswith(\\\"$marker\\\")) | .id\" | head -1)\nif [[ -n \"$id\" ]]; then\n  gh api -X PATCH \"repos/$GITHUB_REPOSITORY/issues/comments/$id\" -f body=\"$body\" > /dev/null\nelif grep -q -E \"\\| (Survived|NoCoverage) \\||Stryker (didn't finish|couldn't run)\" <<< \"$SUMMARY\"; then\n  gh pr comment \"$PR\" --repo \"$GITHUB_REPOSITORY\" --body \"$body\"\nfi\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "mutation-testing",
+          "name": "Mutation Testing",
+          "runner": "ubuntu-24.04",
+          "steps_count": 9,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "comment",
+          "name": "Comment the mutants no test caught",
+          "runner": "ubuntu-24.04",
+          "steps_count": 1,
+          "needs": [
+            "mutation-testing"
+          ],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'comment' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'mutation-testing' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'comment' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mutation-testing.yml",
+          "start_line": 91,
+          "end_line": 122,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'mutation-testing' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mutation-testing.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "comment": 0.0,
+          "mutation-testing": 0.0
+        },
+        "pagerank": {
+          "comment": 0.649123,
+          "mutation-testing": 0.350877
+        },
+        "downstream_impact": {
+          "comment": [],
+          "mutation-testing": [
+            "comment"
+          ]
+        },
+        "critical_nodes": [
+          "comment",
+          "mutation-testing"
+        ],
+        "max_blast_radius": 1
       }
     },
     {
@@ -3476,35 +3587,29 @@
       }
     },
     {
-      "id": "pr-risk.yml",
-      "path": ".github/workflows/pr-risk.yml",
-      "name": "PR Risk Experiment",
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
       "triggers": [
         "pull_request_target"
       ],
       "jobs": {
-        "risk": {
-          "name": "Score PR risk",
-          "runs-on": "ubuntu-24.04",
-          "if": "github.event.pull_request.draft == false",
+        "classify": {
+          "name": "PR classifiers",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 10,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
           "steps": [
             {
-              "name": "Score current PR",
-              "uses": "getsentry/pr-risk-action@v0",
+              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
               "with": {
-                "repo": "${{ github.repository }}",
-                "pr-number": "${{ github.event.pull_request.number }}",
-                "result-path": "risk-pr-result.json",
-                "skip-reviews": "true",
-                "apply-label": "true"
-              }
-            },
-            {
-              "name": "Upload risk result",
-              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-              "with": {
-                "name": "risk-pr-result",
-                "path": "risk-pr-result.json"
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
+                "publish-comment": true
               }
             }
           ]
@@ -3512,10 +3617,10 @@
       },
       "job_nodes": [
         {
-          "id": "risk",
-          "name": "Score PR risk",
-          "runner": "ubuntu-24.04",
-          "steps_count": 2,
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
           "needs": [],
           "environment": null
         }
@@ -3526,47 +3631,21 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'risk' step 1 uses unpinned action 'getsentry/pr-risk-action@v0'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'risk' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'risk' step 1 uses unpinned action 'getsentry/pr-risk-action@v0'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-risk.yml",
-          "start_line": 24,
-          "end_line": 24,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'risk' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-risk.yml",
-          "start_line": 17,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "risk": 0.0
+          "classify": 0.0
         },
         "pagerank": {
-          "risk": 1.0
+          "classify": 1.0
         },
         "downstream_impact": {
-          "risk": []
+          "classify": []
         },
         "critical_nodes": [
-          "risk"
+          "classify"
         ],
         "max_blast_radius": 0
       }
@@ -3725,7 +3804,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@959162c159b866489d3fabe93327f48f9b8cb7ee",
+              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
               "with": {
                 "name": "${{ matrix.name }}",
                 "path": "${{ matrix.path }}",
@@ -3781,79 +3860,6 @@
         },
         "critical_nodes": [
           "deps"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "validate-pr.yml",
-      "path": ".github/workflows/validate-pr.yml",
-      "name": "Validate PR",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": {
-        "validate-pr": {
-          "runs-on": "ubuntu-24.04",
-          "permissions": {
-            "pull-requests": "write"
-          },
-          "steps": [
-            {
-              "uses": "getsentry/github-workflows/validate-pr@959162c159b866489d3fabe93327f48f9b8cb7ee",
-              "with": {
-                "app-id": "${{ vars.SDK_MAINTAINER_BOT_APP_ID }}",
-                "private-key": "${{ secrets.SDK_MAINTAINER_BOT_PRIVATE_KEY }}"
-              }
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "validate-pr",
-          "name": "validate-pr",
-          "runner": "ubuntu-24.04",
-          "steps_count": 1,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pr.yml",
-          "start_line": 8,
-          "end_line": 16,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "validate-pr": 0.0
-        },
-        "pagerank": {
-          "validate-pr": 1.0
-        },
-        "downstream_impact": {
-          "validate-pr": []
-        },
-        "critical_nodes": [
-          "validate-pr"
         ],
         "max_blast_radius": 0
       }
@@ -3915,7 +3921,7 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "src/Sentry/Platforms/Native/sentry-native",
-                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
+                "key": "sentry-native-${{ matrix.rid }}-${{ hashFiles('scripts/build-sentry-native.ps1', 'src/Sentry/Platforms/Native/CMakeLists.txt', 'src/Sentry/Platforms/Native/*.c') }}-${{ hashFiles('.git/modules/modules/sentry-native/HEAD') }}",
                 "enableCrossOsArchive": true
               }
             },
@@ -4076,8 +4082,8 @@
           "message": "Job 'accept-api-changes' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 202,
-          "end_line": 202,
+          "start_line": 207,
+          "end_line": 207,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -4087,8 +4093,8 @@
           "message": "Job 'run-api-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 11,
-          "end_line": 124,
+          "start_line": 16,
+          "end_line": 129,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4098,8 +4104,8 @@
           "message": "Job 'accept-api-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 125,
-          "end_line": 202,
+          "start_line": 130,
+          "end_line": 207,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4109,8 +4115,8 @@
           "message": "Job 'run-api-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-api.yml",
-          "start_line": 37,
-          "end_line": 37,
+          "start_line": 42,
+          "end_line": 42,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -4273,32 +4279,26 @@
               "uses": "./.github/actions/pin-xcode"
             },
             {
-              "name": "Get Cocoa SDK cache key",
-              "id": "cocoa-key",
-              "uses": "./.github/actions/cocoa-cache-key"
-            },
-            {
               "name": "Look up Cocoa SDK",
-              "id": "cache-cocoa",
-              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "id": "cocoa",
+              "uses": "./.github/actions/restore-cocoa-sdk",
               "with": {
-                "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cocoa-key.outputs.key }}",
+                "restore-on-release": true,
                 "lookup-only": true
               }
             },
             {
               "name": "Build Cocoa SDK",
-              "if": "steps.cache-cocoa.outputs.cache-hit != 'true'",
+              "if": "steps.cocoa.outputs.cache-hit != 'true'",
               "run": "bash scripts/build-sentry-cocoa.sh"
             },
             {
               "name": "Save Cocoa SDK",
-              "if": "steps.cache-cocoa.outputs.cache-hit != 'true'",
+              "if": "steps.cocoa.outputs.cache-hit != 'true'",
               "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "modules/sentry-cocoa/Carthage",
-                "key": "${{ steps.cache-cocoa.outputs.cache-primary-key }}"
+                "key": "${{ steps.cocoa.outputs.key }}"
               }
             }
           ]
@@ -4309,7 +4309,7 @@
           "id": "cocoa",
           "name": "Cocoa SDK",
           "runner": "xcode-27",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         }
@@ -4332,7 +4332,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/warm-cocoa-cache.yml",
           "start_line": 21,
-          "end_line": 56,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5715,6 +5715,13 @@
       "dependencies": []
     },
     {
+      "name": "SentryRootCaMessageHandler",
+      "type": "SERVICE",
+      "file": "src/Sentry/Platforms/Android/SentryRootCaMessageHandler.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "SentryHostedService",
       "type": "SERVICE",
       "file": "src/Sentry.Extensions.Hosting/SentryHostedService.cs",
@@ -5850,24 +5857,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.2,
+    "overall_score": 30.88,
     "overall_grade": "F",
-    "technical_debt_score": 68.8,
-    "remediation_hours": 259.19,
+    "technical_debt_score": 69.12,
+    "remediation_hours": 257.28,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.62, max_cc=52, duplication=88.68%, dead_code=525"
+        "details": "avg_cc=1.62, max_cc=52, duplication=88.77%, dead_code=511"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=6, pipeline_security_findings=20"
+        "details": "vulnerabilities=3, secrets=6, pipeline_security_findings=20"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5885,17 +5892,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 82.86,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=257, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=257, outdated=0, vulnerable=11, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=19, operational_antipatterns=36, parallel_branches=True"
+        "details": "workflows=19, operational_antipatterns=34, parallel_branches=True"
       }
     }
   },
@@ -7089,7 +7096,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Process@2.11.0.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 81,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7102,7 +7109,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Common.Java8@2.11.0.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 82,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7115,7 +7122,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Core@1.17.0",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 83,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7128,7 +7135,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.2.20",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 85,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7141,7 +7148,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Process@2.9.2.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 89,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7154,7 +7161,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Common.Java8@2.9.2.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 90,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7167,7 +7174,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Core@1.17.0",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 92,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7180,7 +7187,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.2.20",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 97,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7193,7 +7200,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Process@2.8.7.2",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 104,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7206,7 +7213,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Common.Java8@2.8.7.2",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 105,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7219,7 +7226,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Core@1.15.0.2",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 107,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7232,7 +7239,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.0.0",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 109,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7653,7 +7660,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4f7c-pmjv-c25w"
+      ]
     },
     {
       "name": "CommunityToolkit.Mvvm",
@@ -7692,7 +7701,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4625-4j76-fww9"
+      ]
     },
     {
       "name": "OpenTelemetry",
@@ -8914,7 +8925,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-4f7c-pmjv-c25w"
+      ]
     },
     {
       "name": "log4net",
@@ -9052,7 +9065,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.Maui.Controls",
       "manifest_file": "test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj",
-      "line": 67,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9065,7 +9078,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.Extensions.Logging.Debug@9.0.0",
       "manifest_file": "test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj",
-      "line": 68,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9242,7 +9255,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-4f7c-pmjv-c25w",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-4625-4j76-fww9",
+      "package": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+      "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol@1.12.0",
+      "installed_version": "1.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/Sentry.OpenTelemetry.Exporter/Sentry.OpenTelemetry.Exporter.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-4f7c-pmjv-c25w",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -9342,12 +9395,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.68) exceeds policy threshold (15.0).",
-      "source_component": "src/Sentry/Internal/Hub.cs",
+      "message": "Repository duplication_pct (88.77) exceeds policy threshold (15.0).",
+      "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/Sentry/Internal/Hub.cs",
+      "file_source": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "start_line": 1,
       "end_line": 1
     },
@@ -9356,11 +9409,11 @@
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
       "message": "Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).",
-      "source_component": "src/Sentry/Internal/Hub.cs",
+      "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/Sentry/Internal/Hub.cs",
+      "file_source": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "start_line": 1,
       "end_line": 1
     },
@@ -9369,11 +9422,11 @@
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
       "message": "Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).",
-      "source_component": "src/Sentry/Internal/Hub.cs",
+      "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/Sentry/Internal/Hub.cs",
+      "file_source": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "start_line": 1,
       "end_line": 1
     }
@@ -9404,6 +9457,13 @@
       "source": "test/Sentry.AspNetCore.Blazor.WebAssembly.PlaywrightTests",
       "source_type": "code_module",
       "target": "playwright-blazor-wasm.yml#playwright",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "test/Sentry.Maui.Tests",
+      "source_type": "code_module",
+      "target": "mutation-testing.yml#mutation-testing",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

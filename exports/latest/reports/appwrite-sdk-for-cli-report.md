@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-cli
 # Repository Architecture Analysis: appwrite/sdk-for-cli
 
 ## Metadata
-- **SHA**: `0c01f932782178340f1d9dc7c6bb1fea22317d09`
+- **SHA**: `e0f2942a8667095ea3954d9253b0622bde124243`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-cli
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.02
 - **file_complexities**: 2 entry(ies)
-- **files_analyzed**: 309
+- **files_analyzed**: 313
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 3 entry(ies)
-- **loc**: 117273
+- **loc**: 122201
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 7
-- **sloc**: 93183
+- **sloc**: 97446
 - **test_file_count**: 99
 
 # Architecture: appwrite/sdk-for-cli
 
 ## Context
 - **Repository**: `appwrite/sdk-for-cli`
-- **SHA**: `0c01f932782178340f1d9dc7c6bb1fea22317d09`
+- **SHA**: `e0f2942a8667095ea3954d9253b0622bde124243`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-cli
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — appwrite/sdk-for-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -52,13 +53,13 @@ graph TD;
     subgraph sg_dir_0_internal["internal (250)"]
       direction TB
       dir_0_internal["internal (250)"]:::atlasCategory
-      sub_0_0_cmd["cmd (114)"]:::atlasWorkflow
+      sub_0_0_cmd["cmd (118)"]:::atlasWorkflow
       dir_0_internal --> sub_0_0_cmd
       sub_0_1_apns["apns (18)"]:::atlasWorkflow
       dir_0_internal --> sub_0_1_apns
       sub_0_2_app["app (17)"]:::atlasWorkflow
       dir_0_internal --> sub_0_2_app
-      sub_0_more["+18 more submodules (101)"]:::atlasMore
+      sub_0_more["+18 more submodules (97)"]:::atlasMore
       dir_0_internal --> sub_0_more
     end
     repo_root --> dir_0_internal
@@ -85,6 +86,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 - **adapter_test** (`internal/apns/expo/adapter_test.go`): module
 - **adapter_test** (`internal/apns/fastlane/adapter_test.go`): module
 - **advisor** (`internal/cmd/services/advisor.go`): module
+- **alerts** (`internal/cmd/services/alerts.go`): module
 - **ambient_js** (`internal/cmd/ambient_js.go`): module
 - **ambient_js** (`internal/sdk/ambient_js.go`): module
 - **ambient_native** (`internal/cmd/ambient_native.go`): module
@@ -109,9 +111,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 - **client** (`internal/app/client.go`): module
 - **client** (`internal/client/client.go`): module
 - **client** (`internal/cmd/client.go`): module
-- **client** (`internal/terminal/appwrite/client.go`): module
 - **client_test** (`internal/cmd/client_test.go`): module
-- **client_test** (`internal/terminal/appwrite/client_test.go`): module
 - **collections** (`internal/output/collections.go`): module
 - **commands_host** (`internal/cmd/commands_host.go`): module
 - **commands_host_stub** (`internal/cmd/commands_host_stub.go`): module
@@ -131,17 +131,18 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 - **detector** (`internal/generator/detector.go`): module
 - **device** (`internal/auth/device.go`): module
 - **device_test** (`internal/auth/device_test.go`): module
-- **doc** (`internal/terminal/appwrite/doc.go`): module
 - **docker** (`internal/docker/docker.go`): module
 - **docker_test** (`internal/docker/docker_test.go`): module
 - **documentsdb** (`internal/cmd/services/documentsdb.go`): module
 - **domains** (`internal/cmd/services/domains.go`): module
+- **dotenv** (`internal/dotenv/dotenv.go`): module
+- **dotenv_test** (`internal/dotenv/dotenv_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (69.31/100)
 - **Technical Debt Score**: 30.69
-- **Estimated Remediation Effort**: 28.18h
+- **Estimated Remediation Effort**: 27.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -149,7 +150,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 | Dependency Health | `A` | 100.00 | 0.15 | dependencies=18, outdated=0, vulnerable=0, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=4.36, max_cognitive=9, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -160,7 +161,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/apns/appwrite/adapter_test.go:32` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/apns/expo/adapter_test.go:34` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/apns/fastlane/adapter_test.go:37` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/cmd/services/project.go:1152` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/cmd/services/project.go:1326` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/output/json_test.go:19` (`"apiKey": "stan***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/output/json_test.go:32` (`const sourceDocument = `{"name":"proj","url":"https://x.io/?a=1&b=2","nested":{"apiKey":"stan***REDACTED***"},"list":[{"secret":"short"},1,null,true]}``)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/output/redact_test.go:112` (`"nested": map[string]any{"apiKey": "stan***REDACTED***"},`)
@@ -170,7 +171,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 - `charm.land/bubbles/v2` `2.2.1` (golang, `go.mod`)
 - `charm.land/bubbletea/v2` `2.1.1` (golang, `go.mod`)
 - `charm.land/lipgloss/v2` `2.0.6` (golang, `go.mod`)
-- `github.com/appwrite/sdk-for-go/v7` `7.19.0` (golang, `go.mod`)
+- `github.com/appwrite/sdk-for-go/v7` `7.25.0` (golang, `go.mod`)
 - `github.com/charmbracelet/colorprofile` `0.4.3` (golang, `go.mod`)
 - `github.com/charmbracelet/huh` `1.0.0` (golang, `go.mod`)
 - `github.com/charmbracelet/lipgloss` `1.1.0` (golang, `go.mod`)
@@ -190,6 +191,7 @@ Showing top 60 representative components out of 252 across 3 module group(s):
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
@@ -210,6 +212,7 @@ flowchart LR
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — appwrite/sdk-for-cli
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

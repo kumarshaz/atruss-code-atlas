@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "snuba",
-  "sha": "4784a75208454c7852b5a2ddf38199dd99985553",
-  "analyzed_at": "2026-11-15T05:22:53Z",
+  "sha": "4456538dfa04bc9382be3d80f1ff148793080992",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "admin-sourcemaps.yml",
@@ -1521,17 +1521,6 @@
           "file_source": ".github/workflows/validate-sentry-options.yml",
           "start_line": 16,
           "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-schema' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-sentry-options.yml",
-          "start_line": 32,
-          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

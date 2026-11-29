@@ -1,18 +1,18 @@
 {
   "repository": "owncloud/android",
-  "sha": "dc748c73c4d491107a27eb22490dafe7cde2903c",
+  "sha": "268c1284e0be4417a4adf01ca4a7785df7e75287",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 1012,
-    "loc": 118084,
-    "sloc": 77624,
+    "loc": 118145,
+    "sloc": 77686,
     "component_count": 0,
     "avg_cyclomatic_complexity": 6.0,
     "max_cyclomatic_complexity": 338,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.56,
     "max_cognitive_complexity": 382,
-    "duplication_pct": 85.31,
+    "duplication_pct": 85.33,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -707,7 +707,7 @@
             },
             {
               "name": "Set up JDK 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -805,7 +805,7 @@
             },
             {
               "name": "Set up JDK 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -927,7 +927,7 @@
             },
             {
               "name": "Setup JDK",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "17"
@@ -1052,22 +1052,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'changelog' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changelog' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/calens.yml",
-          "start_line": 13,
-          "end_line": 19,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/calens.yml",
@@ -1120,22 +1106,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'validate-commit-names' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'validate-commit-names' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/conventional-commits.yml",
-          "start_line": 13,
-          "end_line": 14,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/conventional-commits.yml",
@@ -1179,7 +1151,7 @@
             },
             {
               "name": "Set up JDK 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -1367,7 +1339,7 @@
             },
             {
               "name": "Set up JDK 17",
-              "uses": "actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "java-version": "17",
                 "distribution": "temurin"
@@ -1409,7 +1381,7 @@
             {
               "name": "Create or update SBOM PR",
               "if": "steps.compare.outputs.changes == 'true'",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "with": {
                 "add-paths": "sbom.json",
                 "token": "${{ steps.app-token.outputs.token }}",
@@ -1512,22 +1484,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'update-translations' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'update-translations' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/translate.yml",
-          "start_line": 12,
-          "end_line": 20,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/translate.yml",
@@ -1664,22 +1622,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/zizmor.yml",
-          "start_line": 28,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": ".github/workflows/zizmor.yml",
@@ -1707,17 +1651,17 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 63.85,
+    "overall_score": 65.65,
     "overall_grade": "D",
-    "technical_debt_score": 36.15,
-    "remediation_hours": 61.1,
+    "technical_debt_score": 34.35,
+    "remediation_hours": 58.65,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 34.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.00, max_cc=338, duplication=85.31%, dead_code=2"
+        "details": "avg_cc=6.00, max_cc=338, duplication=85.33%, dead_code=2"
       },
       "security": {
         "name": "Security",
@@ -1749,10 +1693,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 55.0,
-        "grade": "F",
+        "score": 67.0,
+        "grade": "D",
         "weight": 0.15,
-        "details": "workflows=11, operational_antipatterns=13, parallel_branches=False"
+        "details": "workflows=11, operational_antipatterns=9, parallel_branches=False"
       }
     }
   },
@@ -1843,7 +1787,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.31) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.33) exceeds policy threshold (15.0).",
       "source_component": "owncloudApp/src/main/java/com/owncloud/android/ui/activity/FileDisplayActivity.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

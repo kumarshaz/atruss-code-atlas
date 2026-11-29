@@ -678,10 +678,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 78.35,
+    "overall_score": 70.25,
     "overall_grade": "C",
-    "technical_debt_score": 21.65,
-    "remediation_hours": 22.82,
+    "technical_debt_score": 29.75,
+    "remediation_hours": 28.84,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -692,10 +692,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 36.0,
+        "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -713,10 +713,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
-        "grade": "B",
+        "score": 68.33,
+        "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=3, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=3, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -739,7 +739,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6757-jp84-gxfx",
+        "GHSA-8q59-q68h-6hv4",
+        "PYSEC-2020-96",
+        "PYSEC-2021-142"
+      ]
     },
     {
       "name": "xml-sitemap-writer",
@@ -768,7 +773,60 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-6757-jp84-gxfx",
+      "package": "pyyaml",
+      "purl": "pkg:pypi/pyyaml@5.2",
+      "installed_version": "5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-8q59-q68h-6hv4",
+      "package": "pyyaml",
+      "purl": "pkg:pypi/pyyaml@5.2",
+      "installed_version": "5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2020-96",
+      "package": "pyyaml",
+      "purl": "pkg:pypi/pyyaml@5.2",
+      "installed_version": "5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "PYSEC-2021-142",
+      "package": "pyyaml",
+      "purl": "pkg:pypi/pyyaml@5.2",
+      "installed_version": "5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "requirements.txt",
+      "line": 1
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -787,21 +845,21 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "5cb625c3-50f2-4bb4-ab00-9c0b92234ab8",
+      "source": "56a7ecdc-a03d-4d5a-96cf-8038e860dc79",
       "source_type": "code_module",
       "target": "lint.yml#black",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5cb625c3-50f2-4bb4-ab00-9c0b92234ab8",
+      "source": "56a7ecdc-a03d-4d5a-96cf-8038e860dc79",
       "source_type": "code_module",
       "target": "test.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5cb625c3-50f2-4bb4-ab00-9c0b92234ab8",
+      "source": "56a7ecdc-a03d-4d5a-96cf-8038e860dc79",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

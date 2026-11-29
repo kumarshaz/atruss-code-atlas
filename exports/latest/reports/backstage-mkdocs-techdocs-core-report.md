@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 # Repository Architecture Analysis: backstage/mkdocs-techdocs-core
 
 ## Metadata
-- **SHA**: `b49be63efe680c8f67c180da3522a07f2a6982de`
+- **SHA**: `c35afa1e7d0102dd85174b102d6df63dd492293b`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -31,17 +31,17 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.85/100)
-- **Technical Debt Score**: 40.15
-- **Estimated Remediation Effort**: 49.13h
+- **Overall Grade**: `F` (59.22/100)
+- **Technical Debt Score**: 40.78
+- **Estimated Remediation Effort**: 51.29h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.68, max_cc=14, duplication=70.45%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=12, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 80.83 | 0.15 | dependencies=12, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.89, max_cognitive=17, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -50,7 +50,11 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 12 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 12 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-5wmx-573v-2qwq`** `Markdown` `3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-89`** `Markdown` `3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `Markdown` `3.2` (PyPI, `requirements.txt`)
@@ -58,7 +62,7 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 - `markdown-graphviz-inline` `1.1.3` (PyPI, `requirements.txt`)
 - `mdx_truly_sane_lists` `1.3` (PyPI, `requirements.txt`)
 - `mkdocs` `1.6` (PyPI, `requirements.txt`)
-- `mkdocs-github-admonitions-plugin` `0.1.1` (PyPI, `requirements.txt`)
+- `mkdocs-github-admonitions-plugin` `0.1.2` (PyPI, `requirements.txt`)
 - `mkdocs-material` `9.7.7` (PyPI, `requirements.txt`)
 - `mkdocs-monorepo-plugin` `1.1.2` (PyPI, `requirements.txt`)
 - `mkdocs-redirects` `1.2.3` (PyPI, `requirements.txt`)
@@ -70,12 +74,13 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 
 ```mermaid
 flowchart LR
+    %% title: Code-to-Cloud Deployment Traceability
     classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
     classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c7543c94_d48a_4279_b699_28f4683a4a46["c7543c94-d48a-4279-b699-28f4683a4a46"]:::atlasCategory
+        mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f["c5c383be-66b9-4a5b-a27b-724ce7c6c96f"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_automate_stale_yml_stale["automate-stale.yml#stale"]:::atlasJob
@@ -85,26 +90,27 @@ flowchart LR
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_validate_renovate_yml_validate["validate-renovate.yml#validate"]:::atlasJob
     end
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|BUILT_BY| job_automate_stale_yml_stale
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|BUILT_BY| job_lint_yml_lint
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|BUILT_BY| job_pypi_publish_yml_build
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|BUILT_BY| job_test_yml_build
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|BUILT_BY| job_validate_renovate_yml_validate
-    mod_c7543c94_d48a_4279_b699_28f4683a4a46 -->|DEPLOYED_BY| job_manual_versioning_yml_release
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|BUILT_BY| job_automate_stale_yml_stale
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|BUILT_BY| job_lint_yml_lint
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|BUILT_BY| job_pypi_publish_yml_build
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|BUILT_BY| job_test_yml_build
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|BUILT_BY| job_validate_renovate_yml_validate
+    mod_c5c383be_66b9_4a5b_a27b_724ce7c6c96f -->|DEPLOYED_BY| job_manual_versioning_yml_release
 ```
 
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
-- `c7543c94-d48a-4279-b699-28f4683a4a46` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
+- `c5c383be-66b9-4a5b-a27b-724ce7c6c96f` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — backstage/mkdocs-techdocs-core
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

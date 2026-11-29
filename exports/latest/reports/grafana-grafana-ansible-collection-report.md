@@ -6,52 +6,71 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 # Repository Architecture Analysis: grafana/grafana-ansible-collection
 
 ## Metadata
-- **SHA**: `1f32a13821386f28f9cebafd5e1b6c8f786df33d`
+- **SHA**: `a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.87
-- **avg_cyclomatic_complexity**: 3.33
+- **avg_cognitive_complexity**: 4.16
+- **avg_cyclomatic_complexity**: 3.55
 - **component_count**: 0
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 93.42
+- **duplication_pct**: 88.1
 - **file_complexities**: 16 entry(ies)
 - **files_analyzed**: 16
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Unknown
-- **import_edges**: 50 entry(ies)
-- **loc**: 2364
+- **import_edges**: 51 entry(ies)
+- **loc**: 2909
 - **max_cognitive_complexity**: 41
 - **max_cyclomatic_complexity**: 16
-- **sloc**: 1943
-- **test_file_count**: 20
+- **sloc**: 2465
+- **test_file_count**: 19
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.49/100)
-- **Technical Debt Score**: 31.51
-- **Estimated Remediation Effort**: 44.56h
+- **Overall Grade**: `F` (47.86/100)
+- **Technical Debt Score**: 52.14
+- **Estimated Remediation Effort**: 65.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.18 | 0.20 | avg_cc=3.33, max_cc=16, duplication=93.42%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=10, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.87, max_cognitive=41, fitness_violations=2, oversized_files=0 |
-| Pipeline Health | `F` | 9.00 | 0.15 | workflows=10, operational_antipatterns=21, parallel_branches=True |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Code Quality | `C` | 71.30 | 0.20 | avg_cc=3.55, max_cc=16, duplication=88.10%, dead_code=0 |
+| Dependency Health | `C` | 75.00 | 0.15 | dependencies=10, outdated=0, vulnerable=2, has_lockfile=False |
+| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=4.16, max_cognitive=41, fitness_violations=2, oversized_files=1 |
+| Pipeline Health | `F` | 21.00 | 0.15 | workflows=9, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.42) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.1) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 10 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 10 | **Vulnerabilities**: 17 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22qq-2fwx-7p67`** `pylint` `2.16.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-652x-xj99-gmcc`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9hjg-9r4m-mvj7`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9wx4-h78v-vm56`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cfj3-7x9c-4p3h`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8r2-6x86-q33q`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pg2w-x9wp-vw92`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x84v-xcm2-53pg`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2014-13`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2014-14`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2015-17`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2018-28`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2023-74`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1872`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-1873`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `PYSEC-2026-2275`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `ansible-lint` `6.13.1` (PyPI, `requirements.txt`)
@@ -70,6 +89,7 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — grafana/grafana-ansible-collection
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -77,7 +97,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/grafana-ansible-collection (10 workflows)"]):::atlasRoot
+  pipeline_root(["grafana/grafana-ansible-collection (9 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (6 workflows · 6 jobs)"]
     direction TB
     subgraph sg_wf_0_Alloy_Molecule["Alloy Molecule (1 jobs)"]
@@ -123,7 +143,7 @@ graph TD;
     end
     pipeline_root --> wf_7_Promtail_Molecule
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 5 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
     direction TB
     subgraph sg_wf_1_Full_Integration_Test["Full Integration Test (1 jobs)"]
       direction TB
@@ -141,15 +161,6 @@ graph TD;
       wf_5_Modules_Test --> job_5_integration
     end
     pipeline_root --> wf_5_Modules_Test
-    subgraph sg_wf_9_Roles_Test["Roles Test (2 jobs)"]
-      direction TB
-      wf_9_Roles_Test(["Trigger: Roles Test"]):::atlasWorkflow
-      job_9_sanity["sanity"]:::atlasJob
-      job_9_integration["integration"]:::atlasJob
-      wf_9_Roles_Test --> job_9_sanity
-      wf_9_Roles_Test --> job_9_integration
-    end
-    pipeline_root --> wf_9_Roles_Test
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 4 jobs)"]
     direction TB

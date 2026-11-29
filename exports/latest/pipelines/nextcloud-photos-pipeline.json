@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "photos",
-  "sha": "fb6721820486169409559d14df300167e51010c9",
-  "analyzed_at": "2026-11-15T05:22:52Z",
+  "sha": "eaf46256ae6ab6f65060ecfc926222747c8f3c0b",
+  "analyzed_at": "2026-11-29T16:13:09Z",
   "workflows": [
     {
       "id": "block-merge-eol.yml",
@@ -156,84 +156,6 @@
           "file_source": ".github/workflows/block-unconventional-commits.yml",
           "start_line": 23,
           "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "command-compile.yml",
-      "path": ".github/workflows/command-compile.yml",
-      "name": "Compile Command",
-      "triggers": [
-        "issue_comment"
-      ],
-      "jobs": [
-        {
-          "id": "init",
-          "name": "init",
-          "runner": "ubuntu-latest-low",
-          "steps_count": 8,
-          "needs": []
-        },
-        {
-          "id": "process",
-          "name": "process",
-          "runner": "ubuntu-latest",
-          "steps_count": 14,
-          "needs": [
-            "init"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "init": 0.0,
-          "process": 0.0
-        },
-        "pagerank": {
-          "init": 0.350877,
-          "process": 0.649123
-        },
-        "downstream_impact": {
-          "init": [
-            "process"
-          ],
-          "process": []
-        },
-        "critical_nodes": [
-          "process",
-          "init"
-        ],
-        "max_blast_radius": 1
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'init' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/command-compile.yml",
-          "start_line": 18,
-          "end_line": 92,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'process' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/command-compile.yml",
-          "start_line": 94,
-          "end_line": 232,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -743,6 +665,175 @@
       ]
     },
     {
+      "id": "node-build.yml",
+      "path": ".github/workflows/node-build.yml",
+      "name": "Build Javascript",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "changes",
+          "name": "changes",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "build",
+          "name": "NPM build",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "changes"
+          ]
+        },
+        {
+          "id": "summary",
+          "name": "node",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": [
+            "changes",
+            "build"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 3,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0,
+          "changes": 0.0,
+          "summary": 0.0
+        },
+        "pagerank": {
+          "build": 0.281551,
+          "changes": 0.19758,
+          "summary": 0.520869
+        },
+        "downstream_impact": {
+          "build": [
+            "summary"
+          ],
+          "changes": [
+            "build",
+            "summary"
+          ],
+          "summary": []
+        },
+        "critical_nodes": [
+          "summary",
+          "build",
+          "changes"
+        ],
+        "max_blast_radius": 2
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node-build.yml",
+          "start_line": 81,
+          "end_line": 84,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node-build.yml",
+          "start_line": 20,
+          "end_line": 45,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node-build.yml",
+          "start_line": 46,
+          "end_line": 84,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node-build.yml",
+          "start_line": 85,
+          "end_line": 98,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "node-dist-unchanged.yml",
+      "path": ".github/workflows/node-dist-unchanged.yml",
+      "name": "Check node dist files",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "changed_files",
+          "name": "Check node dist files",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "changed_files": 0.0
+        },
+        "pagerank": {
+          "changed_files": 1.0
+        },
+        "downstream_impact": {
+          "changed_files": []
+        },
+        "critical_nodes": [
+          "changed_files"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'changed_files' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/node-dist-unchanged.yml",
+          "start_line": 14,
+          "end_line": 31,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "node-test.yml",
       "path": ".github/workflows/node-test.yml",
       "name": "Node tests",
@@ -920,123 +1011,6 @@
           "file_source": ".github/workflows/npm-audit-fix.yml",
           "start_line": 22,
           "end_line": 133,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "npm-build.yml",
-      "path": ".github/workflows/npm-build.yml",
-      "name": "Build Javascript",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "changes",
-          "name": "changes",
-          "runner": "ubuntu-latest-low",
-          "steps_count": 1,
-          "needs": []
-        },
-        {
-          "id": "build",
-          "name": "NPM build",
-          "runner": "ubuntu-latest",
-          "steps_count": 8,
-          "needs": [
-            "changes"
-          ]
-        },
-        {
-          "id": "summary",
-          "name": "node",
-          "runner": "ubuntu-latest-low",
-          "steps_count": 1,
-          "needs": [
-            "changes",
-            "build"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 3,
-        "is_valid_dag": true,
-        "max_depth": 2
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build": 0.0,
-          "changes": 0.0,
-          "summary": 0.0
-        },
-        "pagerank": {
-          "build": 0.281551,
-          "changes": 0.19758,
-          "summary": 0.520869
-        },
-        "downstream_impact": {
-          "build": [
-            "summary"
-          ],
-          "changes": [
-            "build",
-            "summary"
-          ],
-          "summary": []
-        },
-        "critical_nodes": [
-          "summary",
-          "build",
-          "changes"
-        ],
-        "max_blast_radius": 2
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/npm-build.yml",
-          "start_line": 82,
-          "end_line": 85,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/npm-build.yml",
-          "start_line": 21,
-          "end_line": 46,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/npm-build.yml",
-          "start_line": 47,
-          "end_line": 96,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/npm-build.yml",
-          "start_line": 97,
-          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

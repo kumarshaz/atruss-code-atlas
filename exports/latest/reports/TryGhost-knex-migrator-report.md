@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/knex-migrator
 # Repository Architecture Analysis: TryGhost/knex-migrator
 
 ## Metadata
-- **SHA**: `cb6c132ff7645f6b57b2e7e376a591e32570ddc5`
+- **SHA**: `88ddd111491896569a2223a3a13f4f2399a7865e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.73
-- **avg_cyclomatic_complexity**: 2.39
+- **avg_cognitive_complexity**: 1.75
+- **avg_cyclomatic_complexity**: 2.41
 - **component_count**: 1
 - **dead_code_count**: 11
 - **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 85.26
+- **duplication_pct**: 85.03
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 80
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 8052
+- **loc**: 8107
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 33
-- **sloc**: 6339
-- **test_file_count**: 79
+- **sloc**: 6376
+- **test_file_count**: 81
 
 # Architecture: TryGhost/knex-migrator
 
 ## Context
 - **Repository**: `TryGhost/knex-migrator`
-- **SHA**: `cb6c132ff7645f6b57b2e7e376a591e32570ddc5`
+- **SHA**: `88ddd111491896569a2223a3a13f4f2399a7865e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -41,6 +41,7 @@ description: Arc42 and Pipeline report for TryGhost/knex-migrator
 
 ```mermaid
 graph TD;
+    %% title: Building Block View — TryGhost/knex-migrator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb
@@ -58,20 +59,20 @@ graph TD;
 
 - **Overall Grade**: `D` (60.25/100)
 - **Technical Debt Score**: 39.75
-- **Estimated Remediation Effort**: 47.24h
+- **Estimated Remediation Effort**: 47.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.39, max_cc=33, duplication=85.26%, dead_code=11 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.41, max_cc=33, duplication=85.03%, dead_code=11 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=19, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=1.73, max_cognitive=39, fitness_violations=3, oversized_files=3 |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=1.75, max_cognitive=39, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=2, operational_antipatterns=8, parallel_branches=True |
 | Security | `B` | 80.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.26) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.03) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (39.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (33.0) exceeds policy threshold (20.0).
 
@@ -80,31 +81,32 @@ graph TD;
 - **Dependencies Parsed**: 19 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@tryghost/database-info` `2.3.19` (npm, `package.json`)
-- `@tryghost/errors` `3.4.5` (npm, `package.json`)
-- `@tryghost/logging` `5.4.8` (npm, `package.json`)
-- `@tryghost/pro-ship` `1.1.9` (npm, `package.json`)
-- `@types/node` `26.6.6` (npm, `package.json`)
-- `@vitest/coverage-v8` `5.1.0` (npm, `package.json`)
+- `@tryghost/database-info` `2.4.0` (npm, `package.json`)
+- `@tryghost/errors` `3.4.8` (npm, `package.json`)
+- `@tryghost/logging` `6.1.0` (npm, `package.json`)
+- `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
+- `@types/node` `26.6.11` (npm, `package.json`)
+- `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `commander` `15.1.0` (npm, `package.json`)
 - `debug` `4.4.3` (npm, `package.json`)
 - `knex` `3.3.0` (npm, `package.json`)
 - `knex2` `2.4.2` (npm, `package.json`)
 - `mysql2` `3.24.6` (npm, `package.json`)
 - `nconf` `0.13.0` (npm, `package.json`)
-- `oxfmt` `0.78.0` (npm, `package.json`)
-- `oxlint` `1.93.0` (npm, `package.json`)
+- `oxfmt` `0.80.0` (npm, `package.json`)
+- `oxlint` `1.95.0` (npm, `package.json`)
 - `rimraf` `6.1.4` (npm, `package.json`)
 - `semver` `7.8.6` (npm, `package.json`)
 - `sinon` `22.1.0` (npm, `package.json`)
 - `typescript` `7.0.2` (npm, `package.json`)
-- `vitest` `5.1.0` (npm, `package.json`)
+- `vitest` `5.1.2` (npm, `package.json`)
 
 
 ## CI/CD Pipeline Topology
 
 ```mermaid
 graph TD;
+  %% title: CI/CD Pipeline Topology — TryGhost/knex-migrator
   classDef atlasRoot fill:#004882,stroke:#a3c9ff,stroke-width:2px,color:#d3e4ff
   classDef atlasCategory fill:#212428,stroke:#E87A48,stroke-width:1.5px,color:#dfe3eb
   classDef atlasWorkflow fill:#1b2026,stroke:#a3c9ff,stroke-width:1.5px,color:#dfe3eb

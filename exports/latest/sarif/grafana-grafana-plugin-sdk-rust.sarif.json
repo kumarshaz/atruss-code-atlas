@@ -27,6 +27,38 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "RUSTSEC-2024-0436",
+              "name": "VULNERABILITY_RUSTSEC-2024-0436",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2024-0436 affecting paste."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0543",
+              "name": "VULNERABILITY_RUSTSEC-2026-0543",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0543 affecting chrono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -219,6 +251,58 @@
             "category": "pipeline",
             "repository": "grafana/grafana-plugin-sdk-rust",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0543",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.26: Vulnerable package chrono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/grafana-plugin-sdk/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-plugin-sdk-rust"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2024-0436",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2024-0436] paste 1.0.12: Vulnerable package paste"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/grafana-plugin-sdk/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-plugin-sdk-rust"
           }
         }
       ]
