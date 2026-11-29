@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 # Repository Architecture Analysis: getsentry/sentry-php
 
 ## Metadata
-- **SHA**: `0dd0e46ab120270e6f7ce035069bf624fdd1a100`
+- **SHA**: `5d31433316a6f6fb6fd3bc5fc79d31205978507a`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 3 entry(ies)
-- **loc**: 57898
+- **loc**: 57906
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 1
-- **sloc**: 38932
+- **sloc**: 38936
 - **test_file_count**: 180
 
 # Architecture: getsentry/sentry-php
 
 ## Context
 - **Repository**: `getsentry/sentry-php`
-- **SHA**: `0dd0e46ab120270e6f7ce035069bf624fdd1a100`
+- **SHA**: `5d31433316a6f6fb6fd3bc5fc79d31205978507a`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 

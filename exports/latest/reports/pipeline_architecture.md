@@ -2375,7 +2375,7 @@ flowchart TD
         wf_nodecmsguide_CI["CI (nodecmsguide)"]:::atlasWorkflow
         wf_nodecmsguide_Smoke__real_GitHub_["Smoke (real GitHub) (nodecmsguide)"]:::atlasWorkflow
         wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark["Manual Full Corpus Benchmark (atruss-code-atlas)"]:::atlasWorkflow
-        wf_atruss_code_atlas_Daily_Target_Repo_Exports___Portal_Refresh["Daily Target Repo Exports & Portal Refresh (atruss-code-atlas)"]:::atlasWorkflow
+        wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (atruss-code-atlas)"]:::atlasWorkflow
         wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages["Deploy Material UI to GitHub Pages (atruss-code-atlas)"]:::atlasWorkflow
         wf_atruss_code_atlas_CI_Suite["CI Suite (atruss-code-atlas)"]:::atlasWorkflow
         wf_eShop_Markdownlint["Markdownlint (eShop)"]:::atlasWorkflow
@@ -4890,7 +4890,7 @@ flowchart TD
     wf_nodecmsguide_CI -->|deploy| tgt_ci
     wf_nodecmsguide_Smoke__real_GitHub_ -->|deploy| tgt_ci
     wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark -->|deploy| tgt_ci
-    wf_atruss_code_atlas_Daily_Target_Repo_Exports___Portal_Refresh -->|deploy| tgt_ci
+    wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ -->|deploy| tgt_ci
     wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages -->|deploy| tgt_github_pages
     wf_atruss_code_atlas_CI_Suite -->|deploy| tgt_ci
     wf_eShop_Markdownlint -->|deploy| tgt_ci

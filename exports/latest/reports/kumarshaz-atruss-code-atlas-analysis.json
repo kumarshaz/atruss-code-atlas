@@ -1,18 +1,18 @@
 {
   "repository": "kumarshaz/atruss-code-atlas",
-  "sha": "52739d8799a0e986335d008f78cfceb3c97b3133",
+  "sha": "e3e8df5f051edcec535ae3a17841236243083317",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 110,
-    "loc": 30868,
-    "sloc": 27314,
+    "files_analyzed": 111,
+    "loc": 31207,
+    "sloc": 27619,
     "component_count": 44,
-    "avg_cyclomatic_complexity": 6.86,
+    "avg_cyclomatic_complexity": 6.88,
     "max_cyclomatic_complexity": 124,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 10.65,
+    "avg_cognitive_complexity": 10.6,
     "max_cognitive_complexity": 304,
-    "duplication_pct": 77.37,
+    "duplication_pct": 77.42,
     "dead_code_count": 4,
     "dead_code_symbols": [
       {
@@ -158,6 +158,12 @@
         "cognitive": 134
       },
       {
+        "file": "src/core/exporters/org_summary_exporter.py",
+        "loc": 229,
+        "cyclomatic": 63,
+        "cognitive": 111
+      },
+      {
         "file": "src/analyzers/code/orchestrator.py",
         "loc": 482,
         "cyclomatic": 72,
@@ -168,12 +174,6 @@
         "loc": 419,
         "cyclomatic": 88,
         "cognitive": 106
-      },
-      {
-        "file": "src/core/exporters/org_summary_exporter.py",
-        "loc": 177,
-        "cyclomatic": 51,
-        "cognitive": 98
       },
       {
         "file": "src/analyzers/classification.py",
@@ -308,6 +308,11 @@
         "source_file": "scripts/generate-report-stubs.py",
         "target_symbol": "json",
         "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/generate-report-stubs.py",
+        "target_symbol": "load_daily_repo_keys",
+        "confidence": 1.0
       },
       {
         "source_file": "scripts/generate-report-stubs.py",
@@ -683,11 +688,6 @@
         "source_file": "src/analyzers/code/dotnet_structural.py",
         "target_symbol": "SKIP_DIRS",
         "confidence": 0.8
-      },
-      {
-        "source_file": "src/analyzers/code/dotnet_structural.py",
-        "target_symbol": "_parse_csproj",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 41,
@@ -776,7 +776,7 @@
     {
       "id": "daily-export.yml",
       "path": ".github/workflows/daily-export.yml",
-      "name": "Daily Target Repo Exports & Portal Refresh",
+      "name": "Scheduled Repo Exports & Portal Refresh (Daily + Weekly)",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -784,7 +784,7 @@
       "jobs": {
         "export": {
           "runs-on": "ubuntu-latest",
-          "timeout-minutes": 45,
+          "timeout-minutes": 150,
           "permissions": {
             "contents": "write"
           },
@@ -826,17 +826,19 @@
               "run": "npm ci"
             },
             {
-              "name": "Run daily exports (discovery, pipelines, code AST, OSV, SBOM, SARIF, drift, org summary)",
+              "name": "Run scheduled exports (discovery, pipelines, code AST, OSV, SBOM, SARIF, drift, org summary)",
               "env": {
                 "GH_TOKEN": "${{ secrets.ATRUSS_GH_PAT || secrets.GITHUB_TOKEN }}",
-                "CORPUS_FILE": "${{ inputs.corpus_file || 'manifests/daily-repos.json' }}",
+                "EVENT_NAME": "${{ github.event_name }}",
+                "SCHEDULE_CRON": "${{ github.event.schedule }}",
+                "INPUT_CORPUS_FILE": "${{ inputs.corpus_file || '' }}",
                 "LIMIT_VAL": "${{ inputs.limit || '' }}",
                 "TIMEOUT_VAL": "${{ inputs.timeout || '180' }}",
                 "MAX_CONCURRENT_VAL": "${{ inputs.max_concurrent || '4' }}",
                 "LIVE_OSV_VAL": "${{ github.event_name == 'schedule' && 'true' || inputs.live_osv }}",
                 "DIFF_PREV_VAL": "${{ github.event_name == 'schedule' && 'true' || inputs.diff_previous }}"
               },
-              "run": "mkdir -p .cache\nargs=(\n  benchmark\n  --corpus-file \"$CORPUS_FILE\"\n  --merge-latest\n  --isolated\n  --no-resume\n  --timeout \"$TIMEOUT_VAL\"\n  --max-concurrent \"$MAX_CONCURRENT_VAL\"\n  --osv-cache-path .cache/osv_cache.json\n)\nif [ -n \"$LIMIT_VAL\" ]; then\n  args+=(--limit \"$LIMIT_VAL\")\nfi\nif [ \"$LIVE_OSV_VAL\" = \"true\" ]; then\n  args+=(--live-osv)\nelse\n  args+=(--no-live-osv)\nfi\nif [ \"$DIFF_PREV_VAL\" = \"true\" ]; then\n  args+=(--diff-previous)\nelse\n  args+=(--no-diff-previous)\nfi\natruss \"${args[@]}\"\n"
+              "run": "if [ \"$EVENT_NAME\" = \"schedule\" ] && [ \"$SCHEDULE_CRON\" = \"41 6 * * 0\" ]; then\n  CORPUS_FILE=\"manifests/weekly-repos.json\"\n  MAX_CONCURRENT_VAL=\"6\"\nelif [ -n \"$INPUT_CORPUS_FILE\" ]; then\n  CORPUS_FILE=\"$INPUT_CORPUS_FILE\"\nelse\n  CORPUS_FILE=\"manifests/daily-repos.json\"\nfi\n\nif [ \"$CORPUS_FILE\" = \"manifests/weekly-repos.json\" ]; then\n  echo \"EXPORT_COMMIT_MSG=chore(weekly-export): refresh 320-repo exports/latest snapshot\" >> \"$GITHUB_ENV\"\n  if [ \"$EVENT_NAME\" != \"schedule\" ] && [ \"$MAX_CONCURRENT_VAL\" = \"4\" ]; then\n    MAX_CONCURRENT_VAL=\"6\"\n  fi\nelse\n  echo \"EXPORT_COMMIT_MSG=chore(daily-export): refresh exports/latest snapshot\" >> \"$GITHUB_ENV\"\nfi\n\nmkdir -p .cache\nargs=(\n  benchmark\n  --corpus-file \"$CORPUS_FILE\"\n  --merge-latest\n  --isolated\n  --no-resume\n  --timeout \"$TIMEOUT_VAL\"\n  --max-concurrent \"$MAX_CONCURRENT_VAL\"\n  --osv-cache-path .cache/osv_cache.json\n)\nif [ -n \"$LIMIT_VAL\" ]; then\n  args+=(--limit \"$LIMIT_VAL\")\nfi\nif [ \"$LIVE_OSV_VAL\" = \"true\" ]; then\n  args+=(--live-osv)\nelse\n  args+=(--no-live-osv)\nfi\nif [ \"$DIFF_PREV_VAL\" = \"true\" ]; then\n  args+=(--diff-previous)\nelse\n  args+=(--no-diff-previous)\nfi\natruss \"${args[@]}\"\n"
             },
             {
               "name": "Smoke-test Astro portal & exports schema before committing",
@@ -850,7 +852,7 @@
             {
               "name": "Commit and push updated exports/latest telemetry",
               "id": "commit_exports",
-              "run": "git config user.name \"github-actions[bot]\"\ngit config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\ngit add -A exports/latest/\nif git diff --cached --quiet || ! python scripts/has_semantic_export_changes.py; then\n  git reset -q HEAD -- exports/latest/\n  git checkout -- exports/latest/ || true\n  git clean -fd -- exports/latest/\n  echo \"committed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"No semantic changes in exports/latest/ to commit.\"\nelse\n  git commit -m \"chore(daily-export): refresh exports/latest snapshot\"\n  pushed=false\n  for attempt in 1 2 3; do\n    git pull --rebase --autostash origin \"${{ github.ref_name }}\"\n    if git push origin \"HEAD:${{ github.ref_name }}\"; then\n      pushed=true\n      break\n    fi\n    sleep 3\n  done\n  if [ \"$pushed\" != \"true\" ]; then\n    echo \"::error::Failed to push exports/latest snapshot after 3 attempts.\"\n    exit 1\n  fi\n  echo \"committed=true\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+              "run": "git config user.name \"github-actions[bot]\"\ngit config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\ngit add -A exports/latest/\nif git diff --cached --quiet || ! python scripts/has_semantic_export_changes.py; then\n  git reset -q HEAD -- exports/latest/\n  git checkout -- exports/latest/ || true\n  git clean -fd -- exports/latest/\n  echo \"committed=false\" >> \"$GITHUB_OUTPUT\"\n  echo \"No semantic changes in exports/latest/ to commit.\"\nelse\n  git commit -m \"${EXPORT_COMMIT_MSG:-chore(daily-export): refresh exports/latest snapshot}\"\n  pushed=false\n  for attempt in 1 2 3; do\n    git pull --rebase --autostash origin \"${{ github.ref_name }}\"\n    if git push origin \"HEAD:${{ github.ref_name }}\"; then\n      pushed=true\n      break\n    fi\n    sleep 3\n  done\n  if [ \"$pushed\" != \"true\" ]; then\n    echo \"::error::Failed to push exports/latest snapshot after 3 attempts.\"\n    exit 1\n  fi\n  echo \"committed=true\" >> \"$GITHUB_OUTPUT\"\nfi\n"
             }
           ]
         },
@@ -906,8 +908,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/daily-export.yml",
-          "start_line": 160,
-          "end_line": 170,
+          "start_line": 186,
+          "end_line": 196,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         }
       ],
@@ -1651,17 +1653,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.39,
+    "overall_score": 48.4,
     "overall_grade": "F",
-    "technical_debt_score": 51.61,
+    "technical_debt_score": 51.6,
     "remediation_hours": 208.88,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 26.56,
+        "score": 26.48,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.86, max_cc=124, duplication=77.37%, dead_code=4"
+        "details": "avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4"
       },
       "security": {
         "name": "Security",
@@ -1672,10 +1674,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 20.05,
+        "score": 20.2,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=10.65, max_cognitive=304, fitness_violations=3, oversized_files=14"
+        "details": "avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -11083,7 +11085,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (77.37) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (77.42) exceeds policy threshold (15.0).",
       "source_component": "src/analyzers/dependencies/manifest_parser.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

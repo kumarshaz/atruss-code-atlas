@@ -1,9 +1,9 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `NO REGRESSIONS`
+- **Gate Status**: `REGRESSION DETECTED`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 0
+- **Regressions Count**: 2
 
 ## Summary Counts
 
@@ -12,14 +12,15 @@
 | Repositories | 0 | 0 |
 | Architecture Components | 0 | 0 |
 | Pipeline Jobs | 0 | 0 |
-| Pipeline Anti-Patterns | 0 | 0 |
+| Pipeline Anti-Patterns | 2 | 2 |
 | Fitness Violations | 0 | 0 |
 | Vulnerabilities | 0 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
 
-- None detected.
+- **[HIGH]** `spring-projects/spring-petclinic` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in deploy-and-test-cluster.yml.
+- **[HIGH]** `spring-projects/spring-petclinic` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in gradle-build.yml.
 
 ## Scorecard Transitions
 
@@ -206,7 +207,9 @@
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
+  - `code_quality`: `F` -> `F` (`-0.08`)
+  - `maintainability`: `F` -> `F` (`+0.15`)
 - **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -306,7 +309,8 @@
 - **saleor/saleor-dashboard**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/saleor-platform**: Overall `A` -> `A` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/storefront**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `-0.22`, debt delta `+0.22`)
+  - `dependency_health`: `C` -> `C` (`-1.47`)
 - **supabase/agent-skills**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/auth**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/dbdev**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

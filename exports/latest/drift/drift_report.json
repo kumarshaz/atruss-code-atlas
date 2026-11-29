@@ -1,5 +1,5 @@
 {
-  "has_regression": false,
+  "has_regression": true,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -10,17 +10,30 @@
     "removed_components_count": 0,
     "added_jobs_count": 0,
     "removed_jobs_count": 0,
-    "new_antipatterns_count": 0,
-    "resolved_antipatterns_count": 0,
+    "new_antipatterns_count": 2,
+    "resolved_antipatterns_count": 2,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
     "new_vulnerabilities_count": 0,
     "resolved_vulnerabilities_count": 0,
     "new_secrets_count": 0,
     "resolved_secrets_count": 0,
-    "regressions_count": 0
+    "regressions_count": 2
   },
-  "regressions": [],
+  "regressions": [
+    {
+      "repository": "spring-projects/spring-petclinic",
+      "category": "pipeline_antipattern",
+      "severity": "HIGH",
+      "message": "New HIGH pipeline anti-pattern UNPINNED_ACTION in deploy-and-test-cluster.yml."
+    },
+    {
+      "repository": "spring-projects/spring-petclinic",
+      "category": "pipeline_antipattern",
+      "severity": "HIGH",
+      "message": "New HIGH pipeline anti-pattern UNPINNED_ACTION in gradle-build.yml."
+    }
+  ],
   "inventory": {
     "added": [],
     "removed": [],
@@ -29,8 +42,42 @@
   "pipelines": {
     "added_jobs": [],
     "removed_jobs": [],
-    "new_antipatterns": [],
-    "resolved_antipatterns": []
+    "new_antipatterns": [
+      {
+        "repository": "spring-projects/spring-petclinic",
+        "workflow": "deploy-and-test-cluster.yml",
+        "rule_id": "ATRUSS-PIPE-008",
+        "type": "UNPINNED_ACTION",
+        "severity": "HIGH",
+        "message": "Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1.15.2'. Pin to a 40-character commit SHA."
+      },
+      {
+        "repository": "spring-projects/spring-petclinic",
+        "workflow": "gradle-build.yml",
+        "rule_id": "ATRUSS-PIPE-008",
+        "type": "UNPINNED_ACTION",
+        "severity": "HIGH",
+        "message": "Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v6.4.1'. Pin to a 40-character commit SHA."
+      }
+    ],
+    "resolved_antipatterns": [
+      {
+        "repository": "spring-projects/spring-petclinic",
+        "workflow": "deploy-and-test-cluster.yml",
+        "rule_id": "ATRUSS-PIPE-008",
+        "type": "UNPINNED_ACTION",
+        "severity": "HIGH",
+        "message": "Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1'. Pin to a 40-character commit SHA."
+      },
+      {
+        "repository": "spring-projects/spring-petclinic",
+        "workflow": "gradle-build.yml",
+        "rule_id": "ATRUSS-PIPE-008",
+        "type": "UNPINNED_ACTION",
+        "severity": "HIGH",
+        "message": "Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v4'. Pin to a 40-character commit SHA."
+      }
+    ]
   },
   "architecture": {
     "added_components": [],
@@ -44,14 +91,63 @@
     "metric_deltas": {
       "getsentry/sentry-php": {
         "loc": {
-          "from": 57901.0,
-          "to": 57898.0,
-          "delta": -3.0
+          "from": 57898.0,
+          "to": 57906.0,
+          "delta": 8.0
         },
         "sloc": {
-          "from": 38935.0,
-          "to": 38932.0,
-          "delta": -3.0
+          "from": 38932.0,
+          "to": 38936.0,
+          "delta": 4.0
+        }
+      },
+      "kumarshaz/atruss-code-atlas": {
+        "files_analyzed": {
+          "from": 110.0,
+          "to": 111.0,
+          "delta": 1.0
+        },
+        "loc": {
+          "from": 30868.0,
+          "to": 31207.0,
+          "delta": 339.0
+        },
+        "sloc": {
+          "from": 27314.0,
+          "to": 27619.0,
+          "delta": 305.0
+        },
+        "avg_cyclomatic_complexity": {
+          "from": 6.86,
+          "to": 6.88,
+          "delta": 0.02
+        },
+        "avg_cognitive_complexity": {
+          "from": 10.65,
+          "to": 10.6,
+          "delta": -0.05
+        },
+        "duplication_pct": {
+          "from": 77.37,
+          "to": 77.42,
+          "delta": 0.05
+        }
+      },
+      "spring-projects/spring-petclinic": {
+        "loc": {
+          "from": 4281.0,
+          "to": 4304.0,
+          "delta": 23.0
+        },
+        "sloc": {
+          "from": 2532.0,
+          "to": 2544.0,
+          "delta": 12.0
+        },
+        "duplication_pct": {
+          "from": 78.44,
+          "to": 78.62,
+          "delta": 0.18
         }
       }
     }
@@ -2807,15 +2903,30 @@
         "from": "F",
         "to": "F",
         "from_score": 48.39,
-        "to_score": 48.39,
-        "delta": 0.0
+        "to_score": 48.4,
+        "delta": 0.01
       },
       "technical_debt": {
         "from": 51.61,
-        "to": 51.61,
-        "delta": 0.0
+        "to": 51.6,
+        "delta": -0.01
       },
-      "dimensions": {}
+      "dimensions": {
+        "code_quality": {
+          "from": "F",
+          "to": "F",
+          "from_score": 26.56,
+          "to_score": 26.48,
+          "delta": -0.08
+        },
+        "maintainability": {
+          "from": "F",
+          "to": "F",
+          "from_score": 20.05,
+          "to_score": 20.2,
+          "delta": 0.15
+        }
+      }
     },
     "langfuse/langfuse-cli": {
       "overall": {
@@ -4307,15 +4418,23 @@
         "from": "F",
         "to": "F",
         "from_score": 55.85,
-        "to_score": 55.85,
-        "delta": 0.0
+        "to_score": 55.63,
+        "delta": -0.22
       },
       "technical_debt": {
         "from": 44.15,
-        "to": 44.15,
-        "delta": 0.0
+        "to": 44.37,
+        "delta": 0.22
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "C",
+          "to": "C",
+          "from_score": 76.0,
+          "to_score": 74.53,
+          "delta": -1.47
+        }
+      }
     },
     "supabase/agent-skills": {
       "overall": {

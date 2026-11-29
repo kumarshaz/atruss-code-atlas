@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `52739d8799a0e986335d008f78cfceb3c97b3133`
+- **SHA**: `e3e8df5f051edcec535ae3a17841236243083317`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 10.65
-- **avg_cyclomatic_complexity**: 6.86
+- **avg_cognitive_complexity**: 10.6
+- **avg_cyclomatic_complexity**: 6.88
 - **component_count**: 44
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 77.37
+- **duplication_pct**: 77.42
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 110
+- **files_analyzed**: 111
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 30868
+- **loc**: 31207
 - **max_cognitive_complexity**: 304
 - **max_cyclomatic_complexity**: 124
-- **sloc**: 27314
+- **sloc**: 27619
 - **test_file_count**: 41
 
 # Architecture: kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `52739d8799a0e986335d008f78cfceb3c97b3133`
+- **SHA**: `e3e8df5f051edcec535ae3a17841236243083317`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -118,22 +118,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.39/100)
-- **Technical Debt Score**: 51.61
+- **Overall Grade**: `F` (48.40/100)
+- **Technical Debt Score**: 51.60
 - **Estimated Remediation Effort**: 208.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 26.56 | 0.20 | avg_cc=6.86, max_cc=124, duplication=77.37%, dead_code=4 |
+| Code Quality | `F` | 26.48 | 0.20 | avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4 |
 | Dependency Health | `A` | 98.15 | 0.15 | dependencies=595, outdated=0, vulnerable=22, has_lockfile=True |
-| Maintainability | `F` | 20.05 | 0.15 | avg_cognitive=10.65, max_cognitive=304, fitness_violations=3, oversized_files=14 |
+| Maintainability | `F` | 20.20 | 0.15 | avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=1, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=31, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.37) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.42) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (304.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (124.0) exceeds policy threshold (20.0).
 
@@ -306,15 +306,15 @@ graph TD;
       wf_0_Manual_Full_Corpus_Benchmark --> job_0_benchmark
     end
     pipeline_root --> wf_0_Manual_Full_Corpus_Benchmark
-    subgraph sg_wf_1_Daily_Target_Repo_Exports___Portal_Refresh["Daily Target Repo Exports & Portal Refresh (2 jobs)"]
+    subgraph sg_wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (2 jobs)"]
       direction TB
-      wf_1_Daily_Target_Repo_Exports___Portal_Refresh(["Trigger: Daily Target Repo Exports & Portal Refresh"]):::atlasWorkflow
+      wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_(["Trigger: Scheduled Repo Exports & Portal Refresh (Daily + Weekly)"]):::atlasWorkflow
       job_1_export["export"]:::atlasJob
       job_1_deploy["deploy"]:::atlasJob
-      wf_1_Daily_Target_Repo_Exports___Portal_Refresh --> job_1_export
+      wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ --> job_1_export
       job_1_export --> job_1_deploy
     end
-    pipeline_root --> wf_1_Daily_Target_Repo_Exports___Portal_Refresh
+    pipeline_root --> wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 4 jobs)"]
     direction TB

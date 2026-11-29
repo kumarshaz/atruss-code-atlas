@@ -1,18 +1,18 @@
 {
   "repository": "spring-projects/spring-petclinic",
-  "sha": "3aae6ccdd35535054dc972439a461243d41655e2",
+  "sha": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 50,
-    "loc": 4281,
-    "sloc": 2532,
+    "loc": 4304,
+    "sloc": 2544,
     "component_count": 17,
     "avg_cyclomatic_complexity": 1.49,
     "max_cyclomatic_complexity": 14,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.63,
     "max_cognitive_complexity": 17,
-    "duplication_pct": 78.44,
+    "duplication_pct": 78.62,
     "dead_code_count": 10,
     "dead_code_symbols": [
       {
@@ -246,6 +246,21 @@
       },
       {
         "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "ExecutableMode",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "List",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "Numbers",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
         "target_symbol": "Person",
         "confidence": 1.0
       },
@@ -257,6 +272,26 @@
       {
         "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
         "target_symbol": "RuntimeHintsRegistrar",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "Strings",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "Temporal",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "Temporals",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+        "target_symbol": "TypeReference",
         "confidence": 0.5
       },
       {
@@ -683,41 +718,6 @@
         "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
         "target_symbol": "OneToMany",
         "confidence": 0.5
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "OrderBy",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "PetType",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "Set",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "Table",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "Visit",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
-        "target_symbol": "Assert",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
-        "target_symbol": "BindingResult",
-        "confidence": 0.5
       }
     ],
     "test_file_count": 21,
@@ -740,11 +740,11 @@
           "steps": [
             {
               "name": "Check out the repository",
-              "uses": "actions/checkout@v2"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Create k8s Kind Cluster",
-              "uses": "helm/kind-action@v1"
+              "uses": "helm/kind-action@v1.15.2"
             },
             {
               "name": "Deploy application",
@@ -775,7 +775,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'deploy-and-test-cluster' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1.15.2'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'deploy-and-test-cluster' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -795,7 +795,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'deploy-and-test-cluster' step 2 uses unpinned action 'helm/kind-action@v1.15.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-and-test-cluster.yml",
           "start_line": 21,
@@ -862,20 +862,20 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Set up JDK ${{matrix.java}}",
-              "uses": "actions/setup-java@v4",
+              "uses": "actions/setup-java@v6.3.0",
               "with": {
                 "java-version": "${{matrix.java}}",
-                "distribution": "adopt",
-                "cache": "maven"
+                "distribution": "temurin",
+                "cache": "gradle"
               }
             },
             {
               "name": "Setup Gradle",
-              "uses": "gradle/actions/setup-gradle@v4"
+              "uses": "gradle/actions/setup-gradle@v6.4.1"
             },
             {
               "name": "Build with Gradle",
@@ -901,7 +901,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v4'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v6.4.1'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -910,7 +910,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 3 uses unpinned action 'gradle/actions/setup-gradle@v6.4.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/gradle-build.yml",
           "start_line": 29,
@@ -977,14 +977,14 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7.0.1"
             },
             {
               "name": "Set up JDK ${{matrix.java}}",
-              "uses": "actions/setup-java@v4",
+              "uses": "actions/setup-java@v6.3.0",
               "with": {
                 "java-version": "${{matrix.java}}",
-                "distribution": "adopt",
+                "distribution": "temurin",
                 "cache": "maven"
               }
             },
@@ -1203,17 +1203,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 55.85,
+    "overall_score": 55.63,
     "overall_grade": "F",
-    "technical_debt_score": 44.15,
-    "remediation_hours": 81.23,
+    "technical_debt_score": 44.37,
+    "remediation_hours": 81.32,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 55.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.49, max_cc=14, duplication=78.44%, dead_code=10"
+        "details": "avg_cc=1.49, max_cc=14, duplication=78.62%, dead_code=10"
       },
       "security": {
         "name": "Security",
@@ -1238,10 +1238,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 76.0,
+        "score": 74.53,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=50, outdated=0, vulnerable=9, has_lockfile=False"
+        "details": "dependencies=43, outdated=0, vulnerable=9, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1259,7 +1259,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-cache",
       "manifest_file": "build.gradle",
-      "line": 34,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1272,7 +1272,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa",
       "manifest_file": "build.gradle",
-      "line": 35,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1285,7 +1285,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf",
       "manifest_file": "build.gradle",
-      "line": 36,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1298,7 +1298,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc",
       "manifest_file": "build.gradle",
-      "line": 37,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1311,7 +1311,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation",
       "manifest_file": "build.gradle",
-      "line": 38,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1324,7 +1324,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/javax.cache/cache-api",
       "manifest_file": "build.gradle",
-      "line": 39,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1337,7 +1337,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
       "manifest_file": "build.gradle",
-      "line": 40,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1350,7 +1350,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator",
       "manifest_file": "build.gradle",
-      "line": 41,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1366,7 +1366,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.webjars/webjars-locator-lite",
       "manifest_file": "build.gradle",
-      "line": 42,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1379,7 +1379,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.webjars.npm/bootstrap",
       "manifest_file": "build.gradle",
-      "line": 43,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1392,7 +1392,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.webjars.npm/font-awesome",
       "manifest_file": "build.gradle",
-      "line": 44,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1405,7 +1405,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine",
       "manifest_file": "build.gradle",
-      "line": 45,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1418,7 +1418,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.h2database/h2",
       "manifest_file": "build.gradle",
-      "line": 46,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1436,7 +1436,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.mysql/mysql-connector-j",
       "manifest_file": "build.gradle",
-      "line": 47,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1451,7 +1451,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.postgresql/postgresql",
       "manifest_file": "build.gradle",
-      "line": 48,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1476,20 +1476,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa-test",
       "manifest_file": "build.gradle",
-      "line": 50,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-restclient-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-restclient-test",
-      "manifest_file": "build.gradle",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1502,7 +1489,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc-test",
       "manifest_file": "build.gradle",
-      "line": 52,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1515,7 +1502,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-testcontainers",
       "manifest_file": "build.gradle",
-      "line": 53,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1528,7 +1515,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-docker-compose",
       "manifest_file": "build.gradle",
-      "line": 54,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1541,7 +1528,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/testcontainers-junit-jupiter",
       "manifest_file": "build.gradle",
-      "line": 55,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1554,7 +1541,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/testcontainers-mysql",
       "manifest_file": "build.gradle",
-      "line": 56,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1567,7 +1554,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator",
       "manifest_file": "pom.xml",
-      "line": 42,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1583,7 +1570,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-cache",
       "manifest_file": "pom.xml",
-      "line": 46,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1596,7 +1583,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa",
       "manifest_file": "pom.xml",
-      "line": 50,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1609,7 +1596,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf",
       "manifest_file": "pom.xml",
-      "line": 54,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1622,7 +1609,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation",
       "manifest_file": "pom.xml",
-      "line": 58,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1635,7 +1622,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc",
       "manifest_file": "pom.xml",
-      "line": 62,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1648,7 +1635,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/javax.cache/cache-api",
       "manifest_file": "pom.xml",
-      "line": 67,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1661,7 +1648,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
       "manifest_file": "pom.xml",
-      "line": 71,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1674,7 +1661,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.h2database/h2",
       "manifest_file": "pom.xml",
-      "line": 76,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1692,7 +1679,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine",
       "manifest_file": "pom.xml",
-      "line": 81,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1705,7 +1692,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.mysql/mysql-connector-j",
       "manifest_file": "pom.xml",
-      "line": 86,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1720,7 +1707,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.postgresql/postgresql",
       "manifest_file": "pom.xml",
-      "line": 91,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1741,11 +1728,11 @@
     },
     {
       "name": "org.webjars:webjars-locator-lite",
-      "version": "1.1.3",
+      "version": "",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.webjars/webjars-locator-lite@1.1.3",
+      "purl": "pkg:maven/org.webjars/webjars-locator-lite",
       "manifest_file": "pom.xml",
-      "line": 96,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1754,11 +1741,11 @@
     },
     {
       "name": "org.webjars.npm:bootstrap",
-      "version": "5.3.8",
+      "version": "5.3.9",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.webjars.npm/bootstrap@5.3.8",
+      "purl": "pkg:maven/org.webjars.npm/bootstrap@5.3.9",
       "manifest_file": "pom.xml",
-      "line": 102,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1771,7 +1758,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.webjars.npm/font-awesome@4.7.0",
       "manifest_file": "pom.xml",
-      "line": 108,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1784,7 +1771,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-devtools",
       "manifest_file": "pom.xml",
-      "line": 115,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1799,59 +1786,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa-test",
       "manifest_file": "pom.xml",
-      "line": 121,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-restclient",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-restclient",
-      "manifest_file": "pom.xml",
-      "line": 126,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-restclient-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-restclient-test",
-      "manifest_file": "pom.xml",
-      "line": 131,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-thymeleaf-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf-test",
-      "manifest_file": "pom.xml",
-      "line": 136,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-validation-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation-test",
-      "manifest_file": "pom.xml",
-      "line": 141,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1864,20 +1799,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc-test",
       "manifest_file": "pom.xml",
-      "line": 146,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-actuator-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator-test",
-      "manifest_file": "pom.xml",
-      "line": 151,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1890,7 +1812,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-testcontainers",
       "manifest_file": "pom.xml",
-      "line": 156,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1903,20 +1825,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework.boot/spring-boot-docker-compose",
       "manifest_file": "pom.xml",
-      "line": 161,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.springframework.boot:spring-boot-starter-cache-test",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-cache-test",
-      "manifest_file": "pom.xml",
-      "line": 166,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1929,7 +1838,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/testcontainers-junit-jupiter",
       "manifest_file": "pom.xml",
-      "line": 171,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1942,7 +1851,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/testcontainers-mysql",
       "manifest_file": "pom.xml",
-      "line": 176,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1962,7 +1871,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "build.gradle",
-      "line": 41
+      "line": 43
     },
     {
       "id": "GHSA-mgvc-8q2h-5pgc",
@@ -1975,7 +1884,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "build.gradle",
-      "line": 41
+      "line": 43
     },
     {
       "id": "GHSA-22wj-vf5f-wrvj",
@@ -1988,7 +1897,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 46
+      "line": 48
     },
     {
       "id": "GHSA-45hx-wfhj-473x",
@@ -2001,7 +1910,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 46
+      "line": 48
     },
     {
       "id": "GHSA-7rpj-hg47-cx62",
@@ -2014,7 +1923,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 46
+      "line": 48
     },
     {
       "id": "GHSA-h376-j262-vhq6",
@@ -2027,7 +1936,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 46
+      "line": 48
     },
     {
       "id": "GHSA-m6vm-37g8-gqvh",
@@ -2040,7 +1949,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 47
+      "line": 49
     },
     {
       "id": "GHSA-24rp-q3w6-vc56",
@@ -2053,7 +1962,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-562r-vg33-8x8h",
@@ -2066,7 +1975,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-673j-qm5f-xpv8",
@@ -2079,7 +1988,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-727h-hrw8-jg8q",
@@ -2092,7 +2001,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-88cc-g835-76rp",
@@ -2105,7 +2014,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-98qh-xjc8-98pq",
@@ -2118,7 +2027,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-h86w-m5rm-xr33",
@@ -2131,7 +2040,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-hq9p-pm7w-8p54",
@@ -2144,7 +2053,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-j92g-9f8w-j867",
@@ -2157,7 +2066,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-r38f-c4h4-hqq2",
@@ -2170,7 +2079,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-v7wg-cpwc-24m4",
@@ -2183,7 +2092,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "build.gradle",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-8hfc-fq58-r658",
@@ -2196,7 +2105,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pom.xml",
-      "line": 42
+      "line": 41
     },
     {
       "id": "GHSA-mgvc-8q2h-5pgc",
@@ -2209,7 +2118,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pom.xml",
-      "line": 42
+      "line": 41
     },
     {
       "id": "GHSA-22wj-vf5f-wrvj",
@@ -2222,7 +2131,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 76
+      "line": 75
     },
     {
       "id": "GHSA-45hx-wfhj-473x",
@@ -2235,7 +2144,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 76
+      "line": 75
     },
     {
       "id": "GHSA-7rpj-hg47-cx62",
@@ -2248,7 +2157,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 76
+      "line": 75
     },
     {
       "id": "GHSA-h376-j262-vhq6",
@@ -2261,7 +2170,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 76
+      "line": 75
     },
     {
       "id": "GHSA-m6vm-37g8-gqvh",
@@ -2274,7 +2183,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 86
+      "line": 85
     },
     {
       "id": "GHSA-24rp-q3w6-vc56",
@@ -2287,7 +2196,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-562r-vg33-8x8h",
@@ -2300,7 +2209,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-673j-qm5f-xpv8",
@@ -2313,7 +2222,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-727h-hrw8-jg8q",
@@ -2326,7 +2235,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-88cc-g835-76rp",
@@ -2339,7 +2248,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-98qh-xjc8-98pq",
@@ -2352,7 +2261,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-h86w-m5rm-xr33",
@@ -2365,7 +2274,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-hq9p-pm7w-8p54",
@@ -2378,7 +2287,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-j92g-9f8w-j867",
@@ -2391,7 +2300,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-r38f-c4h4-hqq2",
@@ -2404,7 +2313,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-v7wg-cpwc-24m4",
@@ -2417,7 +2326,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pom.xml",
-      "line": 91
+      "line": 90
     },
     {
       "id": "GHSA-56v8-86gj-66jp",
@@ -2430,7 +2339,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pom.xml",
-      "line": 115
+      "line": 113
     }
   ],
   "secrets": [],
@@ -2452,7 +2361,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (78.44) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (78.62) exceeds policy threshold (15.0).",
       "source_component": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2478,7 +2387,7 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "9eea84e0-5c1c-4a3c-8cb1-2e91d898be96",
+      "source": "a734ccee-020f-413b-9d21-5560f21c261d",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
