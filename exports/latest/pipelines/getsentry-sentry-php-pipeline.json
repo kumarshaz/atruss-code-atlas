@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-php",
-  "sha": "5d31433316a6f6fb6fd3bc5fc79d31205978507a",
-  "analyzed_at": "2026-11-29T14:26:18Z",
+  "sha": "8119a9dcb8850cce2d599f87967d1bef82b5ae98",
+  "analyzed_at": "2026-11-30T17:11:58Z",
   "workflows": [
     {
       "id": "backward-compatibility.yml",
@@ -248,6 +248,46 @@
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ]
+    },
+    {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "publish-release.yaml",

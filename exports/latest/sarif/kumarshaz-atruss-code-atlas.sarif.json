@@ -45,6 +45,44 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-011",
+              "name": "EXCESSIVE_PERMISSIONS",
+              "shortDescription": {
+                "text": "Workflow grants write-all or omits least-privilege permissions."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+              }
+            },
+            {
+              "id": "ATRUSS-PIPE-012",
+              "name": "NO_TIMEOUT",
+              "shortDescription": {
+                "text": "Job omits timeout-minutes configuration."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-004",
               "name": "PRIVATE_KEY",
               "shortDescription": {
@@ -1159,6 +1197,60 @@
       },
       "results": [
         {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/add-to-master-project.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "kumarshaz/atruss-code-atlas",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'add-to-project' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/add-to-master-project.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "kumarshaz/atruss-code-atlas",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-003",
           "level": "warning",
           "message": {
@@ -1199,8 +1291,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1743,
-                  "endLine": 1743
+                  "startLine": 1719,
+                  "endLine": 1719
                 }
               }
             }
@@ -1226,8 +1318,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1880,
-                  "endLine": 1880
+                  "startLine": 1856,
+                  "endLine": 1856
                 }
               }
             }
@@ -1334,8 +1426,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1970,
-                  "endLine": 1970
+                  "startLine": 1958,
+                  "endLine": 1958
                 }
               }
             }
@@ -1361,8 +1453,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2176,
-                  "endLine": 2176
+                  "startLine": 2318,
+                  "endLine": 2318
                 }
               }
             }
@@ -1388,8 +1480,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 252,
-                  "endLine": 252
+                  "startLine": 295,
+                  "endLine": 295
                 }
               }
             }
@@ -1415,8 +1507,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 253,
-                  "endLine": 253
+                  "startLine": 296,
+                  "endLine": 296
                 }
               }
             }
@@ -1469,8 +1561,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5943,
-                  "endLine": 5943
+                  "startLine": 5770,
+                  "endLine": 5770
                 }
               }
             }
@@ -1496,8 +1588,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 157,
-                  "endLine": 157
+                  "startLine": 232,
+                  "endLine": 232
                 }
               }
             }
@@ -1523,8 +1615,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 240,
-                  "endLine": 240
+                  "startLine": 315,
+                  "endLine": 315
                 }
               }
             }
@@ -1550,8 +1642,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 338,
-                  "endLine": 338
+                  "startLine": 413,
+                  "endLine": 413
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "kumarshaz/atruss-code-atlas",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.64 > 4.5) detected. Snippet: \"repo_secrets\": \"ANTH***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exports/latest/reports/grafana-beyla-analysis.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2675,
+                  "endLine": 2675
                 }
               }
             }
@@ -1621,7 +1740,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=4.92 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
+            "text": "High-entropy credential candidate (H=4.93 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
           },
           "locations": [
             {
@@ -1631,8 +1750,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 533,
-                  "endLine": 533
+                  "startLine": 534,
+                  "endLine": 534
                 }
               }
             }
@@ -1648,7 +1767,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=4.92 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
+            "text": "High-entropy credential candidate (H=4.93 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
           },
           "locations": [
             {
@@ -1658,8 +1777,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1042,
-                  "endLine": 1042
+                  "startLine": 1054,
+                  "endLine": 1054
                 }
               }
             }
@@ -1675,7 +1794,7 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "High-entropy credential candidate (H=4.92 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
+            "text": "High-entropy credential candidate (H=4.93 > 4.5) detected. Snippet: \"repo_secrets\": \"ANSI***REDACTED***\""
           },
           "locations": [
             {
@@ -1685,8 +1804,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1463,
-                  "endLine": 1463
+                  "startLine": 1487,
+                  "endLine": 1487
                 }
               }
             }
@@ -1712,8 +1831,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1564,
-                  "endLine": 1564
+                  "startLine": 1588,
+                  "endLine": 1588
                 }
               }
             }
@@ -1766,8 +1885,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 586,
-                  "endLine": 586
+                  "startLine": 548,
+                  "endLine": 548
                 }
               }
             }
@@ -1793,8 +1912,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1065,
-                  "endLine": 1065
+                  "startLine": 1027,
+                  "endLine": 1027
                 }
               }
             }
@@ -1820,8 +1939,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 340,
-                  "endLine": 340
+                  "startLine": 330,
+                  "endLine": 330
                 }
               }
             }
@@ -1847,8 +1966,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 438,
-                  "endLine": 438
+                  "startLine": 429,
+                  "endLine": 429
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "kumarshaz/atruss-code-atlas",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.91 > 4.5) detected. Snippet: \"repo_secrets\": \"LOKI***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "exports/latest/reports/grafana-mimir-analysis.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 860,
+                  "endLine": 860
                 }
               }
             }
@@ -1874,8 +2020,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1131,
-                  "endLine": 1131
+                  "startLine": 1107,
+                  "endLine": 1107
                 }
               }
             }
@@ -1901,8 +2047,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1230,
-                  "endLine": 1230
+                  "startLine": 1206,
+                  "endLine": 1206
                 }
               }
             }
@@ -1928,8 +2074,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1323,
-                  "endLine": 1323
+                  "startLine": 1299,
+                  "endLine": 1299
                 }
               }
             }
@@ -1955,8 +2101,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 821,
-                  "endLine": 821
+                  "startLine": 900,
+                  "endLine": 900
                 }
               }
             }

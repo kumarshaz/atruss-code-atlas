@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/sentry-php",
-  "sha": "5d31433316a6f6fb6fd3bc5fc79d31205978507a",
+  "sha": "8119a9dcb8850cce2d599f87967d1bef82b5ae98",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 310,
-    "loc": 57906,
-    "sloc": 38936,
+    "files_analyzed": 311,
+    "loc": 58016,
+    "sloc": 39008,
     "component_count": 251,
     "avg_cyclomatic_complexity": 1.0,
     "max_cyclomatic_complexity": 1,
@@ -40,7 +40,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 180,
+    "test_file_count": 181,
     "framework": "Symfony",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -705,6 +705,70 @@
         },
         "critical_nodes": [
           "lint"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": {
+        "classify": {
+          "name": "PR classifiers",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 10,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
+              "with": {
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
+                "publish-comment": true
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
         ],
         "max_blast_radius": 0
       }
@@ -2563,7 +2627,7 @@
         "score": 52.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=5, operational_antipatterns=11, parallel_branches=True"
+        "details": "workflows=6, operational_antipatterns=11, parallel_branches=True"
       }
     }
   },

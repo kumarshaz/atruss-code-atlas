@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `dbd7829ed140ae3458abc97dedec9a4421ddff42`
+- **SHA**: `2545ee1c310d15e3475e9cadd420d01acf34cafc`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.2
 - **avg_cyclomatic_complexity**: 1.98
-- **component_count**: 68
+- **component_count**: 70
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.58
+- **duplication_pct**: 4.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 93
+- **files_analyzed**: 95
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 42870
+- **loc**: 44149
 - **max_cognitive_complexity**: 11
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 33466
+- **sloc**: 34482
 - **test_file_count**: 26
 
 # Architecture: dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `dbd7829ed140ae3458abc97dedec9a4421ddff42`
+- **SHA**: `2545ee1c310d15e3475e9cadd420d01acf34cafc`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["dani-garcia/vaultwarden (68 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (64)"]
+    repo_root(["dani-garcia/vaultwarden (70 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (66)"]
       direction TB
-      dir_0_src["src (64)"]:::atlasCategory
-      sub_0_0_api["api (25)"]:::atlasWorkflow
+      dir_0_src["src (66)"]:::atlasCategory
+      sub_0_0_api["api (26)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_api
-      sub_0_1_db["db (25)"]:::atlasWorkflow
+      sub_0_1_db["db (26)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_db
       sub_0_2__module_root_["(module root) (12)"]:::atlasWorkflow
       dir_0_src --> sub_0_2__module_root_
@@ -75,9 +75,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 68 across 5 module group(s):
+Showing top 60 representative components out of 70 across 5 module group(s):
 
-- **Module `src`** (64 components — module: 64)
+- **Module `src`** (66 components — module: 66)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `docker`** (1 components — module: 1)
 - **Module `macros`** (1 components — module: 1)
@@ -146,17 +146,17 @@ Showing top 60 representative components out of 68 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.35/100)
-- **Technical Debt Score**: 34.65
-- **Estimated Remediation Effort**: 60.08h
+- **Overall Grade**: `D` (65.38/100)
+- **Technical Debt Score**: 34.62
+- **Estimated Remediation Effort**: 62.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 93.13 | 0.20 | avg_cc=1.98, max_cc=10, duplication=4.58%, dead_code=0 |
-| Dependency Health | `A` | 99.52 | 0.15 | dependencies=929, outdated=0, vulnerable=9, has_lockfile=True |
+| Code Quality | `A` | 93.33 | 0.20 | avg_cc=1.98, max_cc=10, duplication=4.45%, dead_code=0 |
+| Dependency Health | `A` | 99.40 | 0.15 | dependencies=924, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.20, max_cognitive=11, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 42.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=2, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -166,9 +166,10 @@ Showing top 60 representative components out of 68 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 929 | **Vulnerabilities**: 14 | **Secrets**: 2
+- **Dependencies Parsed**: 924 | **Vulnerabilities**: 16 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-g23h-7vf9-xc25`** `mimalloc` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g5x8-v2ch-gj2g`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-h4hq-rgvh-wh27`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-r32r-j5jq-3w4m`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
@@ -176,6 +177,7 @@ Showing top 60 representative components out of 68 across 5 module group(s):
 - **[MEDIUM] `GHSA-vprm-27pv-jp3w`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-w9f8-m526-h7fh`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-x7m9-mv49-fv73`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `RUSTSEC-2022-0094`** `mimalloc` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2023-0071`** `rsa` `0.9.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2025-0052`** `async-std` `1.13.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0441`** `pin-utils` `0.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,14 +187,14 @@ Showing top 60 representative components out of 68 across 5 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:460` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
+- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:465` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/static/scripts/datatables.js:11338` (`const _publicKey = 'BE1A***REDACTED***';`)
 
 ### Inventory Sample
 - `argon2` `0.6.0` (cargo, `Cargo.toml`)
-- `aws-config` `1.13.3` (cargo, `Cargo.toml`)
+- `aws-config` `1.13.4` (cargo, `Cargo.toml`)
 - `aws-credential-types` `1.3.1` (cargo, `Cargo.toml`)
-- `aws-smithy-runtime-api` `1.22.0` (cargo, `Cargo.toml`)
+- `aws-smithy-runtime-api` `1.22.1` (cargo, `Cargo.toml`)
 - `bigdecimal` `0.4.11` (cargo, `Cargo.toml`)
 - `bytes` `1.12.2` (cargo, `Cargo.toml`)
 - `chrono` `0.4.45` (cargo, `Cargo.toml`)
@@ -211,15 +213,15 @@ Showing top 60 representative components out of 68 across 5 module group(s):
 - `fern` `0.7.1` (cargo, `Cargo.toml`)
 - `futures` `0.3.34` (cargo, `Cargo.toml`)
 - `governor` `0.10.4` (cargo, `Cargo.toml`)
-- `grass_compiler` `0.13.4` (cargo, `Cargo.toml`)
 - `handlebars` `6.4.4` (cargo, `Cargo.toml`)
-- `hickory-resolver` `0.26.3` (cargo, `Cargo.toml`)
+- `hickory-resolver` `0.26.4` (cargo, `Cargo.toml`)
 - `html5gum` `0.9.2` (cargo, `Cargo.toml`)
-- `ipnet` `2.12.2` (cargo, `Cargo.toml`)
+- `ipnet` `2.12.3` (cargo, `Cargo.toml`)
 - `job_scheduler_ng` `2.5.0` (cargo, `Cargo.toml`)
 - `jsonwebtoken` `12.0.0` (cargo, `Cargo.toml`)
 - `lettre` `0.11.24` (cargo, `Cargo.toml`)
-- ... (+899 more dependencies)
+- `libsqlite3-sys` `0.40.0` (cargo, `Cargo.toml`)
+- ... (+894 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -231,7 +233,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_21ff5463_cbac_4b92_b1c0_79f308f4922d["21ff5463-cbac-4b92-b1c0-79f308f4922d"]:::atlasCategory
+        mod_21afbb5d_24c9_4aca_90c1_2944af799115["21afbb5d-24c9-4aca-90c1-2944af799115"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -260,9 +262,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_21ff5463_cbac_4b92_b1c0_79f308f4922d -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_21ff5463_cbac_4b92_b1c0_79f308f4922d -->|PACKAGED_BY| art_Dockerfile
-    mod_21ff5463_cbac_4b92_b1c0_79f308f4922d -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_21afbb5d_24c9_4aca_90c1_2944af799115 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_21afbb5d_24c9_4aca_90c1_2944af799115 -->|PACKAGED_BY| art_Dockerfile
+    mod_21afbb5d_24c9_4aca_90c1_2944af799115 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
@@ -303,9 +305,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `21ff5463-cbac-4b92-b1c0-79f308f4922d` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `21ff5463-cbac-4b92-b1c0-79f308f4922d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `21ff5463-cbac-4b92-b1c0-79f308f4922d` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `21afbb5d-24c9-4aca-90c1-2944af799115` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `21afbb5d-24c9-4aca-90c1-2944af799115` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `21afbb5d-24c9-4aca-90c1-2944af799115` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)

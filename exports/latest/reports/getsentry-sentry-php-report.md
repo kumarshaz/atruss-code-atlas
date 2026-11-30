@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 # Repository Architecture Analysis: getsentry/sentry-php
 
 ## Metadata
-- **SHA**: `5d31433316a6f6fb6fd3bc5fc79d31205978507a`
+- **SHA**: `8119a9dcb8850cce2d599f87967d1bef82b5ae98`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.13
 - **file_complexities**: 1 entry(ies)
-- **files_analyzed**: 310
+- **files_analyzed**: 311
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 3 entry(ies)
-- **loc**: 57906
+- **loc**: 58016
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 1
-- **sloc**: 38936
-- **test_file_count**: 180
+- **sloc**: 39008
+- **test_file_count**: 181
 
 # Architecture: getsentry/sentry-php
 
 ## Context
 - **Repository**: `getsentry/sentry-php`
-- **SHA**: `5d31433316a6f6fb6fd3bc5fc79d31205978507a`
+- **SHA**: `8119a9dcb8850cce2d599f87967d1bef82b5ae98`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -166,7 +166,7 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 | Code Quality | `A` | 99.81 | 0.20 | avg_cc=1.00, max_cc=1, duplication=0.13%, dead_code=0 |
 | Dependency Health | `A` | 90.91 | 0.15 | dependencies=22, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 52.00 | 0.15 | workflows=5, operational_antipatterns=11, parallel_branches=True |
+| Pipeline Health | `F` | 52.00 | 0.15 | workflows=6, operational_antipatterns=11, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -260,8 +260,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-php (5 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (4 workflows · 9 jobs)"]
+  pipeline_root(["getsentry/sentry-php (6 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_0_Backward_compatibility["Backward compatibility (1 jobs)"]
       direction TB
@@ -288,26 +288,33 @@ graph TD;
       wf_2_Decision_model_lint --> job_2_lint
     end
     pipeline_root --> wf_2_Decision_model_lint
-    subgraph sg_wf_4_Code_style_and_static_analysis["Code style and static analysis (3 jobs)"]
+    subgraph sg_wf_3_PR_classifiers["PR classifiers (1 jobs)"]
       direction TB
-      wf_4_Code_style_and_static_analysis(["Trigger: Code style and static analysis"]):::atlasWorkflow
-      job_4_php_cs_fixer["php-cs-fixer"]:::atlasJob
-      job_4_phpstan["phpstan"]:::atlasJob
-      job_4_mago["mago"]:::atlasJob
-      wf_4_Code_style_and_static_analysis --> job_4_php_cs_fixer
-      wf_4_Code_style_and_static_analysis --> job_4_phpstan
-      wf_4_Code_style_and_static_analysis --> job_4_mago
+      wf_3_PR_classifiers(["Trigger: PR classifiers"]):::atlasWorkflow
+      job_3_classify["classify"]:::atlasJob
+      wf_3_PR_classifiers --> job_3_classify
     end
-    pipeline_root --> wf_4_Code_style_and_static_analysis
+    pipeline_root --> wf_3_PR_classifiers
+    subgraph sg_wf_5_Code_style_and_static_analysis["Code style and static analysis (3 jobs)"]
+      direction TB
+      wf_5_Code_style_and_static_analysis(["Trigger: Code style and static analysis"]):::atlasWorkflow
+      job_5_php_cs_fixer["php-cs-fixer"]:::atlasJob
+      job_5_phpstan["phpstan"]:::atlasJob
+      job_5_mago["mago"]:::atlasJob
+      wf_5_Code_style_and_static_analysis --> job_5_php_cs_fixer
+      wf_5_Code_style_and_static_analysis --> job_5_phpstan
+      wf_5_Code_style_and_static_analysis --> job_5_mago
+    end
+    pipeline_root --> wf_5_Code_style_and_static_analysis
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_3_Prepare_Release["Prepare Release (1 jobs)"]
+    subgraph sg_wf_4_Prepare_Release["Prepare Release (1 jobs)"]
       direction TB
-      wf_3_Prepare_Release(["Trigger: Prepare Release"]):::atlasWorkflow
-      job_3_release["release"]:::atlasJob
-      wf_3_Prepare_Release --> job_3_release
+      wf_4_Prepare_Release(["Trigger: Prepare Release"]):::atlasWorkflow
+      job_4_release["release"]:::atlasJob
+      wf_4_Prepare_Release --> job_4_release
     end
-    pipeline_root --> wf_3_Prepare_Release
+    pipeline_root --> wf_4_Prepare_Release
   end
 ```

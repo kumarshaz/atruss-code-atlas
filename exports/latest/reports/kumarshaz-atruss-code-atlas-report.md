@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `62d7817621fc81f4419f9314eecea4ece67a96ec`
+- **SHA**: `b76a868cd9f07fef4c47f7b0c4acc4d2b83b5c71`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `62d7817621fc81f4419f9314eecea4ece67a96ec`
+- **SHA**: `b76a868cd9f07fef4c47f7b0c4acc4d2b83b5c71`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -118,17 +118,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.40/100)
-- **Technical Debt Score**: 51.60
-- **Estimated Remediation Effort**: 208.88h
+- **Overall Grade**: `F` (47.95/100)
+- **Technical Debt Score**: 52.05
+- **Estimated Remediation Effort**: 215.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.48 | 0.20 | avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4 |
 | Dependency Health | `A` | 98.15 | 0.15 | dependencies=595, outdated=0, vulnerable=22, has_lockfile=True |
 | Maintainability | `F` | 20.20 | 0.15 | avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14 |
-| Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=31, pipeline_security_findings=0 |
+| Pipeline Health | `A` | 96.00 | 0.15 | workflows=5, operational_antipatterns=2, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=33, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 595 | **Vulnerabilities**: 91 | **Secrets**: 31
+- **Dependencies Parsed**: 595 | **Vulnerabilities**: 91 | **Secrets**: 33
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -184,35 +184,37 @@ graph TD;
 - **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash-es` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1743` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1880` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1719` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1856` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3646` (`"id_token_audience": "6105***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:754` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:1122` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1970` (`"id_token_audience": "6105***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-analysis.json:2176` (`"repo_secrets": "CENT***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:252` (`..."token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:253` (`...ecret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1958` (`"id_token_audience": "6105***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-analysis.json:2318` (`"repo_secrets": "CENT***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:295` (`..."token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:296` (`...ecret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:699` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5943` (`"repo_secrets": "SLAC***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:157` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:240` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:338` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5770` (`"repo_secrets": "SLAC***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:232` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:315` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:413` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:2675` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:431` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:567` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:533` (`"repo_secrets": "ANSI***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1042` (`"repo_secrets": "ANSI***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1463` (`"repo_secrets": "ANSI***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1564` (`"repo_secrets": "ANSI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:534` (`"repo_secrets": "ANSI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1054` (`"repo_secrets": "ANSI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1487` (`"repo_secrets": "ANSI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1588` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-foundation-sdk-analysis.json:1191` (`"repo_secrets": "MAVE***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:586` (`"repo_secrets": "PUBL***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:1065` (`"repo_secrets": "GPG_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:340` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:438` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1131` (`"repo_secrets": "CROW***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1230` (`"repo_secrets": "CROW***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1323` (`"repo_secrets": "CROW***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/home-assistant-operating-system-analysis.json:821` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:548` (`"repo_secrets": "PUBL***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:1027` (`"repo_secrets": "GPG_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:330` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:429` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-mimir-analysis.json:860` (`"repo_secrets": "LOKI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1107` (`"repo_secrets": "CROW***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1206` (`"repo_secrets": "CROW***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1299` (`"repo_secrets": "CROW***REDACTED***"`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/home-assistant-operating-system-analysis.json:900` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json:802` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/nextcloud-groupfolders-analysis.json:4009` (`"MINIO_ROOT_PASSWORD": "bWlu***REDACTED***",`)
 
@@ -296,50 +298,57 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["kumarshaz/atruss-code-atlas (4 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
+  pipeline_root(["kumarshaz/atruss-code-atlas (5 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (2 workflows · 5 jobs)"]
     direction TB
-    subgraph sg_wf_0_Manual_Full_Corpus_Benchmark["Manual Full Corpus Benchmark (1 jobs)"]
+    subgraph sg_wf_0_Add_to_Master_Project["Add to Master Project (1 jobs)"]
       direction TB
-      wf_0_Manual_Full_Corpus_Benchmark(["Trigger: Manual Full Corpus Benchmark"]):::atlasWorkflow
-      job_0_benchmark["benchmark"]:::atlasJob
-      wf_0_Manual_Full_Corpus_Benchmark --> job_0_benchmark
+      wf_0_Add_to_Master_Project(["Trigger: Add to Master Project"]):::atlasWorkflow
+      job_0_add_to_project["add-to-project"]:::atlasJob
+      wf_0_Add_to_Master_Project --> job_0_add_to_project
     end
-    pipeline_root --> wf_0_Manual_Full_Corpus_Benchmark
-    subgraph sg_wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (2 jobs)"]
+    pipeline_root --> wf_0_Add_to_Master_Project
+    subgraph sg_wf_4_CI_Suite["CI Suite (4 jobs)"]
       direction TB
-      wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_(["Trigger: Scheduled Repo Exports & Portal Refresh (Daily + Weekly)"]):::atlasWorkflow
-      job_1_export["export"]:::atlasJob
-      job_1_deploy["deploy"]:::atlasJob
-      wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ --> job_1_export
-      job_1_export --> job_1_deploy
+      wf_4_CI_Suite(["Trigger: CI Suite"]):::atlasWorkflow
+      job_4_lint_and_unit["lint-and-unit"]:::atlasJob
+      job_4_web_check["web-check"]:::atlasJob
+      job_4_integration_and_e2e["integration-and-e2e"]:::atlasJob
+      wf_4_CI_Suite --> job_4_lint_and_unit
+      wf_4_CI_Suite --> job_4_web_check
+      job_4_lint_and_unit --> job_4_integration_and_e2e
     end
-    pipeline_root --> wf_1_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_
+    pipeline_root --> wf_4_CI_Suite
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 4 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_3_CI_Suite["CI Suite (4 jobs)"]
+    subgraph sg_wf_1_Manual_Full_Corpus_Benchmark["Manual Full Corpus Benchmark (1 jobs)"]
       direction TB
-      wf_3_CI_Suite(["Trigger: CI Suite"]):::atlasWorkflow
-      job_3_lint_and_unit["lint-and-unit"]:::atlasJob
-      job_3_web_check["web-check"]:::atlasJob
-      job_3_integration_and_e2e["integration-and-e2e"]:::atlasJob
-      wf_3_CI_Suite --> job_3_lint_and_unit
-      wf_3_CI_Suite --> job_3_web_check
-      job_3_lint_and_unit --> job_3_integration_and_e2e
+      wf_1_Manual_Full_Corpus_Benchmark(["Trigger: Manual Full Corpus Benchmark"]):::atlasWorkflow
+      job_1_benchmark["benchmark"]:::atlasJob
+      wf_1_Manual_Full_Corpus_Benchmark --> job_1_benchmark
     end
-    pipeline_root --> wf_3_CI_Suite
+    pipeline_root --> wf_1_Manual_Full_Corpus_Benchmark
+    subgraph sg_wf_2_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (2 jobs)"]
+      direction TB
+      wf_2_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_(["Trigger: Scheduled Repo Exports & Portal Refresh (Daily + Weekly)"]):::atlasWorkflow
+      job_2_export["export"]:::atlasJob
+      job_2_deploy["deploy"]:::atlasJob
+      wf_2_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ --> job_2_export
+      job_2_export --> job_2_deploy
+    end
+    pipeline_root --> wf_2_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_2_Deploy_Material_UI_to_GitHub_Pages["Deploy Material UI to GitHub Pages (2 jobs)"]
+    subgraph sg_wf_3_Deploy_Material_UI_to_GitHub_Pages["Deploy Material UI to GitHub Pages (2 jobs)"]
       direction TB
-      wf_2_Deploy_Material_UI_to_GitHub_Pages(["Trigger: Deploy Material UI to GitHub Pages"]):::atlasWorkflow
-      job_2_build["build"]:::atlasJob
-      job_2_deploy["deploy"]:::atlasJob
-      wf_2_Deploy_Material_UI_to_GitHub_Pages --> job_2_build
-      job_2_build --> job_2_deploy
+      wf_3_Deploy_Material_UI_to_GitHub_Pages(["Trigger: Deploy Material UI to GitHub Pages"]):::atlasWorkflow
+      job_3_build["build"]:::atlasJob
+      job_3_deploy["deploy"]:::atlasJob
+      wf_3_Deploy_Material_UI_to_GitHub_Pages --> job_3_build
+      job_3_build --> job_3_deploy
     end
-    pipeline_root --> wf_2_Deploy_Material_UI_to_GitHub_Pages
+    pipeline_root --> wf_3_Deploy_Material_UI_to_GitHub_Pages
   end
 ```

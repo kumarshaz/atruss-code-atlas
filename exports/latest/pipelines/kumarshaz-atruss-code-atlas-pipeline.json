@@ -1,9 +1,73 @@
 {
   "org": "kumarshaz",
   "repository": "atruss-code-atlas",
-  "sha": "62d7817621fc81f4419f9314eecea4ece67a96ec",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "b76a868cd9f07fef4c47f7b0c4acc4d2b83b5c71",
+  "analyzed_at": "2026-11-30T17:11:58Z",
   "workflows": [
+    {
+      "id": "add-to-master-project.yml",
+      "path": ".github/workflows/add-to-master-project.yml",
+      "name": "Add to Master Project",
+      "triggers": [
+        "pull_request",
+        "issues"
+      ],
+      "jobs": [
+        {
+          "id": "add-to-project",
+          "name": "Add item to Master Project",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "add-to-project": 0.0
+        },
+        "pagerank": {
+          "add-to-project": 1.0
+        },
+        "downstream_impact": {
+          "add-to-project": []
+        },
+        "critical_nodes": [
+          "add-to-project"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/add-to-master-project.yml",
+          "start_line": 3,
+          "end_line": 9,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'add-to-project' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/add-to-master-project.yml",
+          "start_line": 12,
+          "end_line": 20,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "benchmark.yml",
       "path": ".github/workflows/benchmark.yml",

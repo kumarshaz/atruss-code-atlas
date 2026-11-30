@@ -19398,9 +19398,9 @@ Total Indexed Repositories: 320
 - ... (2 more components)
 
 ### Code-to-Cloud Traceability
-- 5c3d1103-c6ab-42ff-9c42-f5ffa496705f (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
-- 5c3d1103-c6ab-42ff-9c42-f5ffa496705f (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
-- 5c3d1103-c6ab-42ff-9c42-f5ffa496705f (code_module) --[PACKAGED_BY]--> coverage.out (container)
+- 12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
+- 12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
+- 12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7 (code_module) --[PACKAGED_BY]--> coverage.out (container)
 
 ### CI/CD Workflows
 - Workflow `CI` (triggers: push, pull_request, anti-patterns: 4)
@@ -25714,15 +25714,15 @@ Total Indexed Repositories: 320
 ## Repository: dani-garcia/vaultwarden
 - Ecosystem: Rust
 - Framework: Axum / Actix / Rocket
-- SHA: `dbd7829ed140ae3458abc97dedec9a4421ddff42`
+- SHA: `2545ee1c310d15e3475e9cadd420d01acf34cafc`
 
 ### 6-Dimension Scorecard
-- Overall: D (65.35/100), Technical Debt: 34.65, Remediation Hours: 60.08h
-- Code Quality: A (93.13) — avg_cc=1.98, max_cc=10, duplication=4.58%, dead_code=0
-- Dependency Health: A (99.52) — dependencies=929, outdated=0, vulnerable=9, has_lockfile=True
+- Overall: D (65.38/100), Technical Debt: 34.62, Remediation Hours: 62.05h
+- Code Quality: A (93.33) — avg_cc=1.98, max_cc=10, duplication=4.45%, dead_code=0
+- Dependency Health: A (99.4) — dependencies=924, outdated=0, vulnerable=11, has_lockfile=True
 - Maintainability: A (100.0) — avg_cognitive=1.20, max_cognitive=11, fitness_violations=0, oversized_files=0
 - Pipeline Health: F (42.0) — workflows=9, operational_antipatterns=5, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=14, secrets=2, pipeline_security_findings=13
+- Security: F (0.0) — vulnerabilities=16, secrets=2, pipeline_security_findings=13
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -25793,14 +25793,16 @@ Total Indexed Repositories: 320
 - [module] util (`src/util.rs`)
 - [module] web (`src/api/web.rs`)
 - [module] webauthn (`src/api/core/two_factor/webauthn.rs`)
+- [module] webauthn_credential (`src/db/models/webauthn_credential.rs`)
+- [module] webauthn_login (`src/api/core/webauthn_login.rs`)
 - [module] yubikey (`src/api/core/two_factor/yubikey.rs`)
 
 ### Code-to-Cloud Traceability
 - release.yml#docker-build (ci_job) --[DEPLOYS_TO]--> release (environment)
 - release.yml#merge-manifests (ci_job) --[DEPLOYS_TO]--> release (environment)
-- 21ff5463-cbac-4b92-b1c0-79f308f4922d (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
-- 21ff5463-cbac-4b92-b1c0-79f308f4922d (code_module) --[PACKAGED_BY]--> Dockerfile (container)
-- 21ff5463-cbac-4b92-b1c0-79f308f4922d (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
+- 21afbb5d-24c9-4aca-90c1-2944af799115 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- 21afbb5d-24c9-4aca-90c1-2944af799115 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 21afbb5d-24c9-4aca-90c1-2944af799115 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
 - docker (code_module) --[BUILT_BY]--> check-templates.yml#docker-templates (ci_job)
 - docker (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
 - docker (code_module) --[DEPLOYED_BY]--> release.yml#merge-manifests (ci_job)
@@ -25878,7 +25880,8 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 929, Vulnerabilities: 14, Secrets: 2
+- Dependencies: 924, Vulnerabilities: 16, Secrets: 2
+  - [MEDIUM] GHSA-g23h-7vf9-xc25 in mimalloc  (fixed: none)
   - [MEDIUM] GHSA-g5x8-v2ch-gj2g in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-h4hq-rgvh-wh27 in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-r32r-j5jq-3w4m in vaultwarden 1.0.0 (fixed: none)
@@ -25886,6 +25889,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-vprm-27pv-jp3w in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-w9f8-m526-h7fh in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-x7m9-mv49-fv73 in vaultwarden 1.0.0 (fixed: none)
+  - [MEDIUM] RUSTSEC-2022-0094 in mimalloc  (fixed: none)
   - [MEDIUM] RUSTSEC-2023-0071 in rsa 0.9.10 (fixed: none)
   - [MEDIUM] RUSTSEC-2025-0052 in async-std 1.13.2 (fixed: none)
   - [MEDIUM] RUSTSEC-2026-0441 in pin-utils 0.1.1 (fixed: none)
@@ -25893,7 +25897,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] RUSTSEC-2026-0543 in chrono 0.4.45 (fixed: none)
   - [MEDIUM] RUSTSEC-2026-0555 in chrono-tz 0.10.4 (fixed: none)
   - [MEDIUM] RUSTSEC-2026-0555 in chrono-tz 0.10.4 (fixed: none)
-  - Secret [HIGH] ATRUSS-SEC-005 at `.env.template:460`
+  - Secret [HIGH] ATRUSS-SEC-005 at `.env.template:465`
   - Secret [HIGH] ATRUSS-SEC-005 at `src/static/scripts/datatables.js:11338`
 
 ## Repository: directus/directus
@@ -29313,8 +29317,8 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (85.03) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- d73640c5-b440-4515-ae8a-41768ec6f3de (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
-- d73640c5-b440-4515-ae8a-41768ec6f3de (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- db9b26d4-1fe0-4f5c-9456-43b2b5379dbb (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
+- db9b26d4-1fe0-4f5c-9456-43b2b5379dbb (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> src/PublicApi/Dockerfile (container)
 - src/Web (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
@@ -34863,14 +34867,14 @@ Total Indexed Repositories: 320
 ## Repository: getsentry/sentry-php
 - Ecosystem: PHP
 - Framework: Symfony
-- SHA: `5d31433316a6f6fb6fd3bc5fc79d31205978507a`
+- SHA: `8119a9dcb8850cce2d599f87967d1bef82b5ae98`
 
 ### 6-Dimension Scorecard
 - Overall: D (66.9/100), Technical Debt: 33.1, Remediation Hours: 48.3h
 - Code Quality: A (99.81) — avg_cc=1.00, max_cc=1, duplication=0.13%, dead_code=0
 - Dependency Health: A (90.91) — dependencies=22, outdated=0, vulnerable=4, has_lockfile=True
 - Maintainability: A (100.0) — avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0
-- Pipeline Health: F (52.0) — workflows=5, operational_antipatterns=11, parallel_branches=True
+- Pipeline Health: F (52.0) — workflows=6, operational_antipatterns=11, parallel_branches=True
 - Security: F (0.0) — vulnerabilities=27, secrets=0, pipeline_security_findings=3
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
@@ -34978,6 +34982,8 @@ Total Indexed Repositories: 320
 - Workflow `Decision model lint` (triggers: pull_request, anti-patterns: 1)
   - Job `lint` on `ubuntu-latest`
   - Finding [MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.
+- Workflow `PR classifiers` (triggers: pull_request_target, anti-patterns: 0)
+  - Job `classify` on `ubuntu-latest`
 - Workflow `Prepare Release` (triggers: workflow_dispatch, anti-patterns: 3)
   - Job `release` on `ubuntu-latest`
   - Finding [CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).
@@ -49469,7 +49475,7 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (64.11) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- 358cb077-d72a-4622-9482-87e2e084c263 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 911defdf-44b1-4d82-abdd-f6daea8c758e (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 
 ### Dependencies & Security
 - Dependencies: 11, Vulnerabilities: 16, Secrets: 0
@@ -55013,15 +55019,15 @@ Total Indexed Repositories: 320
 ## Repository: kumarshaz/atruss-code-atlas
 - Ecosystem: Python
 - Framework: Unknown
-- SHA: `62d7817621fc81f4419f9314eecea4ece67a96ec`
+- SHA: `b76a868cd9f07fef4c47f7b0c4acc4d2b83b5c71`
 
 ### 6-Dimension Scorecard
-- Overall: F (48.4/100), Technical Debt: 51.6, Remediation Hours: 208.88h
+- Overall: F (47.95/100), Technical Debt: 52.05, Remediation Hours: 215.0h
 - Code Quality: F (26.48) — avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4
 - Dependency Health: A (98.15) — dependencies=595, outdated=0, vulnerable=22, has_lockfile=True
 - Maintainability: F (20.2) — avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14
-- Pipeline Health: A (99.0) — workflows=4, operational_antipatterns=1, parallel_branches=True
-- Security: F (0.0) — vulnerabilities=91, secrets=31, pipeline_security_findings=0
+- Pipeline Health: A (96.0) — workflows=5, operational_antipatterns=2, parallel_branches=True
+- Security: F (0.0) — vulnerabilities=91, secrets=33, pipeline_security_findings=1
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -55083,6 +55089,10 @@ Total Indexed Repositories: 320
 - web (code_module) --[BUILT_BY]--> tests.yml#web-check (ci_job)
 
 ### CI/CD Workflows
+- Workflow `Add to Master Project` (triggers: pull_request, issues, anti-patterns: 2)
+  - Job `add-to-project` on `ubuntu-latest`
+  - Finding [HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.
+  - Finding [LOW] NO_TIMEOUT: Job 'add-to-project' omits 'timeout-minutes', risking 360-minute hung runners.
 - Workflow `Manual Full Corpus Benchmark` (triggers: workflow_dispatch, anti-patterns: 0)
   - Job `benchmark` on `ubuntu-latest`
 - Workflow `Scheduled Repo Exports & Portal Refresh (Daily + Weekly)` (triggers: schedule, workflow_dispatch, anti-patterns: 1)
@@ -55099,7 +55109,7 @@ Total Indexed Repositories: 320
   - Job `agent-workflow-eval` on `ubuntu-latest` (needs: integration-and-e2e)
 
 ### Dependencies & Security
-- Dependencies: 595, Vulnerabilities: 91, Secrets: 31
+- Dependencies: 595, Vulnerabilities: 91, Secrets: 33
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.1.1 (fixed: none)
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.0.1 (fixed: none)
   - [MEDIUM] GHSA-2883-xcg3-v3hh in js-yaml 4.1.1 (fixed: none)
@@ -55191,35 +55201,37 @@ Total Indexed Repositories: 320
   - [MEDIUM] PYSEC-2026-1873 in requests 2.31.0 (fixed: none)
   - [MEDIUM] PYSEC-2026-2275 in requests 2.31.0 (fixed: none)
   - [MEDIUM] PYSEC-2026-2275 in requests 2.31.0 (fixed: none)
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1743`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1880`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1719`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1856`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/getsentry-snuba-analysis.json:3646`
   - Secret [CRITICAL] ATRUSS-SEC-004 at `exports/latest/reports/getsentry-spotlight-analysis.json:754`
   - Secret [CRITICAL] ATRUSS-SEC-004 at `exports/latest/reports/getsentry-spotlight-analysis.json:1122`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/getsentry-symbolicator-analysis.json:1970`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-analysis.json:2176`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-report.md:252`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-report.md:253`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/getsentry-symbolicator-analysis.json:1958`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-analysis.json:2318`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-report.md:295`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-agento11y-report.md:296`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-alloy-analysis.json:699`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-alloy-analysis.json:5943`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:157`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:240`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:338`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-alloy-analysis.json:5770`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:232`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:315`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:413`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-beyla-analysis.json:2675`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-gcx-analysis.json:431`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-gcx-analysis.json:567`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:533`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1042`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1463`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1564`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:534`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1054`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1487`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1588`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-grafana-foundation-sdk-analysis.json:1191`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-helm-charts-analysis.json:586`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-helm-charts-analysis.json:1065`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-loki-analysis.json:340`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-loki-analysis.json:438`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1131`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1230`
-  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1323`
-  - Secret [CRITICAL] ATRUSS-SEC-004 at `exports/latest/reports/home-assistant-operating-system-analysis.json:821`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-helm-charts-analysis.json:548`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-helm-charts-analysis.json:1027`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-loki-analysis.json:330`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-loki-analysis.json:429`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-mimir-analysis.json:860`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1107`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1206`
+  - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1299`
+  - Secret [CRITICAL] ATRUSS-SEC-004 at `exports/latest/reports/home-assistant-operating-system-analysis.json:900`
   - Secret [CRITICAL] ATRUSS-SEC-004 at `exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json:802`
   - Secret [HIGH] ATRUSS-SEC-005 at `exports/latest/reports/nextcloud-groupfolders-analysis.json:4009`
 
@@ -81794,7 +81806,7 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job) --[DEPLOYS_TO]--> kubernetes (environment)
 - .devcontainer (code_module) --[PACKAGED_BY]--> .devcontainer/Dockerfile (container)
-- 7f7927e9-00b4-4b39-af5d-fe36ec72b771 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- 39c3197a-6b4f-4b08-a843-fb2314097e12 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - k8s/db.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 - k8s/petclinic.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 
