@@ -1,18 +1,18 @@
 {
   "repository": "dani-garcia/vaultwarden",
-  "sha": "2545ee1c310d15e3475e9cadd420d01acf34cafc",
+  "sha": "2b31cea14776d398dffe37056c27d22393a31eb9",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 95,
-    "loc": 44149,
-    "sloc": 34482,
+    "loc": 44241,
+    "sloc": 34550,
     "component_count": 70,
     "avg_cyclomatic_complexity": 1.98,
     "max_cyclomatic_complexity": 10,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.2,
     "max_cognitive_complexity": 11,
-    "duplication_pct": 4.45,
+    "duplication_pct": 4.44,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -2472,24 +2472,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.38,
+    "overall_score": 65.36,
     "overall_grade": "D",
-    "technical_debt_score": 34.62,
-    "remediation_hours": 62.05,
+    "technical_debt_score": 34.64,
+    "remediation_hours": 64.05,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 93.33,
+        "score": 93.34,
         "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=1.98, max_cc=10, duplication=4.45%, dead_code=0"
+        "details": "avg_cc=1.98, max_cc=10, duplication=4.44%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=16, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=18, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2507,10 +2507,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.4,
+        "score": 99.3,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=924, outdated=0, vulnerable=11, has_lockfile=True"
+        "details": "dependencies=924, outdated=0, vulnerable=13, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12425,7 +12425,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-v775-f652-7rv6"
+      ]
     },
     {
       "name": "engine.io-parser",
@@ -14427,7 +14429,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "xml-name-validator",
@@ -14768,6 +14772,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.toml",
       "line": 247
+    },
+    {
+      "id": "GHSA-v775-f652-7rv6",
+      "package": "engine.io",
+      "purl": "pkg:npm/engine.io@6.6.11",
+      "installed_version": "6.6.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 668
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.21.3",
+      "installed_version": "8.21.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 2670
     }
   ],
   "secrets": [
@@ -14811,21 +14841,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "21afbb5d-24c9-4aca-90c1-2944af799115",
+      "source": "4b52bb94-a258-46d7-81f2-8fbcd6bad2b2",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "21afbb5d-24c9-4aca-90c1-2944af799115",
+      "source": "4b52bb94-a258-46d7-81f2-8fbcd6bad2b2",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "21afbb5d-24c9-4aca-90c1-2944af799115",
+      "source": "4b52bb94-a258-46d7-81f2-8fbcd6bad2b2",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

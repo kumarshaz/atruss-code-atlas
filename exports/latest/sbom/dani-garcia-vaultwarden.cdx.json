@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:db30305e-33be-4156-9d3b-1488efcbdd2d",
+  "serialNumber": "urn:uuid:084ea98f-1430-428a-915b-1b00efcd6cd0",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@2545ee1c310d15e3475e9cadd420d01acf34cafc",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@2b31cea14776d398dffe37056c27d22393a31eb9",
       "name": "dani-garcia/vaultwarden",
-      "version": "2545ee1c310d15e3475e9cadd420d01acf34cafc"
+      "version": "2b31cea14776d398dffe37056c27d22393a31eb9"
     }
   },
   "components": [
@@ -19263,7 +19263,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@2545ee1c310d15e3475e9cadd420d01acf34cafc",
+      "ref": "pkg:github/dani-garcia/vaultwarden@2b31cea14776d398dffe37056c27d22393a31eb9",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.13.4",
@@ -22643,6 +22643,39 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.3",
+          "versions": [
+            {
+              "version": "8.21.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-g23h-7vf9-xc25",
       "source": {
         "name": "OSV",
@@ -22798,6 +22831,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v775-f652-7rv6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v775-f652-7rv6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/engine.io@6.6.11",
+          "versions": [
+            {
+              "version": "6.6.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
         }
       ]
     },

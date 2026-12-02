@@ -122,7 +122,7 @@ graph TD;
 
 - **Overall Grade**: `F` (57.04/100)
 - **Technical Debt Score**: 42.96
-- **Estimated Remediation Effort**: 313.81h
+- **Estimated Remediation Effort**: 321.81h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -130,7 +130,7 @@ graph TD;
 | Dependency Health | `A` | 97.46 | 0.15 | dependencies=1356, outdated=0, vulnerable=69, has_lockfile=True |
 | Maintainability | `D` | 68.50 | 0.15 | avg_cognitive=3.68, max_cognitive=29, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=272, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=280, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -141,7 +141,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 272 | **Secrets**: 0
+- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 280 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -160,6 +160,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -183,7 +184,6 @@ graph TD;
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@azure/identity` `4.2.1` (npm, `src/api/package-lock.json`)

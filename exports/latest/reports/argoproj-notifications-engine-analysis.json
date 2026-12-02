@@ -693,7 +693,7 @@
     "overall_score": 72.47,
     "overall_grade": "C",
     "technical_debt_score": 27.53,
-    "remediation_hours": 129.88,
+    "remediation_hours": 130.88,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -707,7 +707,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=115, secrets=2, pipeline_security_findings=2"
+        "details": "vulnerabilities=116, secrets=2, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -987,6 +987,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3f24-pcvm-5jqc",
+        "GHSA-3g5q-cfh2-cq67",
         "GHSA-4g68-3pwx-5vfj",
         "GHSA-52jh-2xxh-pwh6",
         "GHSA-55h8-8g96-x4hj",
@@ -2572,6 +2573,19 @@
       "line": 24
     },
     {
+      "id": "GHSA-3g5q-cfh2-cq67",
+      "package": "github.com/nats-io/nats-server/v2",
+      "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
+      "installed_version": "2.11.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 24
+    },
+    {
       "id": "GHSA-4g68-3pwx-5vfj",
       "package": "github.com/nats-io/nats-server/v2",
       "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
@@ -4081,21 +4095,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7",
+      "source": "975c8e7b-2598-4479-b689-1657323be283",
       "source_type": "code_module",
       "target": "ci.yaml#lint-go",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7",
+      "source": "975c8e7b-2598-4479-b689-1657323be283",
       "source_type": "code_module",
       "target": "ci.yaml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "12870ab3-bd69-4e6a-8ecd-fe4aa1593ed7",
+      "source": "975c8e7b-2598-4479-b689-1657323be283",
       "source_type": "code_module",
       "target": "coverage.out",
       "target_type": "container",

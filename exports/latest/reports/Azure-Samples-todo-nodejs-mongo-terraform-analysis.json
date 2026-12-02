@@ -1100,7 +1100,7 @@
     "overall_score": 57.04,
     "overall_grade": "F",
     "technical_debt_score": 42.96,
-    "remediation_hours": 313.81,
+    "remediation_hours": 321.81,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1114,7 +1114,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=272, secrets=0, pipeline_security_findings=7"
+        "details": "vulnerabilities=280, secrets=0, pipeline_security_findings=7"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -7112,7 +7112,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m"
+      ]
     },
     {
       "name": "debug",
@@ -8037,6 +8039,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc",
         "GHSA-8gc5-j5rx-235r",
         "GHSA-fj3w-jwp8-x2g3",
         "GHSA-gh4j-gqv2-49f6",
@@ -16712,7 +16715,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3xgq-45jj-v275"
+        "GHSA-3xgq-45jj-v275",
+        "GHSA-ghv9-86vm-4v8m"
       ]
     },
     {
@@ -17825,6 +17829,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -18139,18 +18144,22 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-2j2x-hqr9-3h42",
+        "GHSA-2rq8-3rm6-2w8f",
         "GHSA-2w69-qvjg-hvjx",
         "GHSA-337j-9hxr-rhxg",
         "GHSA-3cgp-3xvw-98x8",
         "GHSA-49rj-9fvp-4h2h",
+        "GHSA-7m2v-44vx-v55w",
         "GHSA-8v8x-cx79-35w7",
         "GHSA-8x6r-g9mw-2r78",
         "GHSA-9jcx-v3wj-wh4m",
         "GHSA-chx6-hx7r-mcp5",
         "GHSA-f22v-gfqf-p8f3",
         "GHSA-h5cw-625j-3rxh",
+        "GHSA-qhgm-jj2j-75wj",
         "GHSA-rxv8-25v2-qmq8",
-        "GHSA-wrjc-x8rr-h8h6"
+        "GHSA-wrjc-x8rr-h8h6",
+        "GHSA-x8j4-g9rr-8j87"
       ]
     },
     {
@@ -19453,7 +19462,33 @@
       "line": 5746
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/api/package-lock.json",
+      "line": 6170
+    },
+    {
       "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@4.4.1",
+      "installed_version": "4.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/api/package-lock.json",
+      "line": 6966
+    },
+    {
+      "id": "GHSA-7cfw-w2rf-f3jc",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@4.4.1",
       "installed_version": "4.4.1",
@@ -21039,6 +21074,19 @@
       "line": 2557
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.3",
+      "installed_version": "7.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 2557
+    },
+    {
       "id": "GHSA-3jxr-9vmj-r5cp",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.11",
@@ -21507,6 +21555,19 @@
       "line": 3511
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.3",
+      "installed_version": "9.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 3511
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.3",
@@ -21650,6 +21711,19 @@
       "line": 3779
     },
     {
+      "id": "GHSA-2rq8-3rm6-2w8f",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.5.2",
+      "installed_version": "7.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 3779
+    },
+    {
       "id": "GHSA-2w69-qvjg-hvjx",
       "package": "react-router",
       "purl": "pkg:npm/react-router@7.5.2",
@@ -21690,6 +21764,19 @@
     },
     {
       "id": "GHSA-49rj-9fvp-4h2h",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.5.2",
+      "installed_version": "7.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 3779
+    },
+    {
+      "id": "GHSA-7m2v-44vx-v55w",
       "package": "react-router",
       "purl": "pkg:npm/react-router@7.5.2",
       "installed_version": "7.5.2",
@@ -21780,6 +21867,19 @@
       "line": 3779
     },
     {
+      "id": "GHSA-qhgm-jj2j-75wj",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.5.2",
+      "installed_version": "7.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 3779
+    },
+    {
       "id": "GHSA-rxv8-25v2-qmq8",
       "package": "react-router",
       "purl": "pkg:npm/react-router@7.5.2",
@@ -21794,6 +21894,19 @@
     },
     {
       "id": "GHSA-wrjc-x8rr-h8h6",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@7.5.2",
+      "installed_version": "7.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/web/package-lock.json",
+      "line": 3779
+    },
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
       "package": "react-router",
       "purl": "pkg:npm/react-router@7.5.2",
       "installed_version": "7.5.2",

@@ -1,50 +1,25 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `REGRESSION DETECTED`
+- **Gate Status**: `NO REGRESSIONS`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 26
+- **Regressions Count**: 0
 
 ## Summary Counts
 
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 2 | 0 |
-| Pipeline Jobs | 2 | 0 |
-| Pipeline Anti-Patterns | 2 | 0 |
+| Architecture Components | 0 | 0 |
+| Pipeline Jobs | 0 | 0 |
+| Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 2 | 0 |
-| Secrets | 25 | 23 |
+| Vulnerabilities | 12 | 0 |
+| Secrets | 0 | 0 |
 
 ## Regressions
 
-- **[HIGH]** `dani-garcia/vaultwarden` (secret): New HIGH secret ATRUSS-SEC-005 in .env.template.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (pipeline_antipattern): New HIGH pipeline anti-pattern EXCESSIVE_PERMISSIONS in add-to-master-project.yml.
-- **[CRITICAL]** `kumarshaz/atruss-code-atlas` (secret): New CRITICAL secret ATRUSS-SEC-004 in exports/latest/reports/home-assistant-operating-system-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/bitwarden-directory-connector-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/bitwarden-directory-connector-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-symbolicator-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-report.md.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-report.md.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-alloy-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-helm-charts-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-helm-charts-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-loki-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-loki-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-mimir-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-traces-drilldown-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-traces-drilldown-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-traces-drilldown-analysis.json.
+- None detected.
 
 ## Scorecard Transitions
 
@@ -140,9 +115,9 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.03`, debt delta `-0.03`)
-  - `code_quality`: `A` -> `A` (`+0.20`)
-  - `dependency_health`: `A` -> `A` (`-0.12`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
+  - `code_quality`: `A` -> `A` (`+0.01`)
+  - `dependency_health`: `A` -> `A` (`-0.10`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -173,7 +148,8 @@
 - **getsentry/symbolic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/symbolicator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/warden**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
+  - `dependency_health`: `A` -> `A` (`-0.12`)
 - **go-gitea/gitea**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/acceleration-service**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/community**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
@@ -233,8 +209,7 @@
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `-0.45`, debt delta `+0.45`)
-  - `pipeline_health`: `A` -> `A` (`-3.00`)
+- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

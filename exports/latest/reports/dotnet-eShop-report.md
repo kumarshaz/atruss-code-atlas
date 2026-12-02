@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dotnet/eShop
 # Repository Architecture Analysis: dotnet/eShop
 
 ## Metadata
-- **SHA**: `3c6e531a6063676ece317644f72172fb42a935b3`
+- **SHA**: `f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for dotnet/eShop
 
 ## Context
 - **Repository**: `dotnet/eShop`
-- **SHA**: `3c6e531a6063676ece317644f72172fb42a935b3`
+- **SHA**: `f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 

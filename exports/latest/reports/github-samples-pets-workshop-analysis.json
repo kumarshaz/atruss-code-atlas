@@ -545,10 +545,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.29,
+    "overall_score": 60.27,
     "overall_grade": "D",
-    "technical_debt_score": 39.71,
-    "remediation_hours": 110.2,
+    "technical_debt_score": 39.73,
+    "remediation_hours": 111.21,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -562,7 +562,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=85, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=86, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -580,10 +580,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.91,
+        "score": 97.79,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=407, outdated=0, vulnerable=17, has_lockfile=True"
+        "details": "dependencies=407, outdated=0, vulnerable=18, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2626,7 +2626,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m"
+      ]
     },
     {
       "name": "crossws",
@@ -6197,6 +6199,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "app/client/package-lock.json",
       "line": 2042
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app/client/package-lock.json",
+      "line": 2308
     },
     {
       "id": "GHSA-4q55-j62x-fr9h",
