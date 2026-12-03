@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `2b31cea14776d398dffe37056c27d22393a31eb9`
+- **SHA**: `e8ad85f774ee5c89350f70ec7cd525f9b60b3da4`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.2
-- **avg_cyclomatic_complexity**: 1.98
+- **avg_cognitive_complexity**: 1.22
+- **avg_cyclomatic_complexity**: 2.0
 - **component_count**: 70
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.44
+- **duplication_pct**: 4.49
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 95
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 44241
+- **loc**: 45538
 - **max_cognitive_complexity**: 11
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 34550
+- **sloc**: 35592
 - **test_file_count**: 26
 
 # Architecture: dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `2b31cea14776d398dffe37056c27d22393a31eb9`
+- **SHA**: `e8ad85f774ee5c89350f70ec7cd525f9b60b3da4`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -146,15 +146,15 @@ Showing top 60 representative components out of 70 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.36/100)
-- **Technical Debt Score**: 34.64
-- **Estimated Remediation Effort**: 64.05h
+- **Overall Grade**: `D` (65.35/100)
+- **Technical Debt Score**: 34.65
+- **Estimated Remediation Effort**: 64.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 93.34 | 0.20 | avg_cc=1.98, max_cc=10, duplication=4.44%, dead_code=0 |
-| Dependency Health | `A` | 99.30 | 0.15 | dependencies=924, outdated=0, vulnerable=13, has_lockfile=True |
-| Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.20, max_cognitive=11, fitness_violations=0, oversized_files=0 |
+| Code Quality | `A` | 93.27 | 0.20 | avg_cc=2.00, max_cc=10, duplication=4.49%, dead_code=0 |
+| Dependency Health | `A` | 99.30 | 0.15 | dependencies=926, outdated=0, vulnerable=13, has_lockfile=True |
+| Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.22, max_cognitive=11, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 42.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=18, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -166,7 +166,7 @@ Showing top 60 representative components out of 70 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 924 | **Vulnerabilities**: 18 | **Secrets**: 2
+- **Dependencies Parsed**: 926 | **Vulnerabilities**: 18 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -189,7 +189,7 @@ Showing top 60 representative components out of 70 across 5 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:465` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
+- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:471` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/static/scripts/datatables.js:11338` (`const _publicKey = 'BE1A***REDACTED***';`)
 
 ### Inventory Sample
@@ -223,7 +223,7 @@ Showing top 60 representative components out of 70 across 5 module group(s):
 - `jsonwebtoken` `12.0.0` (cargo, `Cargo.toml`)
 - `lettre` `0.11.24` (cargo, `Cargo.toml`)
 - `libsqlite3-sys` `0.40.0` (cargo, `Cargo.toml`)
-- ... (+894 more dependencies)
+- ... (+896 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -235,7 +235,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4b52bb94_a258_46d7_81f2_8fbcd6bad2b2["4b52bb94-a258-46d7-81f2-8fbcd6bad2b2"]:::atlasCategory
+        mod_98cea89b_b874_4ef1_8419_d65f213c51c7["98cea89b-b874-4ef1-8419-d65f213c51c7"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -264,9 +264,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_4b52bb94_a258_46d7_81f2_8fbcd6bad2b2 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_4b52bb94_a258_46d7_81f2_8fbcd6bad2b2 -->|PACKAGED_BY| art_Dockerfile
-    mod_4b52bb94_a258_46d7_81f2_8fbcd6bad2b2 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_98cea89b_b874_4ef1_8419_d65f213c51c7 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_98cea89b_b874_4ef1_8419_d65f213c51c7 -->|PACKAGED_BY| art_Dockerfile
+    mod_98cea89b_b874_4ef1_8419_d65f213c51c7 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
@@ -307,9 +307,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `4b52bb94-a258-46d7-81f2-8fbcd6bad2b2` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `4b52bb94-a258-46d7-81f2-8fbcd6bad2b2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `4b52bb94-a258-46d7-81f2-8fbcd6bad2b2` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `98cea89b-b874-4ef1-8419-d65f213c51c7` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `98cea89b-b874-4ef1-8419-d65f213c51c7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `98cea89b-b874-4ef1-8419-d65f213c51c7` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)

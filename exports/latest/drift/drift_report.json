@@ -1,5 +1,5 @@
 {
-  "has_regression": false,
+  "has_regression": true,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -14,13 +14,20 @@
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 12,
+    "new_vulnerabilities_count": 0,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 0,
-    "resolved_secrets_count": 0,
-    "regressions_count": 0
+    "new_secrets_count": 1,
+    "resolved_secrets_count": 1,
+    "regressions_count": 1
   },
-  "regressions": [],
+  "regressions": [
+    {
+      "repository": "dani-garcia/vaultwarden",
+      "category": "secret",
+      "severity": "HIGH",
+      "message": "New HIGH secret ATRUSS-SEC-005 in .env.template."
+    }
+  ],
   "inventory": {
     "added": [],
     "removed": [],
@@ -37,140 +44,97 @@
     "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
-    "new_vulnerabilities": [
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-2rq8-3rm6-2w8f",
-        "package": "react-router",
-        "purl": "pkg:npm/react-router@7.5.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-7cfw-w2rf-f3jc",
-        "package": "fast-xml-parser",
-        "purl": "pkg:npm/fast-xml-parser@4.4.1",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-7m2v-44vx-v55w",
-        "package": "react-router",
-        "purl": "pkg:npm/react-router@7.5.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-c859-jr93-m5j4",
-        "package": "minimatch",
-        "purl": "pkg:npm/minimatch@9.0.3",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-ghv9-86vm-4v8m",
-        "package": "cross-spawn",
-        "purl": "pkg:npm/cross-spawn@7.0.3",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-ghv9-86vm-4v8m",
-        "package": "cross-spawn",
-        "purl": "pkg:npm/cross-spawn@7.0.6",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-qhgm-jj2j-75wj",
-        "package": "react-router",
-        "purl": "pkg:npm/react-router@7.5.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-x8j4-g9rr-8j87",
-        "package": "react-router",
-        "purl": "pkg:npm/react-router@7.5.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "argoproj/notifications-engine",
-        "id": "GHSA-3g5q-cfh2-cq67",
-        "package": "github.com/nats-io/nats-server/v2",
-        "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
+    "new_vulnerabilities": [],
+    "resolved_vulnerabilities": [],
+    "new_secrets": [
       {
         "repository": "dani-garcia/vaultwarden",
-        "id": "GHSA-37g9-w4hg-h9qr",
-        "package": "ws",
-        "purl": "pkg:npm/ws@8.21.3",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "GHSA-v775-f652-7rv6",
-        "package": "engine.io",
-        "purl": "pkg:npm/engine.io@6.6.11",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "github-samples/pets-workshop",
-        "id": "GHSA-ghv9-86vm-4v8m",
-        "package": "cross-spawn",
-        "purl": "pkg:npm/cross-spawn@7.0.6",
-        "severity": "MEDIUM",
-        "summary": ""
+        "rule_id": "ATRUSS-SEC-005",
+        "type": "HIGH_ENTROPY_SECRET",
+        "severity": "HIGH",
+        "file_source": ".env.template",
+        "start_line": 471,
+        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
       }
     ],
-    "resolved_vulnerabilities": [],
-    "new_secrets": [],
-    "resolved_secrets": [],
+    "resolved_secrets": [
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "rule_id": "ATRUSS-SEC-005",
+        "type": "HIGH_ENTROPY_SECRET",
+        "severity": "HIGH",
+        "file_source": ".env.template",
+        "start_line": 465,
+        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      }
+    ],
     "metric_deltas": {
-      "dani-garcia/vaultwarden": {
+      "PostHog/posthog-elixir": {
         "loc": {
-          "from": 44149.0,
-          "to": 44241.0,
-          "delta": 92.0
+          "from": 32526.0,
+          "to": 32902.0,
+          "delta": 376.0
         },
         "sloc": {
-          "from": 34482.0,
-          "to": 34550.0,
-          "delta": 68.0
+          "from": 26481.0,
+          "to": 26799.0,
+          "delta": 318.0
+        }
+      },
+      "dani-garcia/vaultwarden": {
+        "loc": {
+          "from": 44241.0,
+          "to": 45538.0,
+          "delta": 1297.0
+        },
+        "sloc": {
+          "from": 34550.0,
+          "to": 35592.0,
+          "delta": 1042.0
+        },
+        "avg_cyclomatic_complexity": {
+          "from": 1.98,
+          "to": 2.0,
+          "delta": 0.02
+        },
+        "avg_cognitive_complexity": {
+          "from": 1.2,
+          "to": 1.22,
+          "delta": 0.02
         },
         "duplication_pct": {
-          "from": 4.45,
-          "to": 4.44,
-          "delta": -0.01
+          "from": 4.44,
+          "to": 4.49,
+          "delta": 0.05
         }
       },
       "getsentry/sentry-php": {
-        "files_analyzed": {
-          "from": 311.0,
-          "to": 312.0,
-          "delta": 1.0
-        },
         "loc": {
-          "from": 58016.0,
-          "to": 58558.0,
-          "delta": 542.0
+          "from": 58558.0,
+          "to": 58619.0,
+          "delta": 61.0
         },
         "sloc": {
-          "from": 39008.0,
-          "to": 39397.0,
-          "delta": 389.0
+          "from": 39397.0,
+          "to": 39440.0,
+          "delta": 43.0
+        }
+      },
+      "spring-projects/spring-petclinic": {
+        "loc": {
+          "from": 4304.0,
+          "to": 4326.0,
+          "delta": 22.0
+        },
+        "sloc": {
+          "from": 2544.0,
+          "to": 2564.0,
+          "delta": 20.0
+        },
+        "duplication_pct": {
+          "from": 78.62,
+          "to": 78.96,
+          "delta": 0.34
         }
       }
     }
@@ -1560,29 +1524,22 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 65.38,
-        "to_score": 65.36,
-        "delta": -0.02
+        "from_score": 65.36,
+        "to_score": 65.35,
+        "delta": -0.01
       },
       "technical_debt": {
-        "from": 34.62,
-        "to": 34.64,
-        "delta": 0.02
+        "from": 34.64,
+        "to": 34.65,
+        "delta": 0.01
       },
       "dimensions": {
         "code_quality": {
           "from": "A",
           "to": "A",
-          "from_score": 93.33,
-          "to_score": 93.34,
-          "delta": 0.01
-        },
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 99.4,
-          "to_score": 99.3,
-          "delta": -0.1
+          "from_score": 93.34,
+          "to_score": 93.27,
+          "delta": -0.07
         }
       }
     },
@@ -2040,24 +1997,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 60.29,
+        "from_score": 60.27,
         "to_score": 60.27,
-        "delta": -0.02
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 39.71,
+        "from": 39.73,
         "to": 39.73,
-        "delta": 0.02
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 97.91,
-          "to_score": 97.79,
-          "delta": -0.12
-        }
-      }
+      "dimensions": {}
     },
     "go-gitea/gitea": {
       "overall": {

@@ -1,9 +1,9 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `NO REGRESSIONS`
+- **Gate Status**: `REGRESSION DETECTED`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 0
+- **Regressions Count**: 1
 
 ## Summary Counts
 
@@ -14,12 +14,12 @@
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 12 | 0 |
-| Secrets | 0 | 0 |
+| Vulnerabilities | 0 | 0 |
+| Secrets | 1 | 1 |
 
 ## Regressions
 
-- None detected.
+- **[HIGH]** `dani-garcia/vaultwarden` (secret): New HIGH secret ATRUSS-SEC-005 in .env.template.
 
 ## Scorecard Transitions
 
@@ -115,9 +115,8 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
-  - `code_quality`: `A` -> `A` (`+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.10`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.01`, debt delta `+0.01`)
+  - `code_quality`: `A` -> `A` (`-0.07`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -148,8 +147,7 @@
 - **getsentry/symbolic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/symbolicator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/warden**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.12`)
+- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **go-gitea/gitea**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/acceleration-service**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/community**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)

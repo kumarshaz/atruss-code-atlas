@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:084ea98f-1430-428a-915b-1b00efcd6cd0",
+  "serialNumber": "urn:uuid:29cbc921-87e4-4cb0-96b9-45fdad09495e",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@2b31cea14776d398dffe37056c27d22393a31eb9",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@e8ad85f774ee5c89350f70ec7cd525f9b60b3da4",
       "name": "dani-garcia/vaultwarden",
-      "version": "2b31cea14776d398dffe37056c27d22393a31eb9"
+      "version": "e8ad85f774ee5c89350f70ec7cd525f9b60b3da4"
     }
   },
   "components": [
@@ -10076,6 +10076,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/serde_repr@0.1.21",
+      "name": "serde_repr",
+      "version": "0.1.21",
+      "purl": "pkg:cargo/serde_repr@0.1.21",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock,Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/serde_spanned@0.6.9",
       "name": "serde_spanned",
       "version": "0.6.9",
@@ -19263,7 +19285,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@2b31cea14776d398dffe37056c27d22393a31eb9",
+      "ref": "pkg:github/dani-garcia/vaultwarden@e8ad85f774ee5c89350f70ec7cd525f9b60b3da4",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.13.4",
@@ -19325,6 +19347,7 @@
         "pkg:cargo/serde@1.0.229",
         "pkg:cargo/serde_cbor_2@0.13.0",
         "pkg:cargo/serde_json@1.0.154",
+        "pkg:cargo/serde_repr@0.1.21",
         "pkg:cargo/subtle@2.6.1",
         "pkg:cargo/svg-hush@0.9.7",
         "pkg:cargo/syn@3.0.10",
@@ -21174,6 +21197,10 @@
     },
     {
       "ref": "pkg:cargo/serde_plain@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/serde_repr@0.1.21",
       "dependsOn": []
     },
     {

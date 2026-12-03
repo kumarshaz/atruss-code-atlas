@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for spring-projects/spring-petclinic
 # Repository Architecture Analysis: spring-projects/spring-petclinic
 
 ## Metadata
-- **SHA**: `6b2ad3e46f086bcafdb102314a605e837f582e1e`
+- **SHA**: `89f56936c2e0449de24d7656a6072c04277314de`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for spring-projects/spring-petclinic
 - **component_count**: 17
 - **dead_code_count**: 10
 - **dead_code_symbols**: 10 entry(ies)
-- **duplication_pct**: 78.62
+- **duplication_pct**: 78.96
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 50
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 4304
+- **loc**: 4326
 - **max_cognitive_complexity**: 17
 - **max_cyclomatic_complexity**: 14
-- **sloc**: 2544
+- **sloc**: 2564
 - **test_file_count**: 21
 
 # Architecture: spring-projects/spring-petclinic
 
 ## Context
 - **Repository**: `spring-projects/spring-petclinic`
-- **SHA**: `6b2ad3e46f086bcafdb102314a605e837f582e1e`
+- **SHA**: `89f56936c2e0449de24d7656a6072c04277314de`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -113,11 +113,11 @@ graph TD;
 
 - **Overall Grade**: `F` (55.63/100)
 - **Technical Debt Score**: 44.37
-- **Estimated Remediation Effort**: 81.32h
+- **Estimated Remediation Effort**: 81.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.49, max_cc=14, duplication=78.62%, dead_code=10 |
+| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.49, max_cc=14, duplication=78.96%, dead_code=10 |
 | Dependency Health | `C` | 74.53 | 0.15 | dependencies=43, outdated=0, vulnerable=9, has_lockfile=False |
 | Maintainability | `B` | 82.00 | 0.15 | avg_cognitive=0.63, max_cognitive=17, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=3, operational_antipatterns=4, parallel_branches=False |
@@ -127,7 +127,7 @@ graph TD;
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Specialty -> Vet -> Specialty)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (78.62) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (78.96) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -216,7 +216,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_68318c95_ffc6_4285_8b67_a33cd22c3ac9["68318c95-ffc6-4285-8b67-a33cd22c3ac9"]:::atlasCategory
+        mod_d17825cc_5eae_4e96_93e5_b80646e6274d["d17825cc-5eae-4e96-93e5-b80646e6274d"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -232,14 +232,14 @@ flowchart LR
     end
     job_deploy_and_test_cluster_yml_deploy_and_test_cluster -->|DEPLOYS_TO| env_kubernetes
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_68318c95_ffc6_4285_8b67_a33cd22c3ac9 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_d17825cc_5eae_4e96_93e5_b80646e6274d -->|PACKAGED_BY| art_docker_compose_yml
     art_k8s_db_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
     art_k8s_petclinic_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
 ```
 
 - `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `68318c95-ffc6-4285-8b67-a33cd22c3ac9` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `d17825cc-5eae-4e96-93e5-b80646e6274d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `k8s/db.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 - `k8s/petclinic.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 

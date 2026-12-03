@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-elixir",
-  "sha": "6222f005ce4941fc447d4136a52eda073b5b2995",
+  "sha": "7ec73ef46489df7d4402afcada4fc1c9d0ac0dd5",
   "ecosystem": "Elixir",
   "metrics": {
     "files_analyzed": 96,
-    "loc": 32526,
-    "sloc": 26481,
+    "loc": 32902,
+    "sloc": 26799,
     "component_count": 96,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -510,7 +510,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -519,7 +519,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{ matrix.language }}"
               }
@@ -683,7 +683,7 @@
             {
               "name": "Notify Slack - Failed",
               "if": "steps.release-status.outputs.payload != ''",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "method": "chat.postMessage",
                 "token": "${{ secrets.SLACK_CLIENT_LIBRARIES_BOT_TOKEN }}",
@@ -836,7 +836,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_PRIVATE_KEY }}"
@@ -951,7 +951,7 @@
               "name": "Send failure event to PostHog",
               "if": "${{ failure() }}",
               "continue-on-error": true,
-              "uses": "PostHog/posthog-github-action@9a6a19d360820ab4d95ecc4a5a7564062c895f84",
+              "uses": "PostHog/posthog-github-action@e2b4660315e1cdf938f7917358f25e47f566535e",
               "with": {
                 "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
                 "event": "posthog-sdk-github-release-workflow-failure",
