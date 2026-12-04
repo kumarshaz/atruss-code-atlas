@@ -1,25 +1,20 @@
 {
   "repository": "spring-projects/spring-petclinic",
-  "sha": "89f56936c2e0449de24d7656a6072c04277314de",
+  "sha": "1a87d2987d2cb7bd4247859db286b068cad1c40c",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 50,
-    "loc": 4326,
-    "sloc": 2564,
+    "loc": 4323,
+    "sloc": 2561,
     "component_count": 17,
     "avg_cyclomatic_complexity": 1.49,
     "max_cyclomatic_complexity": 14,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.63,
     "max_cognitive_complexity": 17,
-    "duplication_pct": 78.96,
-    "dead_code_count": 10,
+    "duplication_pct": 78.98,
+    "dead_code_count": 8,
     "dead_code_symbols": [
-      {
-        "name": "setAllowedFields",
-        "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
-        "line": 59
-      },
       {
         "name": "findOwner",
         "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
@@ -49,11 +44,6 @@
         "name": "initPetBinder",
         "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
         "line": 94
-      },
-      {
-        "name": "setAllowedFields",
-        "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
-        "line": 51
       },
       {
         "name": "loadPetWithVisit",
@@ -99,7 +89,7 @@
       },
       {
         "file": "src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java",
-        "loc": 135,
+        "loc": 134,
         "cyclomatic": 7,
         "cognitive": 11
       },
@@ -189,7 +179,7 @@
       },
       {
         "file": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java",
-        "loc": 99,
+        "loc": 98,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -631,6 +621,11 @@
       },
       {
         "source_file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+        "target_symbol": "setAllowedFields",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
         "target_symbol": "setId",
         "confidence": 0.8
       },
@@ -713,11 +708,6 @@
         "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
         "target_symbol": "NamedEntity",
         "confidence": 1.0
-      },
-      {
-        "source_file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
-        "target_symbol": "OneToMany",
-        "confidence": 0.5
       }
     ],
     "test_file_count": 21,
@@ -1203,17 +1193,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 55.63,
+    "overall_score": 56.43,
     "overall_grade": "F",
-    "technical_debt_score": 44.37,
-    "remediation_hours": 81.38,
+    "technical_debt_score": 43.57,
+    "remediation_hours": 80.69,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 55.0,
+        "score": 59.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.49, max_cc=14, duplication=78.96%, dead_code=10"
+        "details": "avg_cc=1.49, max_cc=14, duplication=78.98%, dead_code=8"
       },
       "security": {
         "name": "Security",
@@ -2361,7 +2351,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (78.96) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (78.98) exceeds policy threshold (15.0).",
       "source_component": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2387,7 +2377,7 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "d17825cc-5eae-4e96-93e5-b80646e6274d",
+      "source": "a4db40a3-2284-421f-b674-78305f2cb36d",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

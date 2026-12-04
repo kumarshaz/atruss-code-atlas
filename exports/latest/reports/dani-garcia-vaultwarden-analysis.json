@@ -2472,10 +2472,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.35,
+    "overall_score": 65.34,
     "overall_grade": "D",
-    "technical_debt_score": 34.65,
-    "remediation_hours": 64.06,
+    "technical_debt_score": 34.66,
+    "remediation_hours": 66.06,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2489,7 +2489,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=18, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=20, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2507,10 +2507,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.3,
+        "score": 99.24,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=926, outdated=0, vulnerable=13, has_lockfile=True"
+        "details": "dependencies=926, outdated=0, vulnerable=14, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12347,7 +12347,10 @@
       "license": "(MPL-2.0 OR Apache-2.0)",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hrxw-jjj6-2g2j",
+        "GHSA-qm7q-q8h9-jg8q"
+      ]
     },
     {
       "name": "domutils",
@@ -14800,6 +14803,32 @@
       "line": 248
     },
     {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.4.17",
+      "installed_version": "3.4.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 570
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.4.17",
+      "installed_version": "3.4.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 570
+    },
+    {
       "id": "GHSA-v775-f652-7rv6",
       "package": "engine.io",
       "purl": "pkg:npm/engine.io@6.6.11",
@@ -14867,21 +14896,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "98cea89b-b874-4ef1-8419-d65f213c51c7",
+      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "98cea89b-b874-4ef1-8419-d65f213c51c7",
+      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "98cea89b-b874-4ef1-8419-d65f213c51c7",
+      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

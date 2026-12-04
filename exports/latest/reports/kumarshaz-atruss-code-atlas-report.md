@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `1312a7e361d6afc248d451c0230bd20b8941ee25`
+- **SHA**: `19988d8534b4bb5a40cd99e8409846d5064cbb4d`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `1312a7e361d6afc248d451c0230bd20b8941ee25`
+- **SHA**: `19988d8534b4bb5a40cd99e8409846d5064cbb4d`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -118,17 +118,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.95/100)
-- **Technical Debt Score**: 52.05
-- **Estimated Remediation Effort**: 215.00h
+- **Overall Grade**: `F` (47.94/100)
+- **Technical Debt Score**: 52.06
+- **Estimated Remediation Effort**: 216.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.48 | 0.20 | avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4 |
-| Dependency Health | `A` | 98.15 | 0.15 | dependencies=595, outdated=0, vulnerable=22, has_lockfile=True |
+| Dependency Health | `A` | 98.07 | 0.15 | dependencies=595, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `F` | 20.20 | 0.15 | avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14 |
 | Pipeline Health | `A` | 96.00 | 0.15 | workflows=5, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=33, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=33, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 595 | **Vulnerabilities**: 91 | **Secrets**: 33
+- **Dependencies Parsed**: 595 | **Vulnerabilities**: 92 | **Secrets**: 33
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
