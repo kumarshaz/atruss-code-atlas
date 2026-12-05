@@ -1,12 +1,12 @@
 {
   "repository": "PostHog/posthog-elixir",
-  "sha": "7ec73ef46489df7d4402afcada4fc1c9d0ac0dd5",
+  "sha": "b44477f0077ec9b6cb236924cfa4a8d9ef678a31",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 96,
-    "loc": 32902,
-    "sloc": 26799,
-    "component_count": 96,
+    "files_analyzed": 98,
+    "loc": 36062,
+    "sloc": 29393,
+    "component_count": 98,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 50,
+    "test_file_count": 51,
     "framework": "Elixir Mix",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -114,51 +114,30 @@
           "runs-on": "ubuntu-24.04",
           "strategy": {
             "matrix": {
-              "elixir": [
-                "1.17.x",
-                "1.18.x",
-                "1.19.x",
-                "1.20.x"
-              ],
-              "otp": [
-                "25.x",
-                "26.x",
-                "27.x",
-                "28.x",
-                "29.x"
-              ],
-              "exclude": [
+              "include": [
                 {
-                  "elixir": "1.17.x",
-                  "otp": "28.x"
-                },
-                {
-                  "elixir": "1.17.x",
-                  "otp": "29.x"
+                  "elixir": "1.18.4-otp-27",
+                  "otp": "28.3"
                 },
                 {
                   "elixir": "1.18.x",
                   "otp": "28.x"
                 },
                 {
-                  "elixir": "1.18.x",
-                  "otp": "29.x"
+                  "elixir": "1.19.x",
+                  "otp": "28.3"
                 },
                 {
                   "elixir": "1.19.x",
-                  "otp": "25.x"
+                  "otp": "28.x"
                 },
                 {
-                  "elixir": "1.19.x",
+                  "elixir": "1.20.x",
+                  "otp": "28.x"
+                },
+                {
+                  "elixir": "1.20.x",
                   "otp": "29.x"
-                },
-                {
-                  "elixir": "1.20.x",
-                  "otp": "25.x"
-                },
-                {
-                  "elixir": "1.20.x",
-                  "otp": "26.x"
                 }
               ]
             }
@@ -393,7 +372,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 20,
-          "end_line": 83,
+          "end_line": 76,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -403,8 +382,8 @@
           "message": "Job 'format' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 85,
-          "end_line": 112,
+          "start_line": 78,
+          "end_line": 105,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -414,8 +393,8 @@
           "message": "Job 'credo' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 114,
-          "end_line": 141,
+          "start_line": 107,
+          "end_line": 134,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -425,8 +404,8 @@
           "message": "Job 'compile' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 143,
-          "end_line": 173,
+          "start_line": 136,
+          "end_line": 166,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -436,8 +415,8 @@
           "message": "Job 'package' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 175,
-          "end_line": 188,
+          "start_line": 168,
+          "end_line": 181,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -855,8 +834,8 @@
               "name": "Set up Elixir",
               "uses": "erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124",
               "with": {
-                "elixir-version": "1.18.3",
-                "otp-version": 27.3
+                "elixir-version": "1.19.5",
+                "otp-version": "28.3.1"
               }
             },
             {
@@ -1517,6 +1496,12 @@
       "line": 1
     },
     {
+      "name": "batch",
+      "type": "module",
+      "file": "lib/posthog/emails/batch.ex",
+      "line": 1
+    },
+    {
       "name": "error",
       "type": "module",
       "file": "lib/posthog/emails/error.ex",
@@ -1700,6 +1685,12 @@
       "name": "context_test",
       "type": "module",
       "file": "test/posthog/context_test.exs",
+      "line": 1
+    },
+    {
+      "name": "emails_batch_test",
+      "type": "module",
+      "file": "test/posthog/emails_batch_test.exs",
       "line": 1
     },
     {
@@ -1976,7 +1967,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/nimble_options@1.1",
       "manifest_file": "mix.exs",
-      "line": 74,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1989,7 +1980,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/req@0.6.1",
       "manifest_file": "mix.exs",
-      "line": 75,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2002,7 +1993,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/logger_json@7.0",
       "manifest_file": "mix.exs",
-      "line": 76,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2015,7 +2006,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/nimble_ownership@1.0",
       "manifest_file": "mix.exs",
-      "line": 77,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2028,7 +2019,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/uuid_v7@0.6",
       "manifest_file": "mix.exs",
-      "line": 78,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2041,7 +2032,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/open_feature@0.1",
       "manifest_file": "mix.exs",
-      "line": 79,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2054,7 +2045,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/opentelemetry@1.7",
       "manifest_file": "mix.exs",
-      "line": 80,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2067,7 +2058,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/opentelemetry_api@1.5",
       "manifest_file": "mix.exs",
-      "line": 81,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2080,7 +2071,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/ex_doc@0.37",
       "manifest_file": "mix.exs",
-      "line": 83,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2093,7 +2084,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/logger_handler_kit@0.4",
       "manifest_file": "mix.exs",
-      "line": 84,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2106,7 +2097,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/bandit@1.7",
       "manifest_file": "mix.exs",
-      "line": 85,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2147,7 +2138,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/credo@1.7",
       "manifest_file": "mix.exs",
-      "line": 86,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2160,7 +2151,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/mox@1.1",
       "manifest_file": "mix.exs",
-      "line": 87,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2193,7 +2184,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-105660",
@@ -2206,7 +2197,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-108525",
@@ -2219,7 +2210,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-108529",
@@ -2232,7 +2223,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-109584",
@@ -2245,7 +2236,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-110314",
@@ -2258,7 +2249,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-110499",
@@ -2271,7 +2262,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-111101",
@@ -2284,7 +2275,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-113436",
@@ -2297,7 +2288,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-115269",
@@ -2310,7 +2301,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-116078",
@@ -2323,7 +2314,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-39803",
@@ -2336,7 +2327,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-39804",
@@ -2349,7 +2340,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-39805",
@@ -2362,7 +2353,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-39806",
@@ -2375,7 +2366,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-39807",
@@ -2388,7 +2379,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-42786",
@@ -2401,7 +2392,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-42788",
@@ -2414,7 +2405,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-74836",
@@ -2427,7 +2418,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-75484",
@@ -2440,7 +2431,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-375f-4r2h-f99j",
@@ -2453,7 +2444,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-9q9q-324x-93r2",
@@ -2466,7 +2457,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-c67r-gc9j-2qf7",
@@ -2479,7 +2470,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-frh3-6pv6-rc8j",
@@ -2492,7 +2483,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-pf94-94m9-536p",
@@ -2505,7 +2496,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-q6v9-r226-v65f",
@@ -2518,7 +2509,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     },
     {
       "id": "GHSA-rf5q-vwxw-gmrf",
@@ -2531,7 +2522,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 88
     }
   ],
   "secrets": [],

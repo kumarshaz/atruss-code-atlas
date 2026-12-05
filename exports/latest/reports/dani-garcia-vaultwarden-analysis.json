@@ -1,12 +1,12 @@
 {
   "repository": "dani-garcia/vaultwarden",
-  "sha": "e8ad85f774ee5c89350f70ec7cd525f9b60b3da4",
+  "sha": "827181aece77a41115e86d92e14f53195d2720e1",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 95,
-    "loc": 45538,
-    "sloc": 35592,
-    "component_count": 70,
+    "files_analyzed": 94,
+    "loc": 45521,
+    "sloc": 35576,
+    "component_count": 69,
     "avg_cyclomatic_complexity": 2.0,
     "max_cyclomatic_complexity": 10,
     "ast_engine": "tree-sitter",
@@ -2458,12 +2458,6 @@
       "line": 1
     },
     {
-      "name": "DockerSettings",
-      "type": "module",
-      "file": "docker/DockerSettings.yaml",
-      "line": 1
-    },
-    {
       "name": "scenarios",
       "type": "MODULE",
       "file": "playwright/package.json",
@@ -2475,7 +2469,7 @@
     "overall_score": 65.34,
     "overall_grade": "D",
     "technical_debt_score": 34.66,
-    "remediation_hours": 66.06,
+    "remediation_hours": 67.06,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2489,7 +2483,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=20, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=21, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2507,10 +2501,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.24,
+        "score": 99.25,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=926, outdated=0, vulnerable=14, has_lockfile=True"
+        "details": "dependencies=928, outdated=0, vulnerable=14, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -7976,6 +7970,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
       ]
     },
@@ -11765,6 +11760,32 @@
       "vulnerability_ids": []
     },
     {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "manifest_file": "docker/pyproject.toml",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "manifest_file": "docker/pyproject.toml",
+      "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "quote",
       "version": "1.0.47",
       "ecosystem": "cargo",
@@ -14647,6 +14668,19 @@
       "line": 355
     },
     {
+      "id": "GHSA-c38w-74pg-36hr",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.9.10",
+      "installed_version": "0.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 419
+    },
+    {
       "id": "RUSTSEC-2023-0071",
       "package": "rsa",
       "purl": "pkg:cargo/rsa@0.9.10",
@@ -14896,21 +14930,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
+      "source": "5682b6fc-8bb3-42ed-a993-46aad86e0519",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
+      "source": "5682b6fc-8bb3-42ed-a993-46aad86e0519",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "da0a4edd-7821-4045-adcb-656f411c5803",
+      "source": "5682b6fc-8bb3-42ed-a993-46aad86e0519",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

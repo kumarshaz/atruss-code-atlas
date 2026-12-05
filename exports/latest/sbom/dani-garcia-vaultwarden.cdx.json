@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:29cbc921-87e4-4cb0-96b9-45fdad09495e",
+  "serialNumber": "urn:uuid:36b30541-27b2-4440-bfcd-36296f767f72",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@e8ad85f774ee5c89350f70ec7cd525f9b60b3da4",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@827181aece77a41115e86d92e14f53195d2720e1",
       "name": "dani-garcia/vaultwarden",
-      "version": "e8ad85f774ee5c89350f70ec7cd525f9b60b3da4"
+      "version": "827181aece77a41115e86d92e14f53195d2720e1"
     }
   },
   "components": [
@@ -19281,11 +19281,55 @@
           "value": "playwright/package-lock.json"
         }
       ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "docker/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "docker/pyproject.toml"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@e8ad85f774ee5c89350f70ec7cd525f9b60b3da4",
+      "ref": "pkg:github/dani-garcia/vaultwarden@827181aece77a41115e86d92e14f53195d2720e1",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.13.4",
@@ -19368,7 +19412,9 @@
         "pkg:npm/maildev@3.3.8",
         "pkg:npm/mysql2@3.24.6",
         "pkg:npm/otpauth@9.6.0",
-        "pkg:npm/pg@8.23.1"
+        "pkg:npm/pg@8.23.1",
+        "pkg:pypi/jinja2@3.1.6",
+        "pkg:pypi/pyyaml@6.0.4"
       ]
     },
     {
@@ -22666,6 +22712,14 @@
     {
       "ref": "pkg:npm/xtend@4.0.2",
       "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jinja2@3.1.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.4",
+      "dependsOn": []
     }
   ],
   "vulnerabilities": [
@@ -22699,6 +22753,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "playwright/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c38w-74pg-36hr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c38w-74pg-36hr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/rsa@0.9.10",
+          "versions": [
+            {
+              "version": "0.9.10",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
         }
       ]
     },

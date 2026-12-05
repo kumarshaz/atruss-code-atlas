@@ -10,11 +10,11 @@
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 0 | 0 |
+| Architecture Components | 2 | 1 |
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 7 | 0 |
+| Vulnerabilities | 1 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
@@ -115,8 +115,8 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.06`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+  - `dependency_health`: `A` -> `A` (`+0.01`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -207,8 +207,7 @@
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.08`)
+- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -308,8 +307,7 @@
 - **saleor/saleor-dashboard**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/saleor-platform**: Overall `A` -> `A` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/storefront**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `+0.80`, debt delta `-0.80`)
-  - `code_quality`: `F` -> `F` (`+4.00`)
+- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/agent-skills**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/auth**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/dbdev**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

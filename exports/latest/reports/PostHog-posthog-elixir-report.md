@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-elixir
 # Repository Architecture Analysis: PostHog/posthog-elixir
 
 ## Metadata
-- **SHA**: `7ec73ef46489df7d4402afcada4fc1c9d0ac0dd5`
+- **SHA**: `b44477f0077ec9b6cb236924cfa4a8d9ef678a31`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 96
+- **component_count**: 98
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 96
+- **files_analyzed**: 98
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 32902
+- **loc**: 36062
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 26799
-- **test_file_count**: 50
+- **sloc**: 29393
+- **test_file_count**: 51
 
 # Architecture: PostHog/posthog-elixir
 
 ## Context
 - **Repository**: `PostHog/posthog-elixir`
-- **SHA**: `7ec73ef46489df7d4402afcada4fc1c9d0ac0dd5`
+- **SHA**: `b44477f0077ec9b6cb236924cfa4a8d9ef678a31`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-elixir (96 components)"]):::atlasRoot
-    subgraph sg_dir_0_test["test (45)"]
+    repo_root(["PostHog/posthog-elixir (98 components)"]):::atlasRoot
+    subgraph sg_dir_0_test["test (46)"]
       direction TB
-      dir_0_test["test (45)"]:::atlasCategory
-      sub_0_0_posthog["posthog (35)"]:::atlasWorkflow
+      dir_0_test["test (46)"]:::atlasCategory
+      sub_0_0_posthog["posthog (36)"]:::atlasWorkflow
       dir_0_test --> sub_0_0_posthog
       sub_0_1_support["support (5)"]:::atlasWorkflow
       dir_0_test --> sub_0_1_support
@@ -63,10 +63,10 @@ graph TD;
       dir_0_test --> sub_0_more
     end
     repo_root --> dir_0_test
-    subgraph sg_dir_1_lib["lib (35)"]
+    subgraph sg_dir_1_lib["lib (36)"]
       direction TB
-      dir_1_lib["lib (35)"]:::atlasCategory
-      sub_1_0_posthog["posthog (32)"]:::atlasWorkflow
+      dir_1_lib["lib (36)"]:::atlasCategory
+      sub_1_0_posthog["posthog (33)"]:::atlasWorkflow
       dir_1_lib --> sub_1_0_posthog
       sub_1_1_mix["mix (2)"]:::atlasWorkflow
       dir_1_lib --> sub_1_1_mix
@@ -95,10 +95,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 96 across 5 module group(s):
+Showing top 60 representative components out of 98 across 5 module group(s):
 
-- **Module `test`** (45 components — module: 45)
-- **Module `lib`** (35 components — module: 35)
+- **Module `test`** (46 components — module: 46)
+- **Module `lib`** (36 components — module: 36)
 - **Module `sdk_compliance_adapter`** (9 components — module: 9)
 - **Module `config`** (4 components — module: 4)
 - **Module `(root)`** (3 components — module: 3)
@@ -110,6 +110,7 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **application** (`sdk_compliance_adapter/lib/sdk_compliance_adapter/application.ex`): module
 - **application_config_test** (`test/posthog/application_config_test.exs`): module
 - **attachments** (`lib/posthog/emails/attachments.ex`): module
+- **batch** (`lib/posthog/emails/batch.ex`): module
 - **called_cache** (`lib/posthog/feature_flags/called_cache.ex`): module
 - **called_cache_test** (`test/posthog/feature_flags/called_cache_test.exs`): module
 - **case** (`test/support/case.ex`): module
@@ -129,6 +130,7 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **definition_loader_warning_test** (`test/posthog/feature_flags/definition_loader_warning_test.exs`): module
 - **dev** (`config/dev.exs`): module
 - **emails** (`lib/posthog/emails.ex`): module
+- **emails_batch_test** (`test/posthog/emails_batch_test.exs`): module
 - **emails_default_instance_test** (`test/posthog/emails_default_instance_test.exs`): module
 - **emails_test** (`test/posthog/emails_test.exs`): module
 - **error** (`lib/posthog/emails/error.ex`): module
@@ -161,8 +163,6 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **mix** (`sdk_compliance_adapter/mix.exs`): module
 - **mocks** (`test/support/api/mocks.ex`): module
 - **open_feature** (`lib/posthog/open_feature.ex`): module
-- **open_feature_test** (`test/posthog/open_feature_test.exs`): module
-- **plug** (`lib/posthog/integrations/plug.ex`): module
 
 ## 6-Dimension Repository Scorecard
 
