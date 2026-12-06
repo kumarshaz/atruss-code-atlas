@@ -10,11 +10,11 @@
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 2 | 1 |
+| Architecture Components | 0 | 0 |
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 1 | 0 |
+| Vulnerabilities | 6 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
@@ -23,7 +23,8 @@
 
 ## Scorecard Transitions
 
-- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
+  - `dependency_health`: `A` -> `A` (`-0.11`)
 - **PostHog/ai-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/charts-clickhouse**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/context-mill**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -116,7 +117,6 @@
 - **chatwoot/chatwoot**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`+0.01`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

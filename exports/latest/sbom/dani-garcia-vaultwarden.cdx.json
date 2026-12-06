@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:36b30541-27b2-4440-bfcd-36296f767f72",
+  "serialNumber": "urn:uuid:10f815d1-c6bc-4fa0-abb2-2da2e47abf2b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@827181aece77a41115e86d92e14f53195d2720e1",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@1edd3b16b2f760b87b6d9dfdc4d72f23945100f0",
       "name": "dani-garcia/vaultwarden",
-      "version": "827181aece77a41115e86d92e14f53195d2720e1"
+      "version": "1edd3b16b2f760b87b6d9dfdc4d72f23945100f0"
     }
   },
   "components": [
@@ -19329,7 +19329,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@827181aece77a41115e86d92e14f53195d2720e1",
+      "ref": "pkg:github/dani-garcia/vaultwarden@1edd3b16b2f760b87b6d9dfdc4d72f23945100f0",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.13.4",
@@ -22786,6 +22786,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c8pq-854x-25q2",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c8pq-854x-25q2"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/engine.io@6.6.11",
+          "versions": [
+            {
+              "version": "6.6.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
         }
       ]
     },

@@ -6,15 +6,15 @@
     "added_repos_count": 0,
     "removed_repos_count": 0,
     "changed_repos_count": 0,
-    "added_components_count": 2,
-    "removed_components_count": 1,
+    "added_components_count": 0,
+    "removed_components_count": 0,
     "added_jobs_count": 0,
     "removed_jobs_count": 0,
     "new_antipatterns_count": 0,
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 1,
+    "new_vulnerabilities_count": 6,
     "resolved_vulnerabilities_count": 0,
     "new_secrets_count": 0,
     "resolved_secrets_count": 0,
@@ -33,36 +33,56 @@
     "resolved_antipatterns": []
   },
   "architecture": {
-    "added_components": [
-      {
-        "repository": "PostHog/posthog-elixir",
-        "name": "batch",
-        "type": "module",
-        "file": "lib/posthog/emails/batch.ex"
-      },
-      {
-        "repository": "PostHog/posthog-elixir",
-        "name": "emails_batch_test",
-        "type": "module",
-        "file": "test/posthog/emails_batch_test.exs"
-      }
-    ],
-    "removed_components": [
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "name": "DockerSettings",
-        "type": "module",
-        "file": "docker/DockerSettings.yaml"
-      }
-    ],
+    "added_components": [],
+    "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
     "new_vulnerabilities": [
       {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "package": "glob",
+        "purl": "pkg:npm/glob@7.1.6",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "package": "glob",
+        "purl": "pkg:npm/glob@7.2.3",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-w3gc-668g-rf8f",
+        "package": "cross-spawn",
+        "purl": "pkg:npm/cross-spawn@7.0.3",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-w3gc-668g-rf8f",
+        "package": "cross-spawn",
+        "purl": "pkg:npm/cross-spawn@7.0.6",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
         "repository": "dani-garcia/vaultwarden",
-        "id": "GHSA-c38w-74pg-36hr",
-        "package": "rsa",
-        "purl": "pkg:cargo/rsa@0.9.10",
+        "id": "GHSA-c8pq-854x-25q2",
+        "package": "engine.io",
+        "purl": "pkg:npm/engine.io@6.6.11",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-w3gc-668g-rf8f",
+        "package": "cross-spawn",
+        "purl": "pkg:npm/cross-spawn@7.0.6",
         "severity": "MEDIUM",
         "summary": ""
       }
@@ -71,60 +91,28 @@
     "new_secrets": [],
     "resolved_secrets": [],
     "metric_deltas": {
-      "PostHog/posthog-elixir": {
-        "files_analyzed": {
-          "from": 96.0,
-          "to": 98.0,
-          "delta": 2.0
-        },
-        "loc": {
-          "from": 32902.0,
-          "to": 36062.0,
-          "delta": 3160.0
-        },
-        "sloc": {
-          "from": 26799.0,
-          "to": 29393.0,
-          "delta": 2594.0
-        },
-        "component_count": {
-          "from": 96.0,
-          "to": 98.0,
-          "delta": 2.0
-        }
-      },
       "dani-garcia/vaultwarden": {
-        "files_analyzed": {
-          "from": 95.0,
-          "to": 94.0,
-          "delta": -1.0
-        },
         "loc": {
-          "from": 45538.0,
-          "to": 45521.0,
-          "delta": -17.0
+          "from": 45521.0,
+          "to": 45523.0,
+          "delta": 2.0
         },
         "sloc": {
-          "from": 35592.0,
-          "to": 35576.0,
-          "delta": -16.0
-        },
-        "component_count": {
-          "from": 70.0,
-          "to": 69.0,
-          "delta": -1.0
+          "from": 35576.0,
+          "to": 35578.0,
+          "delta": 2.0
         }
       },
       "getsentry/sentry-php": {
         "loc": {
-          "from": 58637.0,
-          "to": 58641.0,
-          "delta": 4.0
+          "from": 58641.0,
+          "to": 58643.0,
+          "delta": 2.0
         },
         "sloc": {
-          "from": 39454.0,
-          "to": 39455.0,
-          "delta": 1.0
+          "from": 39455.0,
+          "to": 39454.0,
+          "delta": -1.0
         }
       }
     }
@@ -135,15 +123,23 @@
         "from": "F",
         "to": "F",
         "from_score": 57.04,
-        "to_score": 57.04,
-        "delta": 0.0
+        "to_score": 57.03,
+        "delta": -0.01
       },
       "technical_debt": {
         "from": 42.96,
-        "to": 42.96,
-        "delta": 0.0
+        "to": 42.97,
+        "delta": 0.01
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.46,
+          "to_score": 97.35,
+          "delta": -0.11
+        }
+      }
     },
     "PostHog/ai-plugin": {
       "overall": {
@@ -1523,15 +1519,7 @@
         "to": 34.66,
         "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 99.24,
-          "to_score": 99.25,
-          "delta": 0.01
-        }
-      }
+      "dimensions": {}
     },
     "directus/directus": {
       "overall": {
